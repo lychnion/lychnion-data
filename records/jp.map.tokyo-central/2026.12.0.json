@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "jp.map.tokyo-central",
+  "kind": "map",
+  "version": "2026.12.0",
+  "publisher": "lychnion",
+  "title": {
+    "ja": "地図：東京都心（千代田・中央・港・新宿）",
+    "en": "Map: Central Tokyo (Chiyoda, Chūō, Minato, Shinjuku)"
+  },
+  "note": {
+    "ja": "千代田区・中央区・港区・新宿区と周辺、避難場所・徒歩ルートつき（津波浸水想定は含みません：国土数値情報の東京都分は島しょ部のみで、東京湾岸のデータがないため）",
+    "en": "Chiyoda, Chūō, Minato, Shinjuku and around, with evacuation sites and walking routes (no tsunami inundation areas: the national data for Tokyo covers only the islands, not the Tokyo Bay coast)"
+  },
+  "licence": "© OpenStreetMap contributors (ODbL), Protomaps; 国土地理院 避難場所データ・標高タイル",
+  "area": [
+    "JP-13"
+  ],
+  "files": [
+    {
+      "name": "jp.map.tokyo-central.pmtiles",
+      "size": 21778701,
+      "sha256": "2d886b5c2f036028d8c900e674abe35787910bc24578802a2feb70308cc192b3"
+    },
+    {
+      "name": "jp.map.tokyo-central.sites.sqlite",
+      "size": 126976,
+      "sha256": "89cd593839904a3d4dbc51b044383951528d57fe1c4772c52c3fcae8b1aeeece"
+    },
+    {
+      "name": "jp.map.tokyo-central.routes.bin",
+      "size": 7548616,
+      "sha256": "00e85cf0401748e2a488916ea35c541e6ade49f6af4b9bf2950b4031e80cef12"
+    }
+  ],
+  "signed": "2026-12-08T07:47:14+09:00",
+  "key": "vRIbo4Gi",
+  "signature": "KCGaXZq-exq3J3t6q0zLPYZkoCiAeUAS3NM8lNtB5Hw530mrQt2N15mFJ3VtijaXL94idlIojGxSRmu_iiu6Ag"
+}
