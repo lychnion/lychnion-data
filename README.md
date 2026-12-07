@@ -483,7 +483,7 @@ and the build stops when the server has a file of another date.
 
 Roads and paths: © OpenStreetMap contributors, under the
 [ODbL](https://opendatacommons.org/licenses/odbl/), from the
-[Geofabrik](https://download.geofabrik.de/) Kansai extract.
+[Geofabrik](https://download.geofabrik.de/) Kansai and Kantō extracts.
 
 Heights: 出典：国土地理院 標高タイル（基盤地図情報 数値標高モデル DEM5A・DEM10B）を加工して作成.
 Used under the [国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html).
@@ -496,6 +496,8 @@ cut to each map area and turned into map tiles and per-point values
 (リクニオンが加工). Under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja).
 Nishinomiya: 兵庫県 2016 and 大阪府 2023 data. Kushimoto: 和歌山県 2016 data.
+Central Tokyo has none: 東京都's data covers only the Izu and Ogasawara
+islands.
 
 These are the prefectures' expected inundation for the largest assumed
 tsunami. A real tsunami can be larger or smaller.
