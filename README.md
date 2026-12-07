@@ -392,7 +392,7 @@ tiles, and its walking routes carry no inundation values (a version 2
 file), so the app shows no tsunami information there rather than
 "outside the inundation area".
 
-The build also makes a fifth file, `<id>.contours.pmtiles` (contour
+The build also makes another file, `<id>.contours.pmtiles` (contour
 lines and coastline). It is its own item, `<id>.contours`, so people can
 skip it (lychnion/lychnion#57). Its kind is `map`, so every app version
 reads it, but no app version takes it as a base map: it has no

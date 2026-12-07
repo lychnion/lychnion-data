@@ -75,6 +75,9 @@ def rings(g):
 
 def main(manifest_path):
     m = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    if not m["routes"].get("inundation"):
+        sys.exit(f"{manifest_path}: no inundation data in this manifest, "
+                 "so no inundation tiles (the area has three files)")
     polys, classes = br.inundation(m["routes"]["inundation"], m["bbox"])
     print(f"{len(polys)} inundation polygons")
     tree = shapely.STRtree(polys)
