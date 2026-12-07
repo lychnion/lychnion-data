@@ -281,6 +281,61 @@
           "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.11.8/jp.map.kushimoto.contours.pmtiles"
         }
       ]
+    },
+    {
+      "id": "jp.map.tokyo-central",
+      "kind": "map",
+      "version": "2026.12.0",
+      "title": {
+        "ja": "地図：東京都心（千代田・中央・港・新宿）",
+        "en": "Map: Central Tokyo (Chiyoda, Chūō, Minato, Shinjuku)"
+      },
+      "note": {
+        "ja": "千代田区・中央区・港区・新宿区と周辺、避難場所・徒歩ルートつき（津波浸水想定は含みません：国土数値情報の東京都分は島しょ部のみで、東京湾岸のデータがないため）",
+        "en": "Chiyoda, Chūō, Minato, Shinjuku and around, with evacuation sites and walking routes (no tsunami inundation areas: the national data for Tokyo covers only the islands, not the Tokyo Bay coast)"
+      },
+      "licence": "© OpenStreetMap contributors (ODbL), Protomaps; 国土地理院 避難場所データ・標高タイル",
+      "files": [
+        {
+          "name": "jp.map.tokyo-central.pmtiles",
+          "path": "build/maps/jp.map.tokyo-central.pmtiles",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.0/jp.map.tokyo-central.pmtiles"
+        },
+        {
+          "name": "jp.map.tokyo-central.sites.sqlite",
+          "path": "build/maps/jp.map.tokyo-central.sites.sqlite",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.0/jp.map.tokyo-central.sites.sqlite"
+        },
+        {
+          "name": "jp.map.tokyo-central.routes.bin",
+          "path": "build/maps/jp.map.tokyo-central.routes.bin",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.0/jp.map.tokyo-central.routes.bin"
+        }
+      ]
+    },
+    {
+      "id": "jp.map.tokyo-central.contours",
+      "kind": "map",
+      "version": "2026.12.0",
+      "title": {
+        "ja": "等高線：東京都心（千代田・中央・港・新宿）",
+        "en": "Contour lines: Central Tokyo (Chiyoda, Chūō, Minato, Shinjuku)"
+      },
+      "note": {
+        "ja": "「地図：東京都心（千代田・中央・港・新宿）」に重ねる等高線（任意）。その地図と新しいアプリが必要です。",
+        "en": "Optional contour lines over \"Map: Central Tokyo (Chiyoda, Chūō, Minato, Shinjuku)\". Needs that map and a recent app."
+      },
+      "licence": "出典：国土地理院最適化ベクトルタイルを加工して作成（国土地理院コンテンツ利用規約）",
+      "area": [
+        "JP-13"
+      ],
+      "files": [
+        {
+          "name": "jp.map.tokyo-central.contours.pmtiles",
+          "path": "build/maps/jp.map.tokyo-central.contours.pmtiles",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.0/jp.map.tokyo-central.contours.pmtiles"
+        }
+      ]
     }
   ]
 }

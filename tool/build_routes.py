@@ -33,6 +33,9 @@ File format (little endian, read by lib/map/route_graph.dart):
 
 Version 1 (no heights), 2 (no flood) and 3 (flood as classes 2..8: <0.3 m,
 0.3-1, 1-2, 2-3, 3-4, 4-5, 5 m or more) files are still read by the app.
+An area without inundation files in its manifest gets a version 2 file (no
+flood array): the app then shows no tsunami information there, instead of
+"outside the inundation area" for every point (tool/routes_format.py).
 
 Every edge is stored in both directions (one-way streets do not apply to
 people on foot). Nodes are sorted by a 0.001° grid, so each grid cell is
@@ -55,6 +58,13 @@ import osmium
 import shapefile
 import shapely
 from PIL import Image
+
+import importlib.util
+
+_spec = importlib.util.spec_from_file_location(
+    "routes_format", Path(__file__).resolve().parent / "routes_format.py")
+routes_format = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(routes_format)
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "build" / "map-cache"
@@ -324,10 +334,15 @@ def main(manifest_path):
         height.append(NO_HEIGHT if e is None else max(-32767, min(32767, round(e * 10))))
     unknown = sum(1 for e in height if e == NO_HEIGHT)
     print(f"heights: {len(kept) - unknown} points, {unknown} without a value")
-    flood = array("B", flood_classes(
-        [h.loc[ids[v]] for v in kept], m["routes"].get("inundation", []), m["bbox"]))
-    inside = sum(1 for x in flood if x >= 16)
-    print(f"inundation: {inside} points inside, {sum(1 for x in flood if x == 1)} near the edge")
+    files = m["routes"].get("inundation", [])
+    if files:
+        flood = array("B", flood_classes(
+            [h.loc[ids[v]] for v in kept], files, m["bbox"]))
+        inside = sum(1 for x in flood if x >= 16)
+        print(f"inundation: {inside} points inside, {sum(1 for x in flood if x == 1)} near the edge")
+    else:
+        flood = None
+        print("inundation: no data for this area (version 2 file, no flood array)")
     offsets, targets, lengths = array("I", [0]), array("I"), array("H")
     for v in kept:
         p = h.loc[ids[v]]
@@ -338,12 +353,7 @@ def main(manifest_path):
 
     out = OUT / f"{m['id']}.routes.bin"
     with open(out, "wb") as f:
-        f.write(b"FKRG" + struct.pack("<III", 4, len(kept), len(targets)))
-        for a in (lat, lon, offsets, targets, lengths, height, flood):
-            if sys.byteorder != "little":
-                a.byteswap()
-            f.write(a.tobytes())
-            f.write(b"\0" * (-f.tell() % 4))
+        routes_format.write(f, lat, lon, offsets, targets, lengths, height, flood)
     km = sum(lengths) / 10 / 1000 / 2
     print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB, {len(kept)} nodes, {km:.0f} km of ways)")
 

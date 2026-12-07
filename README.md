@@ -379,15 +379,20 @@ record) and writes a `catalog.json` that points to them.
 | `intl.firstaid.basics` | `intl.firstaid.basics.sqlite` | Knowledge package "応急手当" (first aid): bites, cold injuries, heat illness, from US government manuals, with a Japanese translation |
 | `jp.map.nishinomiya` | `.pmtiles`, `.sites.sqlite`, `.routes.bin`, `.inundation.mbtiles` | Offline map of the Nishinomiya area (eastern Kobe to western Osaka) |
 | `jp.map.kushimoto` | `.pmtiles`, `.sites.sqlite`, `.routes.bin`, `.inundation.mbtiles` | Offline map of Kushimoto (Wakayama) and around |
+| `jp.map.tokyo-central` | `.pmtiles`, `.sites.sqlite`, `.routes.bin` | Offline map of central Tokyo (Chiyoda, Chūō, Minato, Shinjuku and around); no tsunami inundation data |
 | `jp.map.nishinomiya.contours` | `jp.map.nishinomiya.contours.pmtiles` | Contour lines for the Nishinomiya map (optional) |
 | `jp.map.kushimoto.contours` | `jp.map.kushimoto.contours.pmtiles` | Contour lines for the Kushimoto map (optional) |
+| `jp.map.tokyo-central.contours` | `jp.map.tokyo-central.contours.pmtiles` | Contour lines for the central Tokyo map (optional) |
 
 Each map area has four files: the base map (vector tiles), evacuation
 sites, walking routes (roads and paths with ground height and expected
 tsunami inundation for every point), and tsunami inundation areas as map
-tiles.
+tiles. An area without tsunami inundation data has three: no inundation
+tiles, and its walking routes carry no inundation values (a version 2
+file), so the app shows no tsunami information there rather than
+"outside the inundation area".
 
-The build also makes a fifth file, `<id>.contours.pmtiles` (contour
+The build also makes another file, `<id>.contours.pmtiles` (contour
 lines and coastline). It is its own item, `<id>.contours`, so people can
 skip it (lychnion/lychnion#57). Its kind is `map`, so every app version
 reads it, but no app version takes it as a base map: it has no
@@ -483,7 +488,7 @@ and the build stops when the server has a file of another date.
 
 Roads and paths: © OpenStreetMap contributors, under the
 [ODbL](https://opendatacommons.org/licenses/odbl/), from the
-[Geofabrik](https://download.geofabrik.de/) Kansai extract.
+[Geofabrik](https://download.geofabrik.de/) Kansai and Kantō extracts.
 
 Heights: 出典：国土地理院 標高タイル（基盤地図情報 数値標高モデル DEM5A・DEM10B）を加工して作成.
 Used under the [国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html).
@@ -496,6 +501,10 @@ cut to each map area and turned into map tiles and per-point values
 (リクニオンが加工). Under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja).
 Nishinomiya: 兵庫県 2016 and 大阪府 2023 data. Kushimoto: 和歌山県 2016 data.
+Central Tokyo has none: for 東京都 this source covers only the Izu and
+Ogasawara islands, not the Tokyo Bay coast. That says nothing about the
+tsunami risk there; the app simply shows no tsunami information for this
+area.
 
 These are the prefectures' expected inundation for the largest assumed
 tsunami. A real tsunami can be larger or smaller.
