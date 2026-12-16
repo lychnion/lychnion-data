@@ -1,13 +1,13 @@
 {
   "spec_version": 1,
   "repository": "https://github.com/lychnion/lychnion-data",
-  "commit": "113569fb545d766ffb7c2734fc42e508000377b8",
+  "commit": "e5aa10e6af5af99abd94a266bfec4aee6556fba4",
   "date": "2026-12-16",
   "scope_subpath": null,
   "description": "The data repository of Lychnion, an offline safety assistant for Japan: signed records of every package, map and model version, Lychnion's public key and key statements, its attestations, the manifests that say what goes into each package and map area, and the command-line tools that build, sign and publish them. The tools run on the maintainer's Mac; CI only checks. The app trusts a file because Lychnion signed its record, not because of where it came from.",
   "confidence": {
-    "documented": 167,
-    "inferred": 51
+    "documented": 222,
+    "inferred": 0
   },
   "components": [
     {
@@ -102,14 +102,14 @@
     {
       "item": "tool-tests",
       "reason": "tool/test_* and tool/test_keys.sh are not shipped, per §1.3",
-      "provenance": "inferred",
-      "source": "open question Q1"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "item": "editor-settings",
       "reason": ".serena/ and .claude/ are not shipped, per §1.3",
-      "provenance": "inferred",
-      "source": "open question Q1"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     }
   ],
   "trust_boundaries": [
@@ -238,8 +238,8 @@
       "attacker_controllable": "no",
       "component": "signing",
       "caller_must_enforce": "compute size and hash from the real file",
-      "provenance": "inferred",
-      "source": "open question Q9"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "entry_point": "records.dart sign",
@@ -310,8 +310,8 @@
       "attacker_controllable": "yes",
       "component": "map-builds",
       "caller_must_enforce": "review the pull request; manifests count as code",
-      "provenance": "inferred",
-      "source": "open question Q15"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "entry_point": "build_package.py fetch",
@@ -319,8 +319,8 @@
       "attacker_controllable": "yes",
       "component": "package-builds",
       "caller_must_enforce": "none — safety-line-in-source",
-      "provenance": "inferred",
-      "source": "open question Q11"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "entry_point": "build_package.py extract",
@@ -328,8 +328,8 @@
       "attacker_controllable": "yes",
       "component": "package-builds",
       "caller_must_enforce": "none; parser defects go to Apple",
-      "provenance": "inferred",
-      "source": "open question Q16"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "entry_point": "build_package.py extract",
@@ -391,8 +391,8 @@
       "attacker_controllable": "yes",
       "component": "map-builds",
       "caller_must_enforce": "none; parser defects go upstream",
-      "provenance": "inferred",
-      "source": "open question Q16"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "entry_point": "CI job tools",
@@ -417,7 +417,7 @@
     "assumes": [
       "Host: the tools run on the maintainer's Mac. Building packages from PDFs and Word files needs macOS (swift, PDFKit, Vision, textutil); signing needs Dart 3.12 or newer.",
       "The clean session reads the diff. Before each root session the maintainer reads every change since the last commit they trusted, above all tool/, pubspec.yaml and pubspec.lock.",
-      "Current state of the keys. The move of the root to the USB sticks is not finished: until its last step the root's 1Password item stays, and sign and catalog still use the root from 1Password. At commit 113569f, keys/lychnion.json does not exist on main, so no everyday key is granted yet, attest can only use the root too, and attestations/ holds only its README.",
+      "Current state of the keys. The move of the root to the USB sticks is not finished: until its last step the root's 1Password item stays, and sign and catalog still use the root from 1Password. At commit 113569f, keys/lychnion.json does not exist on main, so no everyday key is granted yet, and attestations/ holds only its README.",
       "Keys, target state (after the move): the everyday key comes from 1Password on stdin and never touches the disk; the root lives only as an encrypted backup on two USB sticks and is used in a separate macOS account with the network off.",
       "GitHub: the main ruleset needs a pull request and the check \"Tools (analyze, check records)\"; no approving review is needed; release tags can never be moved or deleted."
     ],
@@ -427,7 +427,7 @@
       "make network requests from records.dart; only the build tools fetch sources over HTTPS",
       "hold any secret or private key in CI"
     ],
-    "provenance": "inferred"
+    "provenance": "documented"
   },
   "build_variants": [
     {
@@ -449,10 +449,10 @@
     {
       "name": "catalog --key - --public-key K naming a key Lychnion granted, such as the everyday key",
       "default": "none",
-      "effect": "voids catalog-complete",
-      "discouraged": true,
-      "provenance": "inferred",
-      "source": "open question Q8"
+      "effect": "preserves catalog-complete",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "name": "catalog --no-status",
@@ -467,8 +467,8 @@
       "default": "off",
       "effect": "voids catalog-complete",
       "discouraged": false,
-      "provenance": "inferred",
-      "source": "open question Q3"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "name": "LYCHNION_PASSPHRASE_FILE with LYCHNION_TEST=1",
@@ -491,8 +491,8 @@
       "default": "off",
       "effect": "voids key-never-shown",
       "discouraged": false,
-      "provenance": "inferred",
-      "source": "open question Q3"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "name": "--key FILE with a plain seed file",
@@ -539,16 +539,16 @@
       "default": "possible",
       "effect": "voids main-needs-green-ci",
       "discouraged": true,
-      "provenance": "inferred",
-      "source": "open question Q20"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "name": "Required check not strict",
-      "default": "the ruleset's setting",
+      "default": "the ruleset's current setting",
       "effect": "narrows main-needs-green-ci",
-      "discouraged": true,
-      "provenance": "inferred",
-      "source": "open question Q20"
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     }
   ],
   "adversaries": {
@@ -564,7 +564,7 @@
       "github-1password-apple-hugging-face-as-platforms",
       "the-maintainer"
     ],
-    "provenance": "inferred"
+    "provenance": "documented"
   },
   "properties_provided": [
     {
@@ -611,7 +611,7 @@
       "property": "catalog-complete",
       "violation_symptom": "integrity-bypass",
       "severity_tier": "security",
-      "conditions": "Lychnion's catalog always carries Lychnion's signed status, every key statement of keys/lychnion.json and --keys, and every attestation in attestations/. It is written only when all of them fit in 2 MB; it stops at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also when --public-key names the built-in root, however spelled.",
+      "conditions": "Lychnion's catalog always carries Lychnion's signed status, every key statement of keys/lychnion.json and --keys, and every attestation in attestations/. It is written only when all of them fit in 2 MB; it stops at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements (candidate issue 1 in docs/threat-model-notes.md) .",
       "provenance": "documented",
       "source": "README § Status"
     },
@@ -680,6 +680,38 @@
       "source": "README § Contour lines"
     },
     {
+      "property": "no-incomplete-download-reused",
+      "violation_symptom": "wrong-output",
+      "severity_tier": "correctness",
+      "conditions": "a map build never reuses an incomplete download: the cached OSM extract and height tiles are either complete or absent. This is the intended rule; today's code does not keep it for the OSM extract (candidate issue 2 in docs/threat-model-notes.md).",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "built-files-data-only",
+      "violation_symptom": "wrong-output",
+      "severity_tier": "correctness",
+      "conditions": "the built package and map files hold only data: SQLite tables written by the build, with no triggers or views; PMTiles and MBTiles from pmtiles and the build; routes.bin from routes_format.py.",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "released-versions-permanent",
+      "violation_symptom": "integrity-bypass",
+      "severity_tier": "security",
+      "conditions": "a released version, one that a published catalog named, is never changed or removed; the rule is kept by review.",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "english-safety-lines-reviewed",
+      "violation_symptom": "x-unreviewed-safety-line",
+      "severity_tier": "security",
+      "conditions": "a package ships only when every English safety line (text_en) has been reviewed by a person; other translations may ship unreviewed, with the count shown. This is the intended rule; the build does not enforce it yet (candidate issue 3 in docs/threat-model-notes.md).",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
       "property": "files-pinned-by-signed-hash",
       "violation_symptom": "integrity-bypass",
       "severity_tier": "security",
@@ -716,33 +748,33 @@
       "property": "source-site-integrity",
       "reason": "Sources are fetched over https once and cached; nothing pins their bytes; safety lines are still checked against what was fetched",
       "false_friend": false,
-      "provenance": "inferred",
-      "source": "open question Q11"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "property": "built-files-unreviewed",
       "reason": "Built files are not in git; manifests, snapshots and translations are reviewed in pull requests",
       "false_friend": false,
-      "provenance": "inferred",
-      "source": "open question Q12"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "property": "model-steering-text",
       "reason": "The app trusts Lychnion's packages; passages are as the source wrote them",
       "false_friend": false,
-      "provenance": "inferred",
-      "source": "open question Q13"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "property": "translation-correctness",
-      "reason": "Translations are made by a model; numbers are checked; the package says how many passages were reviewed",
+      "reason": "Translations are made by a model; numbers are checked; the package says how many passages were reviewed. English safety lines are reviewed (english-safety-lines-reviewed); other passages may not be",
       "false_friend": true,
       "provenance": "documented",
       "source": "README § Translations"
     },
     {
       "property": "history-append-only",
-      "reason": "A pull request that deletes or rolls one back passes CI; the review and the key holder's file hash are the guards",
+      "reason": "A pull request that deletes or rolls one back passes CI; the review and the key holder's file hash are the guards. A released version that actually changed is released-versions-permanent, not this",
       "false_friend": false,
       "provenance": "documented",
       "source": "app docs/key-custody.md § Rules for the root"
@@ -779,15 +811,15 @@
       "property": "tool-not-a-sandbox",
       "reason": "They run with the maintainer's rights and read any path or address a manifest or option names",
       "false_friend": false,
-      "provenance": "inferred",
-      "source": "open question Q15"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "property": "source-parser-safety",
       "reason": "Defects go upstream; downloads have a timeout only",
       "false_friend": false,
-      "provenance": "inferred",
-      "source": "open question Q16"
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
     },
     {
       "property": "map-data-currency",
@@ -874,19 +906,19 @@
     {
       "reported_as": "\"The catalog's base, urls and mirrors are not signed, so files can be swapped\"",
       "why_safe": "Covers published-files; symptom 'integrity-bypass'. Exact-match conditions (§1.15): The changed address serves bytes whose size or SHA-256 differs from the signed record.",
-      "cites": "properties_provided[14]",
+      "cites": "properties_provided[18]",
       "suppression": "The changed address serves bytes whose size or SHA-256 differs from the signed record"
     },
     {
       "reported_as": "\"GitHub release assets can be replaced, so a release file can be swapped\"",
       "why_safe": "Covers published-files; symptom 'integrity-bypass'. Exact-match conditions (§1.15): The replaced asset is a file a signed record names.",
-      "cites": "properties_provided[14]",
+      "cites": "properties_provided[18]",
       "suppression": "The replaced asset is a file a signed record names"
     },
     {
       "reported_as": "\"A pull request runs its own code in CI and could steal the token or keys\"",
       "why_safe": "Covers release-path; symptom 'info-leak'. Exact-match conditions (§1.15): The job is the `tools` job with its read-only token and no secrets.",
-      "cites": "properties_provided[15]",
+      "cites": "properties_provided[19]",
       "suppression": "The job is the tools job with its read-only token and no secrets"
     }
   ],
@@ -901,131 +933,5 @@
     "known_non_finding",
     "model_gap"
   ],
-  "open_questions": [
-    {
-      "claim": "Q1: We believe one model covers the whole repository: the six families in §1.2. Tool tests (`tool/test_*`), `.serena/` and `.claude/` are out, and so are the helpers that only read local files (`pdf_sections.py`, `check_areas.py`, `regions.py`, `routes_format.py` as a reader). The app, the node and `lychnion_format` are the app model's.",
-      "field": "description",
-      "proposed": "yes, as listed."
-    },
-    {
-      "claim": "Q2: We believe only the maintainer runs `sign`, `catalog`, `attest` and the root commands for Lychnion, on the maintainer's Mac; contributors act only through pull requests and the issue form; other publishers may run `export`, `verify` and `catalog --public-key` for their own catalogs.",
-      "field": "description",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q3: We believe support stance, not defaultness, decides scope. `--no-attestations` and `keygen` without `--1password` are not for Lychnion's releases or keys (tests and other uses only), like `--no-status`, `LYCHNION_PASSPHRASE_FILE` and `--keys-file`, so a report that needs one closes as `OUT-OF-MODEL: non-default-build`.",
-      "field": "build_variants",
-      "proposed": "yes for both."
-    },
-    {
-      "claim": "Q4: We believe the §1.5 inventory is complete and deliberate: outbound HTTPS only in builds, the child processes listed, three environment variables, terminal mode changes only in the prompt, files written only in `build/`, `records/`, `attestations/`, `keys/lychnion.json` and `--out` paths, no telemetry and no sockets.",
-      "field": "environment",
-      "proposed": "yes; keep it that way."
-    },
-    {
-      "claim": "Q5: We believe reports go through GitHub private vulnerability reporting on this repository or the app's `SECURITY.md` channels, and this repository gets a short `SECURITY.md` that links this model once this wave is answered.",
-      "field": "§1.1",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q6: We believe that where the README or the app's docs and the code disagree, this model describes the code, and the difference is a candidate issue (`docs/threat-model-notes.md`).",
-      "field": "description",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q7: Stolen keys, accounts and computers are out of model, as the app model documents. We believe the tools' own key protections (`key-never-shown`, `root-backup-protection`, `grant-checks`) are in model at security-critical.",
-      "field": "out_of_scope",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q8: `catalog --public-key` with a key Lychnion granted (the everyday key) is treated as another publisher's catalog today: no attestations and no Lychnion key statements; the status is still signed. We believe it should count as Lychnion's catalog, like the root however spelled, so a report about it is `VALID`.",
-      "field": "build_variants",
-      "proposed": "claim it under `catalog-complete`."
-    },
-    {
-      "claim": "Q9: We believe the size and SHA-256 of files hosted elsewhere (the models on Hugging Face) are entered by hand in `items.json` and that the tools never fetch the file to check them; the key holder computes them from the downloaded file.",
-      "field": "entry_points",
-      "proposed": "yes; a trusted input with that obligation."
-    },
-    {
-      "claim": "Q10: We believe a release is uploaded from the maintainer's Mac (files and `catalog.json`), `verify --release` is its only gate, and release assets may be replaced by the admin because readers check the signed hashes.",
-      "field": "trust_boundaries",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q11: We believe a compromised, spoofed or changed source page or data file is not detected: the build takes what the host serves over https once, and Lychnion then signs it. The safety-line check still holds against what was fetched.",
-      "field": "adversaries",
-      "proposed": "a security-critical disclaimer; the operator of a source host is an in-scope actor whose goal it covers."
-    },
-    {
-      "claim": "Q12: We believe no person reviews the built files (passages, map data) before they are signed; only manifests, snapshots and translations are reviewed in pull requests.",
-      "field": "properties_not_provided",
-      "proposed": "a security-critical disclaimer, or name the review if there is one."
-    },
-    {
-      "claim": "Q13: We believe text in a source that steers the app's language model is not filtered, and Lychnion's packages are trusted by the app.",
-      "field": "properties_not_provided",
-      "proposed": "a security-critical disclaimer."
-    },
-    {
-      "claim": "Q14: The safety-line check compares each sentence of the Japanese text, white space ignored, with the cached or saved source; it does not check order, the English text or the trigger words. We believe that is the whole promise.",
-      "field": "properties_provided",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q15: We believe manifests, the items file and tool options are trusted like code: they may name any address, path or pattern, and the tools run with the maintainer's rights; they are not a sandbox.",
-      "field": "entry_points",
-      "proposed": "yes; a security-critical disclaimer, kept by review."
-    },
-    {
-      "claim": "Q16: We believe the builds rely on PDFKit, Vision, `textutil`, `HTMLParser`, `osmium`, `pmtiles`, Pillow, `pyshp` and `shapely` as they are, with no size limits of their own on downloads; a crafted file that breaks one is `OUT-OF-MODEL: dependency-contract`.",
-      "field": "entry_points",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q17: The contour build writes a `.part` file and replaces its result only when complete. Other downloads (the OSM extract, height tiles) are written straight into `build/map-cache/` and reused by later builds. We believe an interrupted download that leaves a short file is a defect, and every cached download should be complete or absent.",
-      "field": "entry_points",
-      "proposed": "claim \"a build never reuses an incomplete download\" as a correctness-only property."
-    },
-    {
-      "claim": "Q18: Built package and map files are read by the app's native code. We believe they hold only data: SQLite tables written by the build (no triggers or views), PMTiles and MBTiles from `pmtiles` and the build, and `routes.bin` from `routes_format.py`.",
-      "field": "entry_points",
-      "proposed": "claim it as a correctness-only property kept by the build code, or disclaim it and leave it to the app's readers."
-    },
-    {
-      "claim": "Q19: We believe a released version (one a published catalog named) is never changed or removed, while a signed but unreleased version may be removed and signed again, as in commit 4e0a0cf; the rule is kept by review only.",
-      "field": "entry_points",
-      "proposed": "claim it for released versions, by review."
-    },
-    {
-      "claim": "Q20: We believe merging to `main` publishes records, attestations and key statements to the next catalog, so the ruleset is part of the contract: a pull request and the \"Tools\" check, no approving review, tags never moved. Is the admin's merge past the checks supported, and is a required check that need not run on the merged state acceptable? Since CI does not check that records, attestations and key statements are only ever added, we propose to keep `history-append-only` security-critical until it does.",
-      "field": "build_variants",
-      "proposed": "admin merges only for emergencies, never for records, attestations or key statements; make the check strict; keep the disclaimer, a CI check is a follow-up."
-    },
-    {
-      "claim": "Q21: We believe the Dart packages are pinned (lock file, a commit for `lychnion_format`), while the Python packages for map builds and the `pmtiles` command are not, and that GitHub, 1Password, Apple and Hugging Face are trusted platforms.",
-      "field": "adversaries",
-      "proposed": "yes; pinning the Python packages is a follow-up."
-    },
-    {
-      "claim": "Q22: Translations ship with the count of reviewed passages, and English safety lines are Lychnion's translation. We believe a package may ship with unreviewed translations.",
-      "field": "properties_not_provided",
-      "proposed": "yes, with the count shown; or require review for safety lines."
-    },
-    {
-      "claim": "Q23: We believe the model is bound to `113569f` and is re-run at the next §1.16 trigger, at the first release signed with the everyday key, and when the plugin is upgraded.",
-      "field": "commit",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q24: We believe the triage policy is `strict` and the model may be used for triage before it is accepted, with escalation as a normal outcome; accepted needs zero **inferred** and **assumption** tags.",
-      "field": "dispositions",
-      "proposed": "yes."
-    },
-    {
-      "claim": "Q25: We believe one maintainer reviews every pull request, under the lychnion organisation's self-review rule, and no second person is required for records, attestations or key statements.",
-      "field": "environment",
-      "proposed": "yes, until stage 2 of lychnion/lychnion#118."
-    }
-  ]
+  "open_questions": []
 }

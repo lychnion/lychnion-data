@@ -10,35 +10,39 @@
   report against a later commit or release is triaged against the model
   as it stood at that commit, not against HEAD.
 - **Date and authors**: 2026-12-16. Drafted with AI assistance for the
-  Lychnion authors. No maintainer answers yet: every open point is a §1.18
-  question.
+  Lychnion authors; the maintainer answered all 25 questions on
+  2026-12-16 (`docs/threat-model-questions.md`).
 - **Generation metadata**: model Claude Opus 5.5 (`claude-opus-5-5`),
   effort low. Skills: Alpha-Omega `threat-model` plugin 1.2.1 at commit
   `192fd60` (`threat-model`, `threat-model-recon`, `threat-model-surface`,
   `threat-model-authoring`, `threat-model-backtest`,
-  `threat-model-sidecar`). The interview ran draft-first: its questions
-  are in §1.18. Questions were also drawn from a project-specific question
-  bank: its sections on data catalogues, command-line tools and GitHub
+  `threat-model-sidecar`, `threat-model-interview`). The interview ran
+  draft-first: the draft's questions were answered in one batch.
+  Questions were also drawn from a project-specific question bank: its
+  sections on data catalogues, command-line tools and GitHub
   Actions, text that language models read, and meta questions.
 - **Reporting cross-reference**: findings against a §1.11 property go to
   GitHub private vulnerability reporting on `lychnion/lychnion-data`
   (switched on), or to the channels in the app repository's
-  `SECURITY.md`. This repository has no `SECURITY.md` yet (Q5). Findings
+  `SECURITY.md`, or to hello@lychnion.com, as this repository's
+  `SECURITY.md` says. Findings
   that §1.3 or §1.12 rule out are closed by citing this document.
-- **Status**: under maintainer review, 2026-12-16. 25 questions are open
-  (Q1 to Q25). Closure constraint: an **inferred** claim may escalate a
-  report but never close it, and an **assumption** closes nothing under
-  the declared policy.
+- **Status**: accepted, 2026-12-16. The maintainer answered all 25
+  questions (Q1 to Q25); no **inferred** or **assumption** claim is left.
+  The closure constraint still holds for anything added later: an
+  **inferred** claim may escalate a report but never close it, and an
+  **assumption** closes nothing under the declared policy.
 - **Triage policy**: `strict`. An **assumption** escalates like an
   **inferred** claim.
 - **Provenance legend**: *(documented, source)* = stated in a named public
   source of the project (the README, a tool's header or doc comment, the
   CI workflow, or a document in the app repository, including the app's
   accepted threat model where it rules about this repository);
-  *(maintainer, YYYY-MM)* = answered by the maintainer during this review
-  (none yet); *(assumption, QN)* = a conservative default the author
-  applies until §1.18 question `QN` is answered; *(inferred, QN)* =
-  reasoned from code and still open as `QN`.
+  *(maintainer, YYYY-MM)* = answered by the maintainer (the rulings are
+  in `docs/threat-model-questions.md`); *(assumption, QN)* = a
+  conservative default applied until question `QN` is answered;
+  *(inferred, QN)* = reasoned from code and still open as `QN`. None of
+  the last two is left.
 - **Glossary**: a *disposition* is the label a triager gives a report
   (§1.17). A *disclaimed property* is a protection this repository says it
   does not give (§1.12). *Escalated* means the model points at a route but
@@ -51,18 +55,19 @@
   belongs to a public body. The *root* is the key built into the app; the
   *everyday key* is a key the root granted scopes to. A *key statement*
   grants, replaces or revokes a key.
-- **Draft confidence**: 167 documented / 0 maintainer / 10 inferred / 41 assumption.
-- **Backtest note**: routed 44 items in 16 clusters across all 8
+- **Confidence**: 168 documented / 54 maintainer / 0 inferred / 0 assumption.
+- **Backtest note**: routed 46 items in 17 clusters across all 8
   required dimensions and the 3 project dimensions. 24 carry a real
-  outcome (18 fixes in git history, 6 issues of lychnion/lychnion), 20
-  are synthesized. Routed 17 `VALID`, 2 `VALID-HARDENING`, 13
-  `BY-DESIGN: property-disclaimed`, 8 `OUT-OF-MODEL`, 2
-  `KNOWN-NON-FINDING`, 2 `MODEL-GAP` (each owned by an unresolved matrix
-  row: Q17, Q18). 0 of the 19 historically fixed defects route to a
-  closing disposition. 17 of 44 (39%) close outright; 6 escalate because
-  their licensing claim is an assumption or inferred. No contradiction
-  with a historical outcome; two feature issues (status, attestations)
-  close on the limits that remain after them.
+  outcome (18 fixes in git history, 6 issues of lychnion/lychnion), 22
+  are synthesized. Routed 22 `VALID`, 2 `VALID-HARDENING`, 13
+  `BY-DESIGN: property-disclaimed`, 7 `OUT-OF-MODEL`, 2
+  `KNOWN-NON-FINDING`, 0 `MODEL-GAP`. 0 of the 19 historically fixed
+  defects route to a closing disposition. 22 of 46 (48%) close outright,
+  all on documented or maintainer claims; none escalates. Re-run after
+  the answers: the 8 items that had escalated or hit an unresolved row
+  now route uniquely, and 2 cases were added for the new properties. No
+  contradiction with a historical outcome; two feature issues (status,
+  attestations) close on the limits that remain after them.
 - **Sibling models**: the app repository `lychnion/lychnion` has an
   accepted model (`threat-model.md` there). It covers the app, the
   headless node and the shared format code (`packages/lychnion_format`)
@@ -127,10 +132,10 @@ packages are made; .github/workflows/ci.yml job tools)*.
 Callers and trust levels:
 
 - The **maintainer** runs the build and signing tools, holds every key,
-  and is the only person who can merge *(inferred, Q25)*. The maintainer
+  and is the only person who can merge *(maintainer, 2026-12)*. The maintainer
   is trusted.
 - **Contributors** change the repository only through pull requests and
-  the issue form *(assumption, Q2)*.
+  the issue form *(maintainer, 2026-12)*.
 - **Public bodies** apply for an attestation through the public issue
   form "Ask Lychnion to check your publisher key" *(documented, app
   docs/attestations.md § How a body applies)*.
@@ -141,7 +146,7 @@ Callers and trust levels:
   publishes; the app model is their contract *(documented, app
   threat-model.md §1.2)*.
 
-One model covers everything this repository ships *(assumption, Q1)*.
+One model covers everything this repository ships *(maintainer, 2026-12)*.
 
 | Component family | Representative entry point | Touches outside the process? | In model? | Provenance |
 | --- | --- | --- | --- | --- |
@@ -151,8 +156,8 @@ One model covers everything this repository ships *(assumption, Q1)*.
 | `map-builds`: evacuation sites, base maps, contour lines, walking routes, inundation tiles | `build_map.py`, `contours.py`, `build_routes.py`, `build_inundation_tiles.py` | network, file system, child processes | in | *(documented, tool/build_map.py docstring)* |
 | `published-files`: records, `catalog.json`, release assets, attestations, statuses and key statements as the app reads them | `records/`, release assets | read by the app, bases, nodes, sticks | in | *(documented, README § How the app trusts a file)* |
 | `release-path`: pull requests, CI, branch and tag rules, GitHub releases, the pinned tool dependencies | `.github/workflows/ci.yml`, the rulesets of the repository | network | in | *(documented, app docs/key-custody.md § Accounts and releases)* |
-| Tool tests: `tool/test_*.py`, `tool/test_keys.sh` | test runners | file system | out (§1.3) | *(assumption, Q1)* |
-| Editor and agent settings: `.serena/`, `.claude/` | none | none | out (§1.3) | *(assumption, Q1)* |
+| Tool tests: `tool/test_*.py`, `tool/test_keys.sh` | test runners | file system | out (§1.3) | *(maintainer, 2026-12)* |
+| Editor and agent settings: `.serena/`, `.claude/` | none | none | out (§1.3) | *(maintainer, 2026-12)* |
 | The app, the node and `packages/lychnion_format` | `TrustedKeys.check` | — | out (§1.3), sibling model | *(documented, app threat-model.md §1.2)* |
 
 ## 1.3 Out of scope (explicit non-goals)
@@ -165,7 +170,7 @@ One model covers everything this repository ships *(assumption, Q1)*.
   custody page *(documented, app docs/key-custody.md § When a key is lost
   or stolen)*. The tools' own protections for the keys (§1.11
   `key-never-shown`, `root-backup-protection`, `grant-checks`) are in
-  model *(assumption, Q7)*.
+  model *(maintainer, 2026-12)*.
 - **Correctness of content.** Wrong or outdated content in an official
   source is a normal issue, not a vulnerability *(documented, app
   SECURITY.md § In scope, the Out of scope paragraph)*. The data is for
@@ -176,7 +181,7 @@ One model covers everything this repository ships *(assumption, Q1)*.
   *(documented, app threat-model.md §1.2)*. A defect there found through
   these tools goes to the app repository.
 - **Tool tests and editor or agent settings** (`tool/test_*`,
-  `.serena/`, `.claude/`) *(assumption, Q1)*.
+  `.serena/`, `.claude/`) *(maintainer, 2026-12)*.
 - **Licence compliance** of the sources is not a security property
   *(documented, app threat-model.md §1.3)*.
 - **The AI models.** Their files are on Hugging Face; this repository
@@ -219,7 +224,7 @@ Trust transitions:
    the address in its manifest (all https; redirects are followed as the
    Python library follows them) into `build/`, extracts text or data, and writes a local file
    *(documented, tool/build_package.py docstring)*. Nothing signs or pins
-   the sources *(assumption, Q11)*.
+   the sources *(maintainer, 2026-12)*.
 2. **Built file to signed record.** `sign` hashes each local file and
    signs a record with a key Lychnion trusts that holds the item's scope
    *(documented, README § The root and the everyday key)*.
@@ -267,8 +272,8 @@ Reachability preconditions:
   and `sign` and `catalog` still use the root from 1Password
   *(documented, README § The offline root; app docs/key-custody.md § The
   keys)*. At commit `113569f`, `keys/lychnion.json` does not exist on
-  `main`, so no everyday key is granted yet, `attest` can only use the
-  root too, and `attestations/` holds only its README *(inferred, Q23)*.
+  `main`, so no everyday key is granted yet, and `attestations/` holds
+  only its README *(documented, the repository tree at commit 113569f)*.
 - **Keys, target state** (after the move): the everyday key comes from
   1Password on stdin and never touches the disk; the root lives only as
   an encrypted backup on two USB sticks and is used in a separate macOS
@@ -284,7 +289,7 @@ Reachability preconditions:
   Accounts and releases)*.
 
 No-surprise side-effects inventory. It comes from a scan of every file in
-`tool/` (Python, Dart, Swift) and the CI workflow *(assumption, Q4)*:
+`tool/` (Python, Dart, Swift) and the CI workflow *(maintainer, 2026-12)*:
 
 | Effect | Stance | Where |
 | --- | --- | --- |
@@ -302,19 +307,19 @@ No-surprise side-effects inventory. It comes from a scan of every file in
 | --- | --- | --- | --- | --- |
 | `--public-key K` naming a key Lychnion does not trust | none | Trusts `K` as Lychnion for that run: `sign` signs and `catalog` builds another publisher's catalog, without Lychnion's status or attestations | supported for tests and other publishers' catalogs, never for Lychnion's release | *(documented, tool/records.dart _trust doc comment)* |
 | `--public-key K` naming Lychnion's built-in root, however spelled | none | Lychnion's catalog: every check holds | supported | *(documented, README § Status)* |
-| `catalog --key - --public-key K` naming a key Lychnion granted, such as the everyday key | none | Treated as another publisher's catalog: the status is still signed, but the attestations and Lychnion's key statements are left out without an error. The normal path, `catalog --key -` without `--public-key`, is not affected | unresolved | *(inferred, Q8)* |
+| `catalog --key - --public-key K` naming a key Lychnion granted, such as the everyday key | none | Meant to be Lychnion's catalog under `catalog-complete`; today the attestations and key statements are left out (candidate issue 1 in `docs/threat-model-notes.md`) | supported | *(maintainer, 2026-12)* |
 | `catalog --no-status` | off | A catalog without Lychnion's status; prints "NO STATUS: not for release" | tests only | *(documented, README § Status)* |
-| `catalog --no-attestations` | off | A catalog without attestations | not for Lychnion's release | *(assumption, Q3)* |
+| `catalog --no-attestations` | off | A catalog without attestations | not for Lychnion's release | *(maintainer, 2026-12)* |
 | `LYCHNION_PASSPHRASE_FILE` with `LYCHNION_TEST=1` | unset | The passphrase comes from a file, not the terminal | tests only | *(documented, tool/records.dart _askPassphrase doc comment)* |
 | `grant` and `revoke-key` with `--public-key` and `--keys-file` | none | Writes a test root's statement to another file; refused for `keys/lychnion.json` | tests only | *(documented, tool/records.dart _trustForKeyFile doc comment)* |
-| `keygen` without `--1password` | off | Prints the bare private seed to stdout | tests only | *(assumption, Q3)* |
+| `keygen` without `--1password` | off | Prints the bare private seed to stdout | tests only | *(maintainer, 2026-12)* |
 | `--key FILE` with a plain seed file | none | Reads the private seed from a file on disk | unsupported for Lychnion's keys | *(documented, README § How packages are made)* |
 | `--key FILE.lychnion-key` | none | Opens the root's encrypted backup; the passphrase is asked at the terminal | supported | *(documented, README § The offline root)* |
 | `catalog --mirror`, `--base`, `--refresh` | the release address | Unsigned addresses in the catalog | supported | *(documented, README § Mirrors)* |
 | Translation `accept` entries | none | A person accepts one flag of one translation text, with a reason | supported, by review | *(documented, README § Translations)* |
 | `snapshot` sources | none | Text saved from a browser stands in for a page that refuses scripts | supported, by review | *(documented, tool/build_package.py fetch comment)* |
-| Merge by the admin past the checks | possible | A pull request merges without green CI | unresolved | *(inferred, Q20)* |
-| Required check not strict | the ruleset's setting | A pull request need not be up to date with `main`, so two green pull requests can merge into a state CI never ran on | unresolved | *(inferred, Q20)* |
+| Merge by the admin past the checks | possible | A pull request merges without green CI | emergencies only; never for records, attestations or key statements | *(maintainer, 2026-12)* |
+| Required check not strict | the ruleset's current setting | A pull request need not be up to date with `main`, so two green pull requests can merge into a state CI never ran on | supported as configured; a strict check is the intended setting, not yet made | *(maintainer, 2026-12)* |
 
 ## 1.7 Assumptions about inputs
 
@@ -325,7 +330,7 @@ one row per security-relevant operand. It covers the 14 `records.dart`
 commands, the 4 package build tools, the 4 map build tools and the CI
 job. Not tabled: `pdf_sections.py`, `check_areas.py`, `regions.py` and
 `routes_format.py` (helpers that read only local files the other tools
-also read) *(assumption, Q1)*.
+also read) *(maintainer, 2026-12)*.
 
 | Entry point | Input operand | Attacker-controllable? | Control kind | Caller must enforce | Provenance |
 | --- | --- | --- | --- | --- | --- |
@@ -338,7 +343,7 @@ also read) *(assumption, Q1)*.
 | all `records.dart` commands | `keys/lychnion.json` | yes, through a merged pull request | serialized-state | none — `keys-file-checked` | *(documented, README § The root and the everyday key)* |
 | all `records.dart` commands | `--keys FILE` | the key holder only | serialized-state | none — `keys-file-checked` | *(documented, tool/records.dart _keys doc comment)* |
 | `records.dart sign` | items file: ids, versions, titles, notices, areas, kinds | yes, through a merged pull request | data | review the pull request | *(documented, tool/records.dart header comment)* |
-| `records.dart sign` | items file: `size`, `sha256` and `url` of files hosted elsewhere | the key holder, by hand | data | compute size and hash from the real file | *(inferred, Q9)* |
+| `records.dart sign` | items file: `size`, `sha256` and `url` of files hosted elsewhere | the key holder, by hand | data | compute size and hash from the real file | *(maintainer, 2026-12)* |
 | `records.dart sign` | built files in `build/` | the build, from outside bytes | data | none — `sign-checks` | *(documented, tool/records.dart header comment)* |
 | `records.dart sign`, `catalog`, `check-records` | `records/` | yes, through a merged pull request | serialized-state | none — `sign-checks` | *(documented, README § The root and the everyday key)* |
 | `records.dart catalog` | `attestations/` | yes, through a merged pull request | serialized-state | none — `catalog-complete` | *(documented, README § Attestations)* |
@@ -346,16 +351,16 @@ also read) *(assumption, Q1)*.
 | `records.dart attest` | `--from`: publisher, key, titles, page address from a public issue | yes, the applicant | data | check the key on the body's official website; never put issue text on the command line | *(documented, app docs/attestations.md § How Lychnion checks)* |
 | `records.dart export` | the source catalog and the files in the folders | yes, any catalog or folder | serialized-state | none — `export-only-matching` | *(documented, README § Mirrors)* |
 | `records.dart verify` | the catalog checked | yes, any catalog | serialized-state | none — `release-gate` | *(documented, README § Status)* |
-| `build_package.py`, `build_map.py` | the manifest: URLs, file paths, patterns, alerts | yes, through a merged pull request | resource-name, data | review the pull request; manifests count as code | *(assumption, Q15)* |
-| `build_package.py fetch` | body of a source page, PDF or Word file | yes, the source host | data, size | none — `safety-line-in-source` | *(assumption, Q11)* |
-| `build_package.py extract` | PDF and Word bytes, read by PDFKit, Vision or `textutil` | yes, the source host | serialized-state | none; parser defects go to Apple | *(assumption, Q16)* |
+| `build_package.py`, `build_map.py` | the manifest: URLs, file paths, patterns, alerts | yes, through a merged pull request | resource-name, data | review the pull request; manifests count as code | *(maintainer, 2026-12)* |
+| `build_package.py fetch` | body of a source page, PDF or Word file | yes, the source host | data, size | none — `safety-line-in-source` | *(maintainer, 2026-12)* |
+| `build_package.py extract` | PDF and Word bytes, read by PDFKit, Vision or `textutil` | yes, the source host | serialized-state | none; parser defects go to Apple | *(maintainer, 2026-12)* |
 | `build_package.py extract` | HTML, read by Python's `HTMLParser` into plain text | yes, the source host | data | none; text only, scripts and styles dropped | *(documented, tool/build_package.py _Text)* |
 | `build_package.py` | `snapshot` text files | yes, through a merged pull request | data | review the pull request | *(documented, tool/build_package.py fetch comment)* |
 | `build_package.py`, `add_translations.py` | translations in `packages/translations/` | yes, made by a model and merged by pull request | data | a person reviews; numbers are checked (`translation-numbers-checked`) | *(documented, README § Translations)* |
 | `add_vectors.py`, `split_vectors.py` | vectors from the app's cache on the maintainer's Mac | the key holder | data | none — `vectors-match-passages` | *(documented, tool/split_vectors.py docstring)* |
 | `build_map.py` | GSI site CSV files and their notice | yes, the source host | data | none; rows without coordinates are skipped | *(documented, tool/build_map.py docstring)* |
 | `build_map.py`, `contours.py` | Protomaps and GSI PMTiles, through `pmtiles extract` | yes, the source host | serialized-state, size | none — `contours-source-date-pinned` | *(documented, README § Contour lines)* |
-| `build_routes.py` | Geofabrik OSM extract, GSI height tiles, A40 shapefiles saved by hand | yes, the source host | serialized-state, size | none; parser defects go upstream | *(assumption, Q16)* |
+| `build_routes.py` | Geofabrik OSM extract, GSI height tiles, A40 shapefiles saved by hand | yes, the source host | serialized-state, size | none; parser defects go upstream | *(maintainer, 2026-12)* |
 | CI job `tools` | the code and files of a pull request | yes, any contributor | callback-code | none — `no-private-key-in-repo-or-ci` | *(documented, .github/workflows/ci.yml permissions)* |
 | issue form "Ask Lychnion to check your publisher key" | every field | yes, anyone with a GitHub account | data | none; read by a person, copied into a JSON file | *(documented, README § How packages are made, the attestation steps)* |
 
@@ -364,7 +369,7 @@ attestations and status, or the tools stop *(documented, README §
 Status)*. A key backup is a small regular file of at most 64 KiB
 *(documented, tool/records.dart _openBackup doc comment)*. Downloads from
 source hosts have a timeout per request but no size limit, and are read
-into memory whole *(assumption, Q16)*.
+into memory whole *(maintainer, 2026-12)*.
 
 Contract-dimension matrix. Every in-scope family has one row per required
 dimension, plus the project dimensions where they apply.
@@ -374,7 +379,7 @@ dimension, plus the project dimensions where they apply.
 | root-key | numeric domain | claimed | passphrase of at least 12 characters; Argon2id at the most the app reads | §1.11 `root-backup-protection` | *(documented, README § The offline root)* |
 | root-key | failure atomicity | claimed | a backup gets its name only after it was written and opened again; on failure the file is removed | §1.11 `root-backup-protection` | *(documented, tool/records.dart _backup doc comment)* |
 | root-key | recursive/cyclic topology | N/A | grant requests and key statements are flat objects; the shared format code parses them | §1.7 | *(documented, app threat-model.md §1.11)* |
-| root-key | callback execution | N/A | no callbacks; the child processes are fixed commands (§1.5) | §1.5 | *(assumption, Q4)* |
+| root-key | callback execution | N/A | no callbacks; the child processes are fixed commands (§1.5) | §1.5 | *(maintainer, 2026-12)* |
 | root-key | serialization/reconstruction | claimed | a grant request is checked field by field, and its countersignature verified, before the root signs | §1.11 `grant-checks` | *(documented, README § The root and the everyday key)* |
 | root-key | reference lifecycle | claimed | a former root's grants and a revoked key's statements stop counting; the tools follow the app's rules | §1.11 `keys-file-checked` | *(documented, README § The root and the everyday key)* |
 | root-key | concurrency/reentrancy | N/A | one key holder, one session at a time | §1.5 | *(documented, app docs/key-custody.md § Using the root)* |
@@ -383,7 +388,7 @@ dimension, plus the project dimensions where they apply.
 | signing | numeric domain | claimed | versions only go up, compared as the app compares them; catalog at most 2 MB | §1.11 `sign-checks` | *(documented, README § How the app trusts a file)* |
 | signing | failure atomicity | claimed | `catalog` writes nothing until every check passed; `attest` writes a new file only | §1.11 `catalog-complete` | *(documented, README § Attestations)* |
 | signing | recursive/cyclic topology | N/A | JSON is parsed by the shared format code, which rejects nesting | §1.9 | *(documented, app threat-model.md §1.11)* |
-| signing | callback execution | N/A | no callbacks; `sqlite3` reads two meta values from built files | §1.5 | *(assumption, Q4)* |
+| signing | callback execution | N/A | no callbacks; `sqlite3` reads two meta values from built files | §1.5 | *(maintainer, 2026-12)* |
 | signing | serialization/reconstruction | claimed | a record that does not verify stops `sign`, `catalog` and `check-records` | §1.11 `sign-checks` | *(documented, README § The root and the everyday key)* |
 | signing | reference lifecycle | claimed | records of a revoked key stop counting; `sign` and `check-records` stop at them | §1.11 `sign-checks` | *(documented, README § The offline root)* |
 | signing | concurrency/reentrancy | N/A | one key holder runs the tools | §1.5 | *(documented, app docs/key-custody.md § The keys)* |
@@ -392,30 +397,30 @@ dimension, plus the project dimensions where they apply.
 | package-builds | numeric domain | claimed | numbers and units of a translation must match its original | §1.11 `translation-numbers-checked` | *(documented, README § Translations)* |
 | package-builds | failure atomicity | N/A | build output stays local; only what `sign` hashes reaches readers | §1.7 | *(documented, tool/records.dart header comment)* |
 | package-builds | recursive/cyclic topology | N/A | HTML is flattened to text; no structure is kept | §1.7 | *(documented, tool/build_package.py _Text)* |
-| package-builds | callback execution | disclaimed | manifests, their patterns and paths are trusted like code | §1.12 `tool-not-a-sandbox` | *(assumption, Q15)* |
-| package-builds | serialization/reconstruction | disclaimed | PDF, Word and HTML readers are relied on as they are | §1.12 `source-parser-safety` | *(assumption, Q16)* |
-| package-builds | reference lifecycle | disclaimed | a source is fetched once and cached; a changed or compromised page is not noticed | §1.12 `source-site-integrity` | *(assumption, Q11)* |
-| package-builds | concurrency/reentrancy | N/A | one build at a time by one person | §1.5 | *(assumption, Q4)* |
-| package-builds | resource complexity | disclaimed | no size limit on downloads | §1.12 `source-parser-safety` | *(assumption, Q16)* |
+| package-builds | callback execution | disclaimed | manifests, their patterns and paths are trusted like code | §1.12 `tool-not-a-sandbox` | *(maintainer, 2026-12)* |
+| package-builds | serialization/reconstruction | disclaimed | PDF, Word and HTML readers are relied on as they are | §1.12 `source-parser-safety` | *(maintainer, 2026-12)* |
+| package-builds | reference lifecycle | disclaimed | a source is fetched once and cached; a changed or compromised page is not noticed | §1.12 `source-site-integrity` | *(maintainer, 2026-12)* |
+| package-builds | concurrency/reentrancy | N/A | one build at a time by one person | §1.5 | *(maintainer, 2026-12)* |
+| package-builds | resource complexity | disclaimed | no size limit on downloads | §1.12 `source-parser-safety` | *(maintainer, 2026-12)* |
 | package-builds | x-untrusted-source-documents | claimed | each sentence of a safety line must be in its source's text | §1.11 `safety-line-in-source` | *(documented, tool/build_package.py docstring)* |
 | map-builds | numeric domain | claimed | an area without inundation data gets no flood values at all | §1.11 `no-false-inundation-all-clear` | *(documented, README § Files)* |
-| map-builds | failure atomicity | unresolved | contour files replace the result only when complete and verified; whether other interrupted downloads may leave cache files that a later build reuses | §1.18 Q17 | *(inferred, Q17)* |
-| map-builds | recursive/cyclic topology | N/A | sites are CSV rows; tiles and shapes are read by libraries | §1.9 | *(assumption, Q16)* |
-| map-builds | callback execution | disclaimed | manifests name the sources and areas, trusted like code | §1.12 `tool-not-a-sandbox` | *(assumption, Q15)* |
-| map-builds | serialization/reconstruction | disclaimed | OSM, PMTiles, PNG and shapefile readers are relied on as they are | §1.12 `source-parser-safety` | *(assumption, Q16)* |
+| map-builds | failure atomicity | claimed | a build never reuses an incomplete download; contour files replace the result only when complete and verified | §1.11 `no-incomplete-download-reused` | *(maintainer, 2026-12)* |
+| map-builds | recursive/cyclic topology | N/A | sites are CSV rows; tiles and shapes are read by libraries | §1.9 | *(maintainer, 2026-12)* |
+| map-builds | callback execution | disclaimed | manifests name the sources and areas, trusted like code | §1.12 `tool-not-a-sandbox` | *(maintainer, 2026-12)* |
+| map-builds | serialization/reconstruction | disclaimed | OSM, PMTiles, PNG and shapefile readers are relied on as they are | §1.12 `source-parser-safety` | *(maintainer, 2026-12)* |
 | map-builds | reference lifecycle | claimed | the contour build stops when GSI's file changed since the manifest's date | §1.11 `contours-source-date-pinned` | *(documented, README § Contour lines)* |
-| map-builds | concurrency/reentrancy | N/A | height tiles are fetched in parallel threads, then used by one process | §1.5 | *(assumption, Q4)* |
-| map-builds | resource complexity | disclaimed | OSM extracts and tiles have no size limit of their own | §1.12 `source-parser-safety` | *(assumption, Q16)* |
-| map-builds | x-untrusted-source-documents | disclaimed | sites, roads, heights and inundation are taken as the sources publish them | §1.12 `source-site-integrity` | *(assumption, Q11)* |
+| map-builds | concurrency/reentrancy | N/A | height tiles are fetched in parallel threads, then used by one process | §1.5 | *(maintainer, 2026-12)* |
+| map-builds | resource complexity | disclaimed | OSM extracts and tiles have no size limit of their own | §1.12 `source-parser-safety` | *(maintainer, 2026-12)* |
+| map-builds | x-untrusted-source-documents | disclaimed | sites, roads, heights and inundation are taken as the sources publish them | §1.12 `source-site-integrity` | *(maintainer, 2026-12)* |
 | published-files | numeric domain | claimed | every file is fixed by its size and SHA-256 in a signed record | §1.11 `files-pinned-by-signed-hash` | *(documented, README § How the app trusts a file)* |
 | published-files | failure atomicity | disclaimed | a carrier or a release can hold back a newer catalog; the status only makes it visible | §1.12 `held-back-updates` | *(documented, app docs/distribution.md § Freshness: publisher status)* |
 | published-files | recursive/cyclic topology | N/A | the reader parses records and catalogs with its own limits | §1.9 | *(documented, app threat-model.md §1.11)* |
-| published-files | callback execution | unresolved | whether a built SQLite or map file holds only data (no triggers, views or other code a reader might run) | §1.18 Q18 | *(inferred, Q18)* |
+| published-files | callback execution | claimed | built package and map files hold only data: no triggers, views or other code a reader might run | §1.11 `built-files-data-only` | *(maintainer, 2026-12)* |
 | published-files | serialization/reconstruction | claimed | records are signed over their canonical JSON; any copy verifies the same | §1.11 `files-pinned-by-signed-hash` | *(documented, README § How the app trusts a file)* |
 | published-files | reference lifecycle | claimed | revocations and withdrawals travel inside Lychnion's signed status in every catalog | §1.11 `catalog-complete` | *(documented, README § Status)* |
 | published-files | concurrency/reentrancy | N/A | static files | §1.7 | *(documented, README § Mirrors)* |
 | published-files | resource complexity | N/A | sizes are fixed by the signed record; limits are the reader's | §1.9 | *(documented, app threat-model.md §1.7)* |
-| published-files | x-version-immutability | unresolved | whether a published version is never changed or removed, and how that is kept | §1.18 Q19 | *(inferred, Q19)* |
+| published-files | x-version-immutability | claimed | a released version is never changed or removed, kept by review | §1.11 `released-versions-permanent` | *(maintainer, 2026-12)* |
 | release-path | numeric domain | N/A | no numeric input | §1.7 | *(documented, .github/workflows/ci.yml job tools)* |
 | release-path | failure atomicity | N/A | CI only checks; it writes nothing that ships | §1.7 | *(documented, .github/workflows/ci.yml permissions)* |
 | release-path | recursive/cyclic topology | N/A | no structured input of its own | §1.7 | *(documented, .github/workflows/ci.yml job tools)* |
@@ -431,7 +436,7 @@ dimension, plus the project dimensions where they apply.
 | Output channel | Component | Taint | Downstream must not assume | Provenance |
 | --- | --- | --- | --- | --- |
 | Signed records in `records/` and in catalogs | `signing`, `published-files` | Signed by a key Lychnion trusts that holds the item's scope; the content is what the build made from its sources | That the content is correct, complete or current (`signed-means-built`) | *(documented, README § How the app trusts a file)* |
-| Package files (`.sqlite`): passages, headings, sources, alerts, vectors, translations | `package-builds` | Exactly as untrusted as the source pages they come from; no filtering. Each sentence of a Japanese safety line is in its source | That the passages are free of text that steers a language model, or that the English safety line is official | *(assumption, Q13)* |
+| Package files (`.sqlite`): passages, headings, sources, alerts, vectors, translations | `package-builds` | Exactly as untrusted as the source pages they come from; no filtering. Each sentence of a Japanese safety line is in its source | That the passages are free of text that steers a language model, or that the English safety line is official | *(maintainer, 2026-12)* |
 | Map files: sites, base map, contours, routes, inundation tiles | `map-builds` | As untrusted as the open data they come from. A routes file without inundation data has no flood array | That the sites are current, or that an area without inundation data is safe from tsunamis | *(documented, README § Tsunami inundation areas)* |
 | `catalog.json`: `base`, `urls`, `mirrors`, `refresh` | `published-files` | Not signed; addresses only | That an address is the right one; readers check the signed hash | *(documented, README § Mirrors)* |
 | Lychnion's status in each catalog | `signing`, `published-files` | Signed; lists the newest versions, Lychnion's key statements and withdrawn attestations | That a reader got the newest status: a carrier can hold the whole status back | *(documented, app docs/distribution.md § Freshness: publisher status)* |
@@ -461,9 +466,9 @@ The tools treat these as trusted code. The Dart packages are pinned by
 updates weekly, 14 days after a release *(documented,
 .github/dependabot.yml header comment)*. The Python packages for map
 builds and the `pmtiles` command are installed without a pinned version
-*(assumption, Q21)*. A defect in a dependency, reached by conformant use,
+*(maintainer, 2026-12)*. A defect in a dependency, reached by conformant use,
 goes upstream; feeding a dependency an unchecked file is in model
-*(assumption, Q16)*.
+*(maintainer, 2026-12)*.
 
 ## 1.10 Adversary model
 
@@ -471,11 +476,11 @@ goes upstream; feeding a dependency an unchecked file is in model
 | --- | --- | --- | --- | --- | --- |
 | Contributor with a pull request | yes | Propose any change to tools, manifests, snapshots, translations, records, attestations or key statements; run code in the CI job | Merging; signing; reading secrets (there are none in CI); starting a release | Get a change into a root session or a release, drop a revocation or withdrawal | *(documented, app docs/key-custody.md § When a key is lost or stolen)* |
 | Applicant for an attestation | yes | Put any publisher name, key, titles and address into the public issue form | Changing the body's official website | Get a key attested as a public body's | *(documented, app docs/attestations.md § How Lychnion checks)* |
-| Operator of a source host, or a network path to it | yes | Serve any bytes to a build: text, PDFs, CSV, tiles, OSM data | Signing; changing what a build already cached or a snapshot in `main` | Get false text, a false safety line or false map data signed by Lychnion | *(assumption, Q11)* |
+| Operator of a source host, or a network path to it | yes | Serve any bytes to a build: text, PDFs, CSV, tiles, OSM data | Signing; changing what a build already cached or a snapshot in `main` | Get false text, a false safety line or false map data signed by Lychnion | *(maintainer, 2026-12)* |
 | Carrier of published files (mirror, stick, base, node, release host) | yes | Serve any bytes, old catalogs and files; hold anything back | Signing records, statuses or statements | Install a changed file; keep phones on old data | *(documented, README § How the app trusts a file)* |
 | Finder of a root stick | yes | The encrypted backup file | The passphrase | Sign or revoke as Lychnion | *(documented, README § The offline root)* |
 | Holder of a stolen everyday key, root, 1Password, GitHub account or Mac | no | Sign as Lychnion; merge code | — | — | *(documented, app threat-model.md §1.3)* |
-| GitHub, 1Password, Apple, Hugging Face as platforms | no | Run the services the tools rely on | — | — | *(assumption, Q21)* |
+| GitHub, 1Password, Apple, Hugging Face as platforms | no | Run the services the tools rely on | — | — | *(maintainer, 2026-12)* |
 | The maintainer | no | Everything | — | — | *(documented, app threat-model.md §1.10)* |
 
 ## 1.11 Security properties the project provides
@@ -555,14 +560,16 @@ goes upstream; feeding a dependency an unchecked file is in model
   copy), at a status key Lychnion does not trust, and, when it signs the
   status (`--key`), at an items file newer than the signed records
   (`tool/records.dart:723`); without `--key` it only prints a note. This
-  holds also when `--public-key`
-  names the built-in root, however spelled. *Violation symptom*:
+  holds also when `--public-key` names the built-in root, however
+  spelled, or a key Lychnion granted, such as the everyday key; for a
+  granted key this is the intended rule, and today's code leaves out the
+  attestations and key statements (candidate issue 1 in
+  `docs/threat-model-notes.md`) *(maintainer, 2026-12)*. *Violation symptom*:
   integrity-bypass. *Tier*: security-critical. *Voided by*: `--no-status`
   (`tool/records.dart:686`), `--no-attestations`
-  (`tool/records.dart:708`), and `--public-key` naming any key other than
-  the built-in root, which leaves out the attestations and Lychnion's key
-  statements (`tool/records.dart:659` decides; attestations left out at
-  `tool/records.dart:699`, key statements not counted at
+  (`tool/records.dart:708`), and `--public-key` naming a key Lychnion
+  does not trust (`tool/records.dart:659` decides; attestations left out
+  at `tool/records.dart:699`, key statements not counted at
   `tool/records.dart:346`), all §1.6 variants; a stale
   clone is §1.12 `stale-checkout`. *(documented, README § Status)*
 - **`release-gate`** (`signing`): `verify --release` fails a catalog that
@@ -633,13 +640,46 @@ goes upstream; feeding a dependency an unchecked file is in model
   symptom*: wrong-output. *Tier*: correctness-only. *Voided by*: nothing
   (`tool/contours.py:246`, `tool/contours.py:277`). *(documented, README
   § Contour lines)*
+- **`no-incomplete-download-reused`** (`map-builds`): a map build never
+  reuses an incomplete download: the cached OSM extract and height tiles
+  are either complete or absent. This is the intended rule; today's code
+  does not keep it for the OSM extract (candidate issue 2 in
+  `docs/threat-model-notes.md`). *Violation symptom*: wrong-output.
+  *Tier*: correctness-only. *Voided by*: nothing switches it off: no
+  option controls the cache (`grep -rn -- "--no-cache" tool` has 0
+  hits).
+  *(maintainer, 2026-12)*
+- **`built-files-data-only`** (`package-builds`, `map-builds`,
+  `published-files`): the built package and map files hold only data:
+  SQLite tables written by the build, with no triggers or views; PMTiles
+  and MBTiles from `pmtiles` and the build; `routes.bin` from
+  `routes_format.py`. *Violation symptom*: wrong-output. *Tier*:
+  correctness-only. *Voided by*: nothing; the build code writes no
+  trigger or view (`grep -rniE "create (trigger|view)" tool` has 0
+  hits). No break is known. *(maintainer, 2026-12)*
+- **`released-versions-permanent`** (`published-files`, `release-path`):
+  a released version, one that a published catalog named, is never
+  changed or removed; the rule is kept by review. *Violation symptom*:
+  integrity-bypass. *Tier*: security-critical. *Voided by*: a record file
+  removed from `records/` is no longer seen by the tools
+  (`tool/records.dart:471`), and CI does not check for it (§1.12
+  `history-append-only`); a signed version that was never released may
+  change (§1.12 `unreleased-versions-change`). *(maintainer, 2026-12)*
+- **`english-safety-lines-reviewed`** (`package-builds`): a package ships
+  only when every English safety line (`text_en`) has been reviewed by a
+  person; other translations may ship unreviewed, with the count shown.
+  This is the intended rule; the build does not enforce it yet
+  (candidate issue 3 in `docs/threat-model-notes.md`). *Violation
+  symptom*: x-unreviewed-safety-line. *Tier*: security-critical. *Voided
+  by*: nothing switches it off: there is no option to skip a review
+  (`grep -rnE "no-review|skip-review" tool` has 0 hits). *(maintainer, 2026-12)*
 - **`files-pinned-by-signed-hash`** (`published-files`): every file a
   Lychnion record names is fixed by its size and SHA-256 in the signed
   record, so a copy from anywhere is as good as the original; the
   catalog only says where to look. *Violation symptom*:
   integrity-bypass. *Tier*: security-critical. *Voided by*: a file hosted
   elsewhere whose size and hash were entered by hand
-  (`tool/records.dart:594`, §1.7, Q9); for every local file `sign`
+  (`tool/records.dart:594`, §1.7); for every local file `sign`
   hashes the file itself (`tool/records.dart:602`). Readers do the check
   (app threat-model.md §1.11 `signed-install-only`). *(documented, README § How the app trusts a
   file)*
@@ -670,28 +710,28 @@ goes upstream; feeding a dependency an unchecked file is in model
 | A `--public-key` value with Lychnion's key plus extra spaces builds Lychnion's catalog without its status (fixed) | `records.dart catalog` | none; the key holder's own run | integrity-bypass | `VALID` | `catalog-complete` |
 | A mirror serves a changed file under the catalog's unsigned address | `catalog.json` `urls` | control of a mirror | integrity-bypass | `KNOWN-NON-FINDING` **(closed)** | `unsigned-catalog-addresses` |
 | A merged pull request deletes a revocation from `keys/lychnion.json` and CI passes | `check-keys` in CI | a pull request the maintainer merges | integrity-bypass | `BY-DESIGN: property-disclaimed` **(closed)** | `history-append-only` |
-| A compromised city page serves false steps, and the build signs them | `build_package.py fetch` | control of a source host | bad-data-accepted | `BY-DESIGN: property-disclaimed` **(escalated)** | `source-site-integrity` (assumption, Q11) |
+| A compromised city page serves false steps, and the build signs them | `build_package.py fetch` | control of a source host | bad-data-accepted | `BY-DESIGN: property-disclaimed` **(closed)** | `source-site-integrity` |
 
 Row 2 shows the precedence: the §1.15 entry matches first and cites
-`files-pinned-by-signed-hash`. Row 4 shows the closure constraint: the
-disclaimer is an **assumption**, so under `strict` it escalates.
+`files-pinned-by-signed-hash`. Row 4 shows that a signature proves
+that Lychnion built the file, not that its source was right.
 
 ## 1.12 Security properties the project does *not* provide
 
 | ID | The project does not provide | Conditions / boundary | Tier | False friend? | Provenance |
 | --- | --- | --- | --- | --- | --- |
 | `signed-means-built` | Correct, complete or current content in what Lychnion signs | A signature says Lychnion built and signed these bytes from its sources; nothing about truth | security-critical | **yes** | *(documented, app threat-model.md §1.12)* |
-| `source-site-integrity` | Detection of a compromised, spoofed or changed source page or data file at build time | Sources are fetched over https once and cached; nothing pins their bytes; safety lines are still checked against what was fetched | security-critical | no | *(assumption, Q11)* |
-| `built-files-unreviewed` | A person's review of the built files before they are signed | Built files are not in git; manifests, snapshots and translations are reviewed in pull requests | security-critical | no | *(assumption, Q12)* |
-| `model-steering-text` | Filtering of source text that steers a language model | The app trusts Lychnion's packages; passages are as the source wrote them | security-critical | no | *(assumption, Q13)* |
-| `translation-correctness` | Correct translations, or a person's review of every passage before release | Translations are made by a model; numbers are checked; the package says how many passages were reviewed | security-critical | **yes** | *(documented, README § Translations)* |
-| `history-append-only` | A check that records, attestations and key statements are only ever added | A pull request that deletes or rolls one back passes CI; the review and the key holder's file hash are the guards | security-critical | no | *(documented, app docs/key-custody.md § Rules for the root)* |
+| `source-site-integrity` | Detection of a compromised, spoofed or changed source page or data file at build time | Sources are fetched over https once and cached; nothing pins their bytes; safety lines are still checked against what was fetched | security-critical | no | *(maintainer, 2026-12)* |
+| `built-files-unreviewed` | A person's review of the built files before they are signed | Built files are not in git; manifests, snapshots and translations are reviewed in pull requests | security-critical | no | *(maintainer, 2026-12)* |
+| `model-steering-text` | Filtering of source text that steers a language model | The app trusts Lychnion's packages; passages are as the source wrote them | security-critical | no | *(maintainer, 2026-12)* |
+| `translation-correctness` | Correct translations, or a person's review of every passage before release | Translations are made by a model; numbers are checked; the package says how many passages were reviewed. English safety lines are reviewed (`english-safety-lines-reviewed`); other passages may not be | security-critical | **yes** | *(documented, README § Translations)* |
+| `history-append-only` | A check in CI that records, attestations and key statements are only ever added | A pull request that deletes or rolls one back passes CI; the review and the key holder's file hash are the guards. A released version that actually changed is `released-versions-permanent`, not this | security-critical | no | *(documented, app docs/key-custody.md § Rules for the root)* |
 | `stale-checkout` | An error when Lychnion's catalog is built from an old clone | It then leaves out what was merged meanwhile, a withdrawal too; `git pull` first | security-critical | no | *(documented, README § Attestations)* |
 | `attestation-is-a-persons-check` | Proof by the tools that a key belongs to the body named | The tools check form and signer only; the person compares the whole key on the body's official website | security-critical | **yes** | *(documented, app docs/attestations.md § How Lychnion checks)* |
 | `root-rule-not-enforced` | A check that the root signs only key statements | A rule until an app update limits the built-in key to `keys`; today the root can sign data | security-critical | no | *(documented, app docs/key-custody.md § The keys)* |
 | `root-passphrase-guessing` | Resistance of a found root backup to guessing a weak passphrase | As strong as the passphrase; where the sticks are kept is the key holder's. The app model's ID is `backup-passphrase-and-storage` | security-critical | no | *(documented, app threat-model.md §1.12)* |
-| `tool-not-a-sandbox` | Isolation of the tools from the rest of the Mac | They run with the maintainer's rights and read any path or address a manifest or option names | security-critical | no | *(assumption, Q15)* |
-| `source-parser-safety` | Safety of PDFKit, Vision, `textutil`, `osmium`, `pmtiles`, Pillow and `pyshp` on crafted files, and size limits on downloads | Defects go upstream; downloads have a timeout only | security-critical | no | *(assumption, Q16)* |
+| `tool-not-a-sandbox` | Isolation of the tools from the rest of the Mac | They run with the maintainer's rights and read any path or address a manifest or option names | security-critical | no | *(maintainer, 2026-12)* |
+| `source-parser-safety` | Safety of PDFKit, Vision, `textutil`, `osmium`, `pmtiles`, Pillow and `pyshp` on crafted files, and size limits on downloads | Defects go upstream; downloads have a timeout only | security-critical | no | *(maintainer, 2026-12)* |
 | `map-data-currency` | Current or complete sites, roads, heights or inundation areas | As the sources publish them; inundation is the assumed largest tsunami; no data says nothing about the risk | security-critical | **yes** | *(documented, README § Tsunami inundation areas)* |
 | `held-back-updates` | Delivery of the newest catalog, revocation or withdrawal | Any carrier can hold back; the status makes it visible and never blocks | security-critical | no | *(documented, app docs/distribution.md § Freshness: publisher status)* |
 | `signing-clock` | Signing times checked against a clock other than the signing computer's | `attest` refuses a time not after the newest file; readers ignore a status more than a day ahead | correctness-only | no | *(documented, README § Attestations)* |
@@ -703,8 +743,8 @@ official page or data file is signed as fetched, `source-site-integrity`);
 **rollback** of a revocation or withdrawal by a merged deletion
 (`history-append-only`); **freeze and replay** of old releases by a
 carrier (`held-back-updates`); **crafted files** against the build's
-parsers (`source-parser-safety`); see also Q13 and Q16
-*(assumption, Q11)*.
+parsers (`source-parser-safety`)
+*(maintainer, 2026-12)*.
 
 ## 1.13 Downstream responsibilities
 
@@ -730,7 +770,7 @@ parsers (`source-parser-safety`); see also Q13 and Q16
   runs *(documented, app docs/key-custody.md § When a key is lost or
   stolen)*.
 - **Whoever enters a hosted file**: compute its size and SHA-256 from
-  the downloaded file before it goes into `items.json` *(inferred, Q9)*.
+  the downloaded file before it goes into `items.json` *(maintainer, 2026-12)*.
 - **Other publishers using the tools**: give `--public-key` with your own
   key; check your catalog with `verify` *(documented, README § Mirrors)*.
 - **Readers (the app, bases, nodes, mirror operators)**: check every
@@ -783,6 +823,8 @@ parsers (`source-parser-safety`); see also Q13 and Q16
 - Other publishers' data, or models from anyone but Lychnion, signed
   here.
 - A §1.6 default that changes, or a new `records.dart` command.
+- The required CI check made strict, or a CI check that released
+  versions never change.
 - A report that cannot be routed to one §1.17 disposition.
 
 ## 1.17 Triage dispositions
@@ -826,9 +868,8 @@ reporter (`OUT-OF-MODEL: *`, `BY-DESIGN: *`, `KNOWN-NON-FINDING`) needs a
   `KNOWN-NON-FINDING`, a security-critical `property-disclaimed` or
   `dependency-contract`.
 - **Silence floor.** A §1.12 disclaimer that rests only on the docs being
-  silent never closes a security-critical report. The disclaimers tagged
-  **assumption** above rest on code reading, not on a stated limit, and
-  escalate until answered.
+  silent never closes a security-critical report. Every disclaimer here
+  is documented or a maintainer ruling.
 - `VALID` and `MODEL-GAP` are not closes.
 
 Record each outcome as `closed`, `provisional` or `escalated`. An
@@ -837,183 +878,8 @@ not a `MODEL-GAP`.
 
 ## 1.18 Open questions for the maintainers
 
-Wave 1: scope, intended use, configuration support, side effects and
-reporting.
-
-- **Q1** — We believe one model covers the whole repository: the six
-  families in §1.2. Tool tests (`tool/test_*`), `.serena/` and `.claude/`
-  are out, and so are the helpers that only read local files
-  (`pdf_sections.py`, `check_areas.py`, `regions.py`,
-  `routes_format.py` as a reader). The app, the node and
-  `lychnion_format` are the app model's.
-  - Proposed answer: yes, as listed.
-  - Lands in: §1.2, §1.3, §1.7 coverage note.
-- **Q2** — We believe only the maintainer runs `sign`, `catalog`,
-  `attest` and the root commands for Lychnion, on the maintainer's Mac;
-  contributors act only through pull requests and the issue form; other
-  publishers may run `export`, `verify` and `catalog --public-key` for
-  their own catalogs.
-  - Proposed answer: yes.
-  - Lands in: §1.2, §1.10.
-- **Q3** — We believe support stance, not defaultness, decides scope.
-  `--no-attestations` and `keygen` without `--1password` are not for
-  Lychnion's releases or keys (tests and other uses only), like
-  `--no-status`, `LYCHNION_PASSPHRASE_FILE` and `--keys-file`, so a
-  report that needs one closes as `OUT-OF-MODEL: non-default-build`.
-  - Proposed answer: yes for both.
-  - Lands in: §1.6.
-- **Q4** — We believe the §1.5 inventory is complete and deliberate:
-  outbound HTTPS only in builds, the child processes listed, three
-  environment variables, terminal mode changes only in the prompt, files
-  written only in `build/`, `records/`, `attestations/`,
-  `keys/lychnion.json` and `--out` paths, no telemetry and no sockets.
-  - Proposed answer: yes; keep it that way.
-  - Lands in: §1.5, the matrix rows for callbacks and concurrency.
-- **Q5** — We believe reports go through GitHub private vulnerability
-  reporting on this repository or the app's `SECURITY.md` channels, and
-  this repository gets a short `SECURITY.md` that links this model once
-  this wave is answered.
-  - Proposed answer: yes.
-  - Lands in: §1.1.
-- **Q6** — We believe that where the README or the app's docs and the
-  code disagree, this model describes the code, and the difference is a
-  candidate issue (`docs/threat-model-notes.md`).
-  - Proposed answer: yes.
-  - Lands in: §1.2.
-
-Wave 2: keys, signing and attestations.
-
-- **Q7** — Stolen keys, accounts and computers are out of model, as the
-  app model documents. We believe the tools' own key protections
-  (`key-never-shown`, `root-backup-protection`, `grant-checks`) are in
-  model at security-critical.
-  - Proposed answer: yes.
-  - Lands in: §1.3, §1.11.
-- **Q8** — `catalog --public-key` with a key Lychnion granted (the
-  everyday key) is treated as another publisher's catalog today: no
-  attestations and no Lychnion key statements; the status is still
-  signed. We believe it should count as Lychnion's
-  catalog, like the root however spelled, so a report about it is
-  `VALID`.
-  - Proposed answer: claim it under `catalog-complete`.
-  - Lands in: §1.6, §1.11.
-- **Q9** — We believe the size and SHA-256 of files hosted elsewhere
-  (the models on Hugging Face) are entered by hand in `items.json` and
-  that the tools never fetch the file to check them; the key holder
-  computes them from the downloaded file.
-  - Proposed answer: yes; a trusted input with that obligation.
-  - Lands in: §1.7, §1.13.
-- **Q10** — We believe a release is uploaded from the maintainer's Mac
-  (files and `catalog.json`), `verify --release` is its only gate, and
-  release assets may be replaced by the admin because readers check the
-  signed hashes.
-  - Proposed answer: yes.
-  - Lands in: §1.4, §1.11 `release-gate`, §1.15.
-
-Wave 3: builds from outside sources.
-
-- **Q11** — We believe a compromised, spoofed or changed source page or
-  data file is not detected: the build takes what the host serves over
-  https once, and Lychnion then signs it. The safety-line check still
-  holds against what was fetched.
-  - Proposed answer: a security-critical disclaimer; the operator of a
-    source host is an in-scope actor whose goal it covers.
-  - Lands in: §1.10, §1.12 `source-site-integrity`.
-- **Q12** — We believe no person reviews the built files (passages, map
-  data) before they are signed; only manifests, snapshots and
-  translations are reviewed in pull requests.
-  - Proposed answer: a security-critical disclaimer, or name the review
-    if there is one.
-  - Lands in: §1.12 `built-files-unreviewed`, §1.13.
-- **Q13** — We believe text in a source that steers the app's language
-  model is not filtered, and Lychnion's packages are trusted by the app.
-  - Proposed answer: a security-critical disclaimer.
-  - Lands in: §1.8, §1.12 `model-steering-text`.
-- **Q14** — The safety-line check compares each sentence of the
-  Japanese text, white space ignored, with the cached or saved source; it
-  does not check order, the English text or the trigger words. We believe
-  that is the whole promise.
-  - Proposed answer: yes.
-  - Lands in: §1.11 `safety-line-in-source`.
-- **Q15** — We believe manifests, the items file and tool options are
-  trusted like code: they may name any address, path or pattern, and the
-  tools run with the maintainer's rights; they are not a sandbox.
-  - Proposed answer: yes; a security-critical disclaimer, kept by
-    review.
-  - Lands in: §1.7, §1.12 `tool-not-a-sandbox`.
-- **Q16** — We believe the builds rely on PDFKit, Vision, `textutil`,
-  `HTMLParser`, `osmium`, `pmtiles`, Pillow, `pyshp` and `shapely` as
-  they are, with no size limits of their own on downloads; a crafted
-  file that breaks one is `OUT-OF-MODEL: dependency-contract`.
-  - Proposed answer: yes.
-  - Lands in: §1.7, §1.9, §1.12 `source-parser-safety`.
-- **Q17** — The contour build writes a `.part` file and replaces its
-  result only when complete. Other downloads (the OSM extract, height
-  tiles) are written straight into `build/map-cache/` and reused by later
-  builds. We believe an interrupted download that leaves a short file is
-  a defect, and every cached download should be complete or absent.
-  - Proposed answer: claim "a build never reuses an incomplete download"
-    as a correctness-only property.
-  - Lands in: §1.7 matrix (map-builds, failure atomicity), §1.11.
-
-Wave 4: published files and the release path.
-
-- **Q18** — Built package and map files are read by the app's native
-  code. We believe they hold only data: SQLite tables written by the
-  build (no triggers or views), PMTiles and MBTiles from `pmtiles` and
-  the build, and `routes.bin` from `routes_format.py`.
-  - Proposed answer: claim it as a correctness-only property kept by the
-    build code, or disclaim it and leave it to the app's readers.
-  - Lands in: §1.7 matrix, §1.11 or §1.12.
-- **Q19** — We believe a released version (one a published catalog
-  named) is never changed or removed, while a signed but unreleased
-  version may be removed and signed again, as in commit 4e0a0cf; the rule
-  is kept by review only.
-  - Proposed answer: claim it for released versions, by review.
-  - Lands in: §1.7 matrix, §1.11 or §1.12.
-- **Q20** — We believe merging to `main` publishes records, attestations
-  and key statements to the next catalog, so the ruleset is part of the
-  contract: a pull request and the "Tools" check, no approving review,
-  tags never moved. Is the admin's merge past the checks supported, and
-  is a required check that need not run on the merged state acceptable?
-  Since CI does not check that records, attestations and key statements
-  are only ever added, we propose to keep `history-append-only`
-  security-critical until it does.
-  - Proposed answer: admin merges only for emergencies, never for
-    records, attestations or key statements; make the check strict;
-    keep the disclaimer, a CI check is a follow-up.
-  - Lands in: §1.6, §1.11 `main-needs-green-ci`, §1.12
-    `history-append-only`, §1.16.
-- **Q21** — We believe the Dart packages are pinned (lock file, a commit
-  for `lychnion_format`), while the Python packages for map builds and
-  the `pmtiles` command are not, and that GitHub, 1Password, Apple and
-  Hugging Face are trusted platforms.
-  - Proposed answer: yes; pinning the Python packages is a follow-up.
-  - Lands in: §1.9, §1.10.
-- **Q22** — Translations ship with the count of reviewed passages, and
-  English safety lines are Lychnion's translation. We believe a package
-  may ship with unreviewed translations.
-  - Proposed answer: yes, with the count shown; or require review for
-    safety lines.
-  - Lands in: §1.12 `translation-correctness`.
-
-Wave 5: meta.
-
-- **Q23** — We believe the model is bound to `113569f` and is re-run at
-  the next §1.16 trigger, at the first release signed with the everyday
-  key, and when the plugin is upgraded.
-  - Proposed answer: yes.
-  - Lands in: §1.1, §1.16.
-- **Q24** — We believe the triage policy is `strict` and the model may be
-  used for triage before it is accepted, with escalation as a normal
-  outcome; accepted needs zero **inferred** and **assumption** tags.
-  - Proposed answer: yes.
-  - Lands in: §1.1, §1.17.
-- **Q25** — We believe one maintainer reviews every pull request, under
-  the lychnion organisation's self-review rule, and no second person is
-  required for records, attestations or key statements.
-  - Proposed answer: yes, until stage 2 of lychnion/lychnion#118.
-  - Lands in: §1.5, §1.13.
+Not applicable — every question is answered; the rulings are in
+`docs/threat-model-questions.md`.
 
 ## 1.19 Machine-readable companions
 

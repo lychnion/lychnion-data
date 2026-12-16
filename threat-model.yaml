@@ -2,14 +2,14 @@
 # Regenerate after every change to threat-model.md.
 schema: threat-model-sidecar/v2
 project: lychnion-data
-prose_version: threat-model.md@sha256:95211c9c690b801f4c84621cfe2bfe7206d1ce452683e6d11acc6c9b6e88d037
-model_status: under-review
+prose_version: threat-model.md@sha256:57cf4c4c76ecaceec2550d22605531d674fe498956962efa253f4f3dda36a396
+model_status: accepted
 triage_policy: strict
 confidence:
-  documented: 167
-  maintainer: 0
-  inferred: 10
-  assumption: 41
+  documented: 168
+  maintainer: 54
+  inferred: 0
+  assumption: 0
 generation:
   model: Claude Opus 5.5 (claude-opus-5-5)
   effort: low
@@ -17,6 +17,7 @@ generation:
   - threat-model
   - threat-model-recon
   - threat-model-surface
+  - threat-model-interview
   - threat-model-authoring
   - threat-model-backtest
   - threat-model-sidecar
@@ -66,14 +67,14 @@ components:
   scope: out
   reason: tool/test_* and tool/test_keys.sh are not shipped, per §1.3
   provenance:
-    kind: assumption
-    question_id: Q1
+    kind: maintainer
+    date: 2026-12
 - name: editor-settings
   scope: out
   reason: .serena/ and .claude/ are not shipped, per §1.3
   provenance:
-    kind: assumption
-    question_id: Q1
+    kind: maintainer
+    date: 2026-12
 host_side_effects:
 - effect: analytics-crash-reporting-telemetry
   stance: absent
@@ -86,8 +87,8 @@ host_side_effects:
   - release-path
   conditions: all tools
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - effect: outbound-http-s
   stance: conditional
   components: &id003
@@ -95,8 +96,8 @@ host_side_effects:
   - map-builds
   conditions: 'builds only: source pages, GSI, Protomaps, Geofabrik; records.dart makes none'
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - effect: child-processes
   stance: conditional
   components: &id001
@@ -106,8 +107,8 @@ host_side_effects:
   - map-builds
   conditions: 'records.dart: sqlite3, sh -c stty, chmod; builds: textutil, swift, pmtiles'
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - effect: environment-variables-at-run-time
   stance: conditional
   components:
@@ -116,30 +117,30 @@ host_side_effects:
   - package-builds
   conditions: LYCHNION_REGIONS; LYCHNION_PASSPHRASE_FILE and LYCHNION_TEST for tests only
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - effect: terminal-mode
   stance: conditional
   components:
   - root-key
   conditions: the passphrase prompt; set back however it ends
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - effect: filesystem
   stance: present
   components: *id001
   conditions: build/, records/, attestations/, keys/lychnion.json and --out paths
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - effect: listening-sockets
   stance: absent
   components: *id002
   conditions: all tools
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 entry_points:
 - id: records.dart key commands
   component: root-key
@@ -241,8 +242,8 @@ entry_points:
     - data
     caller_must_enforce: compute size and hash from the real file
     provenance:
-      kind: inferred
-      question_id: Q9
+      kind: maintainer
+      date: 2026-12
     obligation_id: ob-hosted-file-hash-from-file
   - name: built files in build/
     attacker_controllable: true
@@ -327,8 +328,8 @@ entry_points:
     - data
     caller_must_enforce: review the pull request; manifests count as code
     provenance:
-      kind: assumption
-      question_id: Q15
+      kind: maintainer
+      date: 2026-12
     obligation_id: ob-review-manifests-as-code
 - id: build_package.py fetch
   component: package-builds
@@ -340,8 +341,8 @@ entry_points:
     - size
     caller_must_enforce: none — safety-line-in-source
     provenance:
-      kind: assumption
-      question_id: Q11
+      kind: maintainer
+      date: 2026-12
 - id: build_package.py extract
   component: package-builds
   parameters:
@@ -351,8 +352,8 @@ entry_points:
     - serialized-state
     caller_must_enforce: none; parser defects go to Apple
     provenance:
-      kind: assumption
-      question_id: Q16
+      kind: maintainer
+      date: 2026-12
     obligation_id: ob-parser-defects-apple
   - name: HTML, read by Python's HTMLParser into plain text
     attacker_controllable: true
@@ -432,8 +433,8 @@ entry_points:
     - size
     caller_must_enforce: none; parser defects go upstream
     provenance:
-      kind: assumption
-      question_id: Q16
+      kind: maintainer
+      date: 2026-12
     obligation_id: ob-parser-defects-upstream
 - id: CI job tools
   component: release-path
@@ -487,8 +488,8 @@ contract_dimensions:
   status: not-applicable
   conditions: no callbacks; the child processes are fixed commands (§1.5)
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - component: root-key
   dimension: serialization-reconstruction
   status: claimed
@@ -555,8 +556,8 @@ contract_dimensions:
   status: not-applicable
   conditions: no callbacks; sqlite3 reads two meta values from built files
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - component: signing
   dimension: serialization-reconstruction
   status: claimed
@@ -623,39 +624,39 @@ contract_dimensions:
   conditions: manifests, their patterns and paths are trusted like code
   property_id: tool-not-a-sandbox
   provenance:
-    kind: assumption
-    question_id: Q15
+    kind: maintainer
+    date: 2026-12
 - component: package-builds
   dimension: serialization-reconstruction
   status: disclaimed
   conditions: PDF, Word and HTML readers are relied on as they are
   property_id: source-parser-safety
   provenance:
-    kind: assumption
-    question_id: Q16
+    kind: maintainer
+    date: 2026-12
 - component: package-builds
   dimension: reference-lifecycle
   status: disclaimed
   conditions: a source is fetched once and cached; a changed or compromised page is not noticed
   property_id: source-site-integrity
   provenance:
-    kind: assumption
-    question_id: Q11
+    kind: maintainer
+    date: 2026-12
 - component: package-builds
   dimension: concurrency-reentrancy
   status: not-applicable
   conditions: one build at a time by one person
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - component: package-builds
   dimension: resource-complexity
   status: disclaimed
   conditions: no size limit on downloads
   property_id: source-parser-safety
   provenance:
-    kind: assumption
-    question_id: Q16
+    kind: maintainer
+    date: 2026-12
 - component: package-builds
   dimension: x-untrusted-source-documents
   status: claimed
@@ -674,35 +675,36 @@ contract_dimensions:
     source: README § Files
 - component: map-builds
   dimension: failure-atomicity
-  status: unresolved
-  conditions: contour files replace the result only when complete and verified; whether other interrupted downloads
-    may leave cache files that a later build reuses
+  status: claimed
+  conditions: a build never reuses an incomplete download; contour files replace the result only when complete and
+    verified
+  property_id: no-incomplete-download-reused
   provenance:
-    kind: inferred
-    question_id: Q17
+    kind: maintainer
+    date: 2026-12
 - component: map-builds
   dimension: recursive-cyclic-topology
   status: not-applicable
   conditions: sites are CSV rows; tiles and shapes are read by libraries
   provenance:
-    kind: assumption
-    question_id: Q16
+    kind: maintainer
+    date: 2026-12
 - component: map-builds
   dimension: callback-execution
   status: disclaimed
   conditions: manifests name the sources and areas, trusted like code
   property_id: tool-not-a-sandbox
   provenance:
-    kind: assumption
-    question_id: Q15
+    kind: maintainer
+    date: 2026-12
 - component: map-builds
   dimension: serialization-reconstruction
   status: disclaimed
   conditions: OSM, PMTiles, PNG and shapefile readers are relied on as they are
   property_id: source-parser-safety
   provenance:
-    kind: assumption
-    question_id: Q16
+    kind: maintainer
+    date: 2026-12
 - component: map-builds
   dimension: reference-lifecycle
   status: claimed
@@ -716,24 +718,24 @@ contract_dimensions:
   status: not-applicable
   conditions: height tiles are fetched in parallel threads, then used by one process
   provenance:
-    kind: assumption
-    question_id: Q4
+    kind: maintainer
+    date: 2026-12
 - component: map-builds
   dimension: resource-complexity
   status: disclaimed
   conditions: OSM extracts and tiles have no size limit of their own
   property_id: source-parser-safety
   provenance:
-    kind: assumption
-    question_id: Q16
+    kind: maintainer
+    date: 2026-12
 - component: map-builds
   dimension: x-untrusted-source-documents
   status: disclaimed
   conditions: sites, roads, heights and inundation are taken as the sources publish them
   property_id: source-site-integrity
   provenance:
-    kind: assumption
-    question_id: Q11
+    kind: maintainer
+    date: 2026-12
 - component: published-files
   dimension: numeric-domain
   status: claimed
@@ -759,12 +761,12 @@ contract_dimensions:
     source: app threat-model.md §1.11
 - component: published-files
   dimension: callback-execution
-  status: unresolved
-  conditions: whether a built SQLite or map file holds only data (no triggers, views or other code a reader might
-    run)
+  status: claimed
+  conditions: 'built package and map files hold only data: no triggers, views or other code a reader might run'
+  property_id: built-files-data-only
   provenance:
-    kind: inferred
-    question_id: Q18
+    kind: maintainer
+    date: 2026-12
 - component: published-files
   dimension: serialization-reconstruction
   status: claimed
@@ -797,11 +799,12 @@ contract_dimensions:
     source: app threat-model.md §1.7
 - component: published-files
   dimension: x-version-immutability
-  status: unresolved
-  conditions: whether a published version is never changed or removed, and how that is kept
+  status: claimed
+  conditions: a released version is never changed or removed, kept by review
+  property_id: released-versions-permanent
   provenance:
-    kind: inferred
-    question_id: Q19
+    kind: maintainer
+    date: 2026-12
 - component: release-path
   dimension: numeric-domain
   status: not-applicable
@@ -887,16 +890,16 @@ outputs:
   channel: package-files
   taint: same-as-input
   taint_provenance:
-    kind: assumption
-    question_id: Q13
+    kind: maintainer
+    date: 2026-12
   invariants: []
   downstream_must_not_assume:
   - id: package-files-not-assumed
     statement: That the passages are free of text that steers a language model, or that the English safety line
       is official
     provenance:
-      kind: assumption
-      question_id: Q13
+      kind: maintainer
+      date: 2026-12
 - component: map-builds
   channel: map-files
   taint: same-as-input
@@ -1064,8 +1067,8 @@ adversaries:
   - Get false text
   - a false safety line or false map data signed by Lychnion
   provenance:
-    kind: assumption
-    question_id: Q11
+    kind: maintainer
+    date: 2026-12
 - name: carrier-of-published-files
   scope: in
   capabilities:
@@ -1109,8 +1112,8 @@ adversaries:
   excluded_capabilities: []
   goals: []
   provenance:
-    kind: assumption
-    question_id: Q21
+    kind: maintainer
+    date: 2026-12
 - name: the-maintainer
   scope: out
   capabilities:
@@ -1245,13 +1248,13 @@ build_flags:
 - name: catalog --key - --public-key K naming a key Lychnion granted, such as the everyday key
   default: none
   security_relevant: true
-  maintainer_stance: discouraged
+  maintainer_stance: supported
   affects_properties:
   - property_id: catalog-complete
-    effect: voids
+    effect: preserves
   provenance:
-    kind: inferred
-    question_id: Q8
+    kind: maintainer
+    date: 2026-12
 - name: catalog --no-status
   default: 'off'
   security_relevant: true
@@ -1270,8 +1273,8 @@ build_flags:
   - property_id: catalog-complete
     effect: voids
   provenance:
-    kind: assumption
-    question_id: Q3
+    kind: maintainer
+    date: 2026-12
 - name: LYCHNION_PASSPHRASE_FILE with LYCHNION_TEST=1
   default: unset
   security_relevant: true
@@ -1300,8 +1303,8 @@ build_flags:
   - property_id: key-never-shown
     effect: voids
   provenance:
-    kind: assumption
-    question_id: Q3
+    kind: maintainer
+    date: 2026-12
 - name: --key FILE with a plain seed file
   default: none
   security_relevant: true
@@ -1360,18 +1363,18 @@ build_flags:
   - property_id: main-needs-green-ci
     effect: voids
   provenance:
-    kind: inferred
-    question_id: Q20
+    kind: maintainer
+    date: 2026-12
 - name: Required check not strict
-  default: the ruleset's setting
+  default: the ruleset's current setting
   security_relevant: true
-  maintainer_stance: discouraged
+  maintainer_stance: supported
   affects_properties:
   - property_id: main-needs-green-ci
     effect: narrows
   provenance:
-    kind: inferred
-    question_id: Q20
+    kind: maintainer
+    date: 2026-12
 properties_claimed:
 - id: key-never-shown
   kind: confidentiality
@@ -1473,17 +1476,18 @@ properties_claimed:
     at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a
     renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file
     newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also
-    when --public-key names the built-in root, however spelled.
+    when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday
+    key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements
+    (candidate issue 1 in docs/threat-model-notes.md) .
   violation_symptoms:
   - integrity-bypass
   provenance:
     kind: documented
     source: README § Status
   x-known-violations:
-  - --no-status (tool/records.dart:686), --no-attestations (tool/records.dart:708), and --public-key naming any
-    key other than the built-in root, which leaves out the attestations and Lychnion's key statements (tool/records.dart:659
-    decides; attestations left out at tool/records.dart:699, key statements not counted at tool/records.dart:346),
-    all §1.6 variants; a stale clone is §1.12 stale-checkout.
+  - --no-status (tool/records.dart:686), --no-attestations (tool/records.dart:708), and --public-key naming a key
+    Lychnion does not trust (tool/records.dart:659 decides; attestations left out at tool/records.dart:699, key
+    statements not counted at tool/records.dart:346), all §1.6 variants; a stale clone is §1.12 stale-checkout.
 - id: release-gate
   kind: integrity
   components:
@@ -1587,6 +1591,62 @@ properties_claimed:
   provenance:
     kind: documented
     source: README § Contour lines
+- id: no-incomplete-download-reused
+  kind: correctness
+  components:
+  - map-builds
+  tier: correctness-only
+  conditions: 'a map build never reuses an incomplete download: the cached OSM extract and height tiles are either
+    complete or absent. This is the intended rule; today''s code does not keep it for the OSM extract (candidate
+    issue 2 in docs/threat-model-notes.md).'
+  violation_symptoms:
+  - wrong-output
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: built-files-data-only
+  kind: correctness
+  components:
+  - package-builds
+  - map-builds
+  - published-files
+  tier: correctness-only
+  conditions: 'the built package and map files hold only data: SQLite tables written by the build, with no triggers
+    or views; PMTiles and MBTiles from pmtiles and the build; routes.bin from routes_format.py.'
+  violation_symptoms:
+  - wrong-output
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: released-versions-permanent
+  kind: integrity
+  components:
+  - published-files
+  - release-path
+  tier: security-critical
+  conditions: a released version, one that a published catalog named, is never changed or removed; the rule is kept
+    by review.
+  violation_symptoms:
+  - integrity-bypass
+  provenance:
+    kind: maintainer
+    date: 2026-12
+  x-known-violations:
+  - a record file removed from records/ is no longer seen by the tools (tool/records.dart:471), and CI does not
+    check for it (§1.12 history-append-only); a signed version that was never released may change (§1.12 unreleased-versions-change).
+- id: english-safety-lines-reviewed
+  kind: integrity
+  components:
+  - package-builds
+  tier: security-critical
+  conditions: a package ships only when every English safety line (text_en) has been reviewed by a person; other
+    translations may ship unreviewed, with the count shown. This is the intended rule; the build does not enforce
+    it yet (candidate issue 3 in docs/threat-model-notes.md).
+  violation_symptoms:
+  - x-unreviewed-safety-line
+  provenance:
+    kind: maintainer
+    date: 2026-12
 - id: files-pinned-by-signed-hash
   kind: integrity
   components:
@@ -1600,9 +1660,8 @@ properties_claimed:
     kind: documented
     source: README § How the app trusts a file
   x-known-violations:
-  - a file hosted elsewhere whose size and hash were entered by hand (tool/records.dart:594, §1.7, Q9); for every
-    local file sign hashes the file itself (tool/records.dart:602). Readers do the check (app threat-model.md §1.11
-    signed-install-only).
+  - a file hosted elsewhere whose size and hash were entered by hand (tool/records.dart:594, §1.7); for every local
+    file sign hashes the file itself (tool/records.dart:602). Readers do the check (app threat-model.md §1.11 signed-install-only).
 - id: no-private-key-in-repo-or-ci
   kind: confidentiality
   components:
@@ -1650,8 +1709,8 @@ properties_disclaimed:
   tier: security-critical
   false_friend: false
   provenance:
-    kind: assumption
-    question_id: Q11
+    kind: maintainer
+    date: 2026-12
 - id: built-files-unreviewed
   components:
   - package-builds
@@ -1662,8 +1721,8 @@ properties_disclaimed:
   tier: security-critical
   false_friend: false
   provenance:
-    kind: assumption
-    question_id: Q12
+    kind: maintainer
+    date: 2026-12
 - id: model-steering-text
   components:
   - package-builds
@@ -1673,13 +1732,14 @@ properties_disclaimed:
   tier: security-critical
   false_friend: false
   provenance:
-    kind: assumption
-    question_id: Q13
+    kind: maintainer
+    date: 2026-12
 - id: translation-correctness
   components:
   - package-builds
   statement: Correct translations, or a person's review of every passage before release
-  conditions: Translations are made by a model; numbers are checked; the package says how many passages were reviewed
+  conditions: Translations are made by a model; numbers are checked; the package says how many passages were reviewed.
+    English safety lines are reviewed (english-safety-lines-reviewed); other passages may not be
   tier: security-critical
   false_friend: true
   provenance:
@@ -1690,9 +1750,9 @@ properties_disclaimed:
   - release-path
   - signing
   - root-key
-  statement: A check that records, attestations and key statements are only ever added
+  statement: A check in CI that records, attestations and key statements are only ever added
   conditions: A pull request that deletes or rolls one back passes CI; the review and the key holder's file hash
-    are the guards
+    are the guards. A released version that actually changed is released-versions-permanent, not this
   tier: security-critical
   false_friend: false
   provenance:
@@ -1747,8 +1807,8 @@ properties_disclaimed:
   tier: security-critical
   false_friend: false
   provenance:
-    kind: assumption
-    question_id: Q15
+    kind: maintainer
+    date: 2026-12
 - id: source-parser-safety
   components: *id003
   statement: Safety of PDFKit, Vision, textutil, osmium, pmtiles, Pillow and pyshp on crafted files, and size limits
@@ -1757,8 +1817,8 @@ properties_disclaimed:
   tier: security-critical
   false_friend: false
   provenance:
-    kind: assumption
-    question_id: Q16
+    kind: maintainer
+    date: 2026-12
 - id: map-data-currency
   components:
   - map-builds
@@ -1852,8 +1912,8 @@ downstream_responsibilities:
   enforces:
   - ob-hosted-file-hash-from-file
   provenance:
-    kind: inferred
-    question_id: Q9
+    kind: maintainer
+    date: 2026-12
 - id: other-publishers
   component: signing
   statement: 'Other publishers using the tools: give --public-key with your own key; check your catalog with verify
