@@ -1937,7 +1937,8 @@ Future<void> _replace(_Args args) async {
     _fail(
       'The replacement would not make $newKey the current root of '
       '$publisher (the cap on root replacements, '
-      '${KeyStatement.maxRootReplacesPerPublisher}, reached?). Nothing '
+      '${KeyStatement.maxRootReplacesPerPublisher}, reached, or the new '
+      'key\'s short id clashes with another key of $publisher). Nothing '
       'written.',
     );
   }

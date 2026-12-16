@@ -300,6 +300,32 @@ grep -q "\"old\": \"$NRP\"" "$T/rreq3.json" && ok "names the second root" || bad
 pass "a new root passphrase"
 expect_ok "the second root replaces itself" \
   bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart replace --key $NB --from $T/rreq3.json --expect-key $R3P --keys-file $K --public-key $RP"
+# A root whose named successor does not count (it revoked itself) stays
+# current, but a second successor would still prove a theft.
+K2="$T/keys-selfrevoked.json"; SUCC=$(R keygen 2>"$T/sp"); SP=$(sed 's/public key: //' "$T/sp")
+expect_ok "replace-request for a successor of the test root" \
+  bash -c "echo $SUCC | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $T/keys-before-replace.json --out $T/rreq-s.json"
+cp "$T/keys-before-replace.json" "$K2"
+expect_ok "the root names that successor" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rreq-s.json --expect-key $SP --keys-file $K2 --public-key $RP"
+cat >"$T/selfrevoke.dart" <<'DART'
+import 'dart:io';
+import 'package:lychnion_format/lychnion_format.dart';
+Future<void> main(List<String> a) async {
+  final f = File(a[1]);
+  final all = await KeysFile.parse(f.readAsStringSync());
+  final s = await KeyStatement.revoke(
+      publisher: 'lychnion', key: await keyPairFromSeed(a[0]), signed: '2026-12-16');
+  f.writeAsStringSync(KeysFile.encode([...all, s]));
+}
+DART
+expect_ok "the successor revokes itself (test helper)" \
+  dart --packages=.dart_tool/package_config.json "$T/selfrevoke.dart" "$SUCC" "$K2"
+expect_ok "replace-request to the root, still current" \
+  bash -c "echo $OTHER | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $K2 --out $T/rreq-o.json"
+grep -q "\"old\": \"$RP\"" "$T/rreq-o.json" && ok "the root is still current" || bad "the root is still current"
+expect_fail_says "but it cannot name a second successor" "already named a successor" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rreq-o.json --expect-key $OP --keys-file $K2 --public-key $RP"
 expect_ok "check-keys accepts the chain" R check-keys "$K" --public-key "$RP"
 grep -c '"type": "replace"' "$K" | grep -q '^2$' && ok "two replacements in the file" || bad "two replacements in the file"
 
