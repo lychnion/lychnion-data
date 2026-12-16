@@ -1,0 +1,2049 @@
+# threat-model.yaml — derived index; the prose threat model (threat-model.md) is canonical.
+# Regenerate after every change to threat-model.md.
+schema: threat-model-sidecar/v2
+project: lychnion-data
+prose_version: threat-model.md@sha256:57cf4c4c76ecaceec2550d22605531d674fe498956962efa253f4f3dda36a396
+model_status: accepted
+triage_policy: strict
+confidence:
+  documented: 168
+  maintainer: 54
+  inferred: 0
+  assumption: 0
+generation:
+  model: Claude Opus 5.5 (claude-opus-5-5)
+  effort: low
+  plugins:
+  - threat-model
+  - threat-model-recon
+  - threat-model-surface
+  - threat-model-interview
+  - threat-model-authoring
+  - threat-model-backtest
+  - threat-model-sidecar
+components:
+- name: root-key
+  scope: in
+  reachability_precondition: reachable from a grant request file, a key backup file, keys/lychnion.json or the terminal
+    while a root command runs
+  provenance:
+    kind: documented
+    source: README § The root and the everyday key
+- name: signing
+  scope: in
+  reachability_precondition: reachable from the items file, the records or attestations folders, a catalog given
+    to export or verify, or an attestation request file
+  provenance:
+    kind: documented
+    source: tool/records.dart header comment
+- name: package-builds
+  scope: in
+  reachability_precondition: reachable from bytes a source host serves, or a manifest, snapshot or translation merged
+    into main
+  provenance:
+    kind: documented
+    source: tool/build_package.py docstring
+- name: map-builds
+  scope: in
+  reachability_precondition: reachable from bytes a source host serves, or a map manifest merged into main
+  provenance:
+    kind: documented
+    source: tool/build_map.py docstring
+- name: published-files
+  scope: in
+  reachability_precondition: a published file, record or catalog that leads a reader to accept or show what the
+    claimed properties exclude
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- name: release-path
+  scope: in
+  reachability_precondition: reachable by anyone who can open a pull request or issue, or controls an input of the
+    CI job
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § Accounts and releases
+- name: tool-tests
+  scope: out
+  reason: tool/test_* and tool/test_keys.sh are not shipped, per §1.3
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- name: editor-settings
+  scope: out
+  reason: .serena/ and .claude/ are not shipped, per §1.3
+  provenance:
+    kind: maintainer
+    date: 2026-12
+host_side_effects:
+- effect: analytics-crash-reporting-telemetry
+  stance: absent
+  components: &id002
+  - root-key
+  - signing
+  - package-builds
+  - map-builds
+  - published-files
+  - release-path
+  conditions: all tools
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- effect: outbound-http-s
+  stance: conditional
+  components: &id003
+  - package-builds
+  - map-builds
+  conditions: 'builds only: source pages, GSI, Protomaps, Geofabrik; records.dart makes none'
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- effect: child-processes
+  stance: conditional
+  components: &id001
+  - root-key
+  - signing
+  - package-builds
+  - map-builds
+  conditions: 'records.dart: sqlite3, sh -c stty, chmod; builds: textutil, swift, pmtiles'
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- effect: environment-variables-at-run-time
+  stance: conditional
+  components:
+  - root-key
+  - map-builds
+  - package-builds
+  conditions: LYCHNION_REGIONS; LYCHNION_PASSPHRASE_FILE and LYCHNION_TEST for tests only
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- effect: terminal-mode
+  stance: conditional
+  components:
+  - root-key
+  conditions: the passphrase prompt; set back however it ends
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- effect: filesystem
+  stance: present
+  components: *id001
+  conditions: build/, records/, attestations/, keys/lychnion.json and --out paths
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- effect: listening-sockets
+  stance: absent
+  components: *id002
+  conditions: all tools
+  provenance:
+    kind: maintainer
+    date: 2026-12
+entry_points:
+- id: records.dart key commands
+  component: root-key
+  parameters:
+  - name: '--key -: the private seed on stdin'
+    attacker_controllable: false
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: pipe it from 1Password with op read, never from a file
+    provenance:
+      kind: documented
+      source: README § How packages are made
+    obligation_id: ob-key-from-1password-stdin
+  - name: '--key FILE.lychnion-key: the root''s backup'
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none — root-backup-protection
+    provenance:
+      kind: documented
+      source: README § The offline root
+- id: records.dart passphrase prompt
+  component: root-key
+  parameters:
+  - name: the passphrase from /dev/tty
+    attacker_controllable: false
+    control_kinds:
+    - data
+    caller_must_enforce: paste it from 1Password in the clean session
+    provenance:
+      kind: documented
+      source: app docs/key-custody.md § Rules for the root
+    obligation_id: ob-passphrase-in-clean-session
+- id: records.dart grant
+  component: root-key
+  parameters:
+  - name: '--from: the grant request file'
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none — grant-checks
+    provenance:
+      kind: documented
+      source: README § The root and the everyday key
+  - name: --expect-key
+    attacker_controllable: false
+    control_kinds:
+    - data
+    caller_must_enforce: note the new key apart from the file, on paper or read out
+    provenance:
+      kind: documented
+      source: README § The root and the everyday key
+    obligation_id: ob-expect-key-out-of-band
+- id: records.dart revoke-key
+  component: root-key
+  parameters:
+  - name: --revoked
+    attacker_controllable: false
+    control_kinds:
+    - data
+    caller_must_enforce: none — grant-checks
+    provenance:
+      kind: documented
+      source: README § The root and the everyday key
+- id: all records.dart commands
+  component: root-key
+  parameters:
+  - name: keys/lychnion.json
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none — keys-file-checked
+    provenance:
+      kind: documented
+      source: README § The root and the everyday key
+  - name: --keys FILE
+    attacker_controllable: false
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none — keys-file-checked
+    provenance:
+      kind: documented
+      source: tool/records.dart _keys doc comment
+- id: records.dart sign
+  component: signing
+  parameters:
+  - name: 'items file: ids, versions, titles, notices, areas, kinds'
+    attacker_controllable: true
+    control_kinds:
+    - data
+    caller_must_enforce: review the pull request
+    provenance:
+      kind: documented
+      source: tool/records.dart header comment
+    obligation_id: ob-review-pull-request
+  - name: 'items file: size, sha256 and url of files hosted elsewhere'
+    attacker_controllable: false
+    control_kinds:
+    - data
+    caller_must_enforce: compute size and hash from the real file
+    provenance:
+      kind: maintainer
+      date: 2026-12
+    obligation_id: ob-hosted-file-hash-from-file
+  - name: built files in build/
+    attacker_controllable: true
+    control_kinds:
+    - data
+    caller_must_enforce: none — sign-checks
+    provenance:
+      kind: documented
+      source: tool/records.dart header comment
+- id: records.dart sign, catalog, check-records
+  component: signing
+  parameters:
+  - name: records/
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none — sign-checks
+    provenance:
+      kind: documented
+      source: README § The root and the everyday key
+- id: records.dart catalog
+  component: signing
+  parameters:
+  - name: attestations/
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none — catalog-complete
+    provenance:
+      kind: documented
+      source: README § Attestations
+  - name: 'the clone''s state: how recent main is'
+    attacker_controllable: false
+    control_kinds:
+    - data
+    caller_must_enforce: git pull before building Lychnion's catalog
+    provenance:
+      kind: documented
+      source: README § Attestations
+    obligation_id: ob-pull-before-catalog
+- id: records.dart attest
+  component: signing
+  parameters:
+  - name: '--from: publisher, key, titles, page address from a public issue'
+    attacker_controllable: true
+    control_kinds:
+    - data
+    caller_must_enforce: check the key on the body's official website; never put issue text on the command line
+    provenance:
+      kind: documented
+      source: app docs/attestations.md § How Lychnion checks
+    obligation_id: ob-check-key-on-official-site
+- id: records.dart export
+  component: signing
+  parameters:
+  - name: the source catalog and the files in the folders
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none — export-only-matching
+    provenance:
+      kind: documented
+      source: README § Mirrors
+- id: records.dart verify
+  component: signing
+  parameters:
+  - name: the catalog checked
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none — release-gate
+    provenance:
+      kind: documented
+      source: README § Status
+- id: build_package.py, build_map.py
+  component: map-builds
+  parameters:
+  - name: 'the manifest: URLs, file paths, patterns, alerts'
+    attacker_controllable: true
+    control_kinds:
+    - resource-name
+    - data
+    caller_must_enforce: review the pull request; manifests count as code
+    provenance:
+      kind: maintainer
+      date: 2026-12
+    obligation_id: ob-review-manifests-as-code
+- id: build_package.py fetch
+  component: package-builds
+  parameters:
+  - name: body of a source page, PDF or Word file
+    attacker_controllable: true
+    control_kinds:
+    - data
+    - size
+    caller_must_enforce: none — safety-line-in-source
+    provenance:
+      kind: maintainer
+      date: 2026-12
+- id: build_package.py extract
+  component: package-builds
+  parameters:
+  - name: PDF and Word bytes, read by PDFKit, Vision or textutil
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    caller_must_enforce: none; parser defects go to Apple
+    provenance:
+      kind: maintainer
+      date: 2026-12
+    obligation_id: ob-parser-defects-apple
+  - name: HTML, read by Python's HTMLParser into plain text
+    attacker_controllable: true
+    control_kinds:
+    - data
+    caller_must_enforce: none; text only, scripts and styles dropped
+    provenance:
+      kind: documented
+      source: tool/build_package.py _Text
+    obligation_id: ob-html-text-only
+- id: build_package.py
+  component: package-builds
+  parameters:
+  - name: snapshot text files
+    attacker_controllable: true
+    control_kinds:
+    - data
+    caller_must_enforce: review the pull request
+    provenance:
+      kind: documented
+      source: tool/build_package.py fetch comment
+    obligation_id: ob-review-pull-request
+- id: build_package.py, add_translations.py
+  component: package-builds
+  parameters:
+  - name: translations in packages/translations/
+    attacker_controllable: true
+    control_kinds:
+    - data
+    caller_must_enforce: a person reviews; numbers are checked (translation-numbers-checked)
+    provenance:
+      kind: documented
+      source: README § Translations
+    obligation_id: ob-review-translations
+- id: add_vectors.py, split_vectors.py
+  component: package-builds
+  parameters:
+  - name: vectors from the app's cache on the maintainer's Mac
+    attacker_controllable: false
+    control_kinds:
+    - data
+    caller_must_enforce: none — vectors-match-passages
+    provenance:
+      kind: documented
+      source: tool/split_vectors.py docstring
+- id: build_map.py
+  component: map-builds
+  parameters:
+  - name: GSI site CSV files and their notice
+    attacker_controllable: true
+    control_kinds:
+    - data
+    caller_must_enforce: none; rows without coordinates are skipped
+    provenance:
+      kind: documented
+      source: tool/build_map.py docstring
+    obligation_id: ob-site-rows-checked
+- id: build_map.py, contours.py
+  component: map-builds
+  parameters:
+  - name: Protomaps and GSI PMTiles, through pmtiles extract
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    - size
+    caller_must_enforce: none — contours-source-date-pinned
+    provenance:
+      kind: documented
+      source: README § Contour lines
+- id: build_routes.py
+  component: map-builds
+  parameters:
+  - name: Geofabrik OSM extract, GSI height tiles, A40 shapefiles saved by hand
+    attacker_controllable: true
+    control_kinds:
+    - serialized-state
+    - size
+    caller_must_enforce: none; parser defects go upstream
+    provenance:
+      kind: maintainer
+      date: 2026-12
+    obligation_id: ob-parser-defects-upstream
+- id: CI job tools
+  component: release-path
+  parameters:
+  - name: the code and files of a pull request
+    attacker_controllable: true
+    control_kinds:
+    - callback-code
+    caller_must_enforce: none — no-private-key-in-repo-or-ci
+    provenance:
+      kind: documented
+      source: .github/workflows/ci.yml permissions
+- id: issue form "Ask Lychnion to check your publisher key"
+  component: release-path
+  parameters:
+  - name: every field
+    attacker_controllable: true
+    control_kinds:
+    - data
+    caller_must_enforce: none; read by a person, copied into a JSON file
+    provenance:
+      kind: documented
+      source: README § How packages are made, the attestation steps
+    obligation_id: ob-issue-read-by-person
+contract_dimensions:
+- component: root-key
+  dimension: numeric-domain
+  status: claimed
+  conditions: passphrase of at least 12 characters; Argon2id at the most the app reads
+  property_id: root-backup-protection
+  provenance:
+    kind: documented
+    source: README § The offline root
+- component: root-key
+  dimension: failure-atomicity
+  status: claimed
+  conditions: a backup gets its name only after it was written and opened again; on failure the file is removed
+  property_id: root-backup-protection
+  provenance:
+    kind: documented
+    source: tool/records.dart _backup doc comment
+- component: root-key
+  dimension: recursive-cyclic-topology
+  status: not-applicable
+  conditions: grant requests and key statements are flat objects; the shared format code parses them
+  provenance:
+    kind: documented
+    source: app threat-model.md §1.11
+- component: root-key
+  dimension: callback-execution
+  status: not-applicable
+  conditions: no callbacks; the child processes are fixed commands (§1.5)
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: root-key
+  dimension: serialization-reconstruction
+  status: claimed
+  conditions: a grant request is checked field by field, and its countersignature verified, before the root signs
+  property_id: grant-checks
+  provenance:
+    kind: documented
+    source: README § The root and the everyday key
+- component: root-key
+  dimension: reference-lifecycle
+  status: claimed
+  conditions: a former root's grants and a revoked key's statements stop counting; the tools follow the app's rules
+  property_id: keys-file-checked
+  provenance:
+    kind: documented
+    source: README § The root and the everyday key
+- component: root-key
+  dimension: concurrency-reentrancy
+  status: not-applicable
+  conditions: one key holder, one session at a time
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § Using the root
+- component: root-key
+  dimension: resource-complexity
+  status: not-applicable
+  conditions: inputs are small files of the key holder
+  provenance:
+    kind: documented
+    source: tool/records.dart _openBackup doc comment
+- component: root-key
+  dimension: x-root-key-custody
+  status: claimed
+  conditions: the seed never reaches output, the disk, the repository or CI
+  property_id: key-never-shown
+  provenance:
+    kind: documented
+    source: tool/records.dart _readKey doc comment
+- component: signing
+  dimension: numeric-domain
+  status: claimed
+  conditions: versions only go up, compared as the app compares them; catalog at most 2 MB
+  property_id: sign-checks
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- component: signing
+  dimension: failure-atomicity
+  status: claimed
+  conditions: catalog writes nothing until every check passed; attest writes a new file only
+  property_id: catalog-complete
+  provenance:
+    kind: documented
+    source: README § Attestations
+- component: signing
+  dimension: recursive-cyclic-topology
+  status: not-applicable
+  conditions: JSON is parsed by the shared format code, which rejects nesting
+  provenance:
+    kind: documented
+    source: app threat-model.md §1.11
+- component: signing
+  dimension: callback-execution
+  status: not-applicable
+  conditions: no callbacks; sqlite3 reads two meta values from built files
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: signing
+  dimension: serialization-reconstruction
+  status: claimed
+  conditions: a record that does not verify stops sign, catalog and check-records
+  property_id: sign-checks
+  provenance:
+    kind: documented
+    source: README § The root and the everyday key
+- component: signing
+  dimension: reference-lifecycle
+  status: claimed
+  conditions: records of a revoked key stop counting; sign and check-records stop at them
+  property_id: sign-checks
+  provenance:
+    kind: documented
+    source: README § The offline root
+- component: signing
+  dimension: concurrency-reentrancy
+  status: not-applicable
+  conditions: one key holder runs the tools
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § The keys
+- component: signing
+  dimension: resource-complexity
+  status: not-applicable
+  conditions: inputs are the repository's own files
+  provenance:
+    kind: documented
+    source: README § Layout
+- component: signing
+  dimension: x-version-immutability
+  status: claimed
+  conditions: a version is never signed lower than the newest, and never twice with other content
+  property_id: sign-checks
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- component: package-builds
+  dimension: numeric-domain
+  status: claimed
+  conditions: numbers and units of a translation must match its original
+  property_id: translation-numbers-checked
+  provenance:
+    kind: documented
+    source: README § Translations
+- component: package-builds
+  dimension: failure-atomicity
+  status: not-applicable
+  conditions: build output stays local; only what sign hashes reaches readers
+  provenance:
+    kind: documented
+    source: tool/records.dart header comment
+- component: package-builds
+  dimension: recursive-cyclic-topology
+  status: not-applicable
+  conditions: HTML is flattened to text; no structure is kept
+  provenance:
+    kind: documented
+    source: tool/build_package.py _Text
+- component: package-builds
+  dimension: callback-execution
+  status: disclaimed
+  conditions: manifests, their patterns and paths are trusted like code
+  property_id: tool-not-a-sandbox
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: package-builds
+  dimension: serialization-reconstruction
+  status: disclaimed
+  conditions: PDF, Word and HTML readers are relied on as they are
+  property_id: source-parser-safety
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: package-builds
+  dimension: reference-lifecycle
+  status: disclaimed
+  conditions: a source is fetched once and cached; a changed or compromised page is not noticed
+  property_id: source-site-integrity
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: package-builds
+  dimension: concurrency-reentrancy
+  status: not-applicable
+  conditions: one build at a time by one person
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: package-builds
+  dimension: resource-complexity
+  status: disclaimed
+  conditions: no size limit on downloads
+  property_id: source-parser-safety
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: package-builds
+  dimension: x-untrusted-source-documents
+  status: claimed
+  conditions: each sentence of a safety line must be in its source's text
+  property_id: safety-line-in-source
+  provenance:
+    kind: documented
+    source: tool/build_package.py docstring
+- component: map-builds
+  dimension: numeric-domain
+  status: claimed
+  conditions: an area without inundation data gets no flood values at all
+  property_id: no-false-inundation-all-clear
+  provenance:
+    kind: documented
+    source: README § Files
+- component: map-builds
+  dimension: failure-atomicity
+  status: claimed
+  conditions: a build never reuses an incomplete download; contour files replace the result only when complete and
+    verified
+  property_id: no-incomplete-download-reused
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: map-builds
+  dimension: recursive-cyclic-topology
+  status: not-applicable
+  conditions: sites are CSV rows; tiles and shapes are read by libraries
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: map-builds
+  dimension: callback-execution
+  status: disclaimed
+  conditions: manifests name the sources and areas, trusted like code
+  property_id: tool-not-a-sandbox
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: map-builds
+  dimension: serialization-reconstruction
+  status: disclaimed
+  conditions: OSM, PMTiles, PNG and shapefile readers are relied on as they are
+  property_id: source-parser-safety
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: map-builds
+  dimension: reference-lifecycle
+  status: claimed
+  conditions: the contour build stops when GSI's file changed since the manifest's date
+  property_id: contours-source-date-pinned
+  provenance:
+    kind: documented
+    source: README § Contour lines
+- component: map-builds
+  dimension: concurrency-reentrancy
+  status: not-applicable
+  conditions: height tiles are fetched in parallel threads, then used by one process
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: map-builds
+  dimension: resource-complexity
+  status: disclaimed
+  conditions: OSM extracts and tiles have no size limit of their own
+  property_id: source-parser-safety
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: map-builds
+  dimension: x-untrusted-source-documents
+  status: disclaimed
+  conditions: sites, roads, heights and inundation are taken as the sources publish them
+  property_id: source-site-integrity
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: published-files
+  dimension: numeric-domain
+  status: claimed
+  conditions: every file is fixed by its size and SHA-256 in a signed record
+  property_id: files-pinned-by-signed-hash
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- component: published-files
+  dimension: failure-atomicity
+  status: disclaimed
+  conditions: a carrier or a release can hold back a newer catalog; the status only makes it visible
+  property_id: held-back-updates
+  provenance:
+    kind: documented
+    source: 'app docs/distribution.md § Freshness: publisher status'
+- component: published-files
+  dimension: recursive-cyclic-topology
+  status: not-applicable
+  conditions: the reader parses records and catalogs with its own limits
+  provenance:
+    kind: documented
+    source: app threat-model.md §1.11
+- component: published-files
+  dimension: callback-execution
+  status: claimed
+  conditions: 'built package and map files hold only data: no triggers, views or other code a reader might run'
+  property_id: built-files-data-only
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: published-files
+  dimension: serialization-reconstruction
+  status: claimed
+  conditions: records are signed over their canonical JSON; any copy verifies the same
+  property_id: files-pinned-by-signed-hash
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- component: published-files
+  dimension: reference-lifecycle
+  status: claimed
+  conditions: revocations and withdrawals travel inside Lychnion's signed status in every catalog
+  property_id: catalog-complete
+  provenance:
+    kind: documented
+    source: README § Status
+- component: published-files
+  dimension: concurrency-reentrancy
+  status: not-applicable
+  conditions: static files
+  provenance:
+    kind: documented
+    source: README § Mirrors
+- component: published-files
+  dimension: resource-complexity
+  status: not-applicable
+  conditions: sizes are fixed by the signed record; limits are the reader's
+  provenance:
+    kind: documented
+    source: app threat-model.md §1.7
+- component: published-files
+  dimension: x-version-immutability
+  status: claimed
+  conditions: a released version is never changed or removed, kept by review
+  property_id: released-versions-permanent
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- component: release-path
+  dimension: numeric-domain
+  status: not-applicable
+  conditions: no numeric input
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml job tools
+- component: release-path
+  dimension: failure-atomicity
+  status: not-applicable
+  conditions: CI only checks; it writes nothing that ships
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml permissions
+- component: release-path
+  dimension: recursive-cyclic-topology
+  status: not-applicable
+  conditions: no structured input of its own
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml job tools
+- component: release-path
+  dimension: callback-execution
+  status: claimed
+  conditions: a pull request's code runs in CI with a read-only token and no secrets
+  property_id: no-private-key-in-repo-or-ci
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml permissions
+- component: release-path
+  dimension: serialization-reconstruction
+  status: claimed
+  conditions: every record, attestation and key statement on a pull request is verified before merge
+  property_id: main-needs-green-ci
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml job tools
+- component: release-path
+  dimension: reference-lifecycle
+  status: disclaimed
+  conditions: deleting or rolling back a record, attestation or key statement passes CI
+  property_id: history-append-only
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § Rules for the root
+- component: release-path
+  dimension: concurrency-reentrancy
+  status: not-applicable
+  conditions: a newer push cancels the older run of the same branch
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml concurrency
+- component: release-path
+  dimension: resource-complexity
+  status: not-applicable
+  conditions: the job stops after 10 minutes
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml job tools
+- component: release-path
+  dimension: x-version-immutability
+  status: claimed
+  conditions: release tags can never be moved or deleted
+  property_id: main-needs-green-ci
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § Accounts and releases
+outputs:
+- component: signing
+  channel: signed-records
+  taint: constrained
+  taint_provenance:
+    kind: documented
+    source: README § How the app trusts a file
+  invariants: []
+  downstream_must_not_assume:
+  - id: signed-records-not-assumed
+    statement: That the content is correct, complete or current (signed-means-built)
+    provenance:
+      kind: documented
+      source: README § How the app trusts a file
+- component: package-builds
+  channel: package-files
+  taint: same-as-input
+  taint_provenance:
+    kind: maintainer
+    date: 2026-12
+  invariants: []
+  downstream_must_not_assume:
+  - id: package-files-not-assumed
+    statement: That the passages are free of text that steers a language model, or that the English safety line
+      is official
+    provenance:
+      kind: maintainer
+      date: 2026-12
+- component: map-builds
+  channel: map-files
+  taint: same-as-input
+  taint_provenance:
+    kind: documented
+    source: README § Tsunami inundation areas
+  invariants: []
+  downstream_must_not_assume:
+  - id: map-files-not-assumed
+    statement: That the sites are current, or that an area without inundation data is safe from tsunamis
+    provenance:
+      kind: documented
+      source: README § Tsunami inundation areas
+- component: published-files
+  channel: catalog-addresses
+  taint: same-as-input
+  taint_provenance:
+    kind: documented
+    source: README § Mirrors
+  invariants: []
+  downstream_must_not_assume:
+  - id: catalog-addresses-not-assumed
+    statement: That an address is the right one; readers check the signed hash
+    provenance:
+      kind: documented
+      source: README § Mirrors
+- component: published-files
+  channel: lychnion-status
+  taint: constrained
+  taint_provenance:
+    kind: documented
+    source: 'app docs/distribution.md § Freshness: publisher status'
+  invariants: []
+  downstream_must_not_assume:
+  - id: lychnion-status-not-assumed
+    statement: 'That a reader got the newest status: a carrier can hold the whole status back'
+    provenance:
+      kind: documented
+      source: 'app docs/distribution.md § Freshness: publisher status'
+- component: signing
+  channel: attestations
+  taint: constrained
+  taint_provenance:
+    kind: documented
+    source: app docs/attestations.md § What an attestation does, and what it never does
+  invariants: []
+  downstream_must_not_assume:
+  - id: attestations-not-assumed
+    statement: That the publisher's guides are correct or safe (attestation-is-a-persons-check)
+    provenance:
+      kind: documented
+      source: app docs/attestations.md § What an attestation does, and what it never does
+- component: root-key
+  channel: keys-file
+  taint: constrained
+  taint_provenance:
+    kind: documented
+    source: app docs/key-custody.md § Rules for the root
+  invariants: []
+  downstream_must_not_assume:
+  - id: keys-file-not-assumed
+    statement: 'That the list is complete: an older, validly signed file would drop a revocation'
+    provenance:
+      kind: documented
+      source: app docs/key-custody.md § Rules for the root
+- component: root-key
+  channel: root-backup-file
+  taint: constrained
+  taint_provenance:
+    kind: documented
+    source: README § The offline root
+  invariants: []
+  downstream_must_not_assume:
+  - id: root-backup-file-not-assumed
+    statement: That it is safe from offline guessing with a weak passphrase
+    provenance:
+      kind: documented
+      source: README § The offline root
+- component: root-key
+  channel: keygen-1password-item
+  taint: constrained
+  taint_provenance:
+    kind: documented
+    source: tool/records.dart header comment
+  invariants: []
+  downstream_must_not_assume:
+  - id: keygen-1password-item-not-assumed
+    statement: 'That it is safe to show or save: it is the key'
+    provenance:
+      kind: documented
+      source: tool/records.dart header comment
+- component: signing
+  channel: terminal-output
+  taint: constrained
+  taint_provenance:
+    kind: documented
+    source: tool/records.dart _readKey doc comment
+  invariants: []
+  downstream_must_not_assume:
+  - id: terminal-output-not-assumed
+    statement: 'Promised: no secret appears (key-never-shown)'
+    provenance:
+      kind: documented
+      source: tool/records.dart _readKey doc comment
+- component: release-path
+  channel: ci-job-summary
+  taint: same-as-input
+  taint_provenance:
+    kind: documented
+    source: .github/workflows/ci.yml translation reports step
+  invariants: []
+  downstream_must_not_assume:
+  - id: ci-job-summary-not-assumed
+    statement: That it is reviewed text
+    provenance:
+      kind: documented
+      source: .github/workflows/ci.yml translation reports step
+adversaries:
+- name: contributor-with-a-pull-request
+  scope: in
+  capabilities:
+  - Propose any change to tools
+  - manifests
+  - snapshots
+  - translations
+  - records
+  - attestations or key statements
+  - run code in the CI job
+  excluded_capabilities:
+  - Merging
+  - signing
+  - reading secrets (there are none in CI)
+  - starting a release
+  goals:
+  - Get a change into a root session or a release
+  - drop a revocation or withdrawal
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § When a key is lost or stolen
+- name: applicant-for-an-attestation
+  scope: in
+  capabilities:
+  - Put any publisher name
+  - key
+  - titles and address into the public issue form
+  excluded_capabilities:
+  - Changing the body's official website
+  goals:
+  - Get a key attested as a public body's
+  provenance:
+    kind: documented
+    source: app docs/attestations.md § How Lychnion checks
+- name: operator-of-a-source-host-or-a-network-path-to-it
+  scope: in
+  capabilities:
+  - 'Serve any bytes to a build: text'
+  - PDFs
+  - CSV
+  - tiles
+  - OSM data
+  excluded_capabilities:
+  - Signing
+  - changing what a build already cached or a snapshot in main
+  goals:
+  - Get false text
+  - a false safety line or false map data signed by Lychnion
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- name: carrier-of-published-files
+  scope: in
+  capabilities:
+  - Serve any bytes
+  - old catalogs and files
+  - hold anything back
+  excluded_capabilities:
+  - Signing records
+  - statuses or statements
+  goals:
+  - Install a changed file
+  - keep phones on old data
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- name: finder-of-a-root-stick
+  scope: in
+  capabilities:
+  - The encrypted backup file
+  excluded_capabilities:
+  - The passphrase
+  goals:
+  - Sign or revoke as Lychnion
+  provenance:
+    kind: documented
+    source: README § The offline root
+- name: holder-of-a-stolen-everyday-key-root-1password-github-accoun
+  scope: out
+  capabilities:
+  - Sign as Lychnion
+  - merge code
+  excluded_capabilities: []
+  goals: []
+  provenance:
+    kind: documented
+    source: app threat-model.md §1.3
+- name: github-1password-apple-hugging-face-as-platforms
+  scope: out
+  capabilities:
+  - Run the services the tools rely on
+  excluded_capabilities: []
+  goals: []
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- name: the-maintainer
+  scope: out
+  capabilities:
+  - Everything
+  excluded_capabilities: []
+  goals: []
+  provenance:
+    kind: documented
+    source: app threat-model.md §1.10
+dependency_policy:
+  zero_runtime_dependencies: false
+  provenance:
+    kind: documented
+    source: pubspec.yaml dependencies
+dependencies:
+- name: lychnion_format
+  relied_on_for: records, key statements, statuses, attestations, catalogs and key backups
+  relied_on_properties: []
+  caller_obligations_acknowledged: []
+  adversary_capabilities_forwarded: []
+  outputs_consumed: []
+  covered_here: false
+  violation_disposition: 'OUT-OF-MODEL: dependency-contract'
+  provenance:
+    kind: documented
+    source: pubspec.yaml
+- name: cryptography and crypto
+  relied_on_for: Ed25519 for countersignatures and SHA-256 of files
+  relied_on_properties: []
+  caller_obligations_acknowledged: []
+  adversary_capabilities_forwarded: []
+  outputs_consumed: []
+  covered_here: false
+  violation_disposition: 'OUT-OF-MODEL: dependency-contract'
+  provenance:
+    kind: documented
+    source: pubspec.yaml
+- name: PDFKit, Vision, textutil
+  relied_on_for: text from PDF and Word sources
+  relied_on_properties: []
+  caller_obligations_acknowledged: []
+  adversary_capabilities_forwarded: []
+  outputs_consumed: []
+  covered_here: false
+  violation_disposition: 'OUT-OF-MODEL: dependency-contract'
+  provenance:
+    kind: documented
+    source: tool/build_package.py docstring
+- name: Python standard library
+  relied_on_for: fetching, HTML to text, writing SQLite and CSV
+  relied_on_properties: []
+  caller_obligations_acknowledged: []
+  adversary_capabilities_forwarded: []
+  outputs_consumed: []
+  covered_here: false
+  violation_disposition: 'OUT-OF-MODEL: dependency-contract'
+  provenance:
+    kind: documented
+    source: tool/build_package.py docstring
+- name: pmtiles
+  relied_on_for: extracting and converting base maps and contours
+  relied_on_properties: []
+  caller_obligations_acknowledged: []
+  adversary_capabilities_forwarded: []
+  outputs_consumed: []
+  covered_here: false
+  violation_disposition: 'OUT-OF-MODEL: dependency-contract'
+  provenance:
+    kind: documented
+    source: README § Contour lines
+- name: osmium, shapely, pyshp, Pillow
+  relied_on_for: reading OSM, shapes and height tiles; drawing inundation tiles
+  relied_on_properties: []
+  caller_obligations_acknowledged: []
+  adversary_capabilities_forwarded: []
+  outputs_consumed: []
+  covered_here: false
+  violation_disposition: 'OUT-OF-MODEL: dependency-contract'
+  provenance:
+    kind: documented
+    source: tool/build_routes.py docstring
+- name: sqlite3 command
+  relied_on_for: reading the version and notice of a built package
+  relied_on_properties: []
+  caller_obligations_acknowledged: []
+  adversary_capabilities_forwarded: []
+  outputs_consumed: []
+  covered_here: false
+  violation_disposition: 'OUT-OF-MODEL: dependency-contract'
+  provenance:
+    kind: documented
+    source: tool/records.dart _sqliteMeta
+- name: GitHub Actions checkout, setup-dart, setup-python
+  relied_on_for: the CI job
+  relied_on_properties: []
+  caller_obligations_acknowledged: []
+  adversary_capabilities_forwarded: []
+  outputs_consumed: []
+  covered_here: false
+  violation_disposition: 'OUT-OF-MODEL: dependency-contract'
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml
+build_policy:
+  security_relevant_flags_present: true
+  provenance:
+    kind: documented
+    source: tool/records.dart header comment
+build_flags:
+- name: --public-key K naming a key Lychnion does not trust
+  default: none
+  security_relevant: true
+  maintainer_stance: supported
+  affects_properties:
+  - property_id: sign-checks
+    effect: voids
+  - property_id: catalog-complete
+    effect: voids
+  provenance:
+    kind: documented
+    source: tool/records.dart _trust doc comment
+- name: --public-key K naming Lychnion's built-in root, however spelled
+  default: none
+  security_relevant: true
+  maintainer_stance: supported
+  affects_properties:
+  - property_id: catalog-complete
+    effect: preserves
+  provenance:
+    kind: documented
+    source: README § Status
+- name: catalog --key - --public-key K naming a key Lychnion granted, such as the everyday key
+  default: none
+  security_relevant: true
+  maintainer_stance: supported
+  affects_properties:
+  - property_id: catalog-complete
+    effect: preserves
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- name: catalog --no-status
+  default: 'off'
+  security_relevant: true
+  maintainer_stance: dev-only
+  affects_properties:
+  - property_id: catalog-complete
+    effect: voids
+  provenance:
+    kind: documented
+    source: README § Status
+- name: catalog --no-attestations
+  default: 'off'
+  security_relevant: true
+  maintainer_stance: dev-only
+  affects_properties:
+  - property_id: catalog-complete
+    effect: voids
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- name: LYCHNION_PASSPHRASE_FILE with LYCHNION_TEST=1
+  default: unset
+  security_relevant: true
+  maintainer_stance: dev-only
+  affects_properties:
+  - property_id: root-backup-protection
+    effect: voids
+  provenance:
+    kind: documented
+    source: tool/records.dart _askPassphrase doc comment
+- name: grant and revoke-key with --public-key and --keys-file
+  default: none
+  security_relevant: true
+  maintainer_stance: dev-only
+  affects_properties:
+  - property_id: grant-checks
+    effect: preserves
+  provenance:
+    kind: documented
+    source: tool/records.dart _trustForKeyFile doc comment
+- name: keygen without --1password
+  default: 'off'
+  security_relevant: true
+  maintainer_stance: dev-only
+  affects_properties:
+  - property_id: key-never-shown
+    effect: voids
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- name: --key FILE with a plain seed file
+  default: none
+  security_relevant: true
+  maintainer_stance: unsupported
+  affects_properties:
+  - property_id: key-never-shown
+    effect: voids
+  provenance:
+    kind: documented
+    source: README § How packages are made
+- name: --key FILE.lychnion-key
+  default: none
+  security_relevant: true
+  maintainer_stance: supported
+  affects_properties:
+  - property_id: root-backup-protection
+    effect: preserves
+  provenance:
+    kind: documented
+    source: README § The offline root
+- name: catalog --mirror, --base, --refresh
+  default: the release address
+  security_relevant: true
+  maintainer_stance: supported
+  affects_properties:
+  - property_id: files-pinned-by-signed-hash
+    effect: preserves
+  provenance:
+    kind: documented
+    source: README § Mirrors
+- name: Translation accept entries
+  default: none
+  security_relevant: true
+  maintainer_stance: supported
+  affects_properties:
+  - property_id: translation-numbers-checked
+    effect: narrows
+  provenance:
+    kind: documented
+    source: README § Translations
+- name: snapshot sources
+  default: none
+  security_relevant: true
+  maintainer_stance: supported
+  affects_properties:
+  - property_id: safety-line-in-source
+    effect: narrows
+  provenance:
+    kind: documented
+    source: tool/build_package.py fetch comment
+- name: Merge by the admin past the checks
+  default: possible
+  security_relevant: true
+  maintainer_stance: discouraged
+  affects_properties:
+  - property_id: main-needs-green-ci
+    effect: voids
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- name: Required check not strict
+  default: the ruleset's current setting
+  security_relevant: true
+  maintainer_stance: supported
+  affects_properties:
+  - property_id: main-needs-green-ci
+    effect: narrows
+  provenance:
+    kind: maintainer
+    date: 2026-12
+properties_claimed:
+- id: key-never-shown
+  kind: confidentiality
+  components:
+  - root-key
+  - signing
+  tier: security-critical
+  conditions: 'the tools never print, log or write a private seed: the key comes on stdin or from an encrypted backup;
+    read errors name neither the text nor the file; a stray argument to a command that reads a key is not shown
+    (tool/records.dart:179); keygen --1password pipes the seed into a 1Password item; no private key is in the repository.'
+  violation_symptoms:
+  - info-leak
+  provenance:
+    kind: documented
+    source: tool/records.dart _readKey doc comment
+  x-known-violations:
+  - keygen without --1password prints the bare seed (tool/records.dart:264); --key FILE with a plain seed file reads
+    the key from disk (tool/records.dart:227); both are §1.6 variants.
+- id: root-backup-protection
+  kind: confidentiality
+  components:
+  - root-key
+  tier: security-critical
+  conditions: the root's backup opens only with its passphrase (at least 12 characters, Argon2id at the most the
+    app reads, 128 MiB and 4 passes) and carries no ready-made revocation, so a finder of a stick can neither sign
+    nor revoke. backup never overwrites a file, writes a .part file, opens it again and only then names it (tool/records.dart:2008);
+    on failure it removes the .part file, or says to delete it by hand when that fails (tool/records.dart:2039).
+    A backup is opened only as a small regular file of at most 64 KiB (tool/records.dart:1778). The passphrase is
+    read only from the terminal, without echo, key by key; typed-ahead input is dropped, and Ctrl-C, Ctrl-D and
+    special keys cancel (tool/records.dart:1818).
+  violation_symptoms:
+  - info-leak
+  provenance:
+    kind: documented
+    source: README § The offline root
+  x-known-violations:
+  - LYCHNION_PASSPHRASE_FILE with LYCHNION_TEST=1 reads the passphrase from a file (tool/records.dart:1827); tests
+    only (§1.6).
+- id: grant-checks
+  kind: integrity
+  components:
+  - root-key
+  tier: security-critical
+  conditions: grant signs nothing unless the request grants exactly the --expect-key key, names the key given as
+    its root, lists only grantable scopes (never keys), carries a valid countersignature of the new key, and the
+    grant counts after the statements already in keys/lychnion.json. revoke-key refuses the root itself (tool/records.dart:1678)
+    and a key the current root did not grant (tool/records.dart:1718, the statement must count).
+  violation_symptoms:
+  - integrity-bypass
+  provenance:
+    kind: documented
+    source: README § The root and the everyday key
+- id: keys-file-checked
+  kind: integrity
+  components:
+  - root-key
+  - signing
+  - release-path
+  tier: security-critical
+  conditions: 'every command reads keys/lychnion.json next to the tool, wherever it runs from, and stops when an
+    entry is not a valid statement or was made by a key that Lychnion''s root and its grants and replacements do
+    not lead to; CI runs check-keys on every pull request. What counts follows the app''s rules: a former root''s
+    grants lapse, a revoked key''s statements stop counting.'
+  violation_symptoms:
+  - integrity-bypass
+  provenance:
+    kind: documented
+    source: README § The root and the everyday key
+  x-known-violations:
+  - 'a missing file means no statements (tool/records.dart:1430), which is the repository''s state at 113569f: the
+    file does not exist on main; the review of a pull request that deletes it is the guard, and a rollback is §1.12
+    history-append-only.'
+- id: sign-checks
+  kind: integrity
+  components:
+  - signing
+  tier: security-critical
+  conditions: sign signs only with a key Lychnion trusts that holds the scope of the item's kind, and safety-lines
+    too for a package; it refuses a version lower than the newest signed one, the same version with other content,
+    a package whose built version differs from the items file, and contours whose area differs from their map's
+    newest record. A record that does not verify, also one of a revoked key, stops sign, catalog and check-records.
+  violation_symptoms:
+  - bad-data-accepted
+  provenance:
+    kind: documented
+    source: README § The root and the everyday key
+  x-known-violations:
+  - --public-key K trusts K as Lychnion for that run (tool/records.dart:312), a §1.6 variant whose records fail
+    CI and the app; a record file removed from records/ is no longer seen, so its version no longer blocks a lower
+    one (tool/records.dart:471).
+- id: catalog-complete
+  kind: integrity
+  components:
+  - signing
+  - published-files
+  tier: security-critical
+  conditions: Lychnion's catalog always carries Lychnion's signed status, every key statement of keys/lychnion.json
+    and --keys, and every attestation in attestations/. It is written only when all of them fit in 2 MB; it stops
+    at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a
+    renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file
+    newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also
+    when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday
+    key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements
+    (candidate issue 1 in docs/threat-model-notes.md) .
+  violation_symptoms:
+  - integrity-bypass
+  provenance:
+    kind: documented
+    source: README § Status
+  x-known-violations:
+  - --no-status (tool/records.dart:686), --no-attestations (tool/records.dart:708), and --public-key naming a key
+    Lychnion does not trust (tool/records.dart:659 decides; attestations left out at tool/records.dart:699, key
+    statements not counted at tool/records.dart:346), all §1.6 variants; a stale clone is §1.12 stale-checkout.
+- id: release-gate
+  kind: integrity
+  components:
+  - signing
+  tier: security-critical
+  conditions: verify --release fails a catalog that has no status of Lychnion's, whose status is signed more than
+    a day ahead of the clock, that holds a record newer than its status, or whose records, attestations or statuses
+    do not verify; it takes only the key statements the catalog carries.
+  violation_symptoms:
+  - bad-data-accepted
+  provenance:
+    kind: documented
+    source: README § Status
+- id: attest-checks
+  kind: integrity
+  components:
+  - signing
+  tier: security-critical
+  conditions: attest writes an attestation only when it is signed by a key Lychnion trusts with the attestations
+    scope and the app would accept it; it refuses a method not written down, a check date in the future, a second
+    withdrawal, and a file not newer than the publisher's newest; the values come from a JSON file, never the command
+    line.
+  violation_symptoms:
+  - bad-data-accepted
+  provenance:
+    kind: documented
+    source: README § Attestations
+- id: export-only-matching
+  kind: integrity
+  components:
+  - signing
+  tier: correctness-only
+  conditions: export copies a file into a static node only when its size and SHA-256 match its verified record,
+    and carries the records unchanged.
+  violation_symptoms:
+  - bad-data-accepted
+  provenance:
+    kind: documented
+    source: README § Mirrors
+- id: safety-line-in-source
+  kind: integrity
+  components:
+  - package-builds
+  tier: security-critical
+  conditions: a package build fails unless every sentence of each fixed safety line's Japanese text appears in its
+    source's extracted text, ignoring white space. It does not check the order of the sentences, the English text
+    or the trigger words.
+  violation_symptoms:
+  - x-unsourced-safety-line
+  provenance:
+    kind: documented
+    source: tool/build_package.py docstring
+- id: translation-numbers-checked
+  kind: correctness
+  components:
+  - package-builds
+  tier: correctness-only
+  conditions: a package with translations builds only when every passage has a stored translation whose numbers
+    and units match its original; degree, negation and urgency words are flagged for the reviewer; reviewed is set
+    by a person, never by a tool.
+  violation_symptoms:
+  - wrong-output
+  provenance:
+    kind: documented
+    source: README § Translations
+  x-known-violations:
+  - an accept entry with a reason, made for that exact translation text (tool/check_translations.py:624).
+- id: vectors-match-passages
+  kind: correctness
+  components:
+  - package-builds
+  tier: correctness-only
+  conditions: vectors are added to a package only when their count matches its passages, and a merged cache is split
+    only when its ids and versions match the packages given; nothing is written when a check fails.
+  violation_symptoms:
+  - wrong-output
+  provenance:
+    kind: documented
+    source: tool/split_vectors.py docstring
+- id: no-false-inundation-all-clear
+  kind: integrity
+  components:
+  - map-builds
+  tier: security-critical
+  conditions: an area without tsunami inundation data gets a routes file with no flood array (version 2), so the
+    app shows no tsunami information there rather than "outside the inundation area".
+  violation_symptoms:
+  - x-false-all-clear
+  provenance:
+    kind: documented
+    source: README § Files
+- id: contours-source-date-pinned
+  kind: correctness
+  components:
+  - map-builds
+  tier: correctness-only
+  conditions: the contour build stops when GSI's file has another date than the manifest records, and replaces the
+    result only with a complete, verified file.
+  violation_symptoms:
+  - wrong-output
+  provenance:
+    kind: documented
+    source: README § Contour lines
+- id: no-incomplete-download-reused
+  kind: correctness
+  components:
+  - map-builds
+  tier: correctness-only
+  conditions: 'a map build never reuses an incomplete download: the cached OSM extract and height tiles are either
+    complete or absent. This is the intended rule; today''s code does not keep it for the OSM extract (candidate
+    issue 2 in docs/threat-model-notes.md).'
+  violation_symptoms:
+  - wrong-output
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: built-files-data-only
+  kind: correctness
+  components:
+  - package-builds
+  - map-builds
+  - published-files
+  tier: correctness-only
+  conditions: 'the built package and map files hold only data: SQLite tables written by the build, with no triggers
+    or views; PMTiles and MBTiles from pmtiles and the build; routes.bin from routes_format.py.'
+  violation_symptoms:
+  - wrong-output
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: released-versions-permanent
+  kind: integrity
+  components:
+  - published-files
+  - release-path
+  tier: security-critical
+  conditions: a released version, one that a published catalog named, is never changed or removed; the rule is kept
+    by review.
+  violation_symptoms:
+  - integrity-bypass
+  provenance:
+    kind: maintainer
+    date: 2026-12
+  x-known-violations:
+  - a record file removed from records/ is no longer seen by the tools (tool/records.dart:471), and CI does not
+    check for it (§1.12 history-append-only); a signed version that was never released may change (§1.12 unreleased-versions-change).
+- id: english-safety-lines-reviewed
+  kind: integrity
+  components:
+  - package-builds
+  tier: security-critical
+  conditions: a package ships only when every English safety line (text_en) has been reviewed by a person; other
+    translations may ship unreviewed, with the count shown. This is the intended rule; the build does not enforce
+    it yet (candidate issue 3 in docs/threat-model-notes.md).
+  violation_symptoms:
+  - x-unreviewed-safety-line
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: files-pinned-by-signed-hash
+  kind: integrity
+  components:
+  - published-files
+  tier: security-critical
+  conditions: every file a Lychnion record names is fixed by its size and SHA-256 in the signed record, so a copy
+    from anywhere is as good as the original; the catalog only says where to look.
+  violation_symptoms:
+  - integrity-bypass
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+  x-known-violations:
+  - a file hosted elsewhere whose size and hash were entered by hand (tool/records.dart:594, §1.7); for every local
+    file sign hashes the file itself (tool/records.dart:602). Readers do the check (app threat-model.md §1.11 signed-install-only).
+- id: no-private-key-in-repo-or-ci
+  kind: confidentiality
+  components:
+  - release-path
+  - root-key
+  tier: security-critical
+  conditions: no private key is in the repository or on any server; CI runs with a read-only token, no secrets and
+    no stored credentials, and signs nothing.
+  violation_symptoms:
+  - info-leak
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- id: main-needs-green-ci
+  kind: integrity
+  components:
+  - release-path
+  tier: security-critical
+  conditions: 'main changes only through a pull request whose check "Tools (analyze, check records)" passed: every
+    record, attestation and key statement verifies, and the tool tests and translation checks pass. The check need
+    not run on the merged state: the ruleset does not require a pull request to be up to date with main (§1.6).
+    Release tags can never be moved or deleted.'
+  violation_symptoms:
+  - integrity-bypass
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § Accounts and releases
+properties_disclaimed:
+- id: signed-means-built
+  components:
+  - signing
+  - published-files
+  statement: Correct, complete or current content in what Lychnion signs
+  conditions: A signature says Lychnion built and signed these bytes from its sources; nothing about truth
+  tier: security-critical
+  false_friend: true
+  provenance:
+    kind: documented
+    source: app threat-model.md §1.12
+- id: source-site-integrity
+  components: *id003
+  statement: Detection of a compromised, spoofed or changed source page or data file at build time
+  conditions: Sources are fetched over https once and cached; nothing pins their bytes; safety lines are still checked
+    against what was fetched
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: built-files-unreviewed
+  components:
+  - package-builds
+  - map-builds
+  - signing
+  statement: A person's review of the built files before they are signed
+  conditions: Built files are not in git; manifests, snapshots and translations are reviewed in pull requests
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: model-steering-text
+  components:
+  - package-builds
+  - published-files
+  statement: Filtering of source text that steers a language model
+  conditions: The app trusts Lychnion's packages; passages are as the source wrote them
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: translation-correctness
+  components:
+  - package-builds
+  statement: Correct translations, or a person's review of every passage before release
+  conditions: Translations are made by a model; numbers are checked; the package says how many passages were reviewed.
+    English safety lines are reviewed (english-safety-lines-reviewed); other passages may not be
+  tier: security-critical
+  false_friend: true
+  provenance:
+    kind: documented
+    source: README § Translations
+- id: history-append-only
+  components:
+  - release-path
+  - signing
+  - root-key
+  statement: A check in CI that records, attestations and key statements are only ever added
+  conditions: A pull request that deletes or rolls one back passes CI; the review and the key holder's file hash
+    are the guards. A released version that actually changed is released-versions-permanent, not this
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § Rules for the root
+- id: stale-checkout
+  components:
+  - signing
+  statement: An error when Lychnion's catalog is built from an old clone
+  conditions: It then leaves out what was merged meanwhile, a withdrawal too; git pull first
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: documented
+    source: README § Attestations
+- id: attestation-is-a-persons-check
+  components:
+  - signing
+  statement: Proof by the tools that a key belongs to the body named
+  conditions: The tools check form and signer only; the person compares the whole key on the body's official website
+  tier: security-critical
+  false_friend: true
+  provenance:
+    kind: documented
+    source: app docs/attestations.md § How Lychnion checks
+- id: root-rule-not-enforced
+  components:
+  - root-key
+  - signing
+  statement: A check that the root signs only key statements
+  conditions: A rule until an app update limits the built-in key to keys; today the root can sign data
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § The keys
+- id: root-passphrase-guessing
+  components:
+  - root-key
+  statement: Resistance of a found root backup to guessing a weak passphrase
+  conditions: As strong as the passphrase; where the sticks are kept is the key holder's. The app model's ID is
+    backup-passphrase-and-storage
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: documented
+    source: app threat-model.md §1.12
+- id: tool-not-a-sandbox
+  components: *id001
+  statement: Isolation of the tools from the rest of the Mac
+  conditions: They run with the maintainer's rights and read any path or address a manifest or option names
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: source-parser-safety
+  components: *id003
+  statement: Safety of PDFKit, Vision, textutil, osmium, pmtiles, Pillow and pyshp on crafted files, and size limits
+    on downloads
+  conditions: Defects go upstream; downloads have a timeout only
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: map-data-currency
+  components:
+  - map-builds
+  - published-files
+  statement: Current or complete sites, roads, heights or inundation areas
+  conditions: As the sources publish them; inundation is the assumed largest tsunami; no data says nothing about
+    the risk
+  tier: security-critical
+  false_friend: true
+  provenance:
+    kind: documented
+    source: README § Tsunami inundation areas
+- id: held-back-updates
+  components:
+  - published-files
+  statement: Delivery of the newest catalog, revocation or withdrawal
+  conditions: Any carrier can hold back; the status makes it visible and never blocks
+  tier: security-critical
+  false_friend: false
+  provenance:
+    kind: documented
+    source: 'app docs/distribution.md § Freshness: publisher status'
+- id: signing-clock
+  components:
+  - signing
+  statement: Signing times checked against a clock other than the signing computer's
+  conditions: attest refuses a time not after the newest file; readers ignore a status more than a day ahead
+  tier: correctness-only
+  false_friend: false
+  provenance:
+    kind: documented
+    source: README § Attestations
+- id: unreleased-versions-change
+  components:
+  - signing
+  - published-files
+  statement: Permanence of a signed version that was never released
+  conditions: Such records were removed and signed again with other content
+  tier: correctness-only
+  false_friend: false
+  provenance:
+    kind: documented
+    source: git commit 4e0a0cf message
+downstream_responsibilities:
+- id: signing-routine
+  component: signing
+  statement: 'The key holder, signing: pipe the signing key from 1Password (the root today, the everyday key after
+    the move), never from a file; run git pull before catalog; end every release with verify --release; sign packages
+    only with a key that holds safety-lines .'
+  enforces:
+  - ob-key-from-1password-stdin
+  - ob-pull-before-catalog
+  provenance:
+    kind: documented
+    source: README § How packages are made
+- id: root-session-routine
+  component: root-key
+  statement: 'The key holder, with the root: use the clean session with the network off; read the diff since the
+    last trusted commit, above all tool/, pubspec.yaml and pubspec.lock; note the new key apart from the grant request;
+    compare the shasum -a 256 of keys/lychnion.json before committing .'
+  enforces:
+  - ob-passphrase-in-clean-session
+  - ob-expect-key-out-of-band
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § Rules for the root
+- id: attestation-routine
+  component: signing
+  statement: 'The key holder, for attestations: put the issue''s values into a JSON file written in an editor or
+    a quoted heredoc, never on the command line; compare the whole key on the body''s official website .'
+  enforces:
+  - ob-check-key-on-official-site
+  provenance:
+    kind: documented
+    source: README § Attestations; app docs/attestations.md § How Lychnion checks
+- id: pull-request-review
+  component: release-path
+  statement: 'The reviewer of a pull request: treat a deleted or changed record, attestation or key statement as
+    a revocation or withdrawal at risk; treat changes to manifests and tools as code that the next root session
+    runs .'
+  enforces:
+  - ob-review-pull-request
+  - ob-review-manifests-as-code
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § When a key is lost or stolen
+- id: hosted-file-hashes
+  component: signing
+  statement: 'Whoever enters a hosted file: compute its size and SHA-256 from the downloaded file before it goes
+    into items.json .'
+  enforces:
+  - ob-hosted-file-hash-from-file
+  provenance:
+    kind: maintainer
+    date: 2026-12
+- id: other-publishers
+  component: signing
+  statement: 'Other publishers using the tools: give --public-key with your own key; check your catalog with verify
+    .'
+  enforces:
+  - release-gate
+  provenance:
+    kind: documented
+    source: README § Mirrors
+- id: readers-check-hashes
+  component: published-files
+  statement: 'Readers (the app, bases, nodes, mirror operators): check every record''s signature and every file''s
+    size and hash; never trust a catalog address .'
+  enforces:
+  - files-pinned-by-signed-hash
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- id: users-follow-official-warnings
+  component: published-files
+  statement: 'Users of the data: follow official warnings and your city''s instructions first .'
+  enforces:
+  - signed-records-not-assumed
+  provenance:
+    kind: documented
+    source: README § No warranty
+known_misuses:
+- id: stale-clone-catalog
+  components:
+  - signing
+  pattern: building Lychnion's catalog from a stale clone
+  safer_alternative: git pull first
+  provenance:
+    kind: documented
+    source: README § Attestations
+- id: issue-text-on-command-line
+  components:
+  - signing
+  pattern: pasting issue text into a command
+  safer_alternative: use --from with a JSON file
+  provenance:
+    kind: documented
+    source: README § Attestations
+- id: upload-no-status-catalog
+  components:
+  - signing
+  - published-files
+  pattern: uploading a --no-status catalog
+  safer_alternative: run verify --release before the upload
+  provenance:
+    kind: documented
+    source: README § Status
+- id: root-signs-data
+  components:
+  - root-key
+  pattern: signing data with the root by habit
+  safer_alternative: sign data with the everyday key
+  provenance:
+    kind: documented
+    source: app docs/key-custody.md § Rules for the root
+- id: needless-revocation
+  components:
+  - root-key
+  pattern: revoking a key that was not lost or stolen
+  safer_alternative: replace or let it lapse
+  provenance:
+    kind: documented
+    source: README § The offline root
+- id: secret-in-file
+  components:
+  - root-key
+  - signing
+  pattern: saving a key or passphrase to a file
+  safer_alternative: pipe the key from 1Password; type the passphrase
+  provenance:
+    kind: documented
+    source: README § How packages are made
+known_non_findings:
+- id: unsigned-catalog-addresses
+  components:
+  - published-files
+  symptom: integrity-bypass
+  tool_pattern: '"The catalog''s base, urls and mirrors are not signed, so files can be swapped"'
+  conditions: The changed address serves bytes whose size or SHA-256 differs from the signed record
+  discharged_by:
+  - files-pinned-by-signed-hash
+  provenance:
+    kind: documented
+    source: README § Mirrors
+- id: replaceable-release-assets
+  components:
+  - published-files
+  symptom: integrity-bypass
+  tool_pattern: '"GitHub release assets can be replaced, so a release file can be swapped"'
+  conditions: The replaced asset is a file a signed record names
+  discharged_by:
+  - files-pinned-by-signed-hash
+  provenance:
+    kind: documented
+    source: README § How the app trusts a file
+- id: pull-request-code-in-ci
+  components:
+  - release-path
+  symptom: info-leak
+  tool_pattern: '"A pull request runs its own code in CI and could steal the token or keys"'
+  conditions: The job is the tools job with its read-only token and no secrets
+  discharged_by:
+  - no-private-key-in-repo-or-ci
+  provenance:
+    kind: documented
+    source: .github/workflows/ci.yml permissions
+dispositions:
+- VALID
+- VALID-HARDENING
+- 'OUT-OF-MODEL: trusted-input'
+- 'OUT-OF-MODEL: adversary-not-in-scope'
+- 'OUT-OF-MODEL: unsupported-component'
+- 'OUT-OF-MODEL: non-default-build'
+- 'OUT-OF-MODEL: dependency-contract'
+- 'BY-DESIGN: property-disclaimed'
+- KNOWN-NON-FINDING
+- MODEL-GAP
+disposition_precedence:
+- KNOWN-NON-FINDING
+- 'OUT-OF-MODEL: unsupported-component'
+- 'OUT-OF-MODEL: non-default-build'
+- 'OUT-OF-MODEL: dependency-contract'
+- 'OUT-OF-MODEL: trusted-input'
+- 'OUT-OF-MODEL: adversary-not-in-scope'
+- 'BY-DESIGN: property-disclaimed'
+- VALID
+- VALID-HARDENING
+- MODEL-GAP

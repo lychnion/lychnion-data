@@ -1,0 +1,937 @@
+{
+  "spec_version": 1,
+  "repository": "https://github.com/lychnion/lychnion-data",
+  "commit": "e5aa10e6af5af99abd94a266bfec4aee6556fba4",
+  "date": "2026-12-16",
+  "scope_subpath": null,
+  "description": "The data repository of Lychnion, an offline safety assistant for Japan: signed records of every package, map and model version, Lychnion's public key and key statements, its attestations, the manifests that say what goes into each package and map area, and the command-line tools that build, sign and publish them. The tools run on the maintainer's Mac; CI only checks. The app trusts a file because Lychnion signed its record, not because of where it came from.",
+  "confidence": {
+    "documented": 222,
+    "inferred": 0
+  },
+  "components": [
+    {
+      "name": "root-key",
+      "entry_points": [
+        "records.dart key commands",
+        "records.dart passphrase prompt",
+        "records.dart grant",
+        "records.dart revoke-key",
+        "all records.dart commands"
+      ],
+      "touches": [
+        "filesystem",
+        "child_processes"
+      ],
+      "in_scope": true,
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "name": "signing",
+      "entry_points": [
+        "records.dart sign",
+        "records.dart sign, catalog, check-records",
+        "records.dart catalog",
+        "records.dart attest",
+        "records.dart export",
+        "records.dart verify"
+      ],
+      "touches": [
+        "filesystem",
+        "child_processes"
+      ],
+      "in_scope": true,
+      "provenance": "documented",
+      "source": "tool/records.dart header comment"
+    },
+    {
+      "name": "package-builds",
+      "entry_points": [
+        "build_package.py fetch",
+        "build_package.py extract",
+        "build_package.py",
+        "build_package.py, add_translations.py",
+        "add_vectors.py, split_vectors.py"
+      ],
+      "touches": [
+        "filesystem",
+        "child_processes"
+      ],
+      "in_scope": true,
+      "provenance": "documented",
+      "source": "tool/build_package.py docstring"
+    },
+    {
+      "name": "map-builds",
+      "entry_points": [
+        "build_package.py, build_map.py",
+        "build_map.py",
+        "build_map.py, contours.py",
+        "build_routes.py"
+      ],
+      "touches": [
+        "filesystem",
+        "child_processes"
+      ],
+      "in_scope": true,
+      "provenance": "documented",
+      "source": "tool/build_map.py docstring"
+    },
+    {
+      "name": "published-files",
+      "entry_points": [],
+      "touches": [],
+      "in_scope": true,
+      "provenance": "documented",
+      "source": "README § How the app trusts a file"
+    },
+    {
+      "name": "release-path",
+      "entry_points": [
+        "CI job tools",
+        "issue form \"Ask Lychnion to check your publisher key\""
+      ],
+      "touches": [],
+      "in_scope": true,
+      "provenance": "documented",
+      "source": "app docs/key-custody.md § Accounts and releases"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "item": "tool-tests",
+      "reason": "tool/test_* and tool/test_keys.sh are not shipped, per §1.3",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "item": "editor-settings",
+      "reason": ".serena/ and .claude/ are not shipped, per §1.3",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    }
+  ],
+  "trust_boundaries": [
+    {
+      "component": "root-key",
+      "boundary": "root-key: in model if reachable from a grant request file, a key backup file, keys/lychnion.json or the terminal while a root command runs.",
+      "provenance": "documented",
+      "reachability_precondition": "reachable from a grant request file, a key backup file, keys/lychnion.json or the terminal while a root command runs"
+    },
+    {
+      "component": "signing",
+      "boundary": "signing: in model if reachable from the items file, the records or attestations folders, a source catalog given to export or verify, or an attestation request file.",
+      "provenance": "documented",
+      "reachability_precondition": "reachable from the items file, the records or attestations folders, a catalog given to export or verify, or an attestation request file"
+    },
+    {
+      "component": "package-builds",
+      "boundary": "package-builds, map-builds: in model if reachable from the bytes a source host serves, or from a manifest, snapshot or translation file merged into main.",
+      "provenance": "documented",
+      "reachability_precondition": "reachable from bytes a source host serves, or a manifest, snapshot or translation merged into main"
+    },
+    {
+      "component": "map-builds",
+      "boundary": "package-builds, map-builds: in model if reachable from the bytes a source host serves, or from a manifest, snapshot or translation file merged into main.",
+      "provenance": "documented",
+      "reachability_precondition": "reachable from bytes a source host serves, or a map manifest merged into main"
+    },
+    {
+      "component": "published-files",
+      "boundary": "published-files: in model if a file, record or catalog this repository publishes leads a reader to accept or show something the §1.11 properties exclude.",
+      "provenance": "documented",
+      "reachability_precondition": "a published file, record or catalog that leads a reader to accept or show what the claimed properties exclude"
+    },
+    {
+      "component": "release-path",
+      "boundary": "release-path: in model if reachable by someone who can open a pull request or issue, or who controls an input of the CI job.",
+      "provenance": "documented",
+      "reachability_precondition": "reachable by anyone who can open a pull request or issue, or controls an input of the CI job"
+    }
+  ],
+  "entry_points": [
+    {
+      "entry_point": "records.dart key commands",
+      "parameter": "--key -: the private seed on stdin",
+      "attacker_controllable": "no",
+      "component": "root-key",
+      "caller_must_enforce": "pipe it from 1Password with op read, never from a file",
+      "provenance": "documented",
+      "source": "README § How packages are made"
+    },
+    {
+      "entry_point": "records.dart key commands",
+      "parameter": "--key FILE.lychnion-key: the root's backup",
+      "attacker_controllable": "yes",
+      "component": "root-key",
+      "caller_must_enforce": "none — root-backup-protection",
+      "provenance": "documented",
+      "source": "README § The offline root"
+    },
+    {
+      "entry_point": "records.dart passphrase prompt",
+      "parameter": "the passphrase from /dev/tty",
+      "attacker_controllable": "no",
+      "component": "root-key",
+      "caller_must_enforce": "paste it from 1Password in the clean session",
+      "provenance": "documented",
+      "source": "app docs/key-custody.md § Rules for the root"
+    },
+    {
+      "entry_point": "records.dart grant",
+      "parameter": "--from: the grant request file",
+      "attacker_controllable": "yes",
+      "component": "root-key",
+      "caller_must_enforce": "none — grant-checks",
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "entry_point": "records.dart grant",
+      "parameter": "--expect-key",
+      "attacker_controllable": "no",
+      "component": "root-key",
+      "caller_must_enforce": "note the new key apart from the file, on paper or read out",
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "entry_point": "records.dart revoke-key",
+      "parameter": "--revoked",
+      "attacker_controllable": "no",
+      "component": "root-key",
+      "caller_must_enforce": "none — grant-checks",
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "entry_point": "all records.dart commands",
+      "parameter": "keys/lychnion.json",
+      "attacker_controllable": "yes",
+      "component": "root-key",
+      "caller_must_enforce": "none — keys-file-checked",
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "entry_point": "all records.dart commands",
+      "parameter": "--keys FILE",
+      "attacker_controllable": "no",
+      "component": "root-key",
+      "caller_must_enforce": "none — keys-file-checked",
+      "provenance": "documented",
+      "source": "tool/records.dart _keys doc comment"
+    },
+    {
+      "entry_point": "records.dart sign",
+      "parameter": "items file: ids, versions, titles, notices, areas, kinds",
+      "attacker_controllable": "yes",
+      "component": "signing",
+      "caller_must_enforce": "review the pull request",
+      "provenance": "documented",
+      "source": "tool/records.dart header comment"
+    },
+    {
+      "entry_point": "records.dart sign",
+      "parameter": "items file: size, sha256 and url of files hosted elsewhere",
+      "attacker_controllable": "no",
+      "component": "signing",
+      "caller_must_enforce": "compute size and hash from the real file",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "entry_point": "records.dart sign",
+      "parameter": "built files in build/",
+      "attacker_controllable": "yes",
+      "component": "signing",
+      "caller_must_enforce": "none — sign-checks",
+      "provenance": "documented",
+      "source": "tool/records.dart header comment"
+    },
+    {
+      "entry_point": "records.dart sign, catalog, check-records",
+      "parameter": "records/",
+      "attacker_controllable": "yes",
+      "component": "signing",
+      "caller_must_enforce": "none — sign-checks",
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "entry_point": "records.dart catalog",
+      "parameter": "attestations/",
+      "attacker_controllable": "yes",
+      "component": "signing",
+      "caller_must_enforce": "none — catalog-complete",
+      "provenance": "documented",
+      "source": "README § Attestations"
+    },
+    {
+      "entry_point": "records.dart catalog",
+      "parameter": "the clone's state: how recent main is",
+      "attacker_controllable": "no",
+      "component": "signing",
+      "caller_must_enforce": "git pull before building Lychnion's catalog",
+      "provenance": "documented",
+      "source": "README § Attestations"
+    },
+    {
+      "entry_point": "records.dart attest",
+      "parameter": "--from: publisher, key, titles, page address from a public issue",
+      "attacker_controllable": "yes",
+      "component": "signing",
+      "caller_must_enforce": "check the key on the body's official website; never put issue text on the command line",
+      "provenance": "documented",
+      "source": "app docs/attestations.md § How Lychnion checks"
+    },
+    {
+      "entry_point": "records.dart export",
+      "parameter": "the source catalog and the files in the folders",
+      "attacker_controllable": "yes",
+      "component": "signing",
+      "caller_must_enforce": "none — export-only-matching",
+      "provenance": "documented",
+      "source": "README § Mirrors"
+    },
+    {
+      "entry_point": "records.dart verify",
+      "parameter": "the catalog checked",
+      "attacker_controllable": "yes",
+      "component": "signing",
+      "caller_must_enforce": "none — release-gate",
+      "provenance": "documented",
+      "source": "README § Status"
+    },
+    {
+      "entry_point": "build_package.py, build_map.py",
+      "parameter": "the manifest: URLs, file paths, patterns, alerts",
+      "attacker_controllable": "yes",
+      "component": "map-builds",
+      "caller_must_enforce": "review the pull request; manifests count as code",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "entry_point": "build_package.py fetch",
+      "parameter": "body of a source page, PDF or Word file",
+      "attacker_controllable": "yes",
+      "component": "package-builds",
+      "caller_must_enforce": "none — safety-line-in-source",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "entry_point": "build_package.py extract",
+      "parameter": "PDF and Word bytes, read by PDFKit, Vision or textutil",
+      "attacker_controllable": "yes",
+      "component": "package-builds",
+      "caller_must_enforce": "none; parser defects go to Apple",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "entry_point": "build_package.py extract",
+      "parameter": "HTML, read by Python's HTMLParser into plain text",
+      "attacker_controllable": "yes",
+      "component": "package-builds",
+      "caller_must_enforce": "none; text only, scripts and styles dropped",
+      "provenance": "documented",
+      "source": "tool/build_package.py _Text"
+    },
+    {
+      "entry_point": "build_package.py",
+      "parameter": "snapshot text files",
+      "attacker_controllable": "yes",
+      "component": "package-builds",
+      "caller_must_enforce": "review the pull request",
+      "provenance": "documented",
+      "source": "tool/build_package.py fetch comment"
+    },
+    {
+      "entry_point": "build_package.py, add_translations.py",
+      "parameter": "translations in packages/translations/",
+      "attacker_controllable": "yes",
+      "component": "package-builds",
+      "caller_must_enforce": "a person reviews; numbers are checked (translation-numbers-checked)",
+      "provenance": "documented",
+      "source": "README § Translations"
+    },
+    {
+      "entry_point": "add_vectors.py, split_vectors.py",
+      "parameter": "vectors from the app's cache on the maintainer's Mac",
+      "attacker_controllable": "no",
+      "component": "package-builds",
+      "caller_must_enforce": "none — vectors-match-passages",
+      "provenance": "documented",
+      "source": "tool/split_vectors.py docstring"
+    },
+    {
+      "entry_point": "build_map.py",
+      "parameter": "GSI site CSV files and their notice",
+      "attacker_controllable": "yes",
+      "component": "map-builds",
+      "caller_must_enforce": "none; rows without coordinates are skipped",
+      "provenance": "documented",
+      "source": "tool/build_map.py docstring"
+    },
+    {
+      "entry_point": "build_map.py, contours.py",
+      "parameter": "Protomaps and GSI PMTiles, through pmtiles extract",
+      "attacker_controllable": "yes",
+      "component": "map-builds",
+      "caller_must_enforce": "none — contours-source-date-pinned",
+      "provenance": "documented",
+      "source": "README § Contour lines"
+    },
+    {
+      "entry_point": "build_routes.py",
+      "parameter": "Geofabrik OSM extract, GSI height tiles, A40 shapefiles saved by hand",
+      "attacker_controllable": "yes",
+      "component": "map-builds",
+      "caller_must_enforce": "none; parser defects go upstream",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "entry_point": "CI job tools",
+      "parameter": "the code and files of a pull request",
+      "attacker_controllable": "yes",
+      "component": "release-path",
+      "caller_must_enforce": "none — no-private-key-in-repo-or-ci",
+      "provenance": "documented",
+      "source": ".github/workflows/ci.yml permissions"
+    },
+    {
+      "entry_point": "issue form \"Ask Lychnion to check your publisher key\"",
+      "parameter": "every field",
+      "attacker_controllable": "yes",
+      "component": "release-path",
+      "caller_must_enforce": "none; read by a person, copied into a JSON file",
+      "provenance": "documented",
+      "source": "README § How packages are made, the attestation steps"
+    }
+  ],
+  "environment": {
+    "assumes": [
+      "Host: the tools run on the maintainer's Mac. Building packages from PDFs and Word files needs macOS (swift, PDFKit, Vision, textutil); signing needs Dart 3.12 or newer.",
+      "The clean session reads the diff. Before each root session the maintainer reads every change since the last commit they trusted, above all tool/, pubspec.yaml and pubspec.lock.",
+      "Current state of the keys. The move of the root to the USB sticks is not finished: until its last step the root's 1Password item stays, and sign and catalog still use the root from 1Password. At commit 113569f, keys/lychnion.json does not exist on main, so no everyday key is granted yet, and attestations/ holds only its README.",
+      "Keys, target state (after the move): the everyday key comes from 1Password on stdin and never touches the disk; the root lives only as an encrypted backup on two USB sticks and is used in a separate macOS account with the network off.",
+      "GitHub: the main ruleset needs a pull request and the check \"Tools (analyze, check records)\"; no approving review is needed; release tags can never be moved or deleted."
+    ],
+    "does_not": [
+      "collect analytics, crash reports or telemetry",
+      "listen on any network socket",
+      "make network requests from records.dart; only the build tools fetch sources over HTTPS",
+      "hold any secret or private key in CI"
+    ],
+    "provenance": "documented"
+  },
+  "build_variants": [
+    {
+      "name": "--public-key K naming a key Lychnion does not trust",
+      "default": "none",
+      "effect": "voids sign-checks; voids catalog-complete",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "tool/records.dart _trust doc comment"
+    },
+    {
+      "name": "--public-key K naming Lychnion's built-in root, however spelled",
+      "default": "none",
+      "effect": "preserves catalog-complete",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "README § Status"
+    },
+    {
+      "name": "catalog --key - --public-key K naming a key Lychnion granted, such as the everyday key",
+      "default": "none",
+      "effect": "preserves catalog-complete",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "name": "catalog --no-status",
+      "default": "off",
+      "effect": "voids catalog-complete",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "README § Status"
+    },
+    {
+      "name": "catalog --no-attestations",
+      "default": "off",
+      "effect": "voids catalog-complete",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "name": "LYCHNION_PASSPHRASE_FILE with LYCHNION_TEST=1",
+      "default": "unset",
+      "effect": "voids root-backup-protection",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "tool/records.dart _askPassphrase doc comment"
+    },
+    {
+      "name": "grant and revoke-key with --public-key and --keys-file",
+      "default": "none",
+      "effect": "preserves grant-checks",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "tool/records.dart _trustForKeyFile doc comment"
+    },
+    {
+      "name": "keygen without --1password",
+      "default": "off",
+      "effect": "voids key-never-shown",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "name": "--key FILE with a plain seed file",
+      "default": "none",
+      "effect": "voids key-never-shown",
+      "discouraged": true,
+      "provenance": "documented",
+      "source": "README § How packages are made"
+    },
+    {
+      "name": "--key FILE.lychnion-key",
+      "default": "none",
+      "effect": "preserves root-backup-protection",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "README § The offline root"
+    },
+    {
+      "name": "catalog --mirror, --base, --refresh",
+      "default": "the release address",
+      "effect": "preserves files-pinned-by-signed-hash",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "README § Mirrors"
+    },
+    {
+      "name": "Translation accept entries",
+      "default": "none",
+      "effect": "narrows translation-numbers-checked",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "README § Translations"
+    },
+    {
+      "name": "snapshot sources",
+      "default": "none",
+      "effect": "narrows safety-line-in-source",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "tool/build_package.py fetch comment"
+    },
+    {
+      "name": "Merge by the admin past the checks",
+      "default": "possible",
+      "effect": "voids main-needs-green-ci",
+      "discouraged": true,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "name": "Required check not strict",
+      "default": "the ruleset's current setting",
+      "effect": "narrows main-needs-green-ci",
+      "discouraged": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    }
+  ],
+  "adversaries": {
+    "in_scope": [
+      "contributor-with-a-pull-request",
+      "applicant-for-an-attestation",
+      "operator-of-a-source-host-or-a-network-path-to-it",
+      "carrier-of-published-files",
+      "finder-of-a-root-stick"
+    ],
+    "out_of_scope": [
+      "holder-of-a-stolen-everyday-key-root-1password-github-accoun",
+      "github-1password-apple-hugging-face-as-platforms",
+      "the-maintainer"
+    ],
+    "provenance": "documented"
+  },
+  "properties_provided": [
+    {
+      "property": "key-never-shown",
+      "violation_symptom": "info-leak",
+      "severity_tier": "security",
+      "conditions": "the tools never print, log or write a private seed: the key comes on stdin or from an encrypted backup; read errors name neither the text nor the file; a stray argument to a command that reads a key is not shown (tool/records.dart:179); keygen --1password pipes the seed into a 1Password item; no private key is in the repository.",
+      "provenance": "documented",
+      "source": "tool/records.dart _readKey doc comment"
+    },
+    {
+      "property": "root-backup-protection",
+      "violation_symptom": "info-leak",
+      "severity_tier": "security",
+      "conditions": "the root's backup opens only with its passphrase (at least 12 characters, Argon2id at the most the app reads, 128 MiB and 4 passes) and carries no ready-made revocation, so a finder of a stick can neither sign nor revoke. backup never overwrites a file, writes a .part file, opens it again and only then names it (tool/records.dart:2008); on failure it removes the .part file, or says to delete it by hand when that fails (tool/records.dart:2039). A backup is opened only as a small regular file of at most 64 KiB (tool/records.dart:1778). The passphrase is read only from the terminal, without echo, key by key; typed-ahead input is dropped, and Ctrl-C, Ctrl-D and special keys cancel (tool/records.dart:1818).",
+      "provenance": "documented",
+      "source": "README § The offline root"
+    },
+    {
+      "property": "grant-checks",
+      "violation_symptom": "integrity-bypass",
+      "severity_tier": "security",
+      "conditions": "grant signs nothing unless the request grants exactly the --expect-key key, names the key given as its root, lists only grantable scopes (never keys), carries a valid countersignature of the new key, and the grant counts after the statements already in keys/lychnion.json. revoke-key refuses the root itself (tool/records.dart:1678) and a key the current root did not grant (tool/records.dart:1718, the statement must count).",
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "property": "keys-file-checked",
+      "violation_symptom": "integrity-bypass",
+      "severity_tier": "security",
+      "conditions": "every command reads keys/lychnion.json next to the tool, wherever it runs from, and stops when an entry is not a valid statement or was made by a key that Lychnion's root and its grants and replacements do not lead to; CI runs check-keys on every pull request. What counts follows the app's rules: a former root's grants lapse, a revoked key's statements stop counting.",
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "property": "sign-checks",
+      "violation_symptom": "bad-data-accepted",
+      "severity_tier": "security",
+      "conditions": "sign signs only with a key Lychnion trusts that holds the scope of the item's kind, and safety-lines too for a package; it refuses a version lower than the newest signed one, the same version with other content, a package whose built version differs from the items file, and contours whose area differs from their map's newest record. A record that does not verify, also one of a revoked key, stops sign, catalog and check-records.",
+      "provenance": "documented",
+      "source": "README § The root and the everyday key"
+    },
+    {
+      "property": "catalog-complete",
+      "violation_symptom": "integrity-bypass",
+      "severity_tier": "security",
+      "conditions": "Lychnion's catalog always carries Lychnion's signed status, every key statement of keys/lychnion.json and --keys, and every attestation in attestations/. It is written only when all of them fit in 2 MB; it stops at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements (candidate issue 1 in docs/threat-model-notes.md) .",
+      "provenance": "documented",
+      "source": "README § Status"
+    },
+    {
+      "property": "release-gate",
+      "violation_symptom": "bad-data-accepted",
+      "severity_tier": "security",
+      "conditions": "verify --release fails a catalog that has no status of Lychnion's, whose status is signed more than a day ahead of the clock, that holds a record newer than its status, or whose records, attestations or statuses do not verify; it takes only the key statements the catalog carries.",
+      "provenance": "documented",
+      "source": "README § Status"
+    },
+    {
+      "property": "attest-checks",
+      "violation_symptom": "bad-data-accepted",
+      "severity_tier": "security",
+      "conditions": "attest writes an attestation only when it is signed by a key Lychnion trusts with the attestations scope and the app would accept it; it refuses a method not written down, a check date in the future, a second withdrawal, and a file not newer than the publisher's newest; the values come from a JSON file, never the command line.",
+      "provenance": "documented",
+      "source": "README § Attestations"
+    },
+    {
+      "property": "export-only-matching",
+      "violation_symptom": "bad-data-accepted",
+      "severity_tier": "correctness",
+      "conditions": "export copies a file into a static node only when its size and SHA-256 match its verified record, and carries the records unchanged.",
+      "provenance": "documented",
+      "source": "README § Mirrors"
+    },
+    {
+      "property": "safety-line-in-source",
+      "violation_symptom": "x-unsourced-safety-line",
+      "severity_tier": "security",
+      "conditions": "a package build fails unless every sentence of each fixed safety line's Japanese text appears in its source's extracted text, ignoring white space. It does not check the order of the sentences, the English text or the trigger words.",
+      "provenance": "documented",
+      "source": "tool/build_package.py docstring"
+    },
+    {
+      "property": "translation-numbers-checked",
+      "violation_symptom": "wrong-output",
+      "severity_tier": "correctness",
+      "conditions": "a package with translations builds only when every passage has a stored translation whose numbers and units match its original; degree, negation and urgency words are flagged for the reviewer; reviewed is set by a person, never by a tool.",
+      "provenance": "documented",
+      "source": "README § Translations"
+    },
+    {
+      "property": "vectors-match-passages",
+      "violation_symptom": "wrong-output",
+      "severity_tier": "correctness",
+      "conditions": "vectors are added to a package only when their count matches its passages, and a merged cache is split only when its ids and versions match the packages given; nothing is written when a check fails.",
+      "provenance": "documented",
+      "source": "tool/split_vectors.py docstring"
+    },
+    {
+      "property": "no-false-inundation-all-clear",
+      "violation_symptom": "x-false-all-clear",
+      "severity_tier": "security",
+      "conditions": "an area without tsunami inundation data gets a routes file with no flood array (version 2), so the app shows no tsunami information there rather than \"outside the inundation area\".",
+      "provenance": "documented",
+      "source": "README § Files"
+    },
+    {
+      "property": "contours-source-date-pinned",
+      "violation_symptom": "wrong-output",
+      "severity_tier": "correctness",
+      "conditions": "the contour build stops when GSI's file has another date than the manifest records, and replaces the result only with a complete, verified file.",
+      "provenance": "documented",
+      "source": "README § Contour lines"
+    },
+    {
+      "property": "no-incomplete-download-reused",
+      "violation_symptom": "wrong-output",
+      "severity_tier": "correctness",
+      "conditions": "a map build never reuses an incomplete download: the cached OSM extract and height tiles are either complete or absent. This is the intended rule; today's code does not keep it for the OSM extract (candidate issue 2 in docs/threat-model-notes.md).",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "built-files-data-only",
+      "violation_symptom": "wrong-output",
+      "severity_tier": "correctness",
+      "conditions": "the built package and map files hold only data: SQLite tables written by the build, with no triggers or views; PMTiles and MBTiles from pmtiles and the build; routes.bin from routes_format.py.",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "released-versions-permanent",
+      "violation_symptom": "integrity-bypass",
+      "severity_tier": "security",
+      "conditions": "a released version, one that a published catalog named, is never changed or removed; the rule is kept by review.",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "english-safety-lines-reviewed",
+      "violation_symptom": "x-unreviewed-safety-line",
+      "severity_tier": "security",
+      "conditions": "a package ships only when every English safety line (text_en) has been reviewed by a person; other translations may ship unreviewed, with the count shown. This is the intended rule; the build does not enforce it yet (candidate issue 3 in docs/threat-model-notes.md).",
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "files-pinned-by-signed-hash",
+      "violation_symptom": "integrity-bypass",
+      "severity_tier": "security",
+      "conditions": "every file a Lychnion record names is fixed by its size and SHA-256 in the signed record, so a copy from anywhere is as good as the original; the catalog only says where to look.",
+      "provenance": "documented",
+      "source": "README § How the app trusts a file"
+    },
+    {
+      "property": "no-private-key-in-repo-or-ci",
+      "violation_symptom": "info-leak",
+      "severity_tier": "security",
+      "conditions": "no private key is in the repository or on any server; CI runs with a read-only token, no secrets and no stored credentials, and signs nothing.",
+      "provenance": "documented",
+      "source": "README § How the app trusts a file"
+    },
+    {
+      "property": "main-needs-green-ci",
+      "violation_symptom": "integrity-bypass",
+      "severity_tier": "security",
+      "conditions": "main changes only through a pull request whose check \"Tools (analyze, check records)\" passed: every record, attestation and key statement verifies, and the tool tests and translation checks pass. The check need not run on the merged state: the ruleset does not require a pull request to be up to date with main (§1.6). Release tags can never be moved or deleted.",
+      "provenance": "documented",
+      "source": "app docs/key-custody.md § Accounts and releases"
+    }
+  ],
+  "properties_not_provided": [
+    {
+      "property": "signed-means-built",
+      "reason": "A signature says Lychnion built and signed these bytes from its sources; nothing about truth",
+      "false_friend": true,
+      "provenance": "documented",
+      "source": "app threat-model.md §1.12"
+    },
+    {
+      "property": "source-site-integrity",
+      "reason": "Sources are fetched over https once and cached; nothing pins their bytes; safety lines are still checked against what was fetched",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "built-files-unreviewed",
+      "reason": "Built files are not in git; manifests, snapshots and translations are reviewed in pull requests",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "model-steering-text",
+      "reason": "The app trusts Lychnion's packages; passages are as the source wrote them",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "translation-correctness",
+      "reason": "Translations are made by a model; numbers are checked; the package says how many passages were reviewed. English safety lines are reviewed (english-safety-lines-reviewed); other passages may not be",
+      "false_friend": true,
+      "provenance": "documented",
+      "source": "README § Translations"
+    },
+    {
+      "property": "history-append-only",
+      "reason": "A pull request that deletes or rolls one back passes CI; the review and the key holder's file hash are the guards. A released version that actually changed is released-versions-permanent, not this",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "app docs/key-custody.md § Rules for the root"
+    },
+    {
+      "property": "stale-checkout",
+      "reason": "It then leaves out what was merged meanwhile, a withdrawal too; git pull first",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "README § Attestations"
+    },
+    {
+      "property": "attestation-is-a-persons-check",
+      "reason": "The tools check form and signer only; the person compares the whole key on the body's official website",
+      "false_friend": true,
+      "provenance": "documented",
+      "source": "app docs/attestations.md § How Lychnion checks"
+    },
+    {
+      "property": "root-rule-not-enforced",
+      "reason": "A rule until an app update limits the built-in key to keys; today the root can sign data",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "app docs/key-custody.md § The keys"
+    },
+    {
+      "property": "root-passphrase-guessing",
+      "reason": "As strong as the passphrase; where the sticks are kept is the key holder's. The app model's ID is backup-passphrase-and-storage",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "app threat-model.md §1.12"
+    },
+    {
+      "property": "tool-not-a-sandbox",
+      "reason": "They run with the maintainer's rights and read any path or address a manifest or option names",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "source-parser-safety",
+      "reason": "Defects go upstream; downloads have a timeout only",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "maintainer ruling, 2026-12"
+    },
+    {
+      "property": "map-data-currency",
+      "reason": "As the sources publish them; inundation is the assumed largest tsunami; no data says nothing about the risk",
+      "false_friend": true,
+      "provenance": "documented",
+      "source": "README § Tsunami inundation areas"
+    },
+    {
+      "property": "held-back-updates",
+      "reason": "Any carrier can hold back; the status makes it visible and never blocks",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "app docs/distribution.md § Freshness: publisher status"
+    },
+    {
+      "property": "signing-clock",
+      "reason": "attest refuses a time not after the newest file; readers ignore a status more than a day ahead",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "README § Attestations"
+    },
+    {
+      "property": "unreleased-versions-change",
+      "reason": "Such records were removed and signed again with other content",
+      "false_friend": false,
+      "provenance": "documented",
+      "source": "git commit 4e0a0cf message"
+    }
+  ],
+  "attack_classes": [
+    "Get a change into a root session or a release",
+    "drop a revocation or withdrawal",
+    "Get a key attested as a public body's",
+    "Get false text",
+    "a false safety line or false map data signed by Lychnion",
+    "Install a changed file",
+    "keep phones on old data",
+    "Sign or revoke as Lychnion"
+  ],
+  "downstream_responsibilities": [
+    "The key holder, signing: pipe the signing key from 1Password (the root today, the everyday key after the move), never from a file; run git pull before catalog; end every release with verify --release; sign packages only with a key that holds safety-lines .",
+    "The key holder, with the root: use the clean session with the network off; read the diff since the last trusted commit, above all tool/, pubspec.yaml and pubspec.lock; note the new key apart from the grant request; compare the shasum -a 256 of keys/lychnion.json before committing .",
+    "The key holder, for attestations: put the issue's values into a JSON file written in an editor or a quoted heredoc, never on the command line; compare the whole key on the body's official website .",
+    "The reviewer of a pull request: treat a deleted or changed record, attestation or key statement as a revocation or withdrawal at risk; treat changes to manifests and tools as code that the next root session runs .",
+    "Whoever enters a hosted file: compute its size and SHA-256 from the downloaded file before it goes into items.json .",
+    "Other publishers using the tools: give --public-key with your own key; check your catalog with verify .",
+    "Readers (the app, bases, nodes, mirror operators): check every record's signature and every file's size and hash; never trust a catalog address .",
+    "Users of the data: follow official warnings and your city's instructions first ."
+  ],
+  "known_misuse": [
+    {
+      "pattern": "building Lychnion's catalog from a stale clone",
+      "why_unsafe": "**Building Lychnion's catalog from a stale clone.** It leaves out a withdrawal merged meanwhile, without an error. Run `git pull` first.",
+      "instead": "git pull first"
+    },
+    {
+      "pattern": "pasting issue text into a command",
+      "why_unsafe": "**Pasting issue text into a command.** A pasted `$(...)` or backtick runs in the shell that pipes the key. Use `--from` with a JSON file.",
+      "instead": "use --from with a JSON file"
+    },
+    {
+      "pattern": "uploading a --no-status catalog",
+      "why_unsafe": "**Uploading a `--no-status` catalog.** It prints \"NO STATUS: not for release\"; `verify --release` fails it.",
+      "instead": "run verify --release before the upload"
+    },
+    {
+      "pattern": "signing data with the root by habit",
+      "why_unsafe": "**Signing data with the root by habit.** The root is for key statements only, by rule.",
+      "instead": "sign data with the everyday key"
+    },
+    {
+      "pattern": "revoking a key that was not lost or stolen",
+      "why_unsafe": "**Revoking a key that was not lost or stolen.** Everything it signed stops counting.",
+      "instead": "replace or let it lapse"
+    },
+    {
+      "pattern": "saving a key or passphrase to a file",
+      "why_unsafe": "**Saving a key or passphrase to a file** to make a run easier.",
+      "instead": "pipe the key from 1Password; type the passphrase"
+    }
+  ],
+  "known_non_findings": [
+    {
+      "reported_as": "\"The catalog's base, urls and mirrors are not signed, so files can be swapped\"",
+      "why_safe": "Covers published-files; symptom 'integrity-bypass'. Exact-match conditions (§1.15): The changed address serves bytes whose size or SHA-256 differs from the signed record.",
+      "cites": "properties_provided[18]",
+      "suppression": "The changed address serves bytes whose size or SHA-256 differs from the signed record"
+    },
+    {
+      "reported_as": "\"GitHub release assets can be replaced, so a release file can be swapped\"",
+      "why_safe": "Covers published-files; symptom 'integrity-bypass'. Exact-match conditions (§1.15): The replaced asset is a file a signed record names.",
+      "cites": "properties_provided[18]",
+      "suppression": "The replaced asset is a file a signed record names"
+    },
+    {
+      "reported_as": "\"A pull request runs its own code in CI and could steal the token or keys\"",
+      "why_safe": "Covers release-path; symptom 'info-leak'. Exact-match conditions (§1.15): The job is the `tools` job with its read-only token and no secrets.",
+      "cites": "properties_provided[19]",
+      "suppression": "The job is the tools job with its read-only token and no secrets"
+    }
+  ],
+  "dispositions": [
+    "valid",
+    "valid_hardening",
+    "out_of_model_trusted_input",
+    "out_of_model_adversary",
+    "out_of_model_unsupported_component",
+    "out_of_model_non_default_build",
+    "by_design_disclaimed",
+    "known_non_finding",
+    "model_gap"
+  ],
+  "open_questions": []
+}
