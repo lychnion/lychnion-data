@@ -55,7 +55,7 @@
   belongs to a public body. The *root* is the key built into the app; the
   *everyday key* is a key the root granted scopes to. A *key statement*
   grants, replaces or revokes a key.
-- **Confidence**: 168 documented / 54 maintainer / 0 inferred / 0 assumption.
+- **Confidence**: 170 documented / 53 maintainer / 0 inferred / 0 assumption.
 - **Backtest note**: routed 46 items in 17 clusters across all 8
   required dimensions and the 3 project dimensions. 24 carry a real
   outcome (18 fixes in git history, 6 issues of lychnion/lychnion), 22
@@ -322,7 +322,7 @@ No-surprise side-effects inventory. It comes from a scan of every file in
 | Translation `accept` entries | none | A person accepts one flag of one translation text, with a reason | supported, by review | *(documented, README § Translations)* |
 | `snapshot` sources | none | Text saved from a browser stands in for a page that refuses scripts | supported, by review | *(documented, tool/build_package.py fetch comment)* |
 | Merge by the admin past the checks | possible | A pull request merges without green CI | emergencies only; never for records, attestations or key statements | *(maintainer, 2026-12)* |
-| Required check not strict | the ruleset's current setting | A pull request need not be up to date with `main`, so two green pull requests can merge into a state CI never ran on | supported as configured; a strict check is the intended setting, not yet made | *(maintainer, 2026-12)* |
+| Required check strict | on | A pull request must be up to date with `main` before it merges, so the check ran on the state that lands | supported | *(documented, ruleset 28141656 as read through the GitHub API on 2026-12-16)* |
 
 ## 1.7 Assumptions about inputs
 
@@ -696,9 +696,10 @@ goes upstream; feeding a dependency an unchecked file is in model
 - **`main-needs-green-ci`** (`release-path`): `main` changes only through
   a pull request whose check "Tools (analyze, check records)" passed:
   every record, attestation and key statement verifies, and the tool
-  tests and translation checks pass. The check need not run on the
-  merged state: the ruleset does not require a pull request to be up to
-  date with `main` (§1.6). Release tags can never be moved or
+  tests and translation checks pass. The check is strict: a pull request
+  must be up to date with `main`, so it ran on the state that lands
+  (§1.6) *(documented, ruleset 28141656 as read through the GitHub API on
+  2026-12-16)*. Release tags can never be moved or
   deleted. *Violation symptom*: integrity-bypass. *Tier*:
   security-critical. *Voided by*: nothing in this repository:
   `grep -rn bypass .github` has 0 hits. The rule lives in the GitHub
@@ -826,8 +827,8 @@ parsers (`source-parser-safety`)
 - Other publishers' data, or models from anyone but Lychnion, signed
   here.
 - A §1.6 default that changes, or a new `records.dart` command.
-- The required CI check made strict, or a CI check that released
-  versions never change.
+- A CI check that released versions never change.
+- A change to ruleset 28141656 or its bypass list.
 - A report that cannot be routed to one §1.17 disposition.
 
 ## 1.17 Triage dispositions
