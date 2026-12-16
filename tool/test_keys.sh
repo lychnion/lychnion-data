@@ -268,6 +268,11 @@ p=sys.argv[1]; j=json.load(open(p)); j['items'][0]['version']='2026.11.2'; json.
 PY
 expect_fail_says "a key the old root granted no longer signs" "not trusted for lychnion" \
   bash -c "echo $THIRD | dart run tool/records.dart sign --key - --items $T/items.json --records $T/records4 --public-key $RP --keys $K t.model"
+expect_fail_says "a key the old root revoked stays untrusted" "not trusted for lychnion" \
+  bash -c "echo $EVERY | dart run tool/records.dart sign --key - --items $T/items.json --records $T/records5 --public-key $RP --keys $K t.model"
+pass "a new root passphrase"
+expect_fail_says "and needs no revocation by the new root (refused)" "not one it granted" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart revoke-key --key $NB --revoked $EP --keys-file $K --public-key $RP"
 # The old root may do nothing more: a second successor would prove a theft.
 OTHER=$(R keygen 2>"$T/op"); OP=$(sed 's/public key: //' "$T/op")
 expect_ok "a request naming the old root (--root, from an older file)" \

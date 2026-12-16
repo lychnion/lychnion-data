@@ -247,8 +247,10 @@ with that file alone. When the root is replaced, the replacement goes
 into it too. The old root's grants and revocations then lapse: they stay
 in the file for the record, and `check-keys` reports how many no longer
 count (a former root's, or a revoked key's). Grant the everyday key again
-with the new root, and revoke again what is still to be revoked. What
-counts follows the app's own rules.
+with the new root. A key the old root revoked needs no new revocation: its
+grant lapsed too, so it is no longer trusted (`revoke-key` refuses a key
+the new root did not grant); never grant it again. What counts follows
+the app's own rules.
 
 Start signing with the everyday key only once the app release with key
 scopes is out and most phones have it: older builds ignore grants, so
