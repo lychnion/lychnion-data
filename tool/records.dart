@@ -79,6 +79,8 @@
 //     | dart run tool/records.dart grant-request --key - \
 //         --scope data,models,safety-lines,attestations
 //         [--root KEY] [--out build/grant-request.json]
+//   (--keys-file FILE: find the current root there instead of in
+//   keys/lychnion.json; tests)
 //   # step 2, with the root: check it, sign it, add it to keys/lychnion.json
 //   # (--expect-key: the new key step 1 printed, noted apart from the file)
 //   dart run tool/records.dart grant --key - --from build/grant-request.json
@@ -87,6 +89,24 @@
 //   dart run tool/records.dart revoke-key --key - --revoked KEY
 //   # check keys/lychnion.json (also run by CI)
 //   dart run tool/records.dart check-keys
+//
+//   # replace the root with a new key (lychnion/lychnion#144; on the
+//   # offline Mac, docs/key-custody.md "Replacing the root"). The new root
+//   # goes straight into its own key backup, under a new passphrase:
+//   dart run tool/records.dart keygen \
+//     | dart run tool/records.dart backup --key - \
+//         --out /Volumes/<new stick>/lychnion-root.lychnion-key
+//   # step 1, with the new root: a request it countersigned
+//   dart run tool/records.dart replace-request \
+//       --key /Volumes/<new stick>/lychnion-root.lychnion-key \
+//       [--out build/replace-request.json]
+//   # step 2, with the current root: check it, sign it, add it to
+//   # keys/lychnion.json (--expect-key: the new root step 1 printed)
+//   dart run tool/records.dart replace \
+//       --key /Volumes/<old stick>/lychnion-root.lychnion-key \
+//       --from build/replace-request.json --expect-key KEY
+//   # the old root's grants lapse: grant the everyday key again with the
+//   # new root (grant-request --root <new key>), in the same pull request
 //
 //   # the offline root (lychnion/lychnion#118, docs/key-custody.md there):
 //   # an encrypted backup on a USB stick, without a ready-made revocation;
@@ -165,6 +185,10 @@ Future<void> main(List<String> argv) async {
       await _grant(args);
     case 'revoke-key':
       await _revokeKey(args);
+    case 'replace-request':
+      await _replaceRequest(args);
+    case 'replace':
+      await _replace(args);
     case 'check-keys':
       await _checkKeys(args);
     case 'backup':
@@ -1508,13 +1532,6 @@ TrustedKeys _trustForKeyFile(_Args args, String? file) {
   return _trust(args);
 }
 
-/// [given] with Lychnion's statements and those of the `--keys` [files].
-///
-/// `grant` and `revoke-key` take no `--keys`: what they write must count
-/// with keys/lychnion.json alone.
-Future<TrustedKeys> _withKeys(TrustedKeys given, List<String> files) async =>
-    given.withStatements(await _keys(files, given));
-
 /// Step 1 of a grant, with the key to be granted (`--key`): signs the
 /// grant as that key (its countersignature) and writes the request for
 /// the root to sign in step 2 (`grant`). Neither key has to be on the
@@ -1525,6 +1542,7 @@ Future<void> _grantRequest(_Args args) async {
   final scopeArg = args.req('--scope');
   final out = args.opt('--out') ?? 'build/grant-request.json';
   final rootArg = args.opt('--root');
+  final file = args.opt('--keys-file');
   final given = _trust(args);
   if (args.positional().isNotEmpty) _strayArgument();
   final scope = {for (final x in scopeArg.split(',')) x.trim()}..remove('');
@@ -1539,7 +1557,11 @@ Future<void> _grantRequest(_Args args) async {
   if (scope.isEmpty) _fail('--scope: name at least one scope');
   // The root that will sign: the current one (the built-in key or its
   // newest successor), unless --root names it.
-  final trust = await _withKeys(given, const []);
+  final trust = await _currentTrust(
+    given,
+    file,
+    await _lychnionStatements(path: file, required: file != null),
+  );
   final roots = trust.currentRootsOf(publisher);
   String? root;
   if (rootArg != null) {
@@ -1697,6 +1719,244 @@ Future<void> _revokeKey(_Args args) async {
   stdout.writeln(
     'Revoked $publisher key $revoked → $written. Commit it and publish a '
     'catalog: phones learn of it from the status.',
+  );
+}
+
+/// [given] with the statements of the keys file [file] ([_lychnionKeys]
+/// when not given; [existing] when already read) that count.
+Future<TrustedKeys> _currentTrust(
+  TrustedKeys given,
+  String? file, [
+  List<KeyStatement>? existing,
+]) async {
+  final all = existing ?? await _lychnionStatements(path: file);
+  return given.withStatements(
+    await relevantStatements(given, all, max: all.length + 1),
+  );
+}
+
+/// Every key [statements] name for [publisher] (as maker, old, new or
+/// `by`), with its roots in [given]: none of them may become the new root.
+/// A granted key would then hold `keys` too, and a former or revoked key
+/// would not count (or would loop the chain).
+Set<String> _keysNamed(
+  TrustedKeys given,
+  List<KeyStatement> statements,
+  String publisher,
+) => {
+  ...given.keysOf(publisher).map(TrustedKeys.canonicalKey),
+  for (final s in statements)
+    if (s.publisher == publisher)
+      for (final k in [s.maker, s.oldKey, ?s.newKey, ?s.by])
+        TrustedKeys.canonicalKey(k),
+};
+
+/// The fields of a replace request (step 1): a replace statement without
+/// the root's signature.
+const _replaceRequestFields = {
+  'format',
+  'type',
+  'publisher',
+  'old',
+  'new',
+  'signed',
+  'new_signature',
+};
+
+/// Step 1 of a root replacement (lychnion/lychnion#144), with the new root
+/// (`--key`, its key backup on the offline Mac): countersigns the
+/// replacement as the new key and writes the request for the current root
+/// to sign in step 2 (`replace`). Reads the statements of `--keys-file`
+/// ([_lychnionKeys] when not given) to find the current root.
+Future<void> _replaceRequest(_Args args) async {
+  final keyFrom = args.req('--key');
+  final publisher = args.opt('--publisher') ?? attesterPublisher;
+  final out = args.opt('--out') ?? 'build/replace-request.json';
+  final rootArg = args.opt('--root');
+  final file = args.opt('--keys-file');
+  final given = _trust(args);
+  if (args.positional().isNotEmpty) _strayArgument();
+  final existing = await _lychnionStatements(
+    path: file,
+    required: file != null,
+  );
+  final trust = await _currentTrust(given, file, existing);
+  final roots = trust.currentRootsOf(publisher);
+  String? root;
+  if (rootArg != null) {
+    try {
+      root = TrustedKeys.canonicalKey(rootArg);
+    } on Object {
+      _fail('--root: not a public key');
+    }
+    if (!roots.contains(root)) {
+      _fail('--root $root is not a current root of $publisher');
+    }
+  } else if (roots.length == 1) {
+    root = roots.single;
+  }
+  if (root == null) {
+    _fail('$publisher has no single current root: give --root KEY');
+  }
+  final pair = await keyPairFromSeed(await _readKey(keyFrom));
+  final newKey = await publicKeyOf(pair);
+  if (_keysNamed(
+    given,
+    existing,
+    publisher,
+  ).contains(TrustedKeys.canonicalKey(newKey))) {
+    _fail(
+      'The key given is already one of $publisher\'s keys (the root, a '
+      'former root, or a granted or revoked key): the new root must be a '
+      'new key (keygen | backup)',
+    );
+  }
+  final j = <String, Object?>{
+    'format': KeyStatement.format,
+    'type': KeyStatementType.replace.name,
+    'publisher': publisher,
+    'old': root,
+    'new': newKey,
+    'signed': _now(),
+  };
+  final sig = await Ed25519().sign(
+    utf8.encode(canonicalJson(j)),
+    keyPair: pair,
+  );
+  j['new_signature'] = _b64(sig.bytes);
+  final f = File(out);
+  await f.parent.create(recursive: true);
+  await f.writeAsString('${const JsonEncoder.withIndent('  ').convert(j)}\n');
+  stdout.writeln(
+    'Replace request → $out: $publisher root $root replaced by $newKey, '
+    'for the current root to sign.\n'
+    'Note the key: replace takes it as --expect-key $newKey, so a request '
+    'swapped on the way is refused.',
+  );
+}
+
+/// Step 2 of a root replacement, with the current root (`--key`): checks
+/// the request from `replace-request` against the new key (`--expect-key`,
+/// noted in step 1), signs it, and adds the replacement to
+/// [_lychnionKeys]. Only a current root that names no successor yet
+/// signs: a second successor of one key is proof of a theft, and phones
+/// then distrust the whole chain.
+Future<void> _replace(_Args args) async {
+  final keyFrom = args.req('--key');
+  final from = args.req('--from');
+  final expect = args.req('--expect-key');
+  final file = args.opt('--keys-file');
+  final want = args.opt('--publisher') ?? attesterPublisher;
+  final given = _trustForKeyFile(args, file);
+  if (args.positional().isNotEmpty) _strayArgument();
+  Map<String, Object?> j;
+  try {
+    j = (jsonDecode(File(from).readAsStringSync()) as Map)
+        .cast<String, Object?>();
+  } on Object {
+    _fail('$from: not a replace request');
+  }
+  if (j.keys.toSet().difference(_replaceRequestFields).isNotEmpty ||
+      !_replaceRequestFields.every(j.containsKey) ||
+      j['type'] != KeyStatementType.replace.name ||
+      j['publisher'] is! String ||
+      j['old'] is! String ||
+      j['new'] is! String) {
+    _fail('$from: not a replace request');
+  }
+  final publisher = j['publisher']! as String;
+  if (publisher != want) {
+    _fail('$from replaces a key of $publisher, not of $want: nothing signed');
+  }
+  String expected, newKey, old;
+  try {
+    expected = TrustedKeys.canonicalKey(expect);
+  } on Object {
+    _fail('--expect-key: not a public key');
+  }
+  try {
+    newKey = TrustedKeys.canonicalKey(j['new']! as String);
+    old = TrustedKeys.canonicalKey(j['old']! as String);
+  } on Object {
+    _fail('$from: not a replace request');
+  }
+  // Written the one way the app takes them; otherwise the countersignature
+  // check below would fail with a misleading message.
+  if (newKey != j['new'] || old != j['old']) {
+    _fail('$from: not a replace request (keys not in canonical form)');
+  }
+  if (newKey != expected) {
+    _fail(
+      '$from names the new root ${j['new']}, not --expect-key: not the '
+      'request made in step 1 (swapped on the way?). Nothing signed.',
+    );
+  }
+  final pair = await keyPairFromSeed(await _readKey(keyFrom));
+  final root = TrustedKeys.canonicalKey(await publicKeyOf(pair));
+  if (root != old) {
+    _fail('$from asks for the root ${j['old']}, not the key given');
+  }
+  final existing = await _lychnionStatements(path: file);
+  final trust = await _currentTrust(given, file, existing);
+  // Not current, or a successor already named (even one that does not
+  // count): a second successor of one key proves a theft.
+  if (!trust.currentRootsOf(publisher).contains(root) ||
+      existing.any(
+        (x) =>
+            x.publisher == publisher &&
+            x.type == KeyStatementType.replace &&
+            TrustedKeys.canonicalKey(x.oldKey) == root,
+      )) {
+    _fail(
+      'The key given is not a current root of $publisher (replaced or '
+      'revoked, or it already named a successor): a replacement by it '
+      'would prove a theft and make phones distrust the whole chain. '
+      'Nothing signed.',
+    );
+  }
+  if (_keysNamed(given, existing, publisher).contains(newKey)) {
+    _fail(
+      '$from names a key that is already one of $publisher\'s keys: the '
+      'new root must be a new key. Nothing signed.',
+    );
+  }
+  final text = canonicalJson(Map.of(j)..remove('new_signature'));
+  final sig = await Ed25519().sign(utf8.encode(text), keyPair: pair);
+  j['signature'] = _b64(sig.bytes);
+  final s = await KeyStatement.check(j);
+  if (s == null) {
+    _fail('$from: the request\'s countersignature is not valid');
+  }
+  // After it, the new key must be the current root in the root's place.
+  final after = (await _currentTrust(
+    given,
+    file,
+    [...existing, s],
+  )).currentRootsOf(publisher);
+  if (!after.contains(newKey) || after.contains(root)) {
+    _fail(
+      'The replacement would not make $newKey the current root of '
+      '$publisher (the cap on root replacements, '
+      '${KeyStatement.maxRootReplacesPerPublisher}, reached, or the new '
+      'key\'s short id clashes with another key of $publisher). Nothing '
+      'written.',
+    );
+  }
+  final written = await _addStatement(
+    given,
+    file,
+    s,
+    'The replacement would not count: the key given is not the current '
+    'root of $publisher, or the cap on root replacements '
+    '(${KeyStatement.maxRootReplacesPerPublisher}) is reached',
+  );
+  stdout.writeln(
+    'Replaced $publisher root $root by $newKey → $written.\n'
+    'The old root\'s grants no longer count: grant the everyday key again '
+    'with the new root (grant-request --root $newKey), in the same pull '
+    'request, '
+    'then publish a catalog. Destroy the old root once a release carrying '
+    'this passes verify --release (docs/key-custody.md).',
   );
 }
 
