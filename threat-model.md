@@ -68,12 +68,15 @@
   now route uniquely, and 2 cases were added for the new properties. No
   contradiction with a historical outcome; two feature issues (status,
   attestations) close on the limits that remain after them.
-- **Sibling models**: the app repository `lychnion/lychnion` has an
-  accepted model (`threat-model.md` there). It covers the app, the
+- **Sibling models**: two accepted models cover the neighbouring
+  repositories. The app repository's model
+  (`lychnion/lychnion`, `threat-model.md` on `main`) covers the app, the
   headless node and the shared format code (`packages/lychnion_format`)
   that this repository's tools import, and it reads everything this
-  repository publishes. That model places this repository out of its own
-  scope; this one covers it. `lychnion/lychnion-studio` has no model yet.
+  repository publishes; it places this repository out of its own scope,
+  and this model covers it. The studio repository's model
+  (`lychnion/lychnion-studio`, `threat-model.md` on `main`) covers
+  Lychnion Studio.
 
 This repository holds the signed records of every package, map and model
 version, Lychnion's public key and key statements, Lychnion's
@@ -898,7 +901,7 @@ must keep them true, or the app model must change.
 
 | App model statement | Lands in |
 | --- | --- |
-| §1.8: the fixed safety line is checked against the official page at build time by lychnion-data | §1.11 `safety-line-in-source` |
+| §1.8: "That the app checked the quote against the official page. lychnion-data's build checks only that each Japanese sentence is in the source copy it was built from, not the order, the English text or the trigger words" | §1.11 `safety-line-in-source` |
 | §1.3: a stolen Lychnion key, a compromised maintainer account or build machine is out of model | §1.3, §1.10 |
 | §1.3: how the keys are kept is in docs/key-custody.md | §1.5, §1.13, §1.11 `key-never-shown`, `root-backup-protection` |
 | §1.11 `models-lychnion-only`: only models signed by Lychnion | §1.11 `sign-checks` (the `models` scope); §1.7 hosted-file row |

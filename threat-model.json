@@ -1,7 +1,7 @@
 {
   "spec_version": 1,
   "repository": "https://github.com/lychnion/lychnion-data",
-  "commit": "e5aa10e6af5af99abd94a266bfec4aee6556fba4",
+  "commit": "113569fb545d766ffb7c2734fc42e508000377b8",
   "date": "2026-12-16",
   "scope_subpath": null,
   "description": "The data repository of Lychnion, an offline safety assistant for Japan: signed records of every package, map and model version, Lychnion's public key and key statements, its attestations, the manifests that say what goes into each package and map area, and the command-line tools that build, sign and publish them. The tools run on the maintainer's Mac; CI only checks. The app trusts a file because Lychnion signed its record, not because of where it came from.",
