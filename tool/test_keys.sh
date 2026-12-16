@@ -233,6 +233,29 @@ expect_fail_says "replace with a test key needs --keys-file" "needs --keys-file"
   bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rreq.json --expect-key $NRP --public-key $RP"
 cmp -s "$K" "$T/keys-before-replace.json" && ok "refused replacements leave the keys file alone" || bad "refused replacements leave the keys file alone"
 
+python3 - "$T/rreq.json" "$T/rextra.json" "$T/rother.json" "$T/rpadded.json" <<'PY'
+import json,sys
+j=json.load(open(sys.argv[1]))
+json.dump({**j,'by':j['old']},open(sys.argv[2],'w'))
+json.dump({**j,'publisher':'jp.test'},open(sys.argv[3],'w'))
+json.dump({**j,'new':j['new']+'='},open(sys.argv[4],'w'))
+PY
+expect_fail_says "replace refuses a request with an extra field" "not a replace request" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rextra.json --expect-key $NRP --keys-file $K --public-key $RP"
+expect_fail_says "replace refuses another publisher's request" "not of lychnion" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rother.json --expect-key $NRP --keys-file $K --public-key $RP"
+expect_fail_says "replace refuses keys not in canonical form" "canonical form" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rpadded.json --expect-key $NRP --keys-file $K --public-key $RP"
+expect_fail_says "replace-request refuses a missing --keys-file" "no such keys file" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $T/missing.json --out $T/x.json"
+# The documented order: the everyday key's request names the new root
+# before the replacement is signed.
+FIFTH=$(R keygen 2>"$T/5p"); FP=$(sed 's/public key: //' "$T/5p")
+expect_ok "grant-request to the new root, before the replacement" \
+  bash -c "echo $FIFTH | dart run tool/records.dart grant-request --key - --scope data,models --public-key $RP --root $NRP --out $T/req6.json"
+pass "a new root passphrase"
+expect_fail_says "the new root cannot grant before the replacement" "not the current root" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart grant --key $NB --from $T/req6.json --expect-key $FP --keys-file $K --public-key $RP"
 pass "correct horse battery"
 expect_ok "the root signs the replacement from its backup" \
   bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart replace --key $B --from $T/rreq.json --expect-key $NRP --keys-file $K --public-key $RP"
@@ -263,6 +286,9 @@ grep -q "\"old\": \"$NRP\"" "$T/req5.json" && ok "the new root" || bad "the new 
 pass "a new root passphrase"
 expect_ok "the new root grants the key again" \
   bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart grant --key $NB --from $T/req5.json --expect-key $TP --keys-file $K --public-key $RP"
+pass "a new root passphrase"
+expect_ok "and the request made before it (the documented order)" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart grant --key $NB --from $T/req6.json --expect-key $FP --keys-file $K --public-key $RP"
 expect_ok "check-keys accepts it" R check-keys "$K" --public-key "$RP"
 expect_ok "the key granted again signs" \
   bash -c "echo $THIRD | dart run tool/records.dart sign --key - --items $T/items.json --records $T/records4 --public-key $RP --keys $K t.model"
@@ -275,6 +301,7 @@ pass "a new root passphrase"
 expect_ok "the second root replaces itself" \
   bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart replace --key $NB --from $T/rreq3.json --expect-key $R3P --keys-file $K --public-key $RP"
 expect_ok "check-keys accepts the chain" R check-keys "$K" --public-key "$RP"
+grep -c '"type": "replace"' "$K" | grep -q '^2$' && ok "two replacements in the file" || bad "two replacements in the file"
 
 # Lychnion's own keys/lychnion.json, found next to the tool wherever it
 # runs from. Only when the repository has none (CI, a clean checkout):

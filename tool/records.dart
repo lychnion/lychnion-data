@@ -1557,7 +1557,11 @@ Future<void> _grantRequest(_Args args) async {
   if (scope.isEmpty) _fail('--scope: name at least one scope');
   // The root that will sign: the current one (the built-in key or its
   // newest successor), unless --root names it.
-  final trust = await _currentTrust(given, file);
+  final trust = await _currentTrust(
+    given,
+    file,
+    await _lychnionStatements(path: file, required: file != null),
+  );
   final roots = trust.currentRootsOf(publisher);
   String? root;
   if (rootArg != null) {
@@ -1772,7 +1776,10 @@ Future<void> _replaceRequest(_Args args) async {
   final file = args.opt('--keys-file');
   final given = _trust(args);
   if (args.positional().isNotEmpty) _strayArgument();
-  final existing = await _lychnionStatements(path: file);
+  final existing = await _lychnionStatements(
+    path: file,
+    required: file != null,
+  );
   final trust = await _currentTrust(given, file, existing);
   final roots = trust.currentRootsOf(publisher);
   String? root;
@@ -1839,6 +1846,7 @@ Future<void> _replace(_Args args) async {
   final from = args.req('--from');
   final expect = args.req('--expect-key');
   final file = args.opt('--keys-file');
+  final want = args.opt('--publisher') ?? attesterPublisher;
   final given = _trustForKeyFile(args, file);
   if (args.positional().isNotEmpty) _strayArgument();
   Map<String, Object?> j;
@@ -1857,6 +1865,9 @@ Future<void> _replace(_Args args) async {
     _fail('$from: not a replace request');
   }
   final publisher = j['publisher']! as String;
+  if (publisher != want) {
+    _fail('$from replaces a key of $publisher, not of $want: nothing signed');
+  }
   String expected, newKey, old;
   try {
     expected = TrustedKeys.canonicalKey(expect);
@@ -1868,6 +1879,11 @@ Future<void> _replace(_Args args) async {
     old = TrustedKeys.canonicalKey(j['old']! as String);
   } on Object {
     _fail('$from: not a replace request');
+  }
+  // Written the one way the app takes them; otherwise the countersignature
+  // check below would fail with a misleading message.
+  if (newKey != j['new'] || old != j['old']) {
+    _fail('$from: not a replace request (keys not in canonical form)');
   }
   if (newKey != expected) {
     _fail(
@@ -1882,11 +1898,20 @@ Future<void> _replace(_Args args) async {
   }
   final existing = await _lychnionStatements(path: file);
   final trust = await _currentTrust(given, file, existing);
-  if (!trust.currentRootsOf(publisher).contains(root)) {
+  // Not current, or a successor already named (even one that does not
+  // count): a second successor of one key proves a theft.
+  if (!trust.currentRootsOf(publisher).contains(root) ||
+      existing.any(
+        (x) =>
+            x.publisher == publisher &&
+            x.type == KeyStatementType.replace &&
+            TrustedKeys.canonicalKey(x.oldKey) == root,
+      )) {
     _fail(
       'The key given is not a current root of $publisher (replaced or '
-      'revoked): a replacement by it would prove a theft and make phones '
-      'distrust the whole chain. Nothing signed.',
+      'revoked, or it already named a successor): a replacement by it '
+      'would prove a theft and make phones distrust the whole chain. '
+      'Nothing signed.',
     );
   }
   if (_keysNamed(given, existing, publisher).contains(newKey)) {
@@ -1901,6 +1926,20 @@ Future<void> _replace(_Args args) async {
   final s = await KeyStatement.check(j);
   if (s == null) {
     _fail('$from: the request\'s countersignature is not valid');
+  }
+  // After it, the new key must be the current root in the root's place.
+  final after = (await _currentTrust(
+    given,
+    file,
+    [...existing, s],
+  )).currentRootsOf(publisher);
+  if (!after.contains(newKey) || after.contains(root)) {
+    _fail(
+      'The replacement would not make $newKey the current root of '
+      '$publisher (the cap on root replacements, '
+      '${KeyStatement.maxRootReplacesPerPublisher}, reached?). Nothing '
+      'written.',
+    );
   }
   final written = await _addStatement(
     given,
