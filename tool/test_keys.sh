@@ -1,5 +1,6 @@
 #!/bin/bash
 # End-to-end test of grant-request / grant / check-keys / sign / revoke-key
+# / backup / replace-request / replace
 # with throwaway keys (also run by CI). Run from the repository root.
 set -u
 cd "$(dirname "$0")/.." || exit 1
@@ -186,6 +187,94 @@ expect_ok "grant-request for a third key" \
 pass "correct horse battery"
 expect_ok "the root grants from its key backup" \
   bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart grant --key $B --from $T/req3.json --expect-key $TP --keys-file $K --public-key $RP"
+
+# Replacing the root (#144), both keys as key backups, as on the offline
+# Mac. The new root goes straight from keygen into its backup.
+NB="$T/newroot.lychnion-key"; NEWP="$T/newp"
+pass "a new root passphrase" "a new root passphrase"
+expect_ok "keygen | backup makes the new root's backup" \
+  bash -c "dart run tool/records.dart keygen 2>$NEWP | LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart backup --key - --out $NB"
+NRP=$(sed 's/public key: //' "$NEWP")
+[ -n "$NRP" ] || bad "keygen printed the new root's public key"
+cp "$K" "$T/keys-before-replace.json"
+expect_fail_says "replace-request refuses a granted key as the new root" "already one of" \
+  bash -c "echo $NARROW | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $K --out $T/x.json"
+expect_fail_says "and the root itself" "already one of" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $K --out $T/x.json"
+expect_fail_says "and a revoked key" "already one of" \
+  bash -c "echo $EVERY | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $K --out $T/x.json"
+expect_fail_says "replace-request refuses a --root that is not current" "not a current root" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $K --root $NP --out $T/x.json"
+pass "a new root passphrase"
+expect_ok "replace-request with the new root's backup" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart replace-request --key $NB --public-key $RP --keys-file $K --out $T/rreq.json"
+grep -q "\"old\": \"$RP\"" "$T/rreq.json" && ok "the request names the current root" || bad "the request names the current root"
+grep -q "\"new\": \"$NRP\"" "$T/rreq.json" && ok "and the new root" || bad "and the new root"
+grep -q '"signature"' "$T/rreq.json" && bad "no root signature in the request yet" || ok "no root signature in the request yet"
+
+pass "correct horse battery"
+expect_fail_says "replace needs --expect-key" "Missing --expect-key" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart replace --key $B --from $T/rreq.json --keys-file $K --public-key $RP"
+pass "correct horse battery"
+expect_fail_says "replace refuses another --expect-key" "not the request made in" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart replace --key $B --from $T/rreq.json --expect-key $NP --keys-file $K --public-key $RP"
+expect_fail_says "replace refuses a key that is not the request's root" "not the key given" \
+  bash -c "echo $NARROW | dart run tool/records.dart replace --key - --from $T/rreq.json --expect-key $NRP --keys-file $K --public-key $RP"
+expect_fail_says "replace refuses a grant request" "not a replace request" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/req.json --expect-key $EP --keys-file $K --public-key $RP"
+python3 - "$T/rreq.json" "$T/rforged.json" <<'PY'
+import json,sys
+j=json.load(open(sys.argv[1])); j['signed']='2020-01-01T00:00:00+09:00'
+json.dump(j,open(sys.argv[2],'w'))
+PY
+expect_fail_says "replace refuses a request changed after the countersignature" "countersignature is not valid" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rforged.json --expect-key $NRP --keys-file $K --public-key $RP"
+expect_fail_says "replace with a test key needs --keys-file" "needs --keys-file" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rreq.json --expect-key $NRP --public-key $RP"
+cmp -s "$K" "$T/keys-before-replace.json" && ok "refused replacements leave the keys file alone" || bad "refused replacements leave the keys file alone"
+
+pass "correct horse battery"
+expect_ok "the root signs the replacement from its backup" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart replace --key $B --from $T/rreq.json --expect-key $NRP --keys-file $K --public-key $RP"
+grep -q "grant the everyday key again" "$T/out" && ok "it says to grant again" || bad "it says to grant again"
+expect_ok "check-keys accepts the replacement" R check-keys "$K" --public-key "$RP"
+grep -q "no longer count" "$T/out" && ok "check-keys reports the old root's grants as lapsed" || bad "check-keys reports the old root's grants as lapsed"
+python3 - "$T/items.json" <<'PY'
+import json,sys
+p=sys.argv[1]; j=json.load(open(p)); j['items'][0]['version']='2026.11.2'; json.dump(j,open(p,'w'))
+PY
+expect_fail_says "a key the old root granted no longer signs" "not trusted for lychnion" \
+  bash -c "echo $THIRD | dart run tool/records.dart sign --key - --items $T/items.json --records $T/records4 --public-key $RP --keys $K t.model"
+# The old root may do nothing more: a second successor would prove a theft.
+OTHER=$(R keygen 2>"$T/op"); OP=$(sed 's/public key: //' "$T/op")
+expect_ok "a request naming the old root (--root, from an older file)" \
+  bash -c "echo $OTHER | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $T/keys-before-replace.json --out $T/rreq2.json"
+expect_fail_says "the old root cannot replace again" "not a current root" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace --key - --from $T/rreq2.json --expect-key $OP --keys-file $K --public-key $RP"
+expect_ok "grant-request for a fourth key, to the old root" \
+  bash -c "echo $OTHER | dart run tool/records.dart grant-request --key - --scope data --public-key $RP --root $RP --out $T/req4.json"
+expect_fail_says "the old root cannot grant" "not the current root" \
+  bash -c "echo $ROOT | dart run tool/records.dart grant --key - --from $T/req4.json --expect-key $OP --keys-file $K --public-key $RP"
+expect_fail_says "the new root cannot be replaced by a key already named" "already one of" \
+  bash -c "echo $ROOT | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $K --out $T/x.json"
+expect_ok "grant-request names the new root by itself" \
+  bash -c "echo $THIRD | dart run tool/records.dart grant-request --key - --scope data,models --public-key $RP --keys-file $K --out $T/req5.json"
+grep -q "\"old\": \"$NRP\"" "$T/req5.json" && ok "the new root" || bad "the new root"
+pass "a new root passphrase"
+expect_ok "the new root grants the key again" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart grant --key $NB --from $T/req5.json --expect-key $TP --keys-file $K --public-key $RP"
+expect_ok "check-keys accepts it" R check-keys "$K" --public-key "$RP"
+expect_ok "the key granted again signs" \
+  bash -c "echo $THIRD | dart run tool/records.dart sign --key - --items $T/items.json --records $T/records4 --public-key $RP --keys $K t.model"
+# Replaced again: from the new root to a third (a chain of roots).
+THIRDROOT=$(R keygen 2>"$T/3p"); R3P=$(sed 's/public key: //' "$T/3p")
+expect_ok "replace-request for a third root" \
+  bash -c "echo $THIRDROOT | dart run tool/records.dart replace-request --key - --public-key $RP --keys-file $K --out $T/rreq3.json"
+grep -q "\"old\": \"$NRP\"" "$T/rreq3.json" && ok "names the second root" || bad "names the second root"
+pass "a new root passphrase"
+expect_ok "the second root replaces itself" \
+  bash -c "LYCHNION_TEST=1 LYCHNION_PASSPHRASE_FILE=$PF dart run tool/records.dart replace --key $NB --from $T/rreq3.json --expect-key $R3P --keys-file $K --public-key $RP"
+expect_ok "check-keys accepts the chain" R check-keys "$K" --public-key "$RP"
 
 # Lychnion's own keys/lychnion.json, found next to the tool wherever it
 # runs from. Only when the repository has none (CI, a clean checkout):

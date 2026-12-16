@@ -301,6 +301,48 @@ Everything the revoked key signed then stops counting: `sign` and
 `check-records` stop at those records; remove them and sign the items
 again with another key. Revoke a key only when it is lost or stolen.
 
+**Replacing the root** (lychnion/lychnion#144; the whole procedure is in
+`docs/key-custody.md`, "Replacing the root"). For a planned rotation, or
+a root that may be exposed but is still held by the maintainer alone.
+Like a grant it takes two signatures in two steps; here both keys are
+backups on sticks, used on the offline Mac in two root sessions (the
+everyday key's new grant, made in between, names the new root):
+
+```sh
+# the new root, straight into its own backup, under a new passphrase
+# (the seed only passes through the pipe; keygen prints its public key)
+dart run tool/records.dart keygen \
+  | dart run tool/records.dart backup --key - \
+      --out /Volumes/<new stick>/lychnion-root.lychnion-key
+# 1. with the new root: a request it countersigned (prints the new key)
+dart run tool/records.dart replace-request \
+    --key /Volumes/<new stick>/lychnion-root.lychnion-key
+# in the everyday account: a grant request to the new root
+op read op://Private/lychnion-everyday-key/credential \
+  | dart run tool/records.dart grant-request --key - \
+      --scope data,models,safety-lines,attestations --root <the new key>
+# 2. with the current root: check the request, sign it, add it to
+# keys/lychnion.json; then the new root grants the everyday key again
+dart run tool/records.dart replace \
+    --key /Volumes/<old stick>/lychnion-root.lychnion-key \
+    --from build/replace-request.json --expect-key <the new key>
+dart run tool/records.dart grant \
+    --key /Volumes/<new stick>/lychnion-root.lychnion-key \
+    --from build/grant-request.json --expect-key <the everyday key>
+# one pull request with keys/lychnion.json, then publish a catalog
+```
+
+`replace` signs only as a current root that has not named a successor:
+a second successor of one key proves a theft, and phones then distrust
+the whole chain. It refuses a new key that is already one of Lychnion's
+keys (the root, a former root, a granted or revoked key), a request
+swapped on the way (`--expect-key`) or changed after the new key signed
+it, and more replacements than the app takes
+(`maxRootReplacesPerPublisher`, 200). Afterwards the old root can neither
+grant nor revoke, and `check-keys` reports its grants as no longer
+counting. Phones follow the chain from the built-in root through the
+statements in every catalog, so no app update is needed.
+
 **Area.** A package or map area can say which places it is for, as ISO
 3166 codes: `"area": ["JP"]` for Japan, `["JP-30"]` for Wakayama. No area
 means anywhere (first aid). Package manifests set it by hand; map areas
