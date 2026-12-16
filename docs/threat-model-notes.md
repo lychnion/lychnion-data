@@ -133,11 +133,10 @@ proven. Severity is a first guess for the maintainer. The property is the
     http; neither the tool nor the manifests require the final address to
     be https, so a network attacker on a redirect could supply the text a
     safety line is checked against.
-15. **The required CI check is not strict** (confirmed, low,
-    `main-needs-green-ci`). The ruleset does not require a pull request to
-    be up to date with `main`, so two green pull requests can merge into a
-    state CI never ran on. The maintainer's intended setting is a strict
-    check (ruling Q20); it has not been changed yet.
+15. **The required CI check was not strict** (resolved, low,
+    `main-needs-green-ci`). Two green pull requests could merge into a
+    state CI never ran on. The ruleset has required a pull request to be
+    up to date with `main` since 2026-12-16 (ruling Q20).
 16. **Release assets are not immutable** (confirmed, low): every release
     from `2026.11.0` to `2026.12.0` has `immutable: false`. Readers check
     the signed hashes, so a swap is caught; it still lets a carrier with

@@ -6,7 +6,7 @@
   "scope_subpath": null,
   "description": "The data repository of Lychnion, an offline safety assistant for Japan: signed records of every package, map and model version, Lychnion's public key and key statements, its attestations, the manifests that say what goes into each package and map area, and the command-line tools that build, sign and publish them. The tools run on the maintainer's Mac; CI only checks. The app trusts a file because Lychnion signed its record, not because of where it came from.",
   "confidence": {
-    "documented": 222,
+    "documented": 223,
     "inferred": 0
   },
   "components": [
@@ -543,12 +543,12 @@
       "source": "maintainer ruling, 2026-12"
     },
     {
-      "name": "Required check not strict",
-      "default": "the ruleset's current setting",
-      "effect": "narrows main-needs-green-ci",
+      "name": "Required check strict",
+      "default": "on",
+      "effect": "preserves main-needs-green-ci",
       "discouraged": false,
       "provenance": "documented",
-      "source": "maintainer ruling, 2026-12"
+      "source": "ruleset 28141656 as read through the GitHub API on 2026-12-16"
     }
   ],
   "adversaries": {
@@ -579,7 +579,7 @@
       "property": "root-backup-protection",
       "violation_symptom": "info-leak",
       "severity_tier": "security",
-      "conditions": "the root's backup opens only with its passphrase (at least 12 characters, Argon2id at the most the app reads, 128 MiB and 4 passes) and carries no ready-made revocation, so a finder of a stick can neither sign nor revoke. backup never overwrites a file, writes a .part file, opens it again and only then names it (tool/records.dart:2008); on failure it removes the .part file, or says to delete it by hand when that fails (tool/records.dart:2039). A backup is opened only as a small regular file of at most 64 KiB (tool/records.dart:1778). The passphrase is read only from the terminal, without echo, key by key; typed-ahead input is dropped, and Ctrl-C, Ctrl-D and special keys cancel (tool/records.dart:1818).",
+      "conditions": "the root's backup opens only with its passphrase (at least 12 characters, Argon2id at the most the app reads, 128 MiB and 4 passes) and carries no ready-made revocation, so a finder of a stick can neither sign nor revoke. backup never overwrites a file, writes a.part file, opens it again and only then names it (tool/records.dart:2008); on failure it removes the.part file, or says to delete it by hand when that fails (tool/records.dart:2039). A backup is opened only as a small regular file of at most 64 KiB (tool/records.dart:1778). The passphrase is read only from the terminal, without echo, key by key; typed-ahead input is dropped, and Ctrl-C, Ctrl-D and special keys cancel (tool/records.dart:1818).",
       "provenance": "documented",
       "source": "README § The offline root"
     },
@@ -611,7 +611,7 @@
       "property": "catalog-complete",
       "violation_symptom": "integrity-bypass",
       "severity_tier": "security",
-      "conditions": "Lychnion's catalog always carries Lychnion's signed status, every key statement of keys/lychnion.json and --keys, and every attestation in attestations/. It is written only when all of them fit in 2 MB; it stops at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements (candidate issue 1 in docs/threat-model-notes.md) .",
+      "conditions": "Lychnion's catalog always carries Lychnion's signed status, every key statement of keys/lychnion.json and --keys, and every attestation in attestations/. It is written only when all of them fit in 2 MB; it stops at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements (candidate issue 1 in docs/threat-model-notes.md).",
       "provenance": "documented",
       "source": "README § Status"
     },
@@ -731,7 +731,7 @@
       "property": "main-needs-green-ci",
       "violation_symptom": "integrity-bypass",
       "severity_tier": "security",
-      "conditions": "main changes only through a pull request whose check \"Tools (analyze, check records)\" passed: every record, attestation and key statement verifies, and the tool tests and translation checks pass. The check need not run on the merged state: the ruleset does not require a pull request to be up to date with main (§1.6). Release tags can never be moved or deleted.",
+      "conditions": "main changes only through a pull request whose check \"Tools (analyze, check records)\" passed: every record, attestation and key statement verifies, and the tool tests and translation checks pass. The check is strict: a pull request must be up to date with main, so it ran on the state that lands (§1.6). Release tags can never be moved or deleted.",
       "provenance": "documented",
       "source": "app docs/key-custody.md § Accounts and releases"
     }
@@ -861,14 +861,14 @@
     "Sign or revoke as Lychnion"
   ],
   "downstream_responsibilities": [
-    "The key holder, signing: pipe the signing key from 1Password (the root today, the everyday key after the move), never from a file; run git pull before catalog; end every release with verify --release; sign packages only with a key that holds safety-lines .",
-    "The key holder, with the root: use the clean session with the network off; read the diff since the last trusted commit, above all tool/, pubspec.yaml and pubspec.lock; note the new key apart from the grant request; compare the shasum -a 256 of keys/lychnion.json before committing .",
-    "The key holder, for attestations: put the issue's values into a JSON file written in an editor or a quoted heredoc, never on the command line; compare the whole key on the body's official website .",
-    "The reviewer of a pull request: treat a deleted or changed record, attestation or key statement as a revocation or withdrawal at risk; treat changes to manifests and tools as code that the next root session runs .",
-    "Whoever enters a hosted file: compute its size and SHA-256 from the downloaded file before it goes into items.json .",
-    "Other publishers using the tools: give --public-key with your own key; check your catalog with verify .",
-    "Readers (the app, bases, nodes, mirror operators): check every record's signature and every file's size and hash; never trust a catalog address .",
-    "Users of the data: follow official warnings and your city's instructions first ."
+    "The key holder, signing: pipe the signing key from 1Password (the root today, the everyday key after the move), never from a file; run git pull before catalog; end every release with verify --release; sign packages only with a key that holds safety-lines.",
+    "The key holder, with the root: use the clean session with the network off; read the diff since the last trusted commit, above all tool/, pubspec.yaml and pubspec.lock; note the new key apart from the grant request; compare the shasum -a 256 of keys/lychnion.json before committing.",
+    "The key holder, for attestations: put the issue's values into a JSON file written in an editor or a quoted heredoc, never on the command line; compare the whole key on the body's official website.",
+    "The reviewer of a pull request: treat a deleted or changed record, attestation or key statement as a revocation or withdrawal at risk; treat changes to manifests and tools as code that the next root session runs.",
+    "Whoever enters a hosted file: compute its size and SHA-256 from the downloaded file before it goes into items.json.",
+    "Other publishers using the tools: give --public-key with your own key; check your catalog with verify.",
+    "Readers (the app, bases, nodes, mirror operators): check every record's signature and every file's size and hash; never trust a catalog address.",
+    "Users of the data: follow official warnings and your city's instructions first."
   ],
   "known_misuse": [
     {

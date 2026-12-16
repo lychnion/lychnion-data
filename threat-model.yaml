@@ -2,12 +2,12 @@
 # Regenerate after every change to threat-model.md.
 schema: threat-model-sidecar/v2
 project: lychnion-data
-prose_version: threat-model.md@sha256:efb1f874540fccb8587d858c22e4799ffa4b1f1120385a2f583446f34aec4b71
+prose_version: threat-model.md@sha256:826e400bd2a0b0c9847a050a543d91a4dd37befae86747fbac29c5df00d136d3
 model_status: accepted
 triage_policy: strict
 confidence:
-  documented: 168
-  maintainer: 54
+  documented: 170
+  maintainer: 53
   inferred: 0
   assumption: 0
 generation:
@@ -1365,16 +1365,16 @@ build_flags:
   provenance:
     kind: maintainer
     date: 2026-12
-- name: Required check not strict
-  default: the ruleset's current setting
+- name: Required check strict
+  default: 'on'
   security_relevant: true
   maintainer_stance: supported
   affects_properties:
   - property_id: main-needs-green-ci
-    effect: narrows
+    effect: preserves
   provenance:
-    kind: maintainer
-    date: 2026-12
+    kind: documented
+    source: ruleset 28141656 as read through the GitHub API on 2026-12-16
 properties_claimed:
 - id: key-never-shown
   kind: confidentiality
@@ -1400,8 +1400,8 @@ properties_claimed:
   tier: security-critical
   conditions: the root's backup opens only with its passphrase (at least 12 characters, Argon2id at the most the
     app reads, 128 MiB and 4 passes) and carries no ready-made revocation, so a finder of a stick can neither sign
-    nor revoke. backup never overwrites a file, writes a .part file, opens it again and only then names it (tool/records.dart:2008);
-    on failure it removes the .part file, or says to delete it by hand when that fails (tool/records.dart:2039).
+    nor revoke. backup never overwrites a file, writes a.part file, opens it again and only then names it (tool/records.dart:2008);
+    on failure it removes the.part file, or says to delete it by hand when that fails (tool/records.dart:2039).
     A backup is opened only as a small regular file of at most 64 KiB (tool/records.dart:1778). The passphrase is
     read only from the terminal, without echo, key by key; typed-ahead input is dropped, and Ctrl-C, Ctrl-D and
     special keys cancel (tool/records.dart:1818).
@@ -1478,7 +1478,7 @@ properties_claimed:
     newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also
     when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday
     key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements
-    (candidate issue 1 in docs/threat-model-notes.md) .
+    (candidate issue 1 in docs/threat-model-notes.md).
   violation_symptoms:
   - integrity-bypass
   provenance:
@@ -1681,9 +1681,9 @@ properties_claimed:
   - release-path
   tier: security-critical
   conditions: 'main changes only through a pull request whose check "Tools (analyze, check records)" passed: every
-    record, attestation and key statement verifies, and the tool tests and translation checks pass. The check need
-    not run on the merged state: the ruleset does not require a pull request to be up to date with main (§1.6).
-    Release tags can never be moved or deleted.'
+    record, attestation and key statement verifies, and the tool tests and translation checks pass. The check is
+    strict: a pull request must be up to date with main, so it ran on the state that lands (§1.6). Release tags
+    can never be moved or deleted.'
   violation_symptoms:
   - integrity-bypass
   provenance:
@@ -1867,7 +1867,7 @@ downstream_responsibilities:
   component: signing
   statement: 'The key holder, signing: pipe the signing key from 1Password (the root today, the everyday key after
     the move), never from a file; run git pull before catalog; end every release with verify --release; sign packages
-    only with a key that holds safety-lines .'
+    only with a key that holds safety-lines.'
   enforces:
   - ob-key-from-1password-stdin
   - ob-pull-before-catalog
@@ -1878,7 +1878,7 @@ downstream_responsibilities:
   component: root-key
   statement: 'The key holder, with the root: use the clean session with the network off; read the diff since the
     last trusted commit, above all tool/, pubspec.yaml and pubspec.lock; note the new key apart from the grant request;
-    compare the shasum -a 256 of keys/lychnion.json before committing .'
+    compare the shasum -a 256 of keys/lychnion.json before committing.'
   enforces:
   - ob-passphrase-in-clean-session
   - ob-expect-key-out-of-band
@@ -1888,7 +1888,7 @@ downstream_responsibilities:
 - id: attestation-routine
   component: signing
   statement: 'The key holder, for attestations: put the issue''s values into a JSON file written in an editor or
-    a quoted heredoc, never on the command line; compare the whole key on the body''s official website .'
+    a quoted heredoc, never on the command line; compare the whole key on the body''s official website.'
   enforces:
   - ob-check-key-on-official-site
   provenance:
@@ -1898,7 +1898,7 @@ downstream_responsibilities:
   component: release-path
   statement: 'The reviewer of a pull request: treat a deleted or changed record, attestation or key statement as
     a revocation or withdrawal at risk; treat changes to manifests and tools as code that the next root session
-    runs .'
+    runs.'
   enforces:
   - ob-review-pull-request
   - ob-review-manifests-as-code
@@ -1908,7 +1908,7 @@ downstream_responsibilities:
 - id: hosted-file-hashes
   component: signing
   statement: 'Whoever enters a hosted file: compute its size and SHA-256 from the downloaded file before it goes
-    into items.json .'
+    into items.json.'
   enforces:
   - ob-hosted-file-hash-from-file
   provenance:
@@ -1916,8 +1916,7 @@ downstream_responsibilities:
     date: 2026-12
 - id: other-publishers
   component: signing
-  statement: 'Other publishers using the tools: give --public-key with your own key; check your catalog with verify
-    .'
+  statement: 'Other publishers using the tools: give --public-key with your own key; check your catalog with verify.'
   enforces:
   - release-gate
   provenance:
@@ -1926,7 +1925,7 @@ downstream_responsibilities:
 - id: readers-check-hashes
   component: published-files
   statement: 'Readers (the app, bases, nodes, mirror operators): check every record''s signature and every file''s
-    size and hash; never trust a catalog address .'
+    size and hash; never trust a catalog address.'
   enforces:
   - files-pinned-by-signed-hash
   provenance:
@@ -1934,7 +1933,7 @@ downstream_responsibilities:
     source: README § How the app trusts a file
 - id: users-follow-official-warnings
   component: published-files
-  statement: 'Users of the data: follow official warnings and your city''s instructions first .'
+  statement: 'Users of the data: follow official warnings and your city''s instructions first.'
   enforces:
   - signed-records-not-assumed
   provenance:
