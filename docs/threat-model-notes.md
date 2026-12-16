@@ -3,7 +3,8 @@
 Working notes for [threat-model.md](../threat-model.md): how the first
 version was made, and the candidate issues found on the way. The model
 describes the contract; defects and follow-ups are listed here, not in the
-model. Nothing here is filed yet.
+model. The three that break a claimed property are filed as #49 to #51;
+the rest are not filed.
 
 ## How the first version was made (2026-12-16)
 
@@ -54,7 +55,7 @@ proven. Severity is a first guess for the maintainer. The property is the
 
 1. **An explicit `--public-key <granted key>` silently drops the
    attestations and Lychnion's key statements** (confirmed, low,
-   `catalog-complete`, ruling Q8). `othersCatalog` is true for every key
+   `catalog-complete`, ruling Q8; filed as #49). `othersCatalog` is true for every key
    that is not the built-in root (`tool/records.dart:659`). With
    `catalog --key - --public-key <everyday key>` the status is still
    signed, but the attestations are left out (`tool/records.dart:699`)
@@ -62,7 +63,7 @@ proven. Severity is a first guess for the maintainer. The property is the
    (`tool/records.dart:346`). The normal path, `catalog --key -` without
    `--public-key`, is not affected.
 2. **An interrupted download is reused** (confirmed, low,
-   `no-incomplete-download-reused`, ruling Q17). `fetch` in
+   `no-incomplete-download-reused`, ruling Q17; filed as #50). `fetch` in
    `tool/build_routes.py:89` writes the OSM extract straight into the
    cache file, and `tool/build_routes.py:86` reuses any file that exists.
    A short file makes a later build fail or, if `osmium` reads a cut file
@@ -71,7 +72,7 @@ proven. Severity is a first guess for the maintainer. The property is the
    (`tool/build_routes.py:117`, `tool/build_map.py:56`), so they leave a
    short file only if the write itself is interrupted.
 3. **English safety lines can ship unreviewed** (confirmed, medium,
-   `english-safety-lines-reviewed`, ruling Q22). The build shows the count
+   `english-safety-lines-reviewed`, ruling Q22; filed as #51). The build shows the count
    of reviewed passages but requires none (`tool/build_package.py:254`),
    and `text_en` of an alert is not marked or checked at all.
 
