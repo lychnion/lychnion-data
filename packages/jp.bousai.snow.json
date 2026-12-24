@@ -61,7 +61,7 @@
       "licence_url": "https://www.fdma.go.jp/about/others/post3.html",
       "attribution": "出典：総務省消防庁「応急手当WEB講習 保温」（https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/02jokyu/09hoon/02_09_01.html）を加工してLychnionが作成",
       "snapshot": "snapshots/fdma-oukyu-hoon.txt",
-      "note": "Page read on 2026-12-25; no date on it. One example sentence left out. Heading written by us: the page is about any injured or sick person. Treating hypothermia and frostbite is in intl.firstaid.basics."
+      "note": "Page read on 2026-12-25; no date on it. Left out: the definition (保温 is not adding heat; an AI model could use it against warming a chilled person) and one example sentence. Heading written by us: the page is about any injured or sick person. Treating hypothermia and frostbite is in intl.firstaid.basics."
     },
     {
       "id": "cbr-iikoku-mind",
@@ -72,7 +72,7 @@
       "licence_url": "https://www.cbr.mlit.go.jp/policy.htm",
       "attribution": "出典：国土交通省 中部地方整備局 飯田国道事務所「出発前の心がけ（雪道情報）」（https://www.cbr.mlit.go.jp/iikoku/yuki/mind.html）を加工してLychnionが作成",
       "snapshot": "snapshots/cbr-iikoku-mind.txt",
-      "note": "Page of a local road office; only advice that is not tied to its area. Page read on 2026-12-25; no date on it. Left out: buying diesel at a local filling station and opening hours (true for that area only). The page gives no tyres or vehicle for the stopping distances, so the heading calls them an example. Headings written by us."
+      "note": "Page of a local road office; only advice that is not tied to its area. Page read on 2026-12-25; no date on it. Left out: two sentences an AI model can turn into permission to keep the engine running (drivers who park for long with the engine on and died; the heater stops without the engine), buying diesel at a local filling station and opening hours (true for that area only). The page gives no tyres or vehicle for the stopping distances, so the heading calls them an example. Headings written by us."
     },
     {
       "id": "mlit-tirechains",
@@ -105,7 +105,7 @@
       "licence_url": "https://www.caa.go.jp/terms_of_use/",
       "attribution": "出典：消費者庁「「除雪機の事故」を招く5つのNG行動～安全機能の無効化は絶対やめて～」（https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_079/）を加工してLychnionが作成",
       "snapshot": "snapshots/caa-caution-079.txt",
-      "note": "Page date: 2024-11-26. Left out: accident numbers, the SSS mark of an industry body."
+      "note": "Page date: 2024-11-26. Left out: accident numbers, the accident examples (an AI model can take a described misuse for advice), the SSS mark of an industry body."
     },
     {
       "id": "gov-online-seihin",
@@ -116,7 +116,7 @@
       "licence_url": "https://www.gov-online.go.jp/tos/",
       "attribution": "出典：政府広報オンライン「あなたは大丈夫？　冬の製品事故」（https://www.gov-online.go.jp/article/201101/entry-10349.html）を加工してLychnionが作成",
       "snapshot": "snapshots/gov-online-entry-10349.txt",
-      "note": "Page date: 2024-02-20. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). Only gas and oil heaters and the box on carbon monoxide. Left out: a second accident example, gas hoses, all other appliances. Headings written by us."
+      "note": "Page date: 2024-02-20. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). Only gas and oil heaters and the box on carbon monoxide. The sentence on preventing carbon monoxide poisoning is in both passages. Left out: the accident examples, gas hoses, all other appliances. Headings written by us."
     },
     {
       "id": "jma-wakkanai-fuyu-jishin",

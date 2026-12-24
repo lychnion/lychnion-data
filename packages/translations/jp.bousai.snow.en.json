@@ -1,20 +1,22 @@
 {
  "headings": {
   "なだれ注意報の意味": "What an avalanche advisory (なだれ注意報) means",
-  "ガス・石油暖房器具を使うときの換気と火災の注意": "Gas and oil heaters: airing the room and preventing fires",
+  "ガス・石油暖房器具を使うときの換気（一酸化炭素中毒の防止）と給油": "Gas and oil heaters: airing the room (carbon monoxide poisoning) and refilling safely",
   "チェーン規制 どのタイヤに、どんなチェーン？": "Chain rule: which wheels, and what kind of chains?",
   "チェーン規制 スタッドレスタイヤや４ＷＤでもチェーンは必要？": "Chain rule: do I need chains with winter tyres or 4WD?",
   "チェーン規制は、いつ、どこで実施するの？": "Chain rule (チェーン規制): when and where does it apply?",
   "一酸化炭素中毒はなぜ気づきにくい？": "Why is carbon monoxide poisoning hard to notice?",
   "停電のとき 携帯発電機使用時の注意点（一酸化炭素中毒）": "In a power cut: using a portable generator (carbon monoxide poisoning)",
   "停電復旧後の通電火災を防ぐための注意点": "Preventing fires when the power comes back after a power cut",
-  "冬の地震に備えて 停電で暖房器具が使えないとき": "Preparing for an earthquake in winter: when heaters do not work because of a power cut",
   "冬の地震に備えて 屋根の雪と避難路": "Preparing for an earthquake in winter: snow on roofs and evacuation routes",
-  "大雪、暴風雪等が予想される場合の注意点 家にいるとき（FF式暖房機の給排気口など）": "When heavy snow or a snowstorm is expected: what to do at home (air inlet and exhaust outlet of FF heaters and more)",
+  "冬の地震に備えて 電気やガスが止まり暖房器具が使えないとき": "Preparing for an earthquake in winter: when heaters do not work because power or gas is cut off",
+  "大雪、暴風雪等が予想される場合の注意点 家にいるとき（暖房機の給排気口の除雪など）": "When heavy snow or a snowstorm is expected: what to do at home (clear snow from the air inlet and exhaust outlet of heaters, and more)",
   "大雪、暴風雪等が予想される場合の注意点 車の運転": "When heavy snow or a snowstorm is expected: driving",
+  "大雪で動けない車の中で救助を待つとき エンジンの排気ガスと暖房・寒さに注意": "Waiting for rescue in a car stuck in heavy snow: exhaust gas from the engine, heater, cold",
   "大雪の影響と、車の立ち往生": "What heavy snow can cause; cars stuck in snow",
   "大雪の特別警報・警報・注意報の意味": "What the heavy snow emergency warning, warning and advisory mean",
-  "応急手当の「保温」とは（けがや病気の人の体温を保つ）": "What \"keeping warm\" (保温) means in first aid (keeping the body temperature of an injured or sick person)",
+  "応急手当の保温 濡れた服と地面で体温を奪われないように（けがや病気の人）": "First aid, keeping an injured or sick person warm: wet clothes and cold ground",
+  "斜面の雪のひび・割れ目（クラック）、雪しわ 雪崩の前兆を見つけたら近づかない": "Cracks or wrinkles in the snow on a slope: signs of an avalanche, never go near",
   "普段、雪の少ない地域（太平洋側）の大雪 少しの雪でも立ち往生やスリップ事故": "Heavy snow in areas that usually have little snow (Pacific side): stuck cars and skidding even with little snow",
   "暴風雪の特別警報・警報と風雪注意報の意味": "What the snowstorm emergency warning, snowstorm warning and wind-and-snow advisory mean",
   "気象防災速報（短時間大雪）とは（一部の地域だけで発表）": "What \"気象防災速報（短時間大雪）\" (heavy snow in a short time) means (issued only in some areas)",
@@ -26,13 +28,10 @@
   "車が雪にはまって（スタックして）動けないとき 自力で脱出": "Car stuck in the snow: getting it out yourself",
   "車両立ち往生時の注意（一酸化炭素中毒と、やむを得ず車を離れる場合）": "When your vehicle is stuck: carbon monoxide poisoning, and if you have no choice but to leave the car",
   "除雪機の使用時に気を付けるポイント": "Using a snow blower (除雪機) safely",
-  "除雪機事故の例": "Examples of snow blower (除雪機) accidents",
-  "雪で動けない車の中で救助を待つとき 排気ガスと寒さに注意": "Waiting for rescue in a car stuck in snow: exhaust gas and cold",
   "雪で車が動けないとき 車から離れない・救援の求め方": "Car cannot move in the snow: do not leave it; how to call for help",
   "雪崩が起きる時期と場所": "When and where avalanches happen",
-  "雪崩の前兆を見つけたら クラック（ひびわれ）・雪しわ": "Signs of an avalanche: cracks and wrinkles in the snow",
-  "雪崩の前兆を見つけたら 雪庇・巻きだれ・スノーボール": "Signs of an avalanche: snow cornices, overhanging snow, snowballs",
-  "雪道を走る前に チェーン・燃料・一酸化炭素中毒": "Before driving on snowy roads: chains, fuel, carbon monoxide",
+  "雪崩の前兆を見つけたら近づかない 雪庇・巻きだれ・スノーボール": "Signs of an avalanche, never go near: snow cornices, overhanging snow, snowballs",
+  "雪道を走る前に チェーンと燃料の準備": "Before driving on snowy roads: chains and fuel",
   "雪道・凍結路面で車が止まるまでの距離の例（時速40km）": "Example of stopping distances on snowy and icy roads (at 40 km/h)"
  },
  "passages": {
@@ -51,16 +50,6 @@
    "text": "An emergency warning for heavy snow (大雪特別警報) is issued when heavy snow is expected in an amount seen only once in several decades.\nA heavy snow warning (大雪警報) is issued when heavy snow is expected to possibly cause a serious disaster, such as damage to houses or traffic problems from falling or lying snow.\nA heavy snow advisory (大雪注意報) is issued when heavy snow is expected to possibly cause a disaster, such as damage to houses or traffic problems from falling or lying snow.",
    "reviewed": false
   },
-  "14de030642fd36cb": {
-   "source": "換気を行わずに長時間使用したところ、不完全燃焼による一酸化炭素中毒事故が発生\n燃焼排ガスを屋内に排出する開放式のガス・石油暖房器具を使用する際には、1時間に1回か2回の換気（窓などを開ける）を行いましょう。\n温風が当たるところに燃えやすいものを放置しないようにしましょう。\n石油暖房器具のカートリッジタンクに給油するときは、必ず消火をしてから行いましょう。\nカートリッジタンクのふたが完全に締まっているかどうか確認しましょう。",
-   "text": "Accident: a heater was used for a long time without airing the room, and incomplete burning caused carbon monoxide poisoning.\nWhen you use an open type (開放式) gas or oil heater, which releases its burnt gas into the room, air the room 1 or 2 times every 1 hour (by opening a window, for example).\nDo not leave things that burn easily where the warm air blows.\nAlways turn off the flame before you refill the cartridge tank of an oil heater.\nCheck that the cap of the cartridge tank is completely closed.",
-   "reviewed": false
-  },
-  "159d9a449c255f9f": {
-   "source": "使用中の除雪機の下敷きになり、死亡した。\n使用者がデッドマンクラッチ機構を大きな洗濯バサミで固定して安全機能を無効化したため、除雪機を後進中に転倒した際に、手を離しても除雪機の走行が停止せず、使用者に乗り上げて下敷きになったものと考えられる。\n除雪機を使用中、こどもがオーガ(回転部)に巻き込まれ、死亡した。\n除雪作業の途中、使用者が除雪機のエンジンを切らずにオーガが回転したままその場を離れたため、周囲で遊んでいたこどもがオーガに接触したものと考えられる。",
-   "text": "A person was trapped under the snow blower they were using and died.\nThe user had probably disabled the safety function by fixing the dead man's clutch (デッドマンクラッチ) with a large clothes peg. When the user fell while the machine was moving backwards, it did not stop although they let go, and it ran over them.\nWhile a snow blower was in use, a child was pulled into the auger (オーガ, the turning part) and died.\nThe user had probably left during the work without turning off the engine, with the auger still turning, and the child playing nearby touched it.",
-   "reviewed": false
-  },
   "1fffaf926fdfefce": {
    "source": "この情報は令和元年11月に北陸地方の4県（新潟、富山、石川、福井）と東北地方の２県（福島（会津地方）、山形）から「顕著な大雪に関する府県気象情報」として運用を開始しました。その後、令和3年12月からは近畿地方の３府県（滋賀、京都、兵庫）、中国地方の４県（広島、岡山、鳥取、島根）、令和6年12月からは東海地方の１県（岐阜（関ケ原町付近））でも運用を開始していき、令和８年５月からは気象防災速報（短時間大雪）と情報名称を変更して運用しています。",
    "text": "This information started in November 2019 under the name \"顕著な大雪に関する府県気象情報\", in 4 prefectures of Hokuriku (Niigata, Toyama, Ishikawa, Fukui) and 2 prefectures of Tohoku (Fukushima (Aizu area) and Yamagata). It was extended in December 2021 to 3 prefectures of Kinki (Shiga, Kyoto, Hyogo) and 4 prefectures of Chugoku (Hiroshima, Okayama, Tottori, Shimane), and in December 2024 to 1 prefecture of Tokai (Gifu (around Sekigahara town)). Since May 2026 its name is \"気象防災速報（短時間大雪）\".",
@@ -76,6 +65,11 @@
    "text": "An earthquake may cut off electricity and gas, and your heaters may stop working, so have a portable heater ready that also works in a power cut. It is also reassuring to keep warm clothes, winter boots, blankets, heat packs (カイロ) and so on ready to take with you when you evacuate.",
    "reviewed": false
   },
+  "4f80c46d66582ecb": {
+   "source": "衣服・体幹が濡れている場合は、気化熱によって体温が奪われるため、乾いたタオル等で拭いてから保温します。\n地面やコンクリート床などに寝かせる場合は、体が接触している部分から体温が奪われるため、可能であれば毛布を体の下にも敷くことが大切です。",
+   "text": "If the clothes or the trunk of the body are wet, evaporation takes away body heat, so wipe the person with a dry towel or similar before keeping them warm.\nIf the person lies on the ground or a concrete floor, body heat is lost where the body touches it, so it is important to put a blanket under the body too, if possible.",
+   "reviewed": false
+  },
   "512c32cc919f42dc": {
    "source": "太平洋側における南岸低気圧による大雪などでは、普段、雪が少ない地域のため、スタッドレスタイヤなどの備えをしてない車両や雪道走行に不慣れなドライバーが多い、あるいは除雪のための車両や装備も少ないなど、雪国とは異なる事情があり、降雪量が多くなくても、立ち往生やスリップ事故など交通障害が発生しやすくなっています。",
    "text": "When, for example, a low-pressure system off the south coast (南岸低気圧) brings heavy snow to the Pacific side, conditions differ from those in snow country, because these areas usually have little snow: many vehicles have no winter tyres (スタッドレスタイヤ) or other preparation, many drivers are not used to snowy roads, and there are few snow-clearing vehicles and little equipment. Traffic problems, such as stuck vehicles and skidding accidents, therefore happen easily even when the amount of snow is not large.",
@@ -86,11 +80,6 @@
    "text": "〇When the temperature is below freezing, the water in the supply pipes can freeze, so that no water comes out, or the pipes can burst and leak.\nTake special care in these conditions:\n・When the lowest temperature is −4 °C or below.\n・When you do not use water for a long time, especially in winter, for example because you are away on a trip.\n〇Pipes that freeze easily:\n・Pipes that are exposed, for example along outer walls.\n・Pipes in the shade on the north side or in windy places.\n〇To prevent freezing:\n・Wrap the pipes in insulating material, so that they do not touch the outside air directly.\n・If the water in the pipes can be drained, drain it beforehand.",
    "reviewed": false
   },
-  "5c78e749b907d396": {
-   "source": "保温とは、人工的に熱を加えることではなく、体表面からの放熱を防ぐ処置により、傷病者自身の適正な体温を保つことをいう。\n衣服・体幹が濡れている場合は、気化熱によって体温が奪われるため、乾いたタオル等で拭いてから保温します。\n地面やコンクリート床などに寝かせる場合は、体が接触している部分から体温が奪われるため、可能であれば毛布を体の下にも敷くことが大切です。",
-   "text": "Keeping warm (保温) does not mean adding heat from outside. It means keeping the ill or injured person's own proper body temperature, by stopping heat from leaving the surface of the body.\nIf the clothes or the trunk of the body are wet, evaporation takes away body heat, so wipe the person with a dry towel or similar before keeping them warm.\nIf the person lies on the ground or a concrete floor, body heat is lost where the body touches it, so it is important to put a blanket under the body too, if possible.",
-   "reviewed": false
-  },
   "8432abdca46e5fe5": {
    "source": "大雪特別警報や大雪に対する緊急発表が行われるような異例の降雪があるときに行います。\n急な上り下りがある峠などで、過去に雪による立ち往生や通行止めが起こった場所の中で、タイヤチェーンを着脱できる場所や通行止めが解除されるまで待機できる場所がある区間で実施します。\nなお、チェーン規制時には、規制区間の手前でタイヤチェーン装着状況の確認を行います。",
    "text": "It applies when there is exceptional snowfall, of the kind for which an emergency warning for heavy snow (大雪特別警報) or an emergency announcement on heavy snow (大雪に対する緊急発表) is made.\nIt applies on certain sections, such as passes with steep climbs and descents: places where vehicles got stuck or the road was closed because of snow in the past, and where there is space to put on and take off tyre chains or to wait until the road opens again.\nWhile the rule applies, vehicles are checked for tyre chains before the section.",
@@ -98,17 +87,17 @@
   },
   "844a14538f6b27ec": {
    "source": "もしも、雪崩の前兆を発見した場合は決して近づかずに、最寄りの市町村役場や警察署、又は消防署へすぐに通報してください。\n雪庇（せっぴ）\n山の尾根からの雪の張り出し。張り出した部分が雪のかたまりとなって斜面に落ちる。\n巻きだれ\n雪崩予防柵からの雪の張り出し。張り出した部分が雪のかたまりとなって斜面に落ちる。\n斜面が平らになっている\n斜面に元の地形が分からないほど平らに雪が積もる。表層雪崩が起きる危険。家の裏山などは特に要注意。\nスノーボール\n斜面をころころ落ちてくるボールのような、雪のかたまり。雪庇や巻だれの一部が落ちてきたもので、多く見られるときは特に要注意。",
-   "text": "If you find a sign of an avalanche, never go near it. Report it at once to the nearest town hall, police station or fire station.\nSnow cornice (雪庇):\nSnow hanging out from a mountain ridge. The hanging part falls onto the slope as a block of snow.\nOverhanging snow (巻きだれ):\nSnow hanging out from an avalanche fence. The hanging part falls onto the slope as a block of snow.\nThe slope has become flat:\nSo much snow lies on the slope that it looks flat and you cannot see the shape of the ground. Danger of a surface avalanche (表層雪崩). Take special care with, for example, the hill behind your house.\nSnowballs (スノーボール):\nLumps of snow that roll down the slope like balls. They are parts of a cornice or overhanging snow that fell. Take special care when you see many.",
+   "text": "Never go near a slope with signs of an avalanche. If you find such a sign, report it at once to the nearest town hall, police station or fire station.\nSnow cornice (雪庇):\nSnow hanging out from a mountain ridge. The hanging part falls onto the slope as a block of snow.\nOverhanging snow (巻きだれ):\nSnow hanging out from an avalanche fence. The hanging part falls onto the slope as a block of snow.\nThe slope has become flat:\nSo much snow lies on the slope that it looks flat and you cannot see the shape of the ground. Danger of a surface avalanche (表層雪崩). Take special care with, for example, the hill behind your house.\nSnowballs (スノーボール):\nLumps of snow that roll down the slope like balls. They are parts of a cornice or overhanging snow that fell. Take special care when you see many.",
    "reviewed": false
   },
   "9324618819c94fe5": {
    "source": "・避難できる場所や救助を求められる人が確実に確認できるとき以外は、不用意に車を離れてはいけません。\n吹雪の中で自分の位置を見失い、遭難する恐れがあります。\n・排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。\nマフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。\n・車道では後続車が走行してくる場合があるので、車道側には絶対出ないでください。\n・ハザードランプを点灯させると同時に停止表示板や旗を掲げて停止していることが他車にわかるようにします。\n・警察・消防やロードサービスに電話で救助を求めるときは、出来るだけ自分の位置を正確に伝えましょう。\n・国道番号と位置は、道路わきに１ｋｍごとに設置された地点標（キロポスト）に示されています。",
-   "text": "・Do not leave the car carelessly, unless you can clearly see a place to shelter or a person you can ask for help.\nIn a blizzard you may lose track of where you are and get lost.\n・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow regularly so that the area around the exhaust pipe (マフラー) is not buried, and open a window a little to let in air.\n・Never get out on the traffic side: other vehicles may be coming from behind.\n・Turn on the hazard lights and also put up a warning triangle or a flag, so that other vehicles can see that you have stopped.\n・When you call the police, the fire service or a roadside assistance service for help, tell them where you are as exactly as you can.\n・The number of the national road and your position are shown on the marker posts (キロポスト) set up every 1 km beside the road.",
+   "text": "・Never just walk away from the car. Leave it only when you are certain that you can see a place to shelter or a person you can ask for help.\nIn a blizzard you may lose track of where you are and get lost.\n・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow around the exhaust pipe (マフラー) regularly, so that it never gets buried. Also open a window a little to let in air.\n・Never get out on the traffic side: other vehicles may be coming from behind.\n・Turn on the hazard lights and also put up a warning triangle or a flag, so that other vehicles can see that you have stopped.\n・When you call the police, the fire service or a roadside assistance service for help, tell them where you are as exactly as you can.\n・The number of the national road and your position are shown on the marker posts (キロポスト) set up every 1 km beside the road.",
    "reviewed": false
   },
   "95f346e656818c13": {
    "source": "駆動輪にタイヤチェーンを着けることが基本です。\nタイヤチェーンは、様々な種類の製品が販売されています。\nチェーン規制中に通ることのできるタイヤチェーンは、自動車用品店などで販売されているものであれば問題ありません。ただし、スプレーのように薬剤を吹き付けるタイプのものではチェーン規制中に通ることはできません。",
-   "text": "The basic rule is to put tyre chains on the driven wheels (駆動輪).\nMany kinds of tyre chains are sold.\nTo pass while the chain rule applies, any tyre chains sold in car accessory shops and similar places are fine. But with the type that is sprayed on as a chemical you cannot pass while the chain rule applies.",
+   "text": "The basic rule is to put tyre chains on the driven wheels (駆動輪).\nMany kinds of tyre chains are sold.\nTo pass while the chain rule applies, any tyre chains sold in car accessory shops and similar places are fine. The spray type (a chemical that is sprayed on) is different: with it you cannot pass while the chain rule applies.",
    "reviewed": false
   },
   "99afae24e361f6cd": {
@@ -121,6 +110,11 @@
    "text": "Surface avalanche (表層雪崩): new snow lying on an old snow surface slides down.\nMain season: the coldest time, January to February, when it is cold and keeps snowing.\nSpeed: like a Shinkansen train (100 km to 200 km per hour).\nFull-depth avalanche (全層雪崩): hard, heavy snow on a slope slides down over the ground as if flowing.\nMain season: early spring, when it gets warmer and the snow melts.\nSpeed: like a car (40 km to 80 km per hour).\nReach: surface avalanche > full-depth avalanche.",
    "reviewed": false
   },
+  "a5c5a8f4bcfbd0a7": {
+   "source": "一酸化炭素中毒を防ぐため、換気が必要な燃焼器具を使うときは、こまめに換気を行うようにしましょう。\n燃焼排ガスを屋内に排出する開放式のガス・石油暖房器具を使用する際には、1時間に1回か2回の換気（窓などを開ける）を行いましょう。\n温風が当たるところに燃えやすいものを放置しないようにしましょう。\n石油暖房器具のカートリッジタンクに給油するときは、必ず消火をしてから行いましょう。\nカートリッジタンクのふたが完全に締まっているかどうか確認しましょう。",
+   "text": "To prevent carbon monoxide poisoning, air the room often when you use a burning appliance that needs ventilation.\nWhen you use an open type (開放式) gas or oil heater, which releases its burnt gas into the room, air the room 1 or 2 times every 1 hour (by opening a window, for example).\nNever leave things that burn easily where the warm air blows.\nAlways turn off the flame before you refill the cartridge tank of an oil heater.\nCheck that the cap of the cartridge tank is completely closed.",
+   "reviewed": false
+  },
   "a626e42621e095fc": {
    "source": "ゆっくりとふりこのように小刻みに前進・バックを繰り返し、雪を踏み固めながら発進します。\n強く踏むと、タイヤが空転して窪みが深くなりますので注意しましょう。\n同乗者や周囲の方にお願いして車を押してもらいましょう。\nタイヤの下にチェーンや緊急脱出用のヘルパー（樹脂製又は金属製の板）、布等を敷いてゆっくりアクセルを踏みます。\n足元に敷いてあるフロアマットでも効果があります。\nタイヤが空転し滑るときは、駆動輪の下に砂をまくと、摩擦力が増して発進しやすくなります。融雪剤でも代用可能です。\n周囲の方にお願いして車を牽引してもらいましょう。",
    "text": "Move forward and back slowly in small steps, like a pendulum, and drive off while pressing the snow down.\nTake care: if you press the accelerator hard, the tyres spin and the hole gets deeper.\nAsk your passengers or people nearby to push the car.\nPut tyre chains, a recovery board (緊急脱出用のヘルパー, made of plastic or metal), cloth or similar under the tyres and press the accelerator slowly.\nThe floor mats of the car also work.\nIf the tyres spin and slip, sand under the driven wheels gives more grip and makes it easier to move off. Snow-melting agent can be used instead.\nAsk people nearby to tow your car.",
@@ -131,19 +125,24 @@
    "text": "An emergency warning for a snowstorm (暴風雪特別警報) is issued when violent wind with snow is expected from an extratropical low as strong as a typhoon seen only once in several decades.\nA snowstorm warning (暴風雪警報) is issued when violent wind with snow is expected to possibly cause a serious disaster. It warns of serious disasters from the violent wind and also of serious disasters because blowing snow blocks the view. It does not mean \"heavy snow + violent wind\": when heavy snow is expected to possibly cause a serious disaster, a heavy snow warning (大雪警報) is issued.\nA wind-and-snow advisory (風雪注意報) is issued when strong wind with snow is expected to possibly cause a disaster. It calls for caution about disasters from the strong wind and also because blowing snow blocks the view. It does not mean \"heavy snow + strong wind\": when heavy snow is expected to possibly cause a disaster, a heavy snow advisory (大雪注意報) is issued.",
    "reviewed": false
   },
+  "aceb7760cc9fedd2": {
+   "source": "チェーン！スタッドレスタイヤの場合でもチェーンは備えてください。\n燃料は余裕を持って\n雪道の走行は燃費が悪くなります。\nディーゼル車は軽油の凍結に注意",
+   "text": "Chains! Carry tyre chains even if you have winter tyres (スタッドレスタイヤ).\nHave plenty of fuel.\nDriving on snow uses more fuel.\nDiesel cars: take care that the diesel does not freeze.",
+   "reviewed": false
+  },
   "b0a7eafc9361c2bd": {
    "source": "屋内では絶対に使用しないでください。発電機運転中の排ガスには一酸化炭素(CO)が含まれており、屋内で使用すると一酸化炭素(CO)中毒になるおそれがあります。\n屋外であっても、自動車内やテント内で使用すると屋内と同等の危険性があります。排ガスが逆流しないように出入口、窓などの開口部から離れたところ、かつ、風通しの良いところで使用してください。",
-   "text": "Never use a portable generator (携帯発電機) indoors. Its exhaust gas contains carbon monoxide (CO), and using it indoors may cause carbon monoxide (CO) poisoning.\nEven outdoors, using it in a car or a tent is as dangerous as indoors. Use it away from doors, windows and other openings, so that the exhaust gas does not flow back in, and in a place with good air flow.",
+   "text": "Never use a portable generator (携帯発電機) indoors. Its exhaust gas contains carbon monoxide (CO), and using it indoors may cause carbon monoxide (CO) poisoning.\nIn a car or a tent it is as dangerous as indoors, also when the car or tent is outside. Use it away from doors, windows and other openings, so that the exhaust gas does not flow back in, and in a place with good air flow.",
    "reviewed": false
   },
   "b1fb94923484c9d7": {
    "source": "安全機能の無効化は絶対しない。\nエンジンを掛けたまま離れない。\n人が近くにいる時は使用しない。障害物に衝突しないよう注意する。\n雪詰まりを取り除く際はエンジンを切り、雪かき棒を使用する。\n屋内や換気の悪い場所ではエンジンを掛けたままにしない。",
-   "text": "Never disable the safety functions.\nDo not walk away with the engine running.\nDo not use it when people are near. Take care not to hit obstacles.\nTo clear blocked snow, turn off the engine and use a snow-clearing stick (雪かき棒).\nDo not leave the engine running indoors or in a place with poor ventilation.",
+   "text": "Never disable the safety functions.\nNever walk away from the snow blower while its engine is running.\nNever use the snow blower when people are near. Take care not to hit obstacles.\nTo clear blocked snow, first turn off the engine. Then use a snow-clearing stick (雪かき棒).\nNever leave the engine of a snow blower running indoors. Never leave it running where the air flow is poor.",
    "reviewed": false
   },
   "b752db6588420b8f": {
    "source": "・排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。\nマフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。\n・車内の暖房は、燃料切れやバッテリーが上がらないように注意しながらつけましょう。\n・服が濡れている場合は着替えて、毛布がある場合は羽織る、暖かい飲み物を補給するなど、防寒対策をとりましょう。",
-   "text": "・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow regularly so that the area around the exhaust pipe (マフラー) is not buried, and open a window a little to let in air.\n・When you use the car heater, take care not to run out of fuel or drain the battery.\n・Keep warm: change out of wet clothes, put a blanket around you if you have one, and have warm drinks.",
+   "text": "・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow around the exhaust pipe (マフラー) regularly, so that it never gets buried. Also open a window a little to let in air.\n・When you use the car heater, take care not to run out of fuel or drain the battery.\n・Keep warm: change out of wet clothes, put a blanket around you if you have one, and have warm drinks.",
    "reviewed": false
   },
   "b782afb0eb07210a": {
@@ -178,7 +177,7 @@
   },
   "e062cb9f9d3f679b": {
    "source": "〇給水管が凍結した場合の対応\n・自然に溶けることを待つ。\n・凍結した箇所へタオル等を巻き付け、その上からぬるま湯をかける。\n※熱湯をかけた場合、給水管が破裂することがあります。\n〇給水管が破裂した場合の対応\n・水の元栓を締めてください。\n・お住まいの地域の水道事業者が指定する給水装置工事事業者へ修理を依頼してください。\n※詳細が不明な場合、お住まいの地域の水道事業者へ連絡してください。",
-   "text": "〇If a supply pipe is frozen:\n・Wait until it melts by itself.\n・Wrap a towel or similar around the frozen part and pour lukewarm water over it.\n※ If you pour boiling water on it, the pipe can burst.\n〇If a supply pipe has burst:\n・Close the main water valve (元栓).\n・Ask a plumbing company designated by your local water utility (水道事業者) for repairs.\n※ If you are not sure about the details, contact your local water utility.",
+   "text": "〇If a supply pipe is frozen:\n・Wait until it melts by itself.\n・Wrap a towel or similar around the frozen part and pour lukewarm water over it.\n※ Never use boiling water: it can make the pipe burst.\n〇If a supply pipe has burst:\n・Close the main water valve (元栓).\n・Ask a plumbing company designated by your local water utility (水道事業者) for repairs.\n※ If you are not sure about the details, contact your local water utility.",
    "reviewed": false
   },
   "e0c3362dbad6edde": {
@@ -186,14 +185,9 @@
    "text": "When much snow lies on the roof, it is more likely that shaking from an earthquake makes the house collapse or snow fall from the roof. Take great care: snow falling from a roof can bury people and can also block evacuation routes.\nEvacuating in winter takes time because of snow and ice on the roads, blizzards and so on. Check the route to your shelter (避難所) or evacuation site (避難場所) beforehand.",
    "reviewed": false
   },
-  "e5f02749f7724a0f": {
-   "source": "チェーン！スタッドレスタイヤの場合でもチェーンは備えてください。\n燃料は余裕を持って\n雪道の走行は燃費が悪くなります。\n渋滞に巻き込まれてもエンジンを切るとヒーターが効きません！\nディーゼル車は軽油の凍結に注意\n大雪時に、駐車帯でエンジンをかけたまま長時間駐車しているドライバーをみかけますが、排気装置（マフラー）が雪でふさがれ、一酸化炭素中毒死に至った例があります。",
-   "text": "Chains! Carry tyre chains even if you have winter tyres (スタッドレスタイヤ).\nHave plenty of fuel.\nDriving on snow uses more fuel.\nIf you are caught in a traffic jam, the heater does not work once you turn off the engine!\nDiesel cars: take care that the diesel does not freeze.\nIn heavy snow, some drivers park in a lay-by for a long time with the engine running. There have been cases where the exhaust pipe (マフラー) was blocked by snow and people died of carbon monoxide poisoning.",
-   "reviewed": false
-  },
   "f7e8cc7f781ede94": {
    "source": "もしも、雪崩の前兆を発見した場合は決して近づかずに、最寄りの市町村役場や警察署、又は消防署へすぐに通報してください。\nクラック（ひびわれ）\n斜面にひっかき傷が付いたような雪の裂け目。積もっていた雪がゆるみ、少しずつ動き出そうとしている状態で、その動きが大きくなると全層雪崩の危険。\n雪しわ\nふやけた指先のようなシワ状の雪の模様。積もっていた雪がゆるみ、少しずつ動き出そうとしている状態。積雪が少なくても全層雪崩の危険。",
-   "text": "If you find a sign of an avalanche, never go near it. Report it at once to the nearest town hall, police station or fire station.\nCracks (クラック):\nSplits in the snow that look like scratches on the slope. The lying snow has loosened and is slowly starting to move. If the movement gets bigger, there is a danger of a full-depth avalanche (全層雪崩).\nSnow wrinkles (雪しわ):\nA pattern of wrinkles in the snow, like fingertips after a long bath. The lying snow has loosened and is slowly starting to move. Danger of a full-depth avalanche even when there is little snow.",
+   "text": "Never go near a slope with signs of an avalanche. If you find such a sign, report it at once to the nearest town hall, police station or fire station.\nCracks (クラック):\nSplits in the snow that look like scratches on the slope. The lying snow has loosened and is slowly starting to move. If the movement gets bigger, there is a danger of a full-depth avalanche (全層雪崩).\nSnow wrinkles (雪しわ):\nA pattern of wrinkles in the snow, like fingertips after a long bath. The lying snow has loosened and is slowly starting to move. Danger of a full-depth avalanche, also when there is little snow.",
    "reviewed": false
   },
   "fa6d136acf21ecdb": {
@@ -203,7 +197,7 @@
   },
   "fb19c291e2c84d25": {
    "source": "自宅から避難する際に時間的な猶予がある場合は、停電復旧時に異常のある製品に通電されることによる事故を防ぐため、分電盤のブレーカーを切ってください。日頃から分電盤の位置や操作方法を確認しておきましょう。\n停電復旧時における意図しない作動による火災を防ぐため、特にヒーターを内蔵した電気ストーブ等の電熱器具は、停電時には電源プラグをコンセントから抜きましょう。\nあわせて、電気ストーブ等の電熱器具の周辺に可燃物を置かないように日頃から意識しましょう。\n停電復旧後、浸水などによる被害を免れた製品を使う際は、機器などの外観に異常がないか(電源プラグやコードに損傷はないか、製品に焦げた痕はないか、など)を確認の上、分電盤のブレーカーを入れ、機器の電源プラグを1台ずつコンセントに差し、様子を確認しながら使用しましょう。異音や異臭がする場合は、必ず使用を中止し、メーカーや販売店に相談してください。",
-   "text": "If you have time when you evacuate from your home, switch off the breaker on the distribution board (分電盤), to prevent accidents when power returns to a damaged appliance. Check beforehand where the board is and how it works.\nDuring a power cut, unplug electric heaters (電気ストーブ) and other electric heating appliances in particular, to prevent a fire if they switch on by themselves when the power comes back.\nAlso make it a habit not to put things that burn near electric heaters and other electric heating appliances.\nAfter the power is back, before you use appliances that were not damaged by flooding or similar, check that they look normal (no damage to plug or cord, no burn marks and so on). Then switch on the breaker, plug the appliances in 1 at a time and watch how they work. If there is a strange noise or smell, always stop using the appliance and ask the maker or the shop.",
+   "text": "If you have time when you evacuate from your home, switch off the breaker on the distribution board (分電盤), to prevent accidents when power returns to a damaged appliance. Check beforehand where the board is and how it works.\nDuring a power cut, unplug electric heaters (電気ストーブ) and other electric heating appliances in particular, to prevent a fire if they switch on by themselves when the power comes back.\nAlso make it a habit to keep things that burn away from electric heaters and other electric heating appliances.\nAfter the power is back, first check the appliances that escaped damage by flooding or similar: they must look normal (no damage to plug or cord, no burn marks and so on). Then switch on the breaker, plug the appliances in 1 at a time and watch how they work. If there is a strange noise or smell, always stop using the appliance and ask the maker or the shop.",
    "reviewed": false
   }
  }
