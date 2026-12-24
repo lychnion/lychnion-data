@@ -600,6 +600,59 @@ class Meaning(unittest.TestCase):
         self.flagged((("5−10 °C", "5〜−10℃"), ("5−10 °C", "−5〜10℃"), ("−10 °C", "10℃"), ("5 to −10 °C", "5〜10℃"),
                       ("Keep for 3 days at 5 °C.", "3日間−5℃で保管する。")))
 
+    def both_ways(self, check, pairs):
+        check(pairs)
+        for en, ja in pairs:
+            with self.subTest(source=ja, translation=en):
+                found = ct.check_numbers(ja, "ja", en, "en")
+                self.assertTrue(found) if check == self.flagged else self.assertEqual(found, [])
+
+    def test_minus_after_a_word_with_a_unit_character(self):
+        # 温度 ends in 度, which is not a unit there
+        words = ("保存温度", "温度", "薬は温度", "最低温度", "気温は", "最低気温", "湿度")
+        for word in words:
+            for minus in "−-":
+                self.both_ways(self.flagged, (("Store it at 18 °C.", f"{word}{minus}18度で保管する。"),
+                                              ("Store it at 18 °C.", f"{word}{minus}18℃で保管する。")))
+                self.both_ways(self.passes, (("Store it at −18 °C.", f"{word}{minus}18度で保管する。"),
+                                             ("Store it at -18 °C.", f"{word}{minus}18℃で保管する。")))
+        self.both_ways(self.passes, (("5 to 10 °C", "5度−10度"), ("5 to 10 °C", "5度 − 10度"), ("5 °C − 10 °C", "5〜10℃"),
+                                     ("between −5 and 10 °C", "−5−10度")))
+        self.both_ways(self.flagged, (("5 to 10 °C", "5度〜−10度"), ("5 to 10 °C", "温度−5度〜10度")))
+
+    def test_one_dose_every_some_hours(self):
+        self.both_ways(self.passes, (("Take one dose every 6 hours.", "6時間ごとに1回服用する。"),
+                                     ("Take 1 dose every 8 hours.", "8時間ごとに1回"), ("Take 1 dose every 8 hours.", "8時間に1回"),
+                                     ("Take a dose once every 8 hours.", "8時間ごとに1回、1回分"),
+                                     ("Use 1 puff every 6 hours.", "6時間ごとに1回吸入する。"), ("every 8 hours", "8時間ごとに1回"),
+                                     ("Wait at least 4 hours before the next dose.", "次の服用まで4時間以上あける。"),
+                                     ("Do not eat for at least 4 hours.", "4時間以上あける。")))
+        self.both_ways(self.flagged, (("2 doses every 8 hours", "8時間ごとに1回"), ("1 dose every 8 hours", "8時間ごとに2回"),
+                                      ("1 dose every 8 hours", "8時間ごと"), ("1 tablet every 8 hours", "8時間ごとに1回"),
+                                      ("2 tablets every 8 hours", "8時間に1回、1錠")))
+
+    def test_amount_of_a_solution(self):
+        self.both_ways(self.passes, (("200 ml of salt water", "塩を溶かした水200ml"), ("500 ml of sugar water", "砂糖水500ml"),
+                                     ("500 ml of sugar water", "500mlの砂糖水"), ("200 ml of water", "200mlの塩を溶かした水"),
+                                     ("200 ml of bleach solution", "漂白剤の溶液200ml")))
+        self.both_ways(self.flagged, (("1 tsp salt and 8 tsp sugar in 200 ml of salt water",
+                                       "塩水200mlに塩小さじ8、砂糖小さじ1"),))
+
+    def test_other_words_for_each_time(self):
+        self.both_ways(self.passes, (("Use 2 drops per application.", "1回に2滴使う。"), ("Take 2 tablets in one go.", "1回に2錠飲む。"),
+                                     ("The dose for adults is 2 tablets.", "大人は1回2錠。")))
+        self.both_ways(self.flagged, (("Take 2 tablets.", "1回に2錠飲む。"),))
+
+    def test_limits_with_exceptions_and_negations(self):
+        unless = "Do not take this unless you are 12 or older."
+        self.both_ways(self.passes, ((unless, "12歳未満は服用しないでください。"), (unless, "12歳以上でなければ服用しないでください。"),
+                                     ("Do not give it except to people aged 12 or older.", "12歳以上の人以外には与えない。"),
+                                     ("aged 6 to under 12", "6歳以上12歳未満")))
+        self.both_ways(self.flagged, (("Do not take this if you are under 12.", "12歳以上は服用しないでください。"),
+                                      (unless, "12歳未満でなければ服用しないでください。")))
+        self.warned(((unless, "12歳以上は服用しないでください。"), ("Do not take more than 4 tablets.", "4錠以上服用する。"),
+                     ("Take more than 4 tablets.", "4錠を超えて服用しない。")))
+
     def test_kanji_numbers_before_units(self):
         self.passes((("50 mg", "五十mg"), ("100 mg", "百mg"), ("150 mL", "百五十mL"), ("200 milliliters", "二百ミリリットル"),
                      ("120 compressions", "百二十回の胸骨圧迫")))
@@ -617,6 +670,8 @@ class Meaning(unittest.TestCase):
         for given, level in (([], "error"), (accept, "accepted")):
             found, _ = ct.check_heading("Children under 12", "12歳以上", given, "en", "ja")
             self.assertEqual([lvl for _, _, _, lvl in found], [level])
+        found, _ = ct.check_heading("Up to 4 tablets", "4錠", [], "en", "ja")
+        self.assertEqual([lvl for _, _, _, lvl in found], ["warning"])
         found, _ = flags("up to 1000 mg", "1000 mg")
         self.assertEqual([lvl for _, _, _, lvl in found if lvl == "error"], [])
         self.assertIn(("numbers", "limit 1000"), [(c, i) for c, i, _, _ in found])
