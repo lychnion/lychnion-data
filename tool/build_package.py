@@ -11,7 +11,8 @@ into short passages and writes build/packages/<id>.sqlite.
 
 Per source, optional: skip_headings, skip_heading_prefixes,
 drop_lines_containing, end_marker (drop the menu or footer after the
-content), min_japanese_ratio (drop tables of numbers). Per manifest:
+content), min_japanese_ratio (drop tables of numbers), own_passages (lines
+or sentences that also get a passage of their own, so search finds them). Per manifest:
 skip_headings_all, drop_lines_containing, drop_lines (exact lines),
 drop_lines_matching (regular expressions for whole lines, e.g. page
 numbers), region (ISO 3166 for all sources).
@@ -148,6 +149,48 @@ def passages(lines, max_chars=MAX_CHARS):
     return [(h, t) for h, t in out if len(t) >= 25]
 
 
+def with_own_passages(ps, wanted, source_id):
+    """[ps] plus a passage of its own for each wanted fact, right after the
+    passage it is in (which stays as it is). A fact inside a long list is hard
+    to find: search compares a question with the whole passage.
+
+    "text" lists whole lines or whole sentences of that one passage, word for
+    word and in the page's order. Each must be under that heading exactly once,
+    so an update of the page stops the build instead of leaving old advice in
+    the package. A sentence added next to them does not stop it: when a page
+    changes, read the section again for new exceptions."""
+    out = list(ps)
+    for w in wanted:
+        heading, text = w["heading"], w["text"]
+        if not text or not all(part.strip() for part in text):
+            sys.exit(f"{source_id}: own_passages: no text for \"{heading}\"")
+        homes, places = set(), []
+        for part in text:
+            at = [(i, n) for i, (h, t) in enumerate(ps) if h == heading
+                  for n, piece in enumerate(_pieces(t)) if piece == part]
+            if len(at) != 1:
+                sys.exit(f"{source_id}: own_passages: expected once under \"{heading}\", "
+                         f"found {len(at)} times: {part}")
+            homes.add(at[0][0])
+            places.append(at[0][1])
+        own = (heading, "\n".join(text))
+        if len(homes) != 1 or places != sorted(set(places)) or own in out:
+            sys.exit(f"{source_id}: own_passages: not from one passage in the page's order, "
+                     f"or there already: {text[0]}")
+        out.insert(out.index(ps[homes.pop()]) + 1, own)
+    return out
+
+
+def _pieces(text):
+    """The lines of a passage, and the sentences of lines with several. A 。
+    that ends a quote or brackets does not end the sentence around them."""
+    for line in text.split("\n"):
+        yield line
+        sentences = [s for s in re.split(r"(?<=。)(?![」』）)])", line) if s]
+        if len(sentences) > 1:
+            yield from sentences
+
+
 def passage_key(text):
     """Stable key of an original passage, for its stored translation."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
@@ -229,6 +272,7 @@ def main(manifest_path, max_chars=MAX_CHARS):
               and _japanese_ratio(t) >= min_ja]
         if not ps:
             sys.exit(f"no text extracted from {src['id']}")
+        ps = with_own_passages(ps, src.get("own_passages", []), src["id"])
         rows += [(src["id"], h, t) for h, t in ps]
         print(f"{src['id']}: {len(ps)} passages")
 

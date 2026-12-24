@@ -2,7 +2,7 @@
   "id": "jp.bousai.core",
   "title": "防災（基本）",
   "language": "ja",
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "area": ["JP"],
   "note": "Spike 2 test package. Small on purpose: covers the eight test questions where official open sources exist.",
   "sources": [
@@ -13,7 +13,16 @@
       "url": "https://www.kantei.go.jp/jp/headline/bousai/sonae.html",
       "licence": "PDL1.0",
       "licence_url": "https://www.kantei.go.jp/jp/terms.html",
-      "attribution": "出典：首相官邸ホームページ（https://www.kantei.go.jp/jp/headline/bousai/sonae.html）"
+      "attribution": "出典：首相官邸ホームページ（https://www.kantei.go.jp/jp/headline/bousai/sonae.html）",
+      "own_passages": [
+        {
+          "heading": "備蓄しておきたいもの",
+          "text": [
+            "飲料水 3日分（1人1日3リットルが目安）",
+            "※大規模災害発生時には、「1週間分」の備蓄が望ましいとされています。"
+          ]
+        }
+      ]
     },
     {
       "id": "kantei-jishin",
