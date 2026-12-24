@@ -207,6 +207,10 @@
         ]
       ],
       "text_en": "If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning. Clear the snow regularly around the exhaust pipe, so that this area does not get buried. Also open a window a little to let in air.",
+      "text_en_reviewed": {
+        "date": "2026-12-25",
+        "for": "681b0280b6937242"
+      },
       "text_en_note": "Translation by Lychnion, not an official text."
     },
     {
@@ -224,6 +228,10 @@
         ]
       ],
       "text_en": "Never use a portable generator indoors. Its exhaust gas contains carbon monoxide (CO), and using it indoors may cause carbon monoxide (CO) poisoning. Never use it in a car or tent, even outdoors: the danger is the same as indoors.",
+      "text_en_reviewed": {
+        "date": "2026-12-25",
+        "for": "a686a78b41f5447e"
+      },
       "text_en_note": "Translation by Lychnion, not an official text."
     },
     {
@@ -279,6 +287,10 @@
         ]
       ],
       "text_en": "Never go near a slope with signs of an avalanche. If you find such a sign, report it at once to the nearest town hall, police station or fire station.",
+      "text_en_reviewed": {
+        "date": "2026-12-25",
+        "for": "efbec23175d00706"
+      },
       "text_en_note": "Translation by Lychnion, not an official text."
     }
   ],
