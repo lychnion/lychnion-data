@@ -225,6 +225,27 @@
       ]
     },
     {
+      "id": "jp.bousai.recovery",
+      "kind": "package",
+      "version": "2026.12.2",
+      "title": {
+        "ja": "被災後の生活再建",
+        "en": "After a disaster (certificates, money, housing)"
+      },
+      "note": {
+        "ja": "罹災証明書、支援金、住まいと修理、税金、ローン、詐欺への注意。申請の期限や場所は市区町村の窓口で確認",
+        "en": "Damage certificate, support money, housing and repair, taxes, loans, fraud. Check dates and places with your city"
+      },
+      "licence": "PDL 1.0（出典は各回答に表示）",
+      "files": [
+        {
+          "name": "jp.bousai.recovery.sqlite",
+          "path": "build/packages/jp.bousai.recovery.sqlite",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.2/jp.bousai.recovery.sqlite"
+        }
+      ]
+    },
+    {
       "id": "jp.map.kushimoto",
       "kind": "map",
       "version": "2026.11.1",
