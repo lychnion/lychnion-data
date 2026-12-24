@@ -446,6 +446,7 @@ record) and writes a `catalog.json` that points to them.
 | `jp.bousai.core` | `jp.bousai.core.sqlite` | Knowledge package "防災（基本）" (disaster preparedness basics): passages from official Japanese pages, with their sources and an English translation |
 | `jp.outdoor.hiking` | `jp.outdoor.hiking.sqlite` | Knowledge package "登山（基本）" (hiking basics): getting lost, lightning, heat, ticks, hornets, volcanoes |
 | `intl.firstaid.basics` | `intl.firstaid.basics.sqlite` | Knowledge package "応急手当" (first aid): bites, cold injuries, heat illness, from US government manuals, with a Japanese translation |
+| `jp.bousai.recovery` | `jp.bousai.recovery.sqlite` | Knowledge package "被災後の生活再建" (the weeks after a disaster): damage certificate (罹災証明書), support money, housing and repair, taxes, loans, fraud |
 | `jp.map.nishinomiya` | `.pmtiles`, `.sites.sqlite`, `.routes.bin`, `.inundation.mbtiles` | Offline map of the Nishinomiya area (eastern Kobe to western Osaka) |
 | `jp.map.kushimoto` | `.pmtiles`, `.sites.sqlite`, `.routes.bin`, `.inundation.mbtiles` | Offline map of Kushimoto (Wakayama) and around |
 | `jp.map.tokyo-central` | `.pmtiles`, `.sites.sqlite`, `.routes.bin` | Offline map of central Tokyo (Chiyoda, Chūō, Minato, Shinjuku and around); no tsunami inundation data |
@@ -510,6 +511,25 @@ PDL 1.0, as above. The English text is Lychnion's translation.
 - 出典：林野庁ホームページ「森林内等の作業におけるダニ刺咬予防対策」「蜂刺され災害を防ごう」
 
 The exact page addresses are in the package and shown in the app.
+
+### 被災後の生活再建 `jp.bousai.recovery`
+
+PDL 1.0, as above; every site's own terms page was read on 2026-12-24.
+Whole sentences as published, chosen sections (加工). The English text is
+Lychnion's translation; no person has reviewed it yet.
+
+- 出典：政府広報オンライン「住まいが被害を受けたとき　最初にすること」、
+  ローン（自然災害債務整理ガイドライン）と消費者トラブルのページ
+- 出典：総務省 千葉行政監視行政相談センター、熊本行政評価事務所 の被災者向けガイドブック
+  (made for one disaster each: only the general explanations)
+- 出典：国土交通省「被災マンション再生等のための制度解説」（2026年3月）
+- 出典：国税庁「暮らしの税情報（令和８年度版）」、タックスアンサー No.8004
+- 出典：消費者庁「震災に関する義援金詐欺に御注意ください」
+
+The exact page addresses are in the package and shown in the app. What was
+left out of each page, and its date, is in the manifest's notes. Pages of
+防災庁 (bousai.go.jp) are not used: the site names no licence (#17).
+Amounts and rules change, so check the sources again before each new version.
 
 ### 応急手当 `intl.firstaid.basics`
 
