@@ -155,32 +155,38 @@ def with_own_passages(ps, wanted, source_id):
     to find: search compares a question with the whole passage.
 
     "text" lists whole lines or whole sentences of that one passage, word for
-    word. Each must be under that heading exactly once, so an update of the
-    page stops the build instead of leaving old advice in the package."""
+    word and in the page's order. Each must be under that heading exactly once,
+    so an update of the page stops the build instead of leaving old advice in
+    the package. A sentence added next to them does not stop it: when a page
+    changes, read the section again for new exceptions."""
     out = list(ps)
     for w in wanted:
         heading, text = w["heading"], w["text"]
         if not text or not all(part.strip() for part in text):
             sys.exit(f"{source_id}: own_passages: no text for \"{heading}\"")
-        homes = set()
+        homes, places = set(), []
         for part in text:
-            at = [i for i, (h, t) in enumerate(ps) if h == heading for piece in _pieces(t) if piece == part]
+            at = [(i, n) for i, (h, t) in enumerate(ps) if h == heading
+                  for n, piece in enumerate(_pieces(t)) if piece == part]
             if len(at) != 1:
                 sys.exit(f"{source_id}: own_passages: expected once under \"{heading}\", "
                          f"found {len(at)} times: {part}")
-            homes.update(at)
+            homes.add(at[0][0])
+            places.append(at[0][1])
         own = (heading, "\n".join(text))
-        if len(homes) != 1 or own in out:
-            sys.exit(f"{source_id}: own_passages: not from one passage, or there already: {text[0]}")
+        if len(homes) != 1 or places != sorted(set(places)) or own in out:
+            sys.exit(f"{source_id}: own_passages: not from one passage in the page's order, "
+                     f"or there already: {text[0]}")
         out.insert(out.index(ps[homes.pop()]) + 1, own)
     return out
 
 
 def _pieces(text):
-    """The lines of a passage, and the sentences of lines with several."""
+    """The lines of a passage, and the sentences of lines with several. A 。
+    that ends a quote or brackets does not end the sentence around them."""
     for line in text.split("\n"):
         yield line
-        sentences = [s for s in re.split(r"(?<=。)", line) if s]
+        sentences = [s for s in re.split(r"(?<=。)(?![」』）)])", line) if s]
         if len(sentences) > 1:
             yield from sentences
 
