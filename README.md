@@ -106,7 +106,7 @@ git pull
 dart pub get
 op read op://Private/lychnion-package-signing-key/credential \
   | dart run tool/records.dart sign --key - --items items.json --records records jp.bousai.core
-# the catalog, with Lychnion's signed status (add --keys keys.json when it exists)
+# the catalog, with Lychnion's signed status
 op read op://Private/lychnion-package-signing-key/credential \
   | dart run tool/records.dart catalog --key - --items items.json --records records \
   --base https://github.com/lychnion/lychnion-data/releases/download/<release>/ \
