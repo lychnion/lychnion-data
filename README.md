@@ -196,7 +196,7 @@ record is newer than it (the catalog was not signed again).
 
 When Lychnion replaces or revokes a key, the statements go into
 `keys/lychnion.json`, and `catalog` carries them on its own (`--keys FILE`
-adds another publisher's); `export` keeps a catalog's
+adds statements of the same publisher from another file); `export` keeps a catalog's
 statements and `verify` applies them, so records of a revoked key then
 fail `verify`. `catalog` and `export` refuse to write a catalog over
 2 MB with its key statements, as the app refuses to read one (and
