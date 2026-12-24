@@ -170,9 +170,9 @@ passes on a catalog's attestations, `verify` reports them, and CI runs
 `check-attestations`. Applications come in through the issue form "Ask
 Lychnion to check your publisher key".
 
-If Lychnion's key is **replaced**, its statements go into `keys.json`
-(below); CI and the commands take `--keys keys.json`, so attestations
-of the new key count. If it is **revoked**, its attestations lapse in the
+If Lychnion's key is **replaced**, the statement goes into
+`keys/lychnion.json` (below), which CI and the commands read on their
+own, so attestations of the new key count. If it is **revoked**, its attestations lapse in the
 app: a reviewed pull request moves its files to `attestations-lapsed/`
 (kept for the record, never carried) and the ones still wanted are
 signed again with the new key.
@@ -194,8 +194,9 @@ with `--release` (Lychnion's own catalog, before it is uploaded or
 bundled into the app) it fails when there is no status of Lychnion's or a
 record is newer than it (the catalog was not signed again).
 
-When Lychnion replaces or revokes its key, the statements go into the
-catalog with `catalog … --keys keys.json`; `export` keeps a catalog's
+When Lychnion replaces or revokes a key, the statements go into
+`keys/lychnion.json`, and `catalog` carries them on its own (`--keys FILE`
+adds another publisher's); `export` keeps a catalog's
 statements and `verify` applies them, so records of a revoked key then
 fail `verify`. `catalog` and `export` refuse to write a catalog over
 2 MB with its key statements, as the app refuses to read one (and
