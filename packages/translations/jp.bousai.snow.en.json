@@ -1,0 +1,216 @@
+{
+ "headings": {
+  "なだれ注意報の意味": "What an avalanche advisory (なだれ注意報) means",
+  "ガス・石油暖房器具を使うときの換気と火災の注意": "Gas and oil heaters: airing the room and preventing fires",
+  "チェーン規制 どのタイヤに、どんなチェーン？": "Chain rule: which wheels, and what kind of chains?",
+  "チェーン規制 スタッドレスタイヤや４ＷＤでもチェーンは必要？": "Chain rule: do I need chains with winter tyres or 4WD?",
+  "チェーン規制は、いつ、どこで実施するの？": "Chain rule (チェーン規制): when and where does it apply?",
+  "一酸化炭素中毒はなぜ気づきにくい？": "Why is carbon monoxide poisoning hard to notice?",
+  "体が冷えた人を保温する（応急手当）": "Keeping a cold person warm (first aid)",
+  "停電のとき 携帯発電機使用時の注意点（一酸化炭素中毒）": "In a power cut: using a portable generator (carbon monoxide poisoning)",
+  "停電復旧後の通電火災を防ぐための注意点": "Preventing fires when the power comes back after a power cut",
+  "冬の地震に備えて 停電で暖房器具が使えないとき": "Preparing for an earthquake in winter: when heaters do not work because of a power cut",
+  "冬の地震に備えて 屋根の雪と避難路": "Preparing for an earthquake in winter: snow on roofs and evacuation routes",
+  "大雪、暴風雪等が予想される場合の注意点 家にいるとき（FF式暖房機の給排気口など）": "When heavy snow or a snowstorm is expected: what to do at home (exhaust outlet of FF heaters and more)",
+  "大雪、暴風雪等が予想される場合の注意点 車の運転": "When heavy snow or a snowstorm is expected: driving",
+  "大雪の影響と、車の立ち往生": "What heavy snow can cause; cars stuck in snow",
+  "大雪の特別警報・警報・注意報の意味": "What the heavy snow emergency warning, warning and advisory mean",
+  "普段、雪の少ない地域（太平洋側）の大雪 少しの雪でも立ち往生やスリップ事故": "Heavy snow in areas that usually have little snow (Pacific side): stuck cars and skidding even with little snow",
+  "暴風雪の特別警報・警報と風雪注意報の意味": "What the snowstorm emergency warning, snowstorm warning and wind-and-snow advisory mean",
+  "気象防災速報（短時間大雪）とは（一部の地域だけで発表）": "What \"気象防災速報（短時間大雪）\" (heavy snow in a short time) means (issued only in some areas)",
+  "気象防災速報（短時間大雪）を発表する地域": "Areas where \"気象防災速報（短時間大雪）\" is issued",
+  "水道管（給水管）が凍結した・破裂したときの対応": "When a water pipe is frozen or has burst",
+  "水道管（給水管）の凍結を防ぐ": "Preventing frozen water pipes",
+  "着雪・融雪・低温の注意報の意味（停電、水道管の凍結など）": "What the snow accretion, snow melt and low temperature advisories mean (power lines, frozen water pipes)",
+  "表層（ひょうそう）雪崩と全層（ぜんそう）雪崩の違い": "Surface avalanches (表層雪崩) and full-depth avalanches (全層雪崩): the difference",
+  "車が雪にはまって（スタックして）動けないとき 自力で脱出": "Car stuck in the snow: getting it out yourself",
+  "車両立ち往生時の注意 やむを得ず車を離れる場合": "When your vehicle is stuck: if you have no choice but to leave it",
+  "除雪機の使用時に気を付けるポイント": "Using a snow blower (除雪機) safely",
+  "除雪機事故の例": "Examples of snow blower (除雪機) accidents",
+  "雪で動けない車の中で救助を待つとき 排気ガスと寒さに注意": "Waiting for rescue in a car stuck in snow: exhaust gas and cold",
+  "雪で車が動けないとき 車から離れない・救援の求め方": "Car cannot move in the snow: do not leave it; how to call for help",
+  "雪崩が発生しやすい条件 表層雪崩と全層雪崩": "Conditions in which avalanches happen easily: surface and full-depth avalanches",
+  "雪崩が起きる時期と場所": "When and where avalanches happen",
+  "雪崩の前兆を見つけたら クラック（ひびわれ）・雪しわ": "Signs of an avalanche: cracks and wrinkles in the snow",
+  "雪崩の前兆を見つけたら 雪庇・巻きだれ・スノーボール": "Signs of an avalanche: snow cornices, overhanging snow, snowballs",
+  "雪道を走る前に チェーン・燃料・一酸化炭素中毒": "Before driving on snowy roads: chains, fuel, carbon monoxide",
+  "雪道・凍結路面で車が止まるまでの距離（時速40km）": "Stopping distance on snowy and icy roads (at 40 km/h)"
+ },
+ "passages": {
+  "05a6a11083401408": {
+   "source": "重大な災害の発生する可能性が高まり、一層の警戒が必要となるような短時間の大雪となることが見込まれる場合に「気象防災速報（短時間大雪）」を発表しています。\n雪の降り方や雪に対する備えなどには地域ごとに特徴があり、大規模な交通障害の要因となる雪の降り方も様々であることから、短時間の大雪と大規模な交通障害の関係性が明らかとなった地域において運用を行っています。\n「気象防災速報（短時間大雪）」が発表された地域では、不要不急の外出を控えていただき、また他の地域からもその地域に向かわないことが肝要です。",
+   "text": "The Japan Meteorological Agency issues a \"気象防災速報（短時間大雪）\" (bulletin on heavy snow in a short time) when so much snow is expected in a short time that a serious disaster becomes more likely and even greater caution is needed.\nHow snow falls and how people prepare for it differ from area to area, and so does the kind of snowfall that causes large traffic problems. The bulletin is therefore used only in areas where the link between heavy snow in a short time and large traffic problems is clear.\nIn an area where this bulletin has been issued, it is essential not to go out unless it is necessary and urgent, and not to travel to that area from other areas.",
+   "reviewed": false
+  },
+  "066328de52ee539b": {
+   "source": "・できる限り車両の運転は避ける\n・やむを得ず運転する場合は以下を実施する\nア 気象情報、道路情報等の確認\nイ 車両の点検整備\nウ 防寒着、長靴、手袋、カイロ、スコップ、牽引ロープ、毛布、飲料水、非常食等の準備\nエ スタッドレスタイヤやタイヤチェーンの装着",
+   "text": "・Avoid driving as far as possible.\n・If you cannot avoid driving, do the following:\n(a) Check the weather and road information.\n(b) Have the vehicle checked and in good order.\n(c) Prepare warm clothes, boots, gloves, heat packs (カイロ), a shovel, a tow rope, a blanket, drinking water, emergency food and so on.\n(d) Fit winter tyres (スタッドレスタイヤ) or tyre chains.",
+   "reviewed": false
+  },
+  "10835614ed5deb47": {
+   "source": "大雪特別警報は、数十年に一度の降雪量となる大雪が予想される場合に発表します。\n大雪警報は、降雪や積雪による住家等の被害や交通障害など、大雪により重大な災害が発生するおそれがあると予想したときに発表します。\n大雪注意報は、降雪や積雪による住家等の被害や交通障害など、大雪により災害が発生するおそれがあると予想したときに発表します。",
+   "text": "An emergency warning for heavy snow (大雪特別警報) is issued when heavy snow is expected in an amount seen only once in several decades.\nA heavy snow warning (大雪警報) is issued when heavy snow is expected to possibly cause a serious disaster, such as damage to houses or traffic problems from falling or lying snow.\nA heavy snow advisory (大雪注意報) is issued when heavy snow is expected to possibly cause a disaster, such as damage to houses or traffic problems from falling or lying snow.",
+   "reviewed": false
+  },
+  "14de030642fd36cb": {
+   "source": "換気を行わずに長時間使用したところ、不完全燃焼による一酸化炭素中毒事故が発生\n燃焼排ガスを屋内に排出する開放式のガス・石油暖房器具を使用する際には、1時間に1回か2回の換気（窓などを開ける）を行いましょう。\n温風が当たるところに燃えやすいものを放置しないようにしましょう。\n石油暖房器具のカートリッジタンクに給油するときは、必ず消火をしてから行いましょう。\nカートリッジタンクのふたが完全に締まっているかどうか確認しましょう。",
+   "text": "Accident: a heater was used for a long time without airing the room, and incomplete burning caused carbon monoxide poisoning.\nWhen you use an open type (開放式) gas or oil heater, which releases its burnt gas into the room, air the room 1 or 2 times every 1 hour (by opening a window, for example).\nDo not leave things that burn easily where the warm air blows.\nAlways turn off the flame before you refill the cartridge tank of an oil heater.\nCheck that the cap of the cartridge tank is completely closed.",
+   "reviewed": false
+  },
+  "159d9a449c255f9f": {
+   "source": "使用中の除雪機の下敷きになり、死亡した。\n使用者がデッドマンクラッチ機構を大きな洗濯バサミで固定して安全機能を無効化したため、除雪機を後進中に転倒した際に、手を離しても除雪機の走行が停止せず、使用者に乗り上げて下敷きになったものと考えられる。\n除雪機を使用中、こどもがオーガ(回転部)に巻き込まれ、死亡した。\n除雪作業の途中、使用者が除雪機のエンジンを切らずにオーガが回転したままその場を離れたため、周囲で遊んでいたこどもがオーガに接触したものと考えられる。",
+   "text": "A person was trapped under the snow blower they were using and died.\nThe user had probably disabled the safety function by fixing the dead man's clutch (デッドマンクラッチ) with a large clothes peg. When the user fell while the machine was moving backwards, it did not stop although they let go, and it ran over them.\nWhile a snow blower was in use, a child was pulled into the auger (オーガ, the turning part) and died.\nThe user had probably left during the work without turning off the engine, with the auger still turning, and the child playing nearby touched it.",
+   "reviewed": false
+  },
+  "1aaa2e90b624a18b": {
+   "source": "駆動輪にタイヤチェーンを着けることが基本です。\n自動車用品店などで販売されているものであれば問題ありません。ただし、スプレーのように薬剤を吹き付けるタイプのものではチェーン規制中に通ることはできません。",
+   "text": "The basic rule is to put tyre chains on the driven wheels (駆動輪).\nChains sold in car accessory shops and similar places are fine. But with the type that is sprayed on as a chemical you cannot pass while the chain rule applies.",
+   "reviewed": false
+  },
+  "1fffaf926fdfefce": {
+   "source": "この情報は令和元年11月に北陸地方の4県（新潟、富山、石川、福井）と東北地方の２県（福島（会津地方）、山形）から「顕著な大雪に関する府県気象情報」として運用を開始しました。その後、令和3年12月からは近畿地方の３府県（滋賀、京都、兵庫）、中国地方の４県（広島、岡山、鳥取、島根）、令和6年12月からは東海地方の１県（岐阜（関ケ原町付近））でも運用を開始していき、令和８年５月からは気象防災速報（短時間大雪）と情報名称を変更して運用しています。",
+   "text": "This information started in November 2019 under the name \"顕著な大雪に関する府県気象情報\", in 4 prefectures of Hokuriku (Niigata, Toyama, Ishikawa, Fukui) and 2 prefectures of Tohoku (Fukushima (Aizu area) and Yamagata). It was extended in December 2021 to 3 prefectures of Kinki (Shiga, Kyoto, Hyogo) and 4 prefectures of Chugoku (Hiroshima, Okayama, Tottori, Shimane), and in December 2024 to 1 prefecture of Tokai (Gifu (around Sekigahara town)). Since May 2026 its name is \"気象防災速報（短時間大雪）\".",
+   "reviewed": false
+  },
+  "22d5f1beba56fe1e": {
+   "source": "乾燥した路面では時速40kmで走行中、7.9mで停車します。\n雪道ではその約3倍の21m、凍結路面では、78.7mと10倍も長くなります。",
+   "text": "On a dry road, a car driving at 40 km/h stops in 7.9 m.\nOn a snowy road it needs about 3 times as far, 21 m, and on an icy road 78.7 m, 10 times as far.",
+   "reviewed": false
+  },
+  "2ab117b368d1d505": {
+   "source": "着雪注意報は、著しい着雪により災害が発生するおそれがあると予想したときに発表します。具体的には、雪が付着することによる電線等の断線や送電鉄塔等の倒壊等の被害が発生する（気温０℃付近で発生しやすい）おそれのあるときに発表します。\n融雪注意報は、融雪により災害が発生するおそれがあると予想したときに発表します。具体的には、積雪が融解することによる土砂災害や浸水害が発生するおそれがあるときに発表します。\n低温注意報は、低温により災害が発生するおそれがあると予想したときに発表します。具体的には、低温による農作物の被害（冷夏の場合も含む）や水道管の凍結や破裂による著しい被害の発生するおそれがあるときに発表します。",
+   "text": "A snow accretion advisory (着雪注意報) is issued when heavy sticking of snow is expected to possibly cause a disaster: when sticking snow may break power lines or bring down power pylons (this happens easily at around 0 °C).\nA snow melt advisory (融雪注意報) is issued when melting snow is expected to possibly cause a disaster: when it may cause landslides or flooding.\nA low temperature advisory (低温注意報) is issued when low temperatures are expected to possibly cause a disaster: when they may damage crops (also in a cold summer) or cause great damage because water pipes freeze or burst.",
+   "reviewed": false
+  },
+  "33750d92df4acc91": {
+   "source": "自宅から避難する際に時間的な猶予がある場合は、停電復旧時に異常のある製品に通電されることによる事故を防ぐため、分電盤のブレーカーを切ってください。日頃から分電盤の位置や操作方法を確認しておきましょう。\n停電復旧時における意図しない作動による火災を防ぐため、特にヒーターを内蔵した電気ストーブ等の電熱器具は、停電時には電源プラグをコンセントから抜きましょう。\n停電復旧後、浸水などによる被害を免れた製品を使う際は、機器などの外観に異常がないか(電源プラグやコードに損傷はないか、製品に焦げた痕はないか、など)を確認の上、分電盤のブレーカーを入れ、機器の電源プラグを1台ずつコンセントに差し、様子を確認しながら使用しましょう。異音や異臭がする場合は、必ず使用を中止し、メーカーや販売店に相談してください。",
+   "text": "If you have time when you evacuate from your home, switch off the breaker on the distribution board (分電盤), to prevent accidents when power returns to a damaged appliance. Check beforehand where the board is and how it works.\nDuring a power cut, unplug electric heaters and other heating appliances in particular, to prevent a fire if they switch on by themselves when the power comes back.\nAfter the power is back, before you use appliances that were not damaged by flooding or similar, check that they look normal (no damage to plug or cord, no burn marks and so on). Then switch on the breaker, plug the appliances in 1 at a time and watch how they work. If there is a strange noise or smell, always stop using the appliance and ask the maker or the shop.",
+   "reviewed": false
+  },
+  "40dbbdb22a7d15e9": {
+   "source": "地震によって電気やガスが止まり、暖房器具が使えなくなることが考えられますので、停電時でも使用できるようなポータブルの暖房器具を用意しておきましょう。また、防寒着や防寒靴、毛布、カイロなどを避難時にすぐ持ち出せるようにしておくと安心です。",
+   "text": "An earthquake may cut off electricity and gas, and your heaters may stop working, so have a portable heater ready that also works in a power cut. It is also reassuring to keep warm clothes, winter boots, blankets, heat packs (カイロ) and so on ready to take with you when you evacuate.",
+   "reviewed": false
+  },
+  "512c32cc919f42dc": {
+   "source": "太平洋側における南岸低気圧による大雪などでは、普段、雪が少ない地域のため、スタッドレスタイヤなどの備えをしてない車両や雪道走行に不慣れなドライバーが多い、あるいは除雪のための車両や装備も少ないなど、雪国とは異なる事情があり、降雪量が多くなくても、立ち往生やスリップ事故など交通障害が発生しやすくなっています。",
+   "text": "When, for example, a low-pressure system off the south coast (南岸低気圧) brings heavy snow to the Pacific side, conditions differ from those in snow country, because these areas usually have little snow: many vehicles have no winter tyres (スタッドレスタイヤ) or other preparation, many drivers are not used to snowy roads, and there are few snow-clearing vehicles and little equipment. Traffic problems, such as stuck vehicles and skidding accidents, therefore happen easily even when the amount of snow is not large.",
+   "reviewed": false
+  },
+  "5912c21b98e27b06": {
+   "source": "〇気温が氷点下となると、給水管の水が凍結して水がでなくなったり、給水管が破裂して漏水する場合があります。\n以下の条件の場合、特に注意が必要です。\n・最低気温が－４℃以下になるとき。\n・特に冬季において、旅行などで家を留守にするなど、長期間水道を使用しないとき。\n〇凍結しやすい給水管について\n・建物の外壁際などに露出している給水管\n・北向きの日陰や風当たりが強い箇所に設置された給水管\n〇凍結防止対策について\n・給水管に保温材を巻き付け、給水管が直接外気と接触しないようにする。\n・水道管内の水を排水できる場合、あらかじめ排水しておく。",
+   "text": "〇When the temperature is below freezing, the water in the supply pipes can freeze, so that no water comes out, or the pipes can burst and leak.\nTake special care in these conditions:\n・When the lowest temperature is −4 °C or below.\n・When you do not use water for a long time, especially in winter, for example because you are away on a trip.\n〇Pipes that freeze easily:\n・Pipes that are exposed, for example along outer walls.\n・Pipes in the shade on the north side or in windy places.\n〇To prevent freezing:\n・Wrap the pipes in insulating material, so that they do not touch the outside air directly.\n・If the water in the pipes can be drained, drain it beforehand.",
+   "reviewed": false
+  },
+  "5c78e749b907d396": {
+   "source": "保温とは、人工的に熱を加えることではなく、体表面からの放熱を防ぐ処置により、傷病者自身の適正な体温を保つことをいう。\n衣服・体幹が濡れている場合は、気化熱によって体温が奪われるため、乾いたタオル等で拭いてから保温します。\n地面やコンクリート床などに寝かせる場合は、体が接触している部分から体温が奪われるため、可能であれば毛布を体の下にも敷くことが大切です。",
+   "text": "Keeping warm (保温) does not mean adding heat from outside. It means keeping the ill or injured person's own proper body temperature, by stopping heat from leaving the surface of the body.\nIf the clothes or the trunk of the body are wet, evaporation takes away body heat, so wipe the person with a dry towel or similar before keeping them warm.\nIf the person lies on the ground or a concrete floor, body heat is lost where the body touches it, so it is important to put a blanket under the body too, if possible.",
+   "reviewed": false
+  },
+  "77fdee55ed356651": {
+   "source": "チェーン！スタッドレスタイヤの場合でもチェーンは備えてください。\n雪道の走行は燃費が悪くなります。\n渋滞に巻き込まれてもエンジンを切るとヒーターが効きません！\nディーゼル車は軽油の凍結に注意\n現地のガソリンスタンドで軽油を給油すれば、寒冷地仕様の燃料だから安心です。\n大雪時に、駐車帯でエンジンをかけたまま長時間駐車しているドライバーをみかけますが、排気装置（マフラー）が雪でふさがれ、一酸化炭素中毒死に至った例があります。",
+   "text": "Chains! Carry tyre chains even if you have winter tyres (スタッドレスタイヤ).\nDriving on snow uses more fuel.\nIf you are caught in a traffic jam, the heater does not work once you turn off the engine!\nDiesel cars: take care that the diesel does not freeze.\nIf you fill up with diesel at a local filling station, you can feel safe, because it is fuel made for cold areas.\nIn heavy snow, some drivers park in a lay-by for a long time with the engine running. There have been cases where the exhaust pipe (マフラー) was blocked by snow and people died of carbon monoxide poisoning.",
+   "reviewed": false
+  },
+  "8432abdca46e5fe5": {
+   "source": "大雪特別警報や大雪に対する緊急発表が行われるような異例の降雪があるときに行います。\n急な上り下りがある峠などで、過去に雪による立ち往生や通行止めが起こった場所の中で、タイヤチェーンを着脱できる場所や通行止めが解除されるまで待機できる場所がある区間で実施します。\nなお、チェーン規制時には、規制区間の手前でタイヤチェーン装着状況の確認を行います。",
+   "text": "It applies when there is exceptional snowfall, of the kind for which an emergency warning for heavy snow (大雪特別警報) or an emergency announcement on heavy snow (大雪に対する緊急発表) is made.\nIt applies on certain sections, such as passes with steep climbs and descents: places where vehicles got stuck or the road was closed because of snow in the past, and where there is space to put on and take off tyre chains or to wait until the road opens again.\nWhile the rule applies, vehicles are checked for tyre chains before the section.",
+   "reviewed": false
+  },
+  "844a14538f6b27ec": {
+   "source": "もしも、雪崩の前兆を発見した場合は決して近づかずに、最寄りの市町村役場や警察署、又は消防署へすぐに通報してください。\n雪庇（せっぴ）\n山の尾根からの雪の張り出し。張り出した部分が雪のかたまりとなって斜面に落ちる。\n巻きだれ\n雪崩予防柵からの雪の張り出し。張り出した部分が雪のかたまりとなって斜面に落ちる。\n斜面が平らになっている\n斜面に元の地形が分からないほど平らに雪が積もる。表層雪崩が起きる危険。家の裏山などは特に要注意。\nスノーボール\n斜面をころころ落ちてくるボールのような、雪のかたまり。雪庇や巻だれの一部が落ちてきたもので、多く見られるときは特に要注意。",
+   "text": "If you find a sign of an avalanche, never go near it. Report it at once to the nearest town hall, police station or fire station.\nSnow cornice (雪庇):\nSnow hanging out from a mountain ridge. The hanging part falls onto the slope as a block of snow.\nOverhanging snow (巻きだれ):\nSnow hanging out from an avalanche fence. The hanging part falls onto the slope as a block of snow.\nThe slope has become flat:\nSo much snow lies on the slope that it looks flat and you cannot see the shape of the ground. Danger of a surface avalanche (表層雪崩). Take special care with, for example, the hill behind your house.\nSnowballs (スノーボール):\nLumps of snow that roll down the slope like balls. They are parts of a cornice or overhanging snow that fell. Take special care when you see many.",
+   "reviewed": false
+  },
+  "980ad7c6a8de0f99": {
+   "source": "・避難できる場所や救助を求められる人が確実に確認できるとき以外は、不用意に車を離れてはいけません。\n吹雪の中で自分の位置を見失い、遭難する恐れがあります。\n・車道では後続車が走行してくる場合があるので、車道側には絶対出ないでください。\n・ハザードランプを点灯させると同時に停止表示板や旗を掲げて停止していることが他車にわかるようにします。\n・警察・消防やロードサービスに電話で救助を求めるときは、出来るだけ自分の位置を正確に伝えましょう。\n・国道番号と位置は、道路わきに１ｋｍごとに設置された地点標（キロポスト）に示されています。",
+   "text": "・Do not leave the car carelessly, unless you can clearly see a place to shelter or a person you can ask for help.\nIn a blizzard you may lose track of where you are and get lost.\n・Never get out on the traffic side: other vehicles may be coming from behind.\n・Turn on the hazard lights and also put up a warning triangle or a flag, so that other vehicles can see that you have stopped.\n・When you call the police, the fire service or a roadside assistance service for help, tell them where you are as exactly as you can.\n・The number of the national road and your position are shown on the marker posts (キロポスト) set up every 1 km beside the road.",
+   "reviewed": false
+  },
+  "99afae24e361f6cd": {
+   "source": "ア 一酸化炭素中毒を防止するため、マフラーの定期的な除雪や車内の換気をする\nイ やむを得ず車を離れる場合には、ドアをロックせずキーを車内の分かりやすい場所に残す",
+   "text": "(a) To prevent carbon monoxide poisoning, clear snow from the exhaust pipe (マフラー) regularly and let fresh air into the car.\n(b) If you have no choice but to leave the car, do not lock the doors and leave the key inside the car where it is easy to find.",
+   "reviewed": false
+  },
+  "9bc322ded0f5bf86": {
+   "source": "表層（ひょうそう）雪崩 概要：古い積雪面に降り積もった新雪が滑り落ちる\n主な発生時期：低気温で降雪が続く1月から2月の厳寒期\n速度：新幹線並み（時速100㎞から200㎞）\n全層（ぜんそう）雪崩 概要：斜面の固くて重たい雪が、地表面の上を流れるように滑り落ちる\n主な発生時期：気温が上昇する春先の融雪期\n速度：自動車並み（時速40㎞から80㎞）\n到達範囲：表層雪崩 ＞ 全層雪崩",
+   "text": "Surface avalanche (表層雪崩): new snow lying on an old snow surface slides down.\nMain season: the coldest time, January to February, when it is cold and keeps snowing.\nSpeed: like a Shinkansen train (100 km to 200 km per hour).\nFull-depth avalanche (全層雪崩): hard, heavy snow on a slope slides down over the ground as if flowing.\nMain season: early spring, when it gets warmer and the snow melts.\nSpeed: like a car (40 km to 80 km per hour).\nReach: surface avalanche > full-depth avalanche.",
+   "reviewed": false
+  },
+  "a626e42621e095fc": {
+   "source": "ゆっくりとふりこのように小刻みに前進・バックを繰り返し、雪を踏み固めながら発進します。\n強く踏むと、タイヤが空転して窪みが深くなりますので注意しましょう。\n同乗者や周囲の方にお願いして車を押してもらいましょう。\nタイヤの下にチェーンや緊急脱出用のヘルパー（樹脂製又は金属製の板）、布等を敷いてゆっくりアクセルを踏みます。\n足元に敷いてあるフロアマットでも効果があります。\nタイヤが空転し滑るときは、駆動輪の下に砂をまくと、摩擦力が増して発進しやすくなります。融雪剤でも代用可能です。\n周囲の方にお願いして車を牽引してもらいましょう。",
+   "text": "Move forward and back slowly in small steps, like a pendulum, and drive off while pressing the snow down.\nTake care: if you press the accelerator hard, the tyres spin and the hole gets deeper.\nAsk your passengers or people nearby to push the car.\nPut tyre chains, a recovery board (緊急脱出用のヘルパー, made of plastic or metal), cloth or similar under the tyres and press the accelerator slowly.\nThe floor mats of the car also work.\nIf the tyres spin and slip, sand under the driven wheels gives more grip and makes it easier to move off. Snow-melting agent can be used instead.\nAsk people nearby to tow your car.",
+   "reviewed": false
+  },
+  "b0a7eafc9361c2bd": {
+   "source": "屋内では絶対に使用しないでください。発電機運転中の排ガスには一酸化炭素(CO)が含まれており、屋内で使用すると一酸化炭素(CO)中毒になるおそれがあります。\n屋外であっても、自動車内やテント内で使用すると屋内と同等の危険性があります。排ガスが逆流しないように出入口、窓などの開口部から離れたところ、かつ、風通しの良いところで使用してください。",
+   "text": "Never use a portable generator (携帯発電機) indoors. Its exhaust gas contains carbon monoxide (CO), and using it indoors may cause carbon monoxide (CO) poisoning.\nEven outdoors, using it in a car or a tent is as dangerous as indoors. Use it away from doors, windows and other openings, so that the exhaust gas does not flow back in, and in a place with good air flow.",
+   "reviewed": false
+  },
+  "b1fb94923484c9d7": {
+   "source": "安全機能の無効化は絶対しない。\nエンジンを掛けたまま離れない。\n人が近くにいる時は使用しない。障害物に衝突しないよう注意する。\n雪詰まりを取り除く際はエンジンを切り、雪かき棒を使用する。\n屋内や換気の悪い場所ではエンジンを掛けたままにしない。",
+   "text": "Never disable the safety functions.\nDo not walk away with the engine running.\nDo not use it when people are near. Take care not to hit obstacles.\nTo clear blocked snow, turn off the engine and use a snow-clearing stick (雪かき棒).\nDo not leave the engine running indoors or in a place with poor ventilation.",
+   "reviewed": false
+  },
+  "bfc86301d1302cbb": {
+   "source": "なだれ注意報はなだれによる災害が発生するおそれがあると予想したときに発表します。山などの斜面に積もった雪が崩落することによる人や建物の被害が発生するおそれがあると予想したときに発表します。",
+   "text": "An avalanche advisory (なだれ注意報) is issued when avalanches are expected to possibly cause a disaster: when snow lying on a slope, for example on a mountain, is expected to possibly come down and harm people or buildings.",
+   "reviewed": false
+  },
+  "c0d8f7e65313fda0": {
+   "source": "毎年、雪崩災害は1月から3月を中心に発生（グラフ参照）しており、死者・行方不明者を伴う被害も起きています。\nさらに、集落を対象とした雪崩の危険箇所（人家5戸以上など）は全国で2万か所以上もあり（下表参照）、集落や山間の道路のほか、スキー場や観光地といった様々な場所で雪崩災害は起こっています。\n雪崩はスピードが速いため、発生に気付いてから逃げることは困難です。",
+   "text": "Avalanche disasters happen every year, mainly from January to March, and some leave people dead or missing.\nThere are also more than 20,000 places in Japan where an avalanche could hit a settlement (with 5 or more houses, for example). Avalanche disasters happen in many kinds of places: settlements, mountain roads, ski areas and tourist spots.\nAvalanches are fast, so it is hard to escape once you notice one.",
+   "reviewed": false
+  },
+  "c98b31ab1f45b34f": {
+   "source": "一般的に、傾斜が30度以上になると発生しやすくなり、特に35度から45度が最も危険と言われています。\n表層雪崩\n気温が低く、既にかなりの積雪がある上に、短期間に多量の降雪があったとき\n（例えば、1m程度以上の積雪の上に30㎝程度以上の降雪があったときなど）\n急傾斜で、特に雪庇（せっぴ）や吹きだまりが出来ている斜面\n0度以下の気温が続き、吹雪や強風が伴うとき\n全層雪崩\n過去に雪崩が発生した斜面など\n春先や降雨後、フェーン現象などによる気温上昇時\n斜面に積雪の亀裂ができている",
+   "text": "In general, avalanches happen easily on slopes of 30 degrees or more, and slopes of 35 to 45 degrees are said to be the most dangerous.\nSurface avalanche (表層雪崩):\nWhen it is cold, much snow already lies, and a lot of snow falls in a short time\n(for example, about 30 cm or more of snow falling on about 1 m or more of lying snow).\nSteep slopes, especially with snow cornices (雪庇) or snowdrifts.\nWhen the temperature stays at 0 degrees or below, with a blizzard or strong wind.\nFull-depth avalanche (全層雪崩):\nSlopes where there was an avalanche in the past, and similar places.\nWhen it gets warmer: in early spring, after rain, or because of a foehn wind (フェーン現象), for example.\nWhen there are cracks in the snow on the slope.",
+   "reviewed": false
+  },
+  "d48b5a78ca372675": {
+   "source": "ガスが燃えるには新鮮な空気が必要です。換気が不十分だと不完全燃焼が起こり、室内にいる人が一酸化炭素中毒になるおそれがあります。一酸化炭素は無色、無臭、無刺激の気体です。室内の一酸化炭素濃度が高くなっても気づきにくく、死に至ることもあります。\n一酸化炭素中毒を防ぐため、換気が必要な燃焼器具を使うときは、こまめに換気を行うようにしましょう。",
+   "text": "Gas needs fresh air to burn. Without enough ventilation it burns incompletely, and people in the room may get carbon monoxide poisoning. Carbon monoxide is a gas without colour or smell, and it does not irritate. It is hard to notice even when there is much of it in the room, and it can kill.\nTo prevent carbon monoxide poisoning, air the room often when you use a burning appliance that needs ventilation.",
+   "reviewed": false
+  },
+  "d5010a7458895a7f": {
+   "source": "・不要不急の外出を避ける\n・懐中電灯、携帯ラジオ、食料、飲料水等を準備する\n・FF式（強制給排気）暖房機（※）の給排気口付近の除雪状況を確認する\n※燃焼用空気を室外から給排気筒を通して取り入れ、燃焼により発生した空気を、給排気筒を通して室外に出す方式",
+   "text": "・Do not go out unless it is necessary and urgent.\n・Prepare a torch, a portable radio, food, drinking water and so on.\n・Check that the snow is cleared around the air inlet and exhaust outlet of an FF heater (FF式（強制給排気）暖房機) (※).\n※ A type of heater that takes in air for burning from outside through a pipe and sends the burnt air outside through the pipe.",
+   "reviewed": false
+  },
+  "d7f0c3c73f3ade4a": {
+   "source": "スタッドレスタイヤを着けている自動車であっても、大雪時には立ち往生することがあります。\nそのため、今回のチェーン規制では、スタッドレスタイヤを着けていても、タイヤチェーンをしていない自動車はチェーン規制中に通ることはできません。\n大雪の時の峠などでは、４ＷＤ車両は重量が大きいため、下り坂で急ブレーキをかけた時に、止まるまでの距離が長くなることから、チェーン規制中はタイヤチェーンを着けていないと通ることはできません。",
+   "text": "Even a car with winter tyres (スタッドレスタイヤ) can get stuck in heavy snow.\nUnder this chain rule (チェーン規制), a car without tyre chains therefore cannot pass while the rule applies, even if it has winter tyres.\n4WD vehicles are heavy, so on a pass in heavy snow they need a longer distance to stop when they brake hard downhill. They too cannot pass without tyre chains while the rule applies.",
+   "reviewed": false
+  },
+  "d8fa6dd20d8d1f8b": {
+   "source": "・排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。\nマフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。\n・車内の暖房は、燃料切れやバッテリーが上がらないように注意しながらつけましょう。\n・服が濡れている場合は着替えて、毛布がある場合は羽織る、暖かい飲み物を補給するなど、防寒対策をとりましょう。\n・夜間で同乗者がいる場合は、交代で睡眠をとり、一人は必ず起きていて救助が来ていないか確認しましょう。",
+   "text": "・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow regularly so that the area around the exhaust pipe (マフラー) is not buried, and open a window a little to let in air.\n・When you use the car heater, take care not to run out of fuel or drain the battery.\n・Keep warm: change out of wet clothes, put a blanket around you if you have one, and have warm drinks.\n・At night, if you are not alone, take turns to sleep. Somebody must always stay awake and check whether rescuers have come.",
+   "reviewed": false
+  },
+  "e062cb9f9d3f679b": {
+   "source": "〇給水管が凍結した場合の対応\n・自然に溶けることを待つ。\n・凍結した箇所へタオル等を巻き付け、その上からぬるま湯をかける。\n※熱湯をかけた場合、給水管が破裂することがあります。\n〇給水管が破裂した場合の対応\n・水の元栓を締めてください。\n・お住まいの地域の水道事業者が指定する給水装置工事事業者へ修理を依頼してください。\n※詳細が不明な場合、お住まいの地域の水道事業者へ連絡してください。",
+   "text": "〇If a supply pipe is frozen:\n・Wait until it melts by itself.\n・Wrap a towel or similar around the frozen part and pour lukewarm water over it.\n※ If you pour boiling water on it, the pipe can burst.\n〇If a supply pipe has burst:\n・Close the main water valve (元栓).\n・Ask a plumbing company designated by your local water utility (水道事業者) for repairs.\n※ If you are not sure about the details, contact your local water utility.",
+   "reviewed": false
+  },
+  "e0c3362dbad6edde": {
+   "source": "屋根に雪が多く積もっていると、地震の揺れによる家屋の倒壊や、屋根からの落雪の可能性がより大きくなります。屋根からの落雪は人を巻き込む危険性があるほか、避難路をふさぐ原因にもなりますので、十分に注意しましょう。\n冬の避難では、路面の積雪や凍結、吹雪などにより、避難に時間がかかります。避難所や避難場所までの経路を事前に確認しておきましょう。",
+   "text": "When much snow lies on the roof, it is more likely that shaking from an earthquake makes the house collapse or snow fall from the roof. Take great care: snow falling from a roof can bury people and can also block evacuation routes.\nEvacuating in winter takes time because of snow and ice on the roads, blizzards and so on. Check the route to your shelter (避難所) or evacuation site (避難場所) beforehand.",
+   "reviewed": false
+  },
+  "e2d58f8130f26fa1": {
+   "source": "暴風雪特別警報は、数十年に一度の強度の台風と同程度の温帯低気圧により雪を伴う暴風が吹くと予想される場合に発表します。\n暴風雪警報は、雪を伴う暴風により重大な災害が発生するおそれがあると予想したときに発表します。暴風による重大な災害のおそれに加え、暴風で雪が舞って視界が遮られることによる重大な災害のおそれについても警戒を呼びかけます。ただし「大雪＋暴風」の意味ではなく、大雪により重大な災害が発生するおそれがあると予想したときには大雪警報を発表します。\n風雪注意報は、雪を伴う強風により災害が発生するおそれがあると予想したときに発表します。強風による災害のおそれに加え、強風で雪が舞って視界が遮られることによる災害のおそれについても注意を呼びかけます。",
+   "text": "An emergency warning for a snowstorm (暴風雪特別警報) is issued when violent wind with snow is expected from an extratropical low as strong as a typhoon seen only once in several decades.\nA snowstorm warning (暴風雪警報) is issued when violent wind with snow is expected to possibly cause a serious disaster. It warns of serious disasters from the violent wind and also of serious disasters because blowing snow blocks the view. It does not mean \"heavy snow + violent wind\": when heavy snow is expected to possibly cause a serious disaster, a heavy snow warning (大雪警報) is issued.\nA wind-and-snow advisory (風雪注意報) is issued when strong wind with snow is expected to possibly cause a disaster. It calls for caution about disasters from the strong wind and also because blowing snow blocks the view.",
+   "reviewed": false
+  },
+  "f7e8cc7f781ede94": {
+   "source": "もしも、雪崩の前兆を発見した場合は決して近づかずに、最寄りの市町村役場や警察署、又は消防署へすぐに通報してください。\nクラック（ひびわれ）\n斜面にひっかき傷が付いたような雪の裂け目。積もっていた雪がゆるみ、少しずつ動き出そうとしている状態で、その動きが大きくなると全層雪崩の危険。\n雪しわ\nふやけた指先のようなシワ状の雪の模様。積もっていた雪がゆるみ、少しずつ動き出そうとしている状態。積雪が少なくても全層雪崩の危険。",
+   "text": "If you find a sign of an avalanche, never go near it. Report it at once to the nearest town hall, police station or fire station.\nCracks (クラック):\nSplits in the snow that look like scratches on the slope. The lying snow has loosened and is slowly starting to move. If the movement gets bigger, there is a danger of a full-depth avalanche (全層雪崩).\nSnow wrinkles (雪しわ):\nA pattern of wrinkles in the snow, like fingertips after a long bath. The lying snow has loosened and is slowly starting to move. Danger of a full-depth avalanche even when there is little snow.",
+   "reviewed": false
+  },
+  "fa6d136acf21ecdb": {
+   "source": "大雪となると、道路の通行止めや車両滞留、鉄道の運休や立ち往生、航空機の欠航等の交通障害、農業用ハウスの倒壊や果樹の枝折れ等の農業被害、停電などが発生し、経済活動に影響を与えます。また、集落の孤立や家屋の倒壊などの重大な災害も引き起こします。\n近年の大雪では、集中的な降雪等により、鉄道の立ち往生や車両の大規模滞留が繰り返し発生しており、高速道路や国道のような除雪体制の整った道でも車両の大規模滞留が発生しています。特に、雪の少ない地域の車両が雪の多い地域へ移動して立ち往生し、その車両を先頭に大規模滞留が発生するケースがしばしばみられます。",
+   "text": "Heavy snow causes traffic problems (closed roads, lines of stopped vehicles, trains cancelled or stuck, flights cancelled), farm damage (collapsed greenhouses, broken branches of fruit trees) and power cuts, and this affects the economy. It also causes serious disasters, such as villages being cut off and houses collapsing.\nIn recent heavy snow, intense snowfall has repeatedly left trains stuck and large numbers of vehicles stopped. This happens even on roads that are well prepared for clearing snow, such as expressways and national roads. In particular, a vehicle from an area with little snow often gets stuck after driving into an area with much snow, and a long line of vehicles then stops behind it.",
+   "reviewed": false
+  }
+ }
+}
