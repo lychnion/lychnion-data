@@ -162,6 +162,7 @@
         ]
       ],
       "text_en": "If you hear thunder in the distance, you are already in danger.",
+      "text_en_reviewed": {"date": "2026-12-24", "for": "58a0f2902cbd3f2e"},
       "text_en_note": "Translation by Lychnion, not an official text."
     },
     {
@@ -190,6 +191,7 @@
         ]
       ],
       "text_en": "When you notice signs that a thunderstorm is coming, move to a safe place at once.",
+      "text_en_reviewed": {"date": "2026-12-24", "for": "90ea39e1c49dce54"},
       "text_en_note": "Translation by Lychnion, not an official text."
     }
   ],
