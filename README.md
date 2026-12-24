@@ -521,8 +521,7 @@ Lychnion's translation; no person has reviewed it yet.
 - 出典：政府広報オンライン「住まいが被害を受けたとき　最初にすること」、
   ローン（自然災害債務整理ガイドライン）と消費者トラブルのページ
 - 出典：総務省 千葉行政監視行政相談センター、熊本行政評価事務所 の被災者向けガイドブック
-  (made for one disaster each: the general explanations, and 公費解体 and the
-  rented temporary housing as offered in Kumamoto)
+  (made for one disaster each: only the general explanations)
 - 出典：国土交通省「被災マンション再生等のための制度解説」（2026年3月）
 - 出典：国税庁「暮らしの税情報（令和８年度版）」、タックスアンサー No.8004
 - 出典：消費者庁「震災に関する義援金詐欺に御注意ください」

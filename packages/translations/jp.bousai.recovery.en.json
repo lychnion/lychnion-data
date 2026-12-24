@@ -22,6 +22,7 @@
   "住宅の応急修理 対象者": "Emergency repair of homes (応急修理): who can get it",
   "住宅の緊急の修理制度": "Urgent repair scheme for homes (緊急の修理)",
   "住宅の緊急の修理制度 対象者": "Urgent repair scheme for homes (緊急の修理): who can get it",
+  "修理や片付けの前に必要なこと 損害箇所の撮影": "What you need to do before you repair or clean up: take photos of the damage",
   "公共料金の減免措置": "Reductions and other measures for utility charges",
   "内容": "Details",
   "土地・建物の権利証（登記済証等）を紛失した場合等": "If you have lost the title documents for land or buildings (権利証), and similar cases",
@@ -30,7 +31,6 @@
   "家の中の写真の撮り方のポイント": "Tips for taking photos inside the house",
   "家の修理などにまつわる不審な勧誘への注意": "Beware of suspicious sales approaches about house repairs and similar matters",
   "家の外の写真の撮り方のポイント": "Tips for taking photos of the outside of the house",
-  "家屋等の公費解体制度 令和８年熊本地震の場合": "Demolition of houses and other buildings at public expense (公費解体): the Reiwa 8 (2026) Kumamoto earthquake",
   "市町村税の特別措置": "Special measures for municipal taxes",
   "年金保険料の免除等": "Exemption from pension contributions, and related matters",
   "建物の被害の程度を判定する他の制度との関係": "How this relates to other systems that judge the degree of damage to a building",
@@ -46,15 +46,14 @@
   "申告・納付などの期限の延長": "Longer deadlines for tax returns, tax payments and similar",
   "納税の猶予": "Postponement of tax payment (納税の猶予)",
   "罹災証明の申請 マンションの場合": "Applying for a disaster damage certificate (罹災証明): condominiums",
-  "罹災証明の申請 損害箇所の撮影": "Applying for a disaster damage certificate (罹災証明): photos of the damage",
   "罹災証明の申請 被害調査と申請期限（マンション）": "Applying for a disaster damage certificate (罹災証明): damage survey and deadline (condominiums)",
   "罹災証明書と住まい・生活への公的支援": "The disaster damage certificate (罹災証明書) and public support for housing and daily life",
   "罹災証明書の再申請 判定に納得がいかず再調査を希望される場合": "Applying again for a disaster damage certificate (罹災証明書): when you do not agree with the result and want a second survey (再調査)",
   "罹災証明書の申請に関する必要書類等": "Documents needed to apply for a disaster damage certificate (罹災証明書)",
   "罹災証明書の発行手続き": "How a disaster damage certificate (罹災証明書) is issued",
   "罹災証明書（災害に係る住家の被害認定）": "Disaster damage certificate (罹災証明書): certification of damage to homes in a disaster",
-  "罹災（りさい）証明書の発行": "Issue of disaster damage certificates (罹災証明書)",
   "罹災（りさい）証明書の発行 被害状況調査": "Issue of disaster damage certificates (罹災証明書): the damage survey",
+  "罹災（りさい）証明書の発行 賃貸住宅の借主の申請": "Applying for a disaster damage certificate (罹災証明書) when you rent your home",
   "罹災（被災）証明書の発行": "Issue of disaster damage certificates (罹災証明書) and certificates for other damaged property (被災証明書)",
   "自然災害を口実にした消費者トラブルの状況は？": "What consumer troubles use a natural disaster as an excuse?",
   "被害状況を写真で記録する": "Record the damage in photos",
@@ -63,9 +62,6 @@
   "被災者生活再建支援金": "Support money for rebuilding the lives of disaster victims (被災者生活再建支援金)",
   "被災者生活再建支援金の支給 支援金の申請等": "Payment of the support money for rebuilding lives (被災者生活再建支援金): how to apply",
   "被災証明書の申請に関する必要書類等": "Documents needed to apply for a certificate for other damaged property (被災証明書)",
-  "賃貸型応急住宅の供与 令和８年熊本地震の住宅の要件": "Rented temporary housing (賃貸型応急住宅): which homes qualify after the Reiwa 8 (2026) Kumamoto earthquake",
-  "賃貸型応急住宅の供与 令和８年熊本地震の場合": "Rented temporary housing (賃貸型応急住宅): the Reiwa 8 (2026) Kumamoto earthquake",
-  "賃貸型応急住宅の供与 令和８年熊本地震の対象者": "Rented temporary housing (賃貸型応急住宅): who can get it after the Reiwa 8 (2026) Kumamoto earthquake",
   "通帳、保険証書、印鑑を紛失した場合": "If you have lost your bankbook, insurance policy or personal seal",
   "障害物の除去": "Removal of obstacles (障害物の除去)",
   "震災に関する義援金(ぎえんきん)詐欺に御注意ください": "Beware of earthquake relief money fraud (義援金詐欺)"
@@ -84,11 +80,6 @@
   "0c40967a16391c6c": {
    "source": "家の被害状況を写真に撮っておきましょう。市区町村から罹災証明書（第4章「罹災証明書と住まい・生活への公的支援」参照）を取得して支援を受ける際や、損害保険を請求する際などに、たいへん役に立ちます。",
    "text": "Take photos of the damage to your house. They are very useful when you get a disaster damage certificate (罹災証明書) from your city, ward, town or village (see chapter 4, \"The disaster damage certificate and public support for housing and daily life\") to receive support, and when you claim on property insurance.",
-   "reviewed": false
-  },
-  "0dabf571a53292bc": {
-   "source": "賃貸型応急住宅の要件は以下のとおりです。\n① 熊本県内にある住宅で、家賃が１か月当たり次の額以下であるもの\n・１人（単身）の世帯：5.5万円\n・２人の世帯：6.5万円\n・３～４人の世帯：9.5万円\n・５人以上の世帯：13万円\n※ 額を超過するものは認められず、超過分を個人負担することもできません。\n② 貸主から同意を得ているもの\n③ 不動産仲介業者が斡旋した住宅であること\n④ 原則、耐震性が確認されている住宅であること",
-   "text": "The rented temporary housing has to meet these requirements.\n(1) It is in Kumamoto Prefecture, and the rent per month is not more than\n- Household of 1 person: 55,000 yen\n- Household of 2 people: 65,000 yen\n- Household of 3 to 4 people: 95,000 yen\n- Household of 5 or more people: 130,000 yen\nNote: Homes above this amount are not accepted, and you cannot pay the difference yourself.\n(2) The landlord has agreed\n(3) The home was arranged by a real estate agent\n(4) In principle, the home has been confirmed to be earthquake-resistant",
    "reviewed": false
   },
   "0e355bbaca12e69e": {
@@ -188,7 +179,7 @@
   },
   "5706d891d69f7a36": {
    "source": "・ ｢罹災証明書｣は、「住家」が対象で、カーポート、倉庫、門扉等は対象外です。\n・ 持ち家に限らず賃貸住宅の借主も申請が可能です。また、住民票がない場合でも実際に居住していれば申請が可能です。",
-   "text": "- The \"disaster damage certificate\" (罹災証明書) is for homes (住家). Carports, warehouses, gates and the like are not covered.\n- Not only owners: tenants of rented homes can also apply. Even if you have no residence record (住民票) there, you can apply if you actually live there.",
+   "text": "- The \"disaster damage certificate\" (罹災証明書) is for homes (住家). Carports, warehouses, gates and the like are not covered.\n- Tenants who rent their home can also apply, not only people who own it. Even if you have no residence record (住民票) there, you can apply if you actually live there.",
    "reviewed": false
   },
   "573b8f7a9545846d": {
@@ -219,11 +210,6 @@
   "74422301aa993ab2": {
    "source": "罹災証明書は、災害による住宅の被害の程度を証明するものです。支援金や災害義援金の受け取り、税金などの減免、仮設住宅への入居申請などの際に必要となります。",
    "text": "A disaster damage certificate (罹災証明書) certifies how badly a home was damaged by a disaster. You need it when you receive support money or disaster relief money (義援金), ask for a reduction of or exemption from taxes and other charges, apply to move into temporary housing (仮設住宅), and so on.",
-   "reviewed": false
-  },
-  "7d3263166378d418": {
-   "source": "被災した家屋、事業所等で、「全壊」・「大規模半壊」・「中規模半壊」・「半壊」の被害を受けた家屋等について、所有者の申請に基づき、市町村が所有者に代わって、解体・撤去を行う制度です。",
-   "text": "Under this scheme, the municipality demolishes and removes damaged houses, business buildings and the like in place of the owner, based on the owner's application. It is for buildings that were \"completely destroyed\" (全壊), \"largely half-destroyed\" (大規模半壊), \"moderately half-destroyed\" (中規模半壊) or \"half-destroyed\" (半壊).",
    "reviewed": false
   },
   "8184c6bd8cbf0e2d": {
@@ -326,11 +312,6 @@
    "text": "The Japan Housing Finance Agency (住宅金融支援機構) lends money to people affected by a disaster to build, buy or repair a home so that they can restore their damaged housing.\nFor building or buying, this loan is for people who have been issued a disaster damage certificate (罹災証明書) stating that their home was \"completely destroyed\" (全壊), \"largely half-destroyed\" (大規模半壊), \"moderately half-destroyed\" (中規模半壊) or \"half-destroyed\" (半壊). For repairs, it is for people who have been issued a disaster damage certificate.",
    "reviewed": false
   },
-  "c9afad4149371cb0": {
-   "source": "熊本県及び熊本市では、令和８年熊本地震により住居が全壊等の被害を受け、自らの資力では住居が確保できない被災者に対し、民間賃貸住宅を借り上げて無償で提供します。\n被災者・貸主・熊本県又は熊本市の三者契約が必要で、熊本県又は熊本市が借主となります。\n被災者と貸主で既に令和８年７月28日以降に契約されて入居済の場合は、三者契約を結び直すことで、支払済の費用のうち、熊本県又は熊本市負担分の一部を遡って精算することが可能です。\n入居期間は入居日から２年以内になります。\n※ 恒久的な住まいの確保後や断水等のライフラインの復旧後、速やかに退去する必要があります。\n※ 応急修理制度を併用する場合、応急修理を申し込んだ日から原則６か月以内となります。",
-   "text": "Kumamoto Prefecture and Kumamoto City rent private rental housing and provide it free of charge to people whose home was completely destroyed (全壊) or similarly damaged by the Reiwa 8 (2026) Kumamoto earthquake and who cannot secure a home with their own means.\nA joint contract (三者契約) between the disaster victim, the landlord, and Kumamoto Prefecture or Kumamoto City is needed. The prefecture or the city is the tenant in the contract.\nIf the disaster victim and the landlord already signed a contract on or after July 28, Reiwa 8 (2026), and the victim has moved in, a new joint contract (三者契約) makes it possible to settle, for the past, a part of the costs already paid that the prefecture or the city bears.\nYou can live there for up to 2 years from the day you move in.\nNote: You have to move out promptly once you have secured a permanent home, or once water and other utilities have been restored.\nNote: If you also use the emergency repair scheme (応急修理制度), the limit is in principle 6 months from the day you applied for the emergency repair.",
-   "reviewed": false
-  },
   "cb4508edfe9dafe1": {
    "source": "お住まいの市区町村に災害救助法が適用された場合、住家の全部又は一部に土石や竹木等の障害物が運び込まれ、日常生活に支障をきたすような場合、これらの土石や竹木等の除去に対する支援が受けられます。\n自力では当該障害物を除去できない方が対象です。\nなお、この支援は、都道府県又は市区町村が修理業者に修理作業を委託し、その費用を支払うもので、被災者に費用が支給されるものではありません。\n詳しくはお住まいの市区町村に確認してください。",
    "text": "If the Disaster Relief Act (災害救助法) is applied to your city, ward, town or village, and earth, stones, wood, bamboo or other obstacles were carried into all or part of your home and make daily life difficult, you can receive support to have them removed.\nIt is for people who cannot remove the obstacles by themselves.\nPlease note that in this support the prefecture or the city, ward, town or village orders the work from a builder and pays the cost. The money is not paid to the disaster victim.\nFor details, please check with your city, ward, town or village.",
@@ -369,11 +350,6 @@
   "e6aa736b5bb102d8": {
    "source": "発行の窓口は市区町村です。申請すると、市区町村職員による被害認定調査が行われ、後日、調査結果に基づき罹災証明書が発行されます。\n手続きには、申請書・身分証明書などが必要になります。\n詳しくは、お住まいの市区町村にお問い合わせください。",
    "text": "The city, ward, town or village office issues it. After you apply, its staff carry out a damage survey (被害認定調査), and the certificate (罹災証明書) is issued at a later date, based on the result of the survey.\nFor the procedure you need an application form, proof of identity and other documents.\nFor details, please ask your city, ward, town or village.",
-   "reviewed": false
-  },
-  "e823511785a37ee2": {
-   "source": "対象者は以下のとおりです。\n① 令和８年７月28日時点において、災害救助法が適用された市町村に居住する方\n② 令和８年熊本地震により、次の要件のいずれかを満たす方\n・ 住宅が全壊、全焼又は流失し、居住する住宅がない方\n・ 住家が半壊（中規模半壊及び大規模半壊を含む）であっても、住宅として再利用できず、やむを得ず解体を行う方\n・ 二次災害等により住宅が被害を受ける恐れがある、ライフライン（水道、電気、ガス、道路等）が途絶している、地滑り等により避難指示等を受けているなど、長期にわたり自らの住宅に居住できないと市町村長が認める方\n・ 災害救助法に基づく住宅の応急修理制度を利用する方のうち、半壊以上であって、修理期間が１か月を超えることが見込まれる方\n・ その他、国と県の協議により、やむを得ず入居すべきと認められた方\n③ 他に居住できる住宅がなく、自らの資力では住宅を確保することができない方\n④ 災害救助法に基づく「障害物の除去制度」を利用していない方",
-   "text": "The people covered are those to whom every one of these points applies:\n(1) They were living, as of July 28, Reiwa 8 (2026), in a municipality to which the Disaster Relief Act (災害救助法) was applied\n(2) They meet one of these conditions because of the Reiwa 8 (2026) Kumamoto earthquake\n- Their home was completely destroyed (全壊), burnt down or washed away, and they have no home to live in\n- Their home was half-destroyed (半壊, including 中規模半壊, moderately half-destroyed, and 大規模半壊, largely half-destroyed), but it cannot be used as a home again and they have no choice but to demolish it\n- The head of the municipality recognises that they cannot live in their own home for a long time, for example because the home may be damaged by a secondary disaster, utilities and access (water, electricity, gas, roads and so on) are cut off, or they are under an evacuation instruction (避難指示) because of a landslide or similar\n- They use the emergency repair scheme for homes (応急修理制度) under the Disaster Relief Act, the home is half-destroyed (半壊) or worse, and the repairs are expected to take more than 1 month\n- Another case in which moving in was recognised as unavoidable in talks between the national government and the prefecture\n(3) They have no other home to live in and cannot secure one with their own means\n(4) They are not using the scheme for the removal of obstacles (障害物の除去制度) under the Disaster Relief Act",
    "reviewed": false
   },
   "e85340311480224e": {

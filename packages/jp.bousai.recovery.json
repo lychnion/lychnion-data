@@ -39,7 +39,7 @@
    "licence_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
    "attribution": "出典：「令和8年熊本地震により被災された皆様への生活支援 窓口案内（熊本県版ガイドブック）」（総務省）（https://www.soumu.go.jp/main_content/001084949.pdf）を加工して作成",
    "snapshot": "snapshots/soumu-kumamoto-shien-guidebook.txt",
-   "note": "Document date: 2026-12-01 (20th edition); the file at this address is replaced often. Made for one earthquake: general explanations, and two schemes as offered there (公費解体, rented temporary housing). Contact lists, deadlines, places, repair limits and the page of photos from 内閣府 left out. Headings joined from the title and the subtitle: 罹災（りさい）証明書の発行 被害状況調査; 被災者生活再建支援金の支給 支援金の申請等. Heading added: 住宅の緊急の修理制度 対象者 (its lines were moved after the one on paying the builder first). Headings that name the disaster, added by Lychnion: 家屋等の公費解体制度 令和８年熊本地震の場合; 賃貸型応急住宅の供与 令和８年熊本地震の場合 / 令和８年熊本地震の対象者 / 令和８年熊本地震の住宅の要件."
+   "note": "Document date: 2026-12-01 (20th edition); the file at this address is replaced often. Made for one earthquake: only general explanations are used. 公費解体 and 賃貸型応急住宅 left out, because they are described as offered after that earthquake (models gave its rent limits as a general rule). Contact lists, deadlines, places, repair limits and the page of photos from 内閣府 left out. Headings joined from the title and the subtitle: 罹災（りさい）証明書の発行 被害状況調査; 被災者生活再建支援金の支給 支援金の申請等. Heading added: 住宅の緊急の修理制度 対象者 (its lines were moved after the one on paying the builder first). Heading extended: 罹災（りさい）証明書の発行 賃貸住宅の借主の申請."
   },
   {
    "id": "mlit-hisai-seido",
@@ -50,7 +50,7 @@
    "licence_url": "https://www.mlit.go.jp/link.html",
    "attribution": "出典：「被災マンション再生等のための制度解説」（国土交通省）（https://www.mlit.go.jp/jutakukentiku/house/content/001994102.pdf）を加工して作成",
    "snapshot": "snapshots/mlit-hisai-mansion-seido.txt",
-   "note": "Document date: March 2026 (令和８年３月). Sections 2.3 and 8.1 only. Table 2-3 (damage levels) is written as one line per level; the cells are unchanged. Headings extended with words from the section: 罹災証明の申請 被害調査と申請期限（マンション）; 罹災証明の申請 マンションの場合; 罹災証明の申請 損害箇所の撮影."
+   "note": "Document date: March 2026 (令和８年３月). Sections 2.3 and 8.1 only. Table 2-3 (damage levels) is written as one line per level; the cells are unchanged. Headings extended with words from the section: 罹災証明の申請 被害調査と申請期限（マンション）; 罹災証明の申請 マンションの場合. Heading made from the words of its sentence: 修理や片付けの前に必要なこと 損害箇所の撮影 (a sentence from the section on 罹災証明の申請)."
   },
   {
    "id": "nta-kurashi-saigai",
@@ -119,7 +119,8 @@
   "防災庁 (bousai.go.jp) pages on 罹災証明, 被害認定, 被災者生活再建支援 and 災害救助法 are the best sources, but the site has no licence since 2026-11-02 (issue #17). Not used.",
   "Second survey (再調査): only one short official sentence under a clear licence; how to ask, and by when, differs by city.",
   "Not covered: amounts of 応急修理 (new every year), the table of 被災者生活再建支援金 amounts, 義援金, help for businesses and farms, schools, work and unemployment, health.",
-  "Most deadlines for applications, e.g. for 被災者生活再建支援金: the sources we may use give them only for one disaster."
+  "Most deadlines for applications, e.g. for 被災者生活再建支援金: the sources we may use give them only for one disaster.",
+  "公費解体 (demolition at public expense) and the conditions and rent limits of 賃貸型応急住宅: the sources we may use describe them only as offered after one earthquake."
  ],
  "synonyms": {
   "り災証明": [
@@ -161,18 +162,24 @@
   ],
   "赤い紙": [
    "応急危険度判定"
+  ],
+  "片付ける前": [
+   "撮影",
+   "写真",
+   "損害箇所",
+   "片付けの前"
   ]
  },
  "notice": {
   "ja": [
    "支援の金額や制度は変わります。各ページの日付のあとに変わっていることがあります。",
    "申請の期限・場所・必要書類は市区町村ごとに決まります。対象になるかどうかは市区町村が決めますので、必ずお住まいの市区町村の窓口に確認してください。",
-   "一部の説明は、特定の災害（令和８年熊本地震、千葉豪雨）のための国の案内から取っています。"
+   "一部の説明は、特定の災害で被災した方のための国の案内から、一般的な部分だけを取っています。"
   ],
   "en": [
    "Amounts and rules change. They may have changed since the date of each page.",
    "Each city sets its own dates, places and papers for applications, and the city decides who gets help. Always check with your city's help desk (窓口).",
-   "Some explanations come from national guides made for one disaster (the 2026 Kumamoto earthquake, the 2026 Chiba heavy rain)."
+   "Some explanations come from national guides made for the people affected by one disaster; only their general parts are used."
   ]
  },
  "name": {
