@@ -6,7 +6,7 @@
   "area": [
     "JP"
   ],
-  "note": "Heavy snow for people at home and on the road (issues #4 and #16): cars stuck in snow, carbon monoxide, power cuts, frozen water pipes, snow blowers, chain rules, what snow warnings mean, and how to tell the two kinds of avalanche and their signs. National government pages under PDL1.0 only, whole sentences as published. The basics (clearing roofs, driving, walking, being caught in an avalanche) are in jp.bousai.core and are not repeated.",
+  "note": "Heavy snow for people at home and on the road (issues #4 and #16): cars stuck in snow, carbon monoxide, power cuts, frozen water pipes, snow blowers, chain rules, what snow warnings mean, and how to tell the two kinds of avalanche and their signs. National government pages under PDL1.0 only, whole sentences as published. The basics (clearing roofs, driving, walking, being caught in an avalanche) are in jp.bousai.core. The signs of an avalanche are in both: here with what each sign means and the advice never to go near.",
   "sources": [
     {
       "id": "jma-snow",
@@ -17,7 +17,7 @@
       "licence_url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
       "attribution": "出典：気象庁「大雪に関する情報について」（https://www.jma.go.jp/jma/kishou/know/snow/snow.html）を加工してLychnionが作成",
       "snapshot": "snapshots/jma-know-snow.txt",
-      "note": "Page read on 2026-12-25; it carries no date and uses the names of information valid since May 2026. Left out: the stages of information (already in jp.bousai.core), JPCZ, the 2018 events, example images. Headings written by us from words of the sections; one says that 気象防災速報（短時間大雪） is issued only in some areas."
+      "note": "Page read on 2026-12-25; it carries no date and uses the names of information valid since May 2026. Left out: the stages of information and the emergency calls before very heavy snow (already in jp.bousai.core), JPCZ, the 2018 events, example images. Headings written by us from words of the sections; one says that 気象防災速報（短時間大雪） is issued only in some areas."
     },
     {
       "id": "jma-warning-kind",
@@ -28,7 +28,7 @@
       "licence_url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
       "attribution": "出典：気象庁「気象警報・注意報の種類」（https://www.jma.go.jp/jma/kishou/know/bosai/warning_kind.html）を加工してLychnionが作成",
       "snapshot": "snapshots/jma-warning-kind.txt",
-      "note": "Page read on 2026-12-25. Only the kinds about snow and cold; they explain what a warning means and are not a warning (気象業務法 第17条・第23条). The last sentence on 風雪注意報 (not \"heavy snow + strong wind\") is left out; the same point stays in 暴風雪警報. Headings written by us."
+      "note": "Page read on 2026-12-25. Only the kinds about snow and cold; they explain what a warning means and are not a warning (気象業務法 第17条・第23条). Headings written by us."
     },
     {
       "id": "yukinavi-support",
@@ -39,7 +39,7 @@
       "licence_url": "https://www.hrr.mlit.go.jp/hokugi/policy/",
       "attribution": "出典：国土交通省 北陸雪害対策技術センター（北陸地方整備局 北陸技術事務所）「雪みちで困ったら（おしえて！雪ナビ）」（https://www.hrr.mlit.go.jp/hokugi/yukinavi/support/index.html）を加工してLychnionが作成",
       "snapshot": "snapshots/yukinavi-support.txt",
-      "note": "National site 国土交通省 冬の道路情報, kept by 北陸技術事務所; the page is under the address its terms cover. Page read on 2026-12-25. Left out: starting a car with booster cables. In the passage on waiting for rescue the lines on exhaust gas were moved to the top. Headings written by us from the headings of the page."
+      "note": "National site 国土交通省 冬の道路情報, kept by 北陸技術事務所; the page is under the address its terms cover. Page read on 2026-12-25. Left out: starting a car with booster cables, and the line on taking turns to sleep at night (intl.firstaid.basics says nobody should sleep in a car with the engine running). The lines on exhaust gas are at the top of the passage on waiting for rescue and repeated in the one on staying with the car. Headings written by us from the headings of the page."
     },
     {
       "id": "fdma-ugoki-2022-12",
@@ -61,7 +61,7 @@
       "licence_url": "https://www.fdma.go.jp/about/others/post3.html",
       "attribution": "出典：総務省消防庁「応急手当WEB講習 保温」（https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/02jokyu/09hoon/02_09_01.html）を加工してLychnionが作成",
       "snapshot": "snapshots/fdma-oukyu-hoon.txt",
-      "note": "Page read on 2026-12-25; no date on it. One example sentence left out. Heading written by us. Treating hypothermia and frostbite is in intl.firstaid.basics."
+      "note": "Page read on 2026-12-25; no date on it. One example sentence left out. Heading written by us: the page is about any injured or sick person. Treating hypothermia and frostbite is in intl.firstaid.basics."
     },
     {
       "id": "cbr-iikoku-mind",
@@ -72,7 +72,7 @@
       "licence_url": "https://www.cbr.mlit.go.jp/policy.htm",
       "attribution": "出典：国土交通省 中部地方整備局 飯田国道事務所「出発前の心がけ（雪道情報）」（https://www.cbr.mlit.go.jp/iikoku/yuki/mind.html）を加工してLychnionが作成",
       "snapshot": "snapshots/cbr-iikoku-mind.txt",
-      "note": "Page of a local road office; only advice that is not tied to its area. Page read on 2026-12-25; no date on it. Left out: opening hours of filling stations, planning the trip. Headings written by us."
+      "note": "Page of a local road office; only advice that is not tied to its area. Page read on 2026-12-25; no date on it. Left out: buying diesel at a local filling station and opening hours (true for that area only). The page gives no tyres or vehicle for the stopping distances, so the heading calls them an example. Headings written by us."
     },
     {
       "id": "mlit-tirechains",
@@ -149,7 +149,7 @@
       "licence_url": "https://www.gov-online.go.jp/tos/",
       "attribution": "出典：政府広報オンライン「雪崩(なだれ)は最大で時速200㎞ものスピードに！雪崩から身を守るためには？」（https://www.gov-online.go.jp/article/201311/entry-8964.html）を加工してLychnionが作成",
       "snapshot": "snapshots/gov-online-entry-8964.txt",
-      "note": "Page date: 2026-01-23. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). The table of the two kinds is written as one line per cell, with the row names in front; the cells are unchanged. The sentence on reporting signs was put at the start of both passages on signs. Left out: what to do when caught (already in jp.bousai.core, and it comes from a guidebook of another body), the part on plants on slopes and the way to measure an angle (next to material of that body), numbers per prefecture, protection works."
+      "note": "Page date: 2026-01-23. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). The table of the two kinds is written as one line per cell, with the row names in front; the cells are unchanged. The sentence on reporting signs was put at the start of both passages on signs. The page credits only the photos of the signs to others (防災科学技術研究所, 新潟県), not the text; no photos are used. Left out: the conditions for avalanches (already in jp.bousai.core), what to do when caught (also there, and from a guidebook of another body), the part on plants on slopes and the way to measure an angle, numbers per prefecture, protection works."
     }
   ],
   "alerts": [],
@@ -181,13 +181,11 @@
       "動けない",
       "スタック"
     ],
-    "埋まった": [
-      "動けない",
-      "救助"
+    "車が埋まった": [
+      "動けない"
     ],
-    "閉じ込め": [
-      "動けない",
-      "救助"
+    "車に閉じ込め": [
+      "動けない"
     ],
     "水道": [
       "給水管",
@@ -220,9 +218,6 @@
       "一酸化炭素中毒"
     ],
     "前触れ": [
-      "前兆"
-    ],
-    "サイン": [
       "前兆"
     ]
   },
