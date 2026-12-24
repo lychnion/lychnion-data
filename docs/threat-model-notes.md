@@ -74,10 +74,10 @@ proven. Severity is a first guess for the maintainer. The property is the
    (`tool/build_routes.py:117`, `tool/build_map.py:56`), so they leave a
    short file only if the write itself is interrupted.
 3. **English safety lines can ship unreviewed** (confirmed, medium,
-   `english-safety-lines-reviewed`, ruling Q22; filed as #51). The build shows
-   the count
-   of reviewed passages but requires none (`tool/build_package.py:254`),
-   and `text_en` of an alert is not marked or checked at all.
+   `english-safety-lines-reviewed`, ruling Q22; filed as #51). Fixed: each
+   `text_en` needs the mark of the person who reviewed it, tied to both
+   texts, or the build and CI fail (`tool/safety_lines.py`). Other
+   translated passages still ship with only the count shown, as ruled.
 
 `built-files-data-only` has no known break.
 
@@ -110,11 +110,11 @@ proven. Severity is a first guess for the maintainer. The property is the
    never touches the disk; the tool does not enforce it.
 9. **The safety-line check is per sentence, Japanese only, against a
    cached copy** (confirmed, medium, `safety-line-in-source`). Each
-   sentence is checked on its own (`tool/build_package.py:260`), so
+   sentence is checked on its own (`tool/build_package.py:271`), so
    sentences from different parts of a page can be joined into a line the
-   page never says; `text_en` and the trigger words are not checked; a
+   page never says; the trigger words are not checked; a
    downloaded source is never fetched again once cached
-   (`tool/build_package.py:78`), so a changed or withdrawn official page
+   (`tool/build_package.py:79`), so a changed or withdrawn official page
    is not noticed.
 10. **Built files are never reviewed by a person before signing**
    (confirmed by the maintainer, medium; disclaimed as
@@ -129,11 +129,11 @@ proven. Severity is a first guess for the maintainer. The property is the
     `release-gate`): `tool/records.dart:1017`. A folder that lacks a file
     passes as if the file were fine.
 13. **Downloads have no size limit** (confirmed, low,
-    `source-parser-safety`): `tool/build_package.py:81` reads the whole
+    `source-parser-safety`): `tool/build_package.py:82` reads the whole
     body into memory; the route and map downloads have only a timeout.
 14. **Source fetches follow redirects to any address** (suspected,
     untested, low, `safety-line-in-source`). `urlopen` at
-    `tool/build_package.py:80` follows redirects, also from https to
+    `tool/build_package.py:81` follows redirects, also from https to
     http; neither the tool nor the manifests require the final address to
     be https, so a network attacker on a redirect could supply the text a
     safety line is checked against.

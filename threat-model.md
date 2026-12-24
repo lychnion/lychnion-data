@@ -610,11 +610,11 @@ goes upstream; feeding a dependency an unchecked file is in model
   the order of the sentences, the English text or the trigger words.
   *Violation symptom*: x-unsourced-safety-line. *Tier*: security-critical.
   *Voided by*: nothing turns the check off
-  (`tool/build_package.py:260`). It checks the source as fetched: a
+  (`tool/build_package.py:271`). It checks the source as fetched: a
   `snapshot` source against the saved text in `main`
-  (`tool/build_package.py:71`), a downloaded one against the first copy
+  (`tool/build_package.py:72`), a downloaded one against the first copy
   in `build/package-cache/`, which is never fetched again
-  (`tool/build_package.py:78`). *(documented, tool/build_package.py
+  (`tool/build_package.py:79`). *(documented, tool/build_package.py
   docstring)*
 - **`translation-numbers-checked`** (`package-builds`): a package with
   translations builds only when every passage has a stored translation
@@ -671,9 +671,11 @@ goes upstream; feeding a dependency an unchecked file is in model
 - **`english-safety-lines-reviewed`** (`package-builds`): a package ships
   only when every English safety line (`text_en`) has been reviewed by a
   person; other translations may ship unreviewed, with the count shown.
-  This is the intended rule; the build does not enforce it yet
-  (candidate issue 3 in `docs/threat-model-notes.md`). *Violation
-  symptom*: x-unreviewed-safety-line. *Tier*: security-critical. *Voided
+  The person sets a mark (`text_en_reviewed`) that holds the hash of the
+  Japanese and English text, so an edit to either needs a new review; the
+  build, also with `--meta-only`, and CI fail without a valid mark
+  (`tool/safety_lines.py`). The mark is not signed; that a person set it
+  is kept by review. *Violation symptom*: x-unreviewed-safety-line. *Tier*: security-critical. *Voided
   by*: nothing switches it off: there is no option to skip a review
   (`grep -rnE "no-review|skip-review" tool` has 0 hits). *(maintainer, 2026-12)*
 - **`files-pinned-by-signed-hash`** (`published-files`): every file a

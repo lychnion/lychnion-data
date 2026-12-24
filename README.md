@@ -378,8 +378,20 @@ the translation brings the flag back. Headings take the same list in
 the build lists the passages that need a new translation and the stored
 ones no longer used.
 
+**English safety lines.** A package's fixed safety lines (`alerts` in its
+manifest) are shown above the AI answer. The Japanese text is the
+source's own; the English text (`text_en`) is Lychnion's translation, so a
+person must compare each one with the Japanese line before a package can
+ship. That person then sets the mark, never a tool:
+`"text_en_reviewed": {"date": "2026-12-24", "for": "<hash>"}`. `"for"` is
+the hash of both texts as reviewed (the error message gives it), so an
+edit to either one needs a new review. The build, also with `--meta-only`,
+and CI fail while a mark is missing or out of date.
+`tool/safety_lines.py` checks all manifests.
+
 ```sh
 python3 -I tool/check_translations.py          # all translation files
+python3 -I tool/safety_lines.py                # all English safety lines
 python3 -I -m unittest discover -s tool -p 'test_*.py'
 ```
 

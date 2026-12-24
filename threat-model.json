@@ -707,7 +707,7 @@
       "property": "english-safety-lines-reviewed",
       "violation_symptom": "x-unreviewed-safety-line",
       "severity_tier": "security",
-      "conditions": "a package ships only when every English safety line (text_en) has been reviewed by a person; other translations may ship unreviewed, with the count shown. This is the intended rule; the build does not enforce it yet (candidate issue 3 in docs/threat-model-notes.md).",
+      "conditions": "a package ships only when every English safety line (text_en) has been reviewed by a person; other translations may ship unreviewed, with the count shown. The person sets a mark (text_en_reviewed) that holds the hash of the Japanese and English text, so an edit to either needs a new review; the build, also with --meta-only, and CI fail without a valid mark (tool/safety_lines.py). The mark is not signed; that a person set it is kept by review.",
       "provenance": "documented",
       "source": "maintainer ruling, 2026-12"
     },

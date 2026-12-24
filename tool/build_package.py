@@ -17,7 +17,8 @@ drop_lines_matching (regular expressions for whole lines, e.g. page
 numbers), region (ISO 3166 for all sources).
 
 Every fixed safety line ("alert") must appear word for word in its source,
-otherwise the build fails.
+otherwise the build fails. Its English text ("text_en") must carry the mark
+of the person who reviewed it (tool/safety_lines.py).
 """
 import hashlib
 import json
@@ -177,8 +178,18 @@ def _check_translations():
     return module
 
 
+def _safety_lines():
+    spec = importlib.util.spec_from_file_location("safety_lines", ROOT / "tool" / "safety_lines.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main(manifest_path, max_chars=MAX_CHARS):
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    # Before any download: the app shows these lines as the safety advice.
+    if unreviewed := _safety_lines().problems(manifest):
+        sys.exit("\n".join(unreviewed))
     area = area_meta(manifest, manifest_path)
     if max_chars != MAX_CHARS:
         # A different cut is a different package: vectors cached per version.
@@ -324,7 +335,13 @@ if __name__ == "__main__":
         # rebuilding it (keeps its passages and vectors).
         args.remove("--meta-only")
         m = json.loads(Path(args[0]).read_text(encoding="utf-8"))
+        # A new version ships the safety lines already in the package.
+        lines = _safety_lines()
+        if unreviewed := lines.problems(m):
+            sys.exit("\n".join(unreviewed))
         db = sqlite3.connect(OUT / f"{m['id']}.sqlite")
+        if other := lines.built_problems(db, m):
+            sys.exit("\n".join(other))
         for k, v in (("notice", json.dumps(m.get("notice", {}), ensure_ascii=False)),
                      ("name", json.dumps(m.get("name", {}), ensure_ascii=False)),
                      ("icon", m.get("icon", "")),
