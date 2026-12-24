@@ -94,7 +94,7 @@
       "licence_url": "https://www.caa.go.jp/terms_of_use/",
       "attribution": "出典：消費者庁「災害時にも活躍する携帯発電機やポータブル電源の事故と停電復旧後の通電火災に注意!」（https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_078/）を加工してLychnionが作成",
       "snapshot": "snapshots/caa-caution-078.txt",
-      "note": "Page date: 2024-08-27. Left out: portable power stations, securing furniture against earthquakes. The sentence on things that burn near heaters was moved behind the one on unplugging heaters. Headings: the ones of the page, with 停電のとき and 一酸化炭素中毒 added."
+      "note": "Page date: 2024-08-27. Left out: portable power stations, securing furniture against earthquakes. The sentence on things that burn near heaters was moved behind the one on unplugging heaters. The text on generators is split in two passages, the ban and the place outdoors; their headings are ours, the third is the one of the page."
     },
     {
       "id": "caa-caution-079",

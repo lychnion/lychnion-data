@@ -6,7 +6,7 @@
   "チェーン規制 スタッドレスタイヤや４ＷＤでもチェーンは必要？": "Chain rule: do I need chains with winter tyres or 4WD?",
   "チェーン規制は、いつ、どこで実施するの？": "Chain rule (チェーン規制): when and where does it apply?",
   "一酸化炭素中毒はなぜ気づきにくい？": "Why is carbon monoxide poisoning hard to notice?",
-  "停電のとき 携帯発電機使用時の注意点（一酸化炭素中毒）": "In a power cut: using a portable generator (carbon monoxide poisoning)",
+  "停電中でも発電機を家の中（屋内）・車内・テント内では絶対に使わない 一酸化炭素中毒": "Never use a generator indoors, in a car or in a tent, also in a power cut (carbon monoxide poisoning)",
   "停電復旧後の通電火災を防ぐための注意点": "Preventing fires when the power comes back after a power cut",
   "冬の地震に備えて 停電などで暖房が使えないときのための防寒着・毛布・カイロ": "Preparing for an earthquake in winter: warm clothes, blankets and heat packs for when the heating is off in a power cut",
   "冬の地震に備えて 屋根の雪と避難路": "Preparing for an earthquake in winter: snow on roofs and evacuation routes",
@@ -23,6 +23,7 @@
   "気象防災速報（短時間大雪）を発表する地域": "Areas where \"気象防災速報（短時間大雪）\" is issued",
   "水道管（給水管）が凍結した・破裂したときの対応": "When a water pipe is frozen or has burst",
   "水道管（給水管）の凍結を防ぐ": "Preventing frozen water pipes",
+  "発電機の置き場所 屋外で、建物の窓や出入口から離れたところ（車内・テント内は禁止）": "Where to use a generator: only in the open air, away from doors and windows of buildings (never in a car or tent)",
   "着雪・融雪・低温の注意報の意味（停電、水道管の凍結など）": "What the snow accretion, snow melt and low temperature advisories mean (power lines, frozen water pipes)",
   "表層（ひょうそう）雪崩と全層（ぜんそう）雪崩の違い": "Surface avalanches (表層雪崩) and full-depth avalanches (全層雪崩): the difference",
   "車が雪にはまって（スタックして）動けないとき 自力で脱出": "Car stuck in the snow: getting it out yourself",
@@ -80,6 +81,11 @@
    "text": "〇When the temperature is below freezing, the water in the supply pipes can freeze, so that no water comes out, or the pipes can burst and leak.\nTake special care in these conditions:\n・When the lowest temperature is −4 °C or below.\n・When you do not use water for a long time, especially in winter, for example because you are away on a trip.\n〇Pipes that freeze easily:\n・Pipes that are exposed, for example along outer walls.\n・Pipes in the shade on the north side or in windy places.\n〇To prevent freezing:\n・Wrap the pipes in insulating material, so that they do not touch the outside air directly.\n・If the water in the pipes can be drained, drain it beforehand.",
    "reviewed": false
   },
+  "6f9bc6f4d8b59a54": {
+   "source": "屋内では絶対に使用しないでください。発電機運転中の排ガスには一酸化炭素(CO)が含まれており、屋内で使用すると一酸化炭素(CO)中毒になるおそれがあります。\n屋外であっても、自動車内やテント内で使用すると屋内と同等の危険性があります。",
+   "text": "Never use a portable generator (携帯発電機) indoors. Its exhaust gas contains carbon monoxide (CO), and using it indoors may cause carbon monoxide (CO) poisoning.\nNever use it in a car or tent, even outdoors: the danger is the same as indoors.",
+   "reviewed": false
+  },
   "7830cac8dcd11bf8": {
    "source": "・排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。\nマフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。\nゆっくりとふりこのように小刻みに前進・バックを繰り返し、雪を踏み固めながら発進します。\n強く踏むと、タイヤが空転して窪みが深くなりますので注意しましょう。\n同乗者や周囲の方にお願いして車を押してもらいましょう。\nタイヤの下にチェーンや緊急脱出用のヘルパー（樹脂製又は金属製の板）、布等を敷いてゆっくりアクセルを踏みます。\n足元に敷いてあるフロアマットでも効果があります。\nタイヤが空転し滑るときは、駆動輪の下に砂をまくと、摩擦力が増して発進しやすくなります。融雪剤でも代用可能です。\n周囲の方にお願いして車を牽引してもらいましょう。",
    "text": "・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow regularly around the exhaust pipe (マフラー), so that this area does not get buried. Also open a window a little to let in air.\nMove forward and back slowly in small steps, like a pendulum, and drive off while pressing the snow down.\nTake care: if you press the accelerator hard, the tyres spin and the hole gets deeper.\nAsk your passengers or people nearby to push the car.\nPut tyre chains, a recovery board (緊急脱出用のヘルパー, made of plastic or metal), cloth or similar under the tyres and press the accelerator slowly.\nThe floor mats of the car also work.\nIf the tyres spin and slip, sand under the driven wheels gives more grip and makes it easier to move off. Snow-melting agent can be used instead.\nAsk people nearby to tow your car.",
@@ -105,6 +111,11 @@
    "text": "The basic rule is to put tyre chains on the driven wheels (駆動輪).\nMany kinds of tyre chains are sold.\nTo pass while the chain rule applies, any tyre chains sold in car accessory shops and similar places are fine. The spray type (a chemical that is sprayed on) is different: with it you cannot pass while the chain rule applies.",
    "reviewed": false
   },
+  "97e2f044ce8bf37c": {
+   "source": "排ガスが逆流しないように出入口、窓などの開口部から離れたところ、かつ、風通しの良いところで使用してください。",
+   "text": "Use it away from doors, windows and other openings, so that the exhaust gas does not flow back in, and in a place with good air flow.",
+   "reviewed": false
+  },
   "99afae24e361f6cd": {
    "source": "ア 一酸化炭素中毒を防止するため、マフラーの定期的な除雪や車内の換気をする\nイ やむを得ず車を離れる場合には、ドアをロックせずキーを車内の分かりやすい場所に残す",
    "text": "(a) To prevent carbon monoxide poisoning, clear snow from the exhaust pipe (マフラー) regularly and let fresh air into the car.\n(b) If you have no choice but to leave the car, leave the doors unlocked. Leave the key inside the car, where it is easy to find.",
@@ -128,11 +139,6 @@
   "aceb7760cc9fedd2": {
    "source": "チェーン！スタッドレスタイヤの場合でもチェーンは備えてください。\n燃料は余裕を持って\n雪道の走行は燃費が悪くなります。\nディーゼル車は軽油の凍結に注意",
    "text": "Chains! Carry tyre chains even if you have winter tyres (スタッドレスタイヤ).\nHave plenty of fuel.\nDriving on snow uses more fuel.\nDiesel cars: take care that the diesel does not freeze.",
-   "reviewed": false
-  },
-  "b0a7eafc9361c2bd": {
-   "source": "屋内では絶対に使用しないでください。発電機運転中の排ガスには一酸化炭素(CO)が含まれており、屋内で使用すると一酸化炭素(CO)中毒になるおそれがあります。\n屋外であっても、自動車内やテント内で使用すると屋内と同等の危険性があります。排ガスが逆流しないように出入口、窓などの開口部から離れたところ、かつ、風通しの良いところで使用してください。",
-   "text": "Never use a portable generator (携帯発電機) indoors. Its exhaust gas contains carbon monoxide (CO), and using it indoors may cause carbon monoxide (CO) poisoning.\nIn a car or a tent it is as dangerous as indoors, also when the car or tent is outside. Use it away from doors, windows and other openings, so that the exhaust gas does not flow back in, and in a place with good air flow.",
    "reviewed": false
   },
   "b1fb94923484c9d7": {
