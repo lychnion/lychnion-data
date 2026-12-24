@@ -8,8 +8,8 @@
   "一酸化炭素中毒はなぜ気づきにくい？": "Why is carbon monoxide poisoning hard to notice?",
   "停電のとき 携帯発電機使用時の注意点（一酸化炭素中毒）": "In a power cut: using a portable generator (carbon monoxide poisoning)",
   "停電復旧後の通電火災を防ぐための注意点": "Preventing fires when the power comes back after a power cut",
+  "冬の地震に備えて 停電などで暖房が使えないときのための防寒着・毛布・カイロ": "Preparing for an earthquake in winter: warm clothes, blankets and heat packs for when the heating is off in a power cut",
   "冬の地震に備えて 屋根の雪と避難路": "Preparing for an earthquake in winter: snow on roofs and evacuation routes",
-  "冬の地震に備えて 電気やガスが止まり暖房器具が使えないとき": "Preparing for an earthquake in winter: when heaters do not work because power or gas is cut off",
   "大雪、暴風雪等が予想される場合の注意点 家にいるとき（暖房機の給排気口の除雪など）": "When heavy snow or a snowstorm is expected: what to do at home (clear snow from the air inlet and exhaust outlet of heaters, and more)",
   "大雪、暴風雪等が予想される場合の注意点 車の運転": "When heavy snow or a snowstorm is expected: driving",
   "大雪で動けない車の中で救助を待つとき エンジンの排気ガスと暖房・寒さに注意": "Waiting for rescue in a car stuck in heavy snow: exhaust gas from the engine, heater, cold",
@@ -45,6 +45,11 @@
    "text": "・Avoid driving as far as possible.\n・If you cannot avoid driving, do the following:\n(a) Check the weather and road information.\n(b) Have the vehicle checked and in good order.\n(c) Prepare warm clothes, boots, gloves, heat packs (カイロ), a shovel, a tow rope, a blanket, drinking water, emergency food and so on.\n(d) Fit winter tyres (スタッドレスタイヤ) or tyre chains.",
    "reviewed": false
   },
+  "0cbbcdc8b7a541c8": {
+   "source": "また、防寒着や防寒靴、毛布、カイロなどを避難時にすぐ持ち出せるようにしておくと安心です。",
+   "text": "It is also reassuring to keep warm clothes, winter boots, blankets, heat packs (カイロ) and so on ready to take with you when you evacuate.",
+   "reviewed": false
+  },
   "10835614ed5deb47": {
    "source": "大雪特別警報は、数十年に一度の降雪量となる大雪が予想される場合に発表します。\n大雪警報は、降雪や積雪による住家等の被害や交通障害など、大雪により重大な災害が発生するおそれがあると予想したときに発表します。\n大雪注意報は、降雪や積雪による住家等の被害や交通障害など、大雪により災害が発生するおそれがあると予想したときに発表します。",
    "text": "An emergency warning for heavy snow (大雪特別警報) is issued when heavy snow is expected in an amount seen only once in several decades.\nA heavy snow warning (大雪警報) is issued when heavy snow is expected to possibly cause a serious disaster, such as damage to houses or traffic problems from falling or lying snow.\nA heavy snow advisory (大雪注意報) is issued when heavy snow is expected to possibly cause a disaster, such as damage to houses or traffic problems from falling or lying snow.",
@@ -58,11 +63,6 @@
   "2ab117b368d1d505": {
    "source": "着雪注意報は、著しい着雪により災害が発生するおそれがあると予想したときに発表します。具体的には、雪が付着することによる電線等の断線や送電鉄塔等の倒壊等の被害が発生する（気温０℃付近で発生しやすい）おそれのあるときに発表します。\n融雪注意報は、融雪により災害が発生するおそれがあると予想したときに発表します。具体的には、積雪が融解することによる土砂災害や浸水害が発生するおそれがあるときに発表します。\n低温注意報は、低温により災害が発生するおそれがあると予想したときに発表します。具体的には、低温による農作物の被害（冷夏の場合も含む）や水道管の凍結や破裂による著しい被害の発生するおそれがあるときに発表します。",
    "text": "A snow accretion advisory (着雪注意報) is issued when heavy sticking of snow is expected to possibly cause a disaster: when sticking snow may break power lines or bring down power pylons (this happens easily at around 0 °C).\nA snow melt advisory (融雪注意報) is issued when melting snow is expected to possibly cause a disaster: when it may cause landslides or flooding.\nA low temperature advisory (低温注意報) is issued when low temperatures are expected to possibly cause a disaster: when they may damage crops (also in a cold summer) or cause great damage because water pipes freeze or burst.",
-   "reviewed": false
-  },
-  "40dbbdb22a7d15e9": {
-   "source": "地震によって電気やガスが止まり、暖房器具が使えなくなることが考えられますので、停電時でも使用できるようなポータブルの暖房器具を用意しておきましょう。また、防寒着や防寒靴、毛布、カイロなどを避難時にすぐ持ち出せるようにしておくと安心です。",
-   "text": "An earthquake may cut off electricity and gas, and your heaters may stop working, so have a portable heater ready that also works in a power cut. It is also reassuring to keep warm clothes, winter boots, blankets, heat packs (カイロ) and so on ready to take with you when you evacuate.",
    "reviewed": false
   },
   "4f80c46d66582ecb": {
@@ -80,6 +80,11 @@
    "text": "〇When the temperature is below freezing, the water in the supply pipes can freeze, so that no water comes out, or the pipes can burst and leak.\nTake special care in these conditions:\n・When the lowest temperature is −4 °C or below.\n・When you do not use water for a long time, especially in winter, for example because you are away on a trip.\n〇Pipes that freeze easily:\n・Pipes that are exposed, for example along outer walls.\n・Pipes in the shade on the north side or in windy places.\n〇To prevent freezing:\n・Wrap the pipes in insulating material, so that they do not touch the outside air directly.\n・If the water in the pipes can be drained, drain it beforehand.",
    "reviewed": false
   },
+  "7830cac8dcd11bf8": {
+   "source": "・排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。\nマフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。\nゆっくりとふりこのように小刻みに前進・バックを繰り返し、雪を踏み固めながら発進します。\n強く踏むと、タイヤが空転して窪みが深くなりますので注意しましょう。\n同乗者や周囲の方にお願いして車を押してもらいましょう。\nタイヤの下にチェーンや緊急脱出用のヘルパー（樹脂製又は金属製の板）、布等を敷いてゆっくりアクセルを踏みます。\n足元に敷いてあるフロアマットでも効果があります。\nタイヤが空転し滑るときは、駆動輪の下に砂をまくと、摩擦力が増して発進しやすくなります。融雪剤でも代用可能です。\n周囲の方にお願いして車を牽引してもらいましょう。",
+   "text": "・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow regularly around the exhaust pipe (マフラー), so that this area does not get buried. Also open a window a little to let in air.\nMove forward and back slowly in small steps, like a pendulum, and drive off while pressing the snow down.\nTake care: if you press the accelerator hard, the tyres spin and the hole gets deeper.\nAsk your passengers or people nearby to push the car.\nPut tyre chains, a recovery board (緊急脱出用のヘルパー, made of plastic or metal), cloth or similar under the tyres and press the accelerator slowly.\nThe floor mats of the car also work.\nIf the tyres spin and slip, sand under the driven wheels gives more grip and makes it easier to move off. Snow-melting agent can be used instead.\nAsk people nearby to tow your car.",
+   "reviewed": false
+  },
   "8432abdca46e5fe5": {
    "source": "大雪特別警報や大雪に対する緊急発表が行われるような異例の降雪があるときに行います。\n急な上り下りがある峠などで、過去に雪による立ち往生や通行止めが起こった場所の中で、タイヤチェーンを着脱できる場所や通行止めが解除されるまで待機できる場所がある区間で実施します。\nなお、チェーン規制時には、規制区間の手前でタイヤチェーン装着状況の確認を行います。",
    "text": "It applies when there is exceptional snowfall, of the kind for which an emergency warning for heavy snow (大雪特別警報) or an emergency announcement on heavy snow (大雪に対する緊急発表) is made.\nIt applies on certain sections, such as passes with steep climbs and descents: places where vehicles got stuck or the road was closed because of snow in the past, and where there is space to put on and take off tyre chains or to wait until the road opens again.\nWhile the rule applies, vehicles are checked for tyre chains before the section.",
@@ -92,7 +97,7 @@
   },
   "9324618819c94fe5": {
    "source": "・避難できる場所や救助を求められる人が確実に確認できるとき以外は、不用意に車を離れてはいけません。\n吹雪の中で自分の位置を見失い、遭難する恐れがあります。\n・排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。\nマフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。\n・車道では後続車が走行してくる場合があるので、車道側には絶対出ないでください。\n・ハザードランプを点灯させると同時に停止表示板や旗を掲げて停止していることが他車にわかるようにします。\n・警察・消防やロードサービスに電話で救助を求めるときは、出来るだけ自分の位置を正確に伝えましょう。\n・国道番号と位置は、道路わきに１ｋｍごとに設置された地点標（キロポスト）に示されています。",
-   "text": "・Never just walk away from the car. Leave it only when you are certain that you can see a place to shelter or a person you can ask for help.\nIn a blizzard you may lose track of where you are and get lost.\n・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow around the exhaust pipe (マフラー) regularly, so that it never gets buried. Also open a window a little to let in air.\n・Never get out on the traffic side: other vehicles may be coming from behind.\n・Turn on the hazard lights and also put up a warning triangle or a flag, so that other vehicles can see that you have stopped.\n・When you call the police, the fire service or a roadside assistance service for help, tell them where you are as exactly as you can.\n・The number of the national road and your position are shown on the marker posts (キロポスト) set up every 1 km beside the road.",
+   "text": "・Never just walk away from the car. Leave it only when you are certain that you can see a place to shelter or a person you can ask for help.\nIn a blizzard you may lose track of where you are and get lost.\n・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow regularly around the exhaust pipe (マフラー), so that this area does not get buried. Also open a window a little to let in air.\n・Never get out on the traffic side: other vehicles may be coming from behind.\n・Turn on the hazard lights and also put up a warning triangle or a flag, so that other vehicles can see that you have stopped.\n・When you call the police, the fire service or a roadside assistance service for help, tell them where you are as exactly as you can.\n・The number of the national road and your position are shown on the marker posts (キロポスト) set up every 1 km beside the road.",
    "reviewed": false
   },
   "95f346e656818c13": {
@@ -102,7 +107,7 @@
   },
   "99afae24e361f6cd": {
    "source": "ア 一酸化炭素中毒を防止するため、マフラーの定期的な除雪や車内の換気をする\nイ やむを得ず車を離れる場合には、ドアをロックせずキーを車内の分かりやすい場所に残す",
-   "text": "(a) To prevent carbon monoxide poisoning, clear snow from the exhaust pipe (マフラー) regularly and let fresh air into the car.\n(b) If you have no choice but to leave the car, do not lock the doors and leave the key inside the car where it is easy to find.",
+   "text": "(a) To prevent carbon monoxide poisoning, clear snow from the exhaust pipe (マフラー) regularly and let fresh air into the car.\n(b) If you have no choice but to leave the car, leave the doors unlocked. Leave the key inside the car, where it is easy to find.",
    "reviewed": false
   },
   "9bc322ded0f5bf86": {
@@ -113,11 +118,6 @@
   "a5c5a8f4bcfbd0a7": {
    "source": "一酸化炭素中毒を防ぐため、換気が必要な燃焼器具を使うときは、こまめに換気を行うようにしましょう。\n燃焼排ガスを屋内に排出する開放式のガス・石油暖房器具を使用する際には、1時間に1回か2回の換気（窓などを開ける）を行いましょう。\n温風が当たるところに燃えやすいものを放置しないようにしましょう。\n石油暖房器具のカートリッジタンクに給油するときは、必ず消火をしてから行いましょう。\nカートリッジタンクのふたが完全に締まっているかどうか確認しましょう。",
    "text": "To prevent carbon monoxide poisoning, air the room often when you use a burning appliance that needs ventilation.\nWhen you use an open type (開放式) gas or oil heater, which releases its burnt gas into the room, air the room 1 or 2 times every 1 hour (by opening a window, for example).\nNever leave things that burn easily where the warm air blows.\nAlways turn off the flame before you refill the cartridge tank of an oil heater.\nCheck that the cap of the cartridge tank is completely closed.",
-   "reviewed": false
-  },
-  "a626e42621e095fc": {
-   "source": "ゆっくりとふりこのように小刻みに前進・バックを繰り返し、雪を踏み固めながら発進します。\n強く踏むと、タイヤが空転して窪みが深くなりますので注意しましょう。\n同乗者や周囲の方にお願いして車を押してもらいましょう。\nタイヤの下にチェーンや緊急脱出用のヘルパー（樹脂製又は金属製の板）、布等を敷いてゆっくりアクセルを踏みます。\n足元に敷いてあるフロアマットでも効果があります。\nタイヤが空転し滑るときは、駆動輪の下に砂をまくと、摩擦力が増して発進しやすくなります。融雪剤でも代用可能です。\n周囲の方にお願いして車を牽引してもらいましょう。",
-   "text": "Move forward and back slowly in small steps, like a pendulum, and drive off while pressing the snow down.\nTake care: if you press the accelerator hard, the tyres spin and the hole gets deeper.\nAsk your passengers or people nearby to push the car.\nPut tyre chains, a recovery board (緊急脱出用のヘルパー, made of plastic or metal), cloth or similar under the tyres and press the accelerator slowly.\nThe floor mats of the car also work.\nIf the tyres spin and slip, sand under the driven wheels gives more grip and makes it easier to move off. Snow-melting agent can be used instead.\nAsk people nearby to tow your car.",
    "reviewed": false
   },
   "a9f2ba29da2a8a45": {
@@ -137,12 +137,12 @@
   },
   "b1fb94923484c9d7": {
    "source": "安全機能の無効化は絶対しない。\nエンジンを掛けたまま離れない。\n人が近くにいる時は使用しない。障害物に衝突しないよう注意する。\n雪詰まりを取り除く際はエンジンを切り、雪かき棒を使用する。\n屋内や換気の悪い場所ではエンジンを掛けたままにしない。",
-   "text": "Never disable the safety functions.\nNever walk away from the snow blower while its engine is running.\nNever use the snow blower when people are near. Take care not to hit obstacles.\nTo clear blocked snow, first turn off the engine. Then use a snow-clearing stick (雪かき棒).\nNever leave the engine of a snow blower running indoors. Never leave it running where the air flow is poor.",
+   "text": "Never disable the safety functions.\nNever walk away from the snow blower while its engine is running.\nNever use the snow blower when people are near. Take care not to hit obstacles.\nTo clear blocked snow, first turn off the engine. Then use a snow-clearing stick (雪かき棒).\nNever keep the engine of a snow blower running indoors. Never keep it running where the air flow is poor.",
    "reviewed": false
   },
   "b752db6588420b8f": {
    "source": "・排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。\nマフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。\n・車内の暖房は、燃料切れやバッテリーが上がらないように注意しながらつけましょう。\n・服が濡れている場合は着替えて、毛布がある場合は羽織る、暖かい飲み物を補給するなど、防寒対策をとりましょう。",
-   "text": "・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow around the exhaust pipe (マフラー) regularly, so that it never gets buried. Also open a window a little to let in air.\n・When you use the car heater, take care not to run out of fuel or drain the battery.\n・Keep warm: change out of wet clothes, put a blanket around you if you have one, and have warm drinks.",
+   "text": "・If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning.\nClear the snow regularly around the exhaust pipe (マフラー), so that this area does not get buried. Also open a window a little to let in air.\n・When you use the car heater, take care not to run out of fuel or drain the battery.\n・Keep warm: change out of wet clothes, put a blanket around you if you have one, and have warm drinks.",
    "reviewed": false
   },
   "b782afb0eb07210a": {
@@ -172,7 +172,7 @@
   },
   "d7f0c3c73f3ade4a": {
    "source": "スタッドレスタイヤを着けている自動車であっても、大雪時には立ち往生することがあります。\nそのため、今回のチェーン規制では、スタッドレスタイヤを着けていても、タイヤチェーンをしていない自動車はチェーン規制中に通ることはできません。\n大雪の時の峠などでは、４ＷＤ車両は重量が大きいため、下り坂で急ブレーキをかけた時に、止まるまでの距離が長くなることから、チェーン規制中はタイヤチェーンを着けていないと通ることはできません。",
-   "text": "Even a car with winter tyres (スタッドレスタイヤ) can get stuck in heavy snow.\nUnder this chain rule (チェーン規制), a car without tyre chains therefore cannot pass while the rule applies, even if it has winter tyres.\n4WD vehicles are heavy, so on a pass in heavy snow they need a longer distance to stop when they brake hard downhill. They too cannot pass without tyre chains while the rule applies.",
+   "text": "Even a car with winter tyres (スタッドレスタイヤ) can get stuck in heavy snow.\nUnder this chain rule (チェーン規制), winter tyres alone are therefore not enough: a car without tyre chains cannot pass while the rule applies.\n4WD vehicles are heavy, so on a pass in heavy snow they need a longer distance to stop when they brake hard downhill. They too cannot pass without tyre chains while the rule applies.",
    "reviewed": false
   },
   "e062cb9f9d3f679b": {

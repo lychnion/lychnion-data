@@ -39,7 +39,7 @@
       "licence_url": "https://www.hrr.mlit.go.jp/hokugi/policy/",
       "attribution": "出典：国土交通省 北陸雪害対策技術センター（北陸地方整備局 北陸技術事務所）「雪みちで困ったら（おしえて！雪ナビ）」（https://www.hrr.mlit.go.jp/hokugi/yukinavi/support/index.html）を加工してLychnionが作成",
       "snapshot": "snapshots/yukinavi-support.txt",
-      "note": "National site 国土交通省 冬の道路情報, kept by 北陸技術事務所; the page is under the address its terms cover. Page read on 2026-12-25. Left out: starting a car with booster cables, and the line on taking turns to sleep at night (intl.firstaid.basics says nobody should sleep in a car with the engine running). The lines on exhaust gas are at the top of the passage on waiting for rescue and repeated in the one on staying with the car. Headings written by us from the headings of the page."
+      "note": "National site 国土交通省 冬の道路情報, kept by 北陸技術事務所; the page is under the address its terms cover. Page read on 2026-12-25. Left out: starting a car with booster cables, and the line on taking turns to sleep at night (intl.firstaid.basics says nobody should sleep in a car with the engine running). The lines on exhaust gas are at the top of the passage on waiting for rescue and repeated in the ones on staying with the car and on getting it out. Headings written by us from the headings of the page."
     },
     {
       "id": "fdma-ugoki-2022-12",
@@ -127,7 +127,7 @@
       "licence_url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
       "attribution": "出典：気象庁 稚内地方気象台「冬の地震に備えて（稚内地方気象台 防災メモ 2021年1月）」（https://www.data.jma.go.jp/wakkanai/jisin/bmemo/bmemo202101.pdf）を加工してLychnionが作成",
       "snapshot": "snapshots/jma-wakkanai-bmemo202101.txt",
-      "note": "Document date: January 2021. Written for an earthquake in winter, and both headings say so. The terms of 気象庁 name the pages of its observatories. Left out: the section on fire (消費者庁 covers it)."
+      "note": "Document date: January 2021. Written for an earthquake in winter, and both headings say so. The terms of 気象庁 name the pages of its observatories. Left out: the advice to have a portable heater ready (it has no warning about carbon monoxide), the section on fire (消費者庁 covers it)."
     },
     {
       "id": "mlit-kyusuikan",
