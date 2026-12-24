@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "jp.bousai.core",
+  "kind": "package",
+  "version": "2026.12.2",
+  "publisher": "lychnion",
+  "title": {
+    "ja": "防災（基本）",
+    "en": "Disaster preparedness (basics)"
+  },
+  "note": {
+    "ja": "アプリ内蔵版より新しい版があれば更新",
+    "en": "Updates the copy built into the app"
+  },
+  "licence": "PDL 1.0（出典は各回答に表示）",
+  "notice": {
+    "ja": [
+      "避難するかどうかは、自治体の避難情報と気象庁の警報・注意報を優先して判断してください。"
+    ],
+    "en": [
+      "For evacuation, follow your city's evacuation information and the Japan Meteorological Agency's warnings first."
+    ]
+  },
+  "area": [
+    "JP"
+  ],
+  "files": [
+    {
+      "name": "jp.bousai.core.sqlite",
+      "size": 1531904,
+      "sha256": "13c3e37cacf4a5e094bac9703adcb1024d762714fa9fe7b435c9d482e28b6a8a"
+    }
+  ],
+  "signed": "2026-12-25T06:28:10+09:00",
+  "key": "vRIbo4Gi",
+  "signature": "N6g3CxiDbD45UGCLPlZlG3CH8Qwv0jh9d0CKhkA8j8QIurqU5YAL_3gWeJobPdAvD9USrO6wiRrd214DXoL8Bw"
+}
