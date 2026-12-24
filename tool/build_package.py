@@ -11,8 +11,8 @@ into short passages and writes build/packages/<id>.sqlite.
 
 Per source, optional: skip_headings, skip_heading_prefixes,
 drop_lines_containing, end_marker (drop the menu or footer after the
-content), min_japanese_ratio (drop tables of numbers), own_passages (a line
-that also gets a passage of its own, so search finds it). Per manifest:
+content), min_japanese_ratio (drop tables of numbers), own_passages (lines
+or sentences that also get a passage of their own, so search finds them). Per manifest:
 skip_headings_all, drop_lines_containing, drop_lines (exact lines),
 drop_lines_matching (regular expressions for whole lines, e.g. page
 numbers), region (ISO 3166 for all sources).
@@ -150,19 +150,39 @@ def passages(lines, max_chars=MAX_CHARS):
 
 
 def with_own_passages(ps, wanted, source_id):
-    """[ps] plus a passage of its own for each wanted line, right after the
+    """[ps] plus a passage of its own for each wanted fact, right after the
     passage it is in (which stays as it is). A fact inside a long list is hard
-    to find: search compares a question with the whole passage. The line must
-    be there word for word, under that heading and only once, so an update of
-    the page stops the build instead of leaving old advice in the package."""
+    to find: search compares a question with the whole passage.
+
+    "text" lists whole lines or whole sentences of that one passage, word for
+    word. Each must be under that heading exactly once, so an update of the
+    page stops the build instead of leaving old advice in the package."""
     out = list(ps)
     for w in wanted:
-        heading, line = w["heading"], w["line"]
-        at = [i for i, (h, t) in enumerate(out) if h == heading and line in t.split("\n") and t != line]
-        if len(at) != 1:
-            sys.exit(f"{source_id}: own_passages: expected once under \"{heading}\", found {len(at)} times: {line}")
-        out.insert(at[0] + 1, (heading, line))
+        heading, text = w["heading"], w["text"]
+        if not text or not all(part.strip() for part in text):
+            sys.exit(f"{source_id}: own_passages: no text for \"{heading}\"")
+        homes = set()
+        for part in text:
+            at = [i for i, (h, t) in enumerate(ps) if h == heading for piece in _pieces(t) if piece == part]
+            if len(at) != 1:
+                sys.exit(f"{source_id}: own_passages: expected once under \"{heading}\", "
+                         f"found {len(at)} times: {part}")
+            homes.update(at)
+        own = (heading, "\n".join(text))
+        if len(homes) != 1 or own in out:
+            sys.exit(f"{source_id}: own_passages: not from one passage, or there already: {text[0]}")
+        out.insert(out.index(ps[homes.pop()]) + 1, own)
     return out
+
+
+def _pieces(text):
+    """The lines of a passage, and the sentences of lines with several."""
+    for line in text.split("\n"):
+        yield line
+        sentences = [s for s in re.split(r"(?<=。)", line) if s]
+        if len(sentences) > 1:
+            yield from sentences
 
 
 def passage_key(text):
