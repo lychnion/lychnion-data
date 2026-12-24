@@ -371,6 +371,10 @@ reviewer:
 
 - numbers and units must match (minutes, °C, phone numbers; 令和8年 =
   2026): the build fails otherwise;
+- the same number must not say something else: "12 or over" / "under 12",
+  "every 4 hours" / 「4時間」, per dose / per day, salt / sugar. A clear
+  contradiction fails the build; a word such as "up to" or "each time" on
+  one side only is mostly a warning;
 - degree, negation and urgency words that appear on one side only ("not too
   tight", 「縛る」, "do not", 「すぐに」) are warnings, from the word list
   `packages/translations/terms.en-ja.json`.
