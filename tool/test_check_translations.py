@@ -593,7 +593,7 @@ class Meaning(unittest.TestCase):
     def test_comma_list_of_phone_numbers(self):
         self.passes((("Call 119,110,118.", "119、110、118に電話する。"),))
         self.flagged((("Call 119,110,118.", "119、110、117に電話する。"), ("119,110,118", "119、110"),
-                      ("119,110 people", "119人と110人"), ("1,000,000 people", "1人")))
+                      ("119,110 people", "119人と110人"), ("119,110,118 people", "119、110、118人"), ("1,000,000 people", "1人")))
 
     def test_minus_sign_as_range(self):
         self.passes((("5−10 °C", "5〜10℃"), ("5 − 10 °C", "5〜10℃"), ("5 to 10 °C", "5℃−10℃"), ("−5−10 °C", "−5〜10℃")))
@@ -629,7 +629,8 @@ class Meaning(unittest.TestCase):
                                      ("Do not eat for at least 4 hours.", "4時間以上あける。")))
         self.both_ways(self.flagged, (("2 doses every 8 hours", "8時間ごとに1回"), ("1 dose every 8 hours", "8時間ごとに2回"),
                                       ("1 dose every 8 hours", "8時間ごと"), ("1 tablet every 8 hours", "8時間ごとに1回"),
-                                      ("2 tablets every 8 hours", "8時間に1回、1錠")))
+                                      ("2 tablets every 8 hours", "8時間に1回、1錠"),
+                                      ("once for 2 days", "2日に1回"), ("once after 4 hours", "4時間に1回")))
 
     def test_amount_of_a_solution(self):
         self.both_ways(self.passes, (("200 ml of salt water", "塩を溶かした水200ml"), ("500 ml of sugar water", "砂糖水500ml"),
@@ -652,6 +653,47 @@ class Meaning(unittest.TestCase):
                                       (unless, "12歳未満でなければ服用しないでください。")))
         self.warned(((unless, "12歳以上は服用しないでください。"), ("Do not take more than 4 tablets.", "4錠以上服用する。"),
                      ("Take more than 4 tablets.", "4錠を超えて服用しない。")))
+
+    def test_other_phrases_for_an_interval(self):
+        # Correct translations that a pattern may not know must not fail the build
+        self.both_ways(self.passes, (
+            [("Take it every 6 hours.", ja) for ja in (
+                "服用間隔は6時間です。", "投与間隔は6時間とする。", "6時間くらいの間隔で服用する。", "6時間程度ごとに服用する。",
+                "6時間をおいて服用する。", "6時間たってから次を服用する。", "6時間の間をおいて服用する。", "6時間ずつあけて服用する。",
+                "6時間経つごとに服用する。", "6時間おきくらいに服用する。")]
+            + [("Take it every 4 to 6 hours.", ja) for ja in (
+                "4時間〜6時間ごとに服用する。", "4時間から6時間おきに服用する。", "4時間から6時間ごとに服用する。", "服用間隔は4〜6時間です。")]
+            + [("Take it at 6-hour intervals.", "服用間隔は6時間です。"), ("The interval between doses is 6 hours.", "6時間ごとに服用する。")]))
+        for en, ja in (("Switch rescuers every 2 minutes.", "2分を目安に交代する。"), ("Take it every 6 hours.", "6時間後に再び服用する。")):
+            self.warned(((en, ja),))
+            self.assertEqual(ct.check_numbers(ja, "ja", en, "en"), [])
+        self.both_ways(self.flagged, [("Take it every 6 hours.", ja) for ja in ("6時間服用する。", "6時間の間服用する。", "間隔をあけずに6時間服用する。")]
+                       + [("Take it for 6 hours.", ja) for ja in ("6時間ごとに服用する。", "服用間隔は6時間です。", "4時間〜6時間ごとに服用する。")])
+        self.warned((("Take it for 6 hours.", "6時間あけて服用する。"),))
+
+    def test_ordinals_and_a_unit_said_once(self):
+        self.both_ways(self.passes, (("On day 3, change the dressing.", "3日目に包帯を交換する。"), ("Do this in week 2.", "2週目に行う。"),
+                                     ("Year 2 after the disaster.", "被災後2年目。"), ("See month 3.", "3か月目を見る。"),
+                                     ("Children in grade 6 can help.", "6年生は手伝える。"), ("Day 1. Check the wound.", "1日目。傷を確認する。")))
+        for en, ja in (("Keep a stock for 3 days, ideally 7.", "3日分、できれば7日分を備蓄する。"),
+                       ("Keep a stock for 3 days, ideally 7 days.", "3日分、できれば7を備蓄する。")):
+            self.warned(((en, ja),))
+        self.both_ways(self.flagged, (("Rest for 3 days.", "3の間休む。"), ("Rest for 3.", "3日間休む。"), ("Rest for 2.", "2週間休む。")))
+
+    def test_dilutions(self):
+        self.both_ways(self.passes, (("Soak in 1 litre of bleach-diluted water.", "漂白剤で薄めた水1Lに浸す。"),
+                                     ("Soak in 1 litre of bleach-diluted water.", "1Lの漂白剤を薄めた水に浸す。"),
+                                     ("Soak in 2 litres of water with bleach.", "漂白剤を溶かした水2Lに浸す。")))
+        self.warned((("Soak in 1 litre of diluted bleach.", "漂白剤を溶かした水1Lに浸す。"),))
+        self.both_ways(self.flagged, (("Mix 2 cups of water with 1 cup of bleach.", "水1カップに漂白剤2カップを混ぜる。"),
+                                      ("Dilute 1 cup of bleach in 2 cups of water.", "漂白剤2カップを水1カップで薄める。"),
+                                      ("Boil 1 litre of water.", "塩1Lを沸かす。"), ("Dissolve 1 tsp of salt.", "砂糖小さじ1を溶かす。")))
+
+    def test_more_ways_to_turn_a_limit(self):
+        self.both_ways(self.passes, (("Not for children under 12.", "12歳以上しか使えません。"),
+                                     ("Do not give it until the child is 12 or older.", "12歳未満には与えない。"),
+                                     ("Never carry it with fewer than 2 people.", "2人以上でないと運ばない。"),
+                                     ("Cool the burn for no less than 10 minutes.", "10分未満でやめずに冷やす。")))
 
     def test_kanji_numbers_before_units(self):
         self.passes((("50 mg", "五十mg"), ("100 mg", "百mg"), ("150 mL", "百五十mL"), ("200 milliliters", "二百ミリリットル"),
@@ -678,13 +720,19 @@ class Meaning(unittest.TestCase):
 
     def test_long_input_is_fast(self):
         import time
-        for text, lang in (("Take 5 mg every 4 hours, up to 20 mg per day, " * 200, "en"), ("at least about the " * 500, "en"),
-                           ("1 tsp a " * 1000, "en"), ("one hundred " * 1000, "en"), ("1回5mgを4時間に1回、1日20mgまで、" * 200, "ja"),
-                           ("百" * 10000, "ja"), ("塩" * 10000, "ja"), ("毎回" * 5000, "ja")):
-            with self.subTest(text=text[:20]):
-                start = time.monotonic()
-                ct.check_numbers(text, lang, "5分" if lang == "en" else "5 minutes", "ja" if lang == "en" else "en")
-                self.assertLess(time.monotonic() - start, 2)
+        days = range(2000)
+        for en, ja in (("Take 5 mg every 4 hours, up to 20 mg per day, " * 200, "1回5mgを4時間に1回、1日20mgまで、" * 200),
+                       (" ".join(f"{i} days" for i in days), " ".join(str(i) for i in days)),
+                       (" ".join(str(i) for i in days), "、".join(f"{i}日" for i in days)),
+                       (" ".join(f"at least {i} days," for i in days), "、".join(f"{i}日以上" for i in days)),
+                       (" ".join(f"every {i} hours," for i in days), "、".join(f"{i}時間" for i in days)),
+                       ("at least about the " * 500, "百" * 10000), ("1 tsp a " * 1000, "塩" * 10000),
+                       ("one hundred " * 1000, "毎回" * 5000)):
+            for pair in ((en, "en", ja, "ja"), (ja, "ja", en, "en")):
+                with self.subTest(text=pair[0][:20]):
+                    start = time.monotonic()
+                    ct.check_numbers(*pair)
+                    self.assertLess(time.monotonic() - start, 5)
 
 
 class Words(unittest.TestCase):

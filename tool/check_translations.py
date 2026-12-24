@@ -73,9 +73,9 @@ ONES = "one|two|three|four|five|six|seven|eight|nine"
 KANJI = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 # What follows a number, by language: canonical unit names.
 UNITS = {
-    "en": [(r"sqkm\b|(?:sq|square) (?:km|kilomet(?:er|re)s?)\b", "km2"),
-           (r"sqcm\b|(?:sq|square) (?:cm|centimet(?:er|re)s?)\b", "cm2"),
-           (r"sqm\b|(?:sq|square) (?:m|met(?:er|re)s?)\b", "m2"),
+    "en": [(r"sqkm\b|(?:sq\.?|square)[ -](?:km|kilomet(?:er|re)s?)\b", "km2"),
+           (r"sqcm\b|(?:sq\.?|square)[ -](?:cm|centimet(?:er|re)s?)\b", "cm2"),
+           (r"sqm\b|(?:sq\.?|square)[ -](?:m|met(?:er|re)s?)\b", "m2"),
            (r"cucm\b|cubic (?:cm|centimet(?:er|re)s?)\b", "cm3"), (r"cum\b|cubic (?:m|met(?:er|re)s?)\b", "m3"),
            (r"°\s?c\b|degrees? (?:celsius|c\b)|℃", "°C"), (r"°\s?f\b|degrees? (?:fahrenheit|f\b)", "°F"),
            (r"°|degrees?\b", "deg"), (r"mcg\b|µg\b|μg\b|ug\b|micrograms?\b", "mcg"), (r"mmhg\b", "mmHg"),
@@ -156,7 +156,7 @@ def _normalize(text, lang):
     t = unicodedata.normalize("NFKC", re.sub(r"(?<!/m)(?<!per m)[²³₂₃]", "", text))
     t = re.sub(r"\d{40,}", lambda m: m[0][:40], t)  # no real number is this long; keeps the regexes fast
     # 119,110,118 is a list of phone numbers, not 119 million
-    t = re.sub(rf"(?<![\d.,])(?:{SERVICE_NUMBERS})(?:,(?:{SERVICE_NUMBERS})){{2,}}(?![\d,]|\.\d)",
+    t = re.sub(rf"(?<![\d.,])(?:{SERVICE_NUMBERS})(?:,(?:{SERVICE_NUMBERS})){{2,}}(?![\d,]|\.\d|\s?(?:people|persons|units|cases|人|件|名|円|yen))",
                lambda m: m[0].replace(",", ", "), t)
     t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", t)  # 3,122
     # Fractions are one value: 1/2 = 0.5, 1 1/2 = 1と1/2 = 1.5 (not mg/kg: digits only)
@@ -499,9 +499,13 @@ def numbers(text, lang):
 def check_numbers(src, src_lang, dst, dst_lang):
     a, au, _ = numbers(src, src_lang)
     b, bu, _ = numbers(dst, dst_lang)
-    for x, xu, text, lang, y in ((a, au, src, src_lang, b), (b, bu, dst, dst_lang, a)):
-        once = min(_normalize(text, lang).count(ONCE), y["1"] - x["1"])
-        if once > 0:  # the other side has this 1, too
+    for x, xu, text, lang, y, other, other_lang in ((a, au, src, src_lang, b, dst, dst_lang),
+                                                    (b, bu, dst, dst_lang, a, src, src_lang)):
+        once = _normalize(text, lang).count(ONCE)
+        t = _plain(other, other_lang) if once else ""
+        if once and intervals(_plain(text, lang), lang) <= intervals(t, other_lang) | intervals(t, other_lang, _GAP):
+            once = min(once, y["1"] - x["1"])  # counts only when the other side has this 1, too
+        if once > 0:
             x["1"] += once
             xu.setdefault("1", Counter())["times"] += once
     # キロ alone is kg or km, 1日30分 a day or per day: take what the other side uses
@@ -562,9 +566,10 @@ def check_order(src, src_lang, dst, dst_lang):
 # ---- what a number means ---------------------------------------------------
 # The same number with the same unit can still say something else: 12 or over
 # / under 12, every 4 hours / for 4 hours, 8 spoons of sugar / of salt. These
-# checks read the words around a number. An error needs a clear contradiction;
-# a word that is only missing on one side is often said in another way, so it
-# is a warning.
+# checks read the words around a number. An error needs a clear contradiction,
+# or a meaning that is clearly missing. When the other side has any word that
+# could carry the meaning, in a phrase these patterns do not know, it is a
+# warning: there are many correct ways to say "every 6 hours".
 
 NUM = r"(?<![\d.])(\d+(?:\.\d+)?)"
 DOSE = {"en": r"(?:mcg|µg|μg|ug|mg|g|ml|cc|l|iu|units?|tablets?|pills?|capsules?|drops?|tsp|tbsp|teaspoons?|tablespoons?"
@@ -575,6 +580,21 @@ DOSE = {"en": r"(?:mcg|µg|μg|ug|mg|g|ml|cc|l|iu|units?|tablets?|pills?|capsule
 
 def _plain(text, lang):
     return re.sub(f"[{EACH}{ONE_DOSE}{ONCE}]", " ", _normalize(text, lang))
+
+
+@functools.lru_cache(maxsize=16)
+def _places(t):
+    """{number: its matches in the text}."""
+    found = {}
+    for m in re.finditer(NUM, t):
+        found.setdefault(_canon(m[1]), []).append(m)
+    return found
+
+
+def _near(t, m, width=60):
+    """The text around a number, up to the ends of its sentence."""
+    before = re.split(r"[。!?;\n]|\.\s", t[max(0, m.start() - width):m.start()])[-1]
+    return before + re.split(r"[。!?;\n]|\.(?:\s|$)", t[m.start():m.end() + width])[0]
 
 
 def _clauses(t, lang):
@@ -597,13 +617,13 @@ _JA_AFTER = re.compile(NUM + r"\s?[^\d、。,!?()\s]{0,8}?(?:\([^()]{0,30}\))?\s
 _JA_BEFORE = re.compile(r"(?:(少なくとも|最低|最小|最短|下限)|最大|最高|最長|多くとも|上限)(?:でも|限|で|は|が)?\s*(?:約|およそ)?\s*"
                         r"(?:1 per-\w+\s+)?" + NUM)
 _NOT = {"en": re.compile(r"\b(?:not|no|never|cannot|avoid|without)\b|n['’]t\b", re.I),
-        "ja": re.compile(r"(?<!少)(?<!危)(?<!まっ)な(?:い|く|けれ)|ません|禁止|禁忌|避け|控え|(?:せ|さ|ら|か|わ)ず")}
+        "ja": re.compile(r"(?<!少)(?<!危)(?<!まっ)な(?:い|く|けれ)|ません|禁止|禁忌|避け|控え|(?:[せさらかめべけえばた]|わ(?!ずか))ず(?!ら)")}
 
 
 _NOT_NEAR = {"en": re.compile(r"(?:\b(?:not|never|cannot)\b|n['’]t\b)[^.,;:]{0,40}$", re.I),
              "ja": re.compile(r"^[^、,]{0,25}?(?:" + _NOT["ja"].pattern + ")")}
-_EXCEPT = {"en": re.compile(r"\b(?:unless|except|other than)\b", re.I),
-           "ja": re.compile(r"以外|を除|でなければ|でない限り|でないかぎり")}
+_EXCEPT = {"en": re.compile(r"\b(?:unless|until|except|other than|(?:no one|nobody|anyone|anybody) but)\b", re.I),
+           "ja": re.compile(r"以外|を除|なければ(?!な[らりい])|でない限り|でないかぎり|でないと|しか|[るつ]まで")}
 
 
 def limits(t, lang):
@@ -650,6 +670,14 @@ def limits(t, lang):
     return found, clear, near
 
 
+# "above 104°F or 40°C", "3 to 5 days or more": the limit stands at one of two numbers
+_PAIR = (r"[^\d.;。、]{0,14}(?:\bor\b|または|もしくは|[(~〜-]|\bto\b|から)\s?(?:(?:under|below|less than|up to)\s)?")
+
+
+def _in_pair(t, m):
+    return re.match(_PAIR + r"\d", t[m.end():m.end() + 35]) or re.search(r"\d" + _PAIR + "$", t[max(0, m.start() - 35):m.start()])
+
+
 def _turned(way, negated, excepted):
     return way if negated == excepted else -way
 
@@ -678,11 +706,8 @@ def check_limits(ta, la, tb, lb, au, bu):
                 and n in xnear | ynear and not timed:
             warnings.append((f"limit {n}", f"the limit {n} is negated or has an exception on one side only"))
         elif bool(a) != bool(b) and n in (xclear if a else yclear):
-            rx = rf"(?<![\d.]){re.escape(n)}(?![\d.]*\d)"
-            # "above 104°F or 40°C", "3 to 5 days or more": the limit stands at one of two numbers
-            both = r"[^\d.;。、]{0,14}(?:\bor\b|または|もしくは|[(~〜-]|\bto\b|から)\s?(?:(?:under|below|less than|up to)\s)?"
-            if len(re.findall(rx, ta)) == len(re.findall(rx, tb)) == 1 \
-                    and not any(re.search(rx + both + r"\d|\d" + both + rx, t) for t in (ta, tb)):
+            here, there = _places(ta).get(n, []), _places(tb).get(n, [])
+            if len(here) == len(there) == 1 and not _in_pair(ta, here[0]) and not _in_pair(tb, there[0]):
                 warnings.append((f"limit {n}", f"{n} is a limit (\"or more\", \"up to\") only in the "
                                                f"{'original' if a else 'translation'}"))
     return errors, warnings
@@ -705,16 +730,22 @@ def check_ranges(ta, la, tb, lb):
 _EN_TIME = r"(second|minute|hour|day|week|month|year)s?\b"
 _JA_TIME = r"(秒|分|時間|日|週|[かカヶケ]月|年)間?"
 _SPAN = r"(?:\s?(?:to|or|-)\s?(\d+(?:\.\d+)?))?"
-_JA_SPAN = r"(?:\s?[~〜-]\s?(\d+(?:\.\d+)?))?"
+_JA_SPAN = rf"(?:\s?(?:{_JA_TIME.replace('(', '(?:', 1)})?\s?(?:[~〜-]|から)\s?(\d+(?:\.\d+)?))?"
+_JA_EVERY = rf"(?<!月){NUM}{_JA_SPAN}\s?{_JA_TIME}(?:くらい|ぐらい|程度|ほど)?"
 _EVERY = {"en": (re.compile(rf"\bevery {NUM}{_SPAN}\s+{_EN_TIME}", re.I),
-                 re.compile(rf"{NUM}{_SPAN}\s+{_EN_TIME}\s+intervals?\b", re.I),
-                 re.compile(rf"\bintervals? of {NUM}{_SPAN}\s+{_EN_TIME}", re.I)),
-          "ja": (re.compile(rf"(?<!月){NUM}{_JA_SPAN}\s?{_JA_TIME}(?:の?間隔|ごと|毎|おき|に\d+[回度])"),)}
+                 re.compile(rf"{NUM}{_SPAN}[\s-]+{_EN_TIME}\s+intervals?\b", re.I),
+                 re.compile(rf"\bintervals? (?:of|(?:between [a-z ]{{1,20}})?is) {NUM}{_SPAN}\s+{_EN_TIME}", re.I)),
+          "ja": (re.compile(_JA_EVERY + r"(?:の?間隔|(?:が?経つ|が?たつ)?ごと|毎|おき|に\d+[回度])"),
+                 re.compile(rf"間隔[はをが]?(?:約|およそ)?{NUM}{_JA_SPAN}\s?{_JA_TIME}(?!以上)"))}
 # A gap to keep ("wait at least 4 hours before the next dose", 4時間以上あける) can
 # stand for "every 4 hours", but also for "do not eat for 4 hours".
 _GAP = {"en": (re.compile(rf"{NUM}{_SPAN}\s+{_EN_TIME}\s+(?:or more |or longer )?(?:apart|between|before (?:the next|another|taking|giving))\b", re.I),
-               re.compile(rf"\bintervals? of (?:at least|about) {NUM}{_SPAN}\s+{_EN_TIME}", re.I)),
-        "ja": (re.compile(rf"{NUM}{_JA_SPAN}\s?{_JA_TIME}(?:以上)?(?:の?間隔|(?:の間)?を?[あ空開]け)"),)}
+               re.compile(rf"\bintervals? (?:of|(?:between [a-z ]{{1,20}})?is) (?:at least|about) {NUM}{_SPAN}\s+{_EN_TIME}", re.I)),
+        "ja": (re.compile(_JA_EVERY + r"(?:以上)?(?:の?間隔|(?:の間|ずつ)?を?(?:[あ空開]け(?!ず|な)|おい|置い)|が?(?:たっ|経っ|経過))"),
+               re.compile(rf"間隔[はをが]?(?:約|およそ)?{NUM}{_JA_SPAN}\s?{_JA_TIME}以上"))}
+# Any other word that may say "every" near the number: 2分を目安に交代する
+_MAYBE_EVERY = {"en": re.compile(r"\b(?:every|each|intervals?|apart|between|again|repeat(?:ed)?|next|once|after|later|spaced?|gaps?|hourly)\b", re.I),
+                "ja": re.compile(r"間隔|[あ空開]け(?!ず|な)|(?:間|分|日|月|週|年)を?(?:おい|置い)|おき|ごと|毎|たっ|たつ|経|目安|再び|再度|もう[1一]|次の|次[はをに]|繰り返")}
 
 
 def intervals(t, lang, patterns=_EVERY):
@@ -722,16 +753,32 @@ def intervals(t, lang, patterns=_EVERY):
             for rx in patterns[lang] for m in rx.finditer(t) for n in m.group(1, 2) if n}
 
 
+# "wait 4 hours", "do not eat for 4 hours" are gaps, too
+_WAIT = {"en": re.compile(r"\b(?:wait|leave|allow|keep|until|passed)\b|" + _NOT["en"].pattern, re.I),
+         "ja": re.compile(r"待|まで|以内|" + _NOT["ja"].pattern)}
+
+
 def check_intervals(ta, la, tb, lb, au, bu):
     """every 6 hours / 「6時間」: how often became how long."""
+    errors, warnings = [], []
     x, y = intervals(ta, la), intervals(tb, lb)
-    lost = (x - y - intervals(tb, lb, _GAP)) | (y - x - intervals(ta, la, _GAP))
-    out = []
+    gx, gy = intervals(ta, la, _GAP), intervals(tb, lb, _GAP)
+    lost = (x - y - gy) | (y - x - gx)
     for n, unit in sorted(lost, key=lambda i: (float(i[0]), i[1])):
-        if (bu if (n, unit) in x else au).get(n, Counter())[unit]:
-            here, there = ("original", "translation") if (n, unit) in x else ("translation", "original")
-            out.append((f"every {n}", f"every {n} {unit} in the {here}, only {n} {unit} in the {there}"))
-    return out
+        kept = (n, unit) in x
+        t, lang, units = (tb, lb, bu) if kept else (ta, la, au)
+        if units.get(n, Counter())[unit]:
+            here, there = ("original", "translation") if kept else ("translation", "original")
+            around = (_near(t, m) for m in _places(t).get(n, []))
+            unclear = any(_MAYBE_EVERY[lang].search(a) and not re.search(r"[あ空開]け(?:ず|な)", a) for a in around)
+            (warnings if unclear else errors).append(
+                (f"every {n}", f"every {n} {unit} in the {here}, only {n} {unit} in the {there}"))
+    # 「6時間あけて服用する」 / "take it for 6 hours"
+    for (n, unit), t, lang, units in [(g, tb, lb, bu) for g in sorted(gx - gy - y - x)] + [(g, ta, la, au) for g in sorted(gy - gx - x - y)]:
+        around = [_near(t, m) for m in _places(t).get(n, [])]
+        if units.get(n, Counter())[unit] and not any(_MAYBE_EVERY[lang].search(a) or _WAIT[lang].search(a) for a in around):
+            warnings.append((f"every {n}", f"{n} {unit} is a gap to keep on one side, only {n} {unit} on the other"))
+    return errors, warnings
 
 
 _SUBSTANCES = {"en": {"salt": "salt", "sugar": "sugar", "bleach": "bleach", "water": "water", "baking soda": "baking soda"},
@@ -741,11 +788,11 @@ _MEASURE = {"en": r"(tsp|tbsp|teaspoons?|tablespoons?|cups?|glass(?:es)?|spoons?
             "ja": r"(tsp|tbsp|杯|カップ|さじ|m?[lL]|m?g|(?:ミリ)?リットル|(?:ミリ)?グラム)"}
 _AMOUNTS = {
     "en": (re.compile(NUM + r"\s?(?:(?:level|heaping|heaped|full|rounded)\s)?" + _MEASURE["en"]
-                      + r"(?:\s+of)?(?:\s+(?!and\b|or\b|with\b|in\b|per\b|to\b|for\b)[a-z]+){0,2}?\s+(salt|sugar|bleach|water|baking soda)\b(?!\s+(?:water|solution|mix))", re.I),
+                      + r"(?:\s+of)?(?:\s+(?!and\b|or\b|with\b|in\b|per\b|to\b|for\b)[a-z-]+){0,2}?\s+(salt|sugar|bleach|water|baking soda)\b(?!-|\s+(?:water|solution|mix))", re.I),
            re.compile(r"\b(salt|sugar|bleach|water|baking soda)\s?[:(=]\s?" + NUM + r"\s?" + _MEASURE["en"], re.I)),
     "ja": (re.compile(NUM + r"\s?" + _MEASURE["ja"] + r"杯?(?:分)?の(塩素系漂白剤|漂白剤|食?塩(?![素分])|砂糖|水(?![分道位])|重曹)"
                       # 塩水, 漂白剤液, 砂糖を溶かした水: an amount of the mixture
-                      r"(?!水|溶?液|の溶液|[をがの](?:溶かし|溶け|とかし|入れ|入っ|混ぜ|加え|含)[^、。\d]{0,4}?(?:水|液|湯))"),
+                      r"(?!水|溶?液|の溶液|[をがので](?:溶かし|薄め|うすめ|希釈|溶け|とかし|入れ|入っ|混ぜ|加え|含)[^、。\d]{0,4}?(?:水|液|湯))"),
            re.compile(r"(塩素系漂白剤|漂白剤|食?塩|砂糖|(?<![一-鿿])水|重曹)(?:を|は|が|に|、)?\s?[:(=]?\s?(?:スプーン|コップ|カップ)?\s?"
                       + NUM + r"\s?" + _MEASURE["ja"]))}
 
@@ -764,10 +811,19 @@ def amounts(t, lang):
 def check_amounts(ta, la, tb, lb):
     """1 tsp salt and 8 tsp sugar / 「塩小さじ8、砂糖小さじ1」."""
     x, y = amounts(ta, la), amounts(tb, lb)
-    return [(f"{n} {unit}", f"{n} {unit} of {'/'.join(sorted(x[n, unit]))} in the original, "
-                            f"of {'/'.join(sorted(y[n, unit]))} in the translation")
-            for n, unit in sorted(set(x) & set(y), key=lambda k: (float(k[0]), k[1]))
-            if x[n, unit] - y[n, unit] and y[n, unit] - x[n, unit]]
+    differ = [(k, x[k], y[k]) for k in sorted(set(x) & set(y), key=lambda k: (float(k[0]), k[1]))
+              if x[k] - y[k] and y[k] - x[k]]
+    # "1 litre of water with bleach" / 「1Lの薄めた漂白剤」: water against what is in
+    # it can be the same mixture, unless another amount went the other way
+    mixed = re.search(r"dilut|dissolv|solution|溶|薄め|うすめ|希釈", ta + tb, re.I)
+    errors, warnings = [], []
+    for (n, unit), a, b in differ:
+        swapped = any(b & c and a & d for _, c, d in differ)
+        unclear = mixed and "water" in a | b and not swapped
+        (warnings if unclear else errors).append(
+            (f"{n} {unit}", f"{n} {unit} of {'/'.join(sorted(a))} in the original, "
+                            f"of {'/'.join(sorted(b))} in the translation"))
+    return errors, warnings
 
 
 # Other ways to say "each time", so that they do not count as lost.
@@ -775,6 +831,10 @@ _EACH_WORDS = {"en": re.compile(r"\b(?:once|single|one dose|1 dose|at once|alway
                                 r"|\bper (?:application|use|treatment|administration|serving|feed|feeding|intake|injection|session|occasion)\b"
                                 r"|\b(?:each|every)\s+(?!\d|child|person|adult|patient|other)[a-z]", re.I),
                "ja": re.compile(r"たび|都度|(?<=[るの])度に|ずつ|[一1]度に|[一1]回|/\s?(?:回|dose)|いつも|必ず|同時に|まとめて|(?<=[るた用])ごとに")}
+
+
+# Words that may say it in a phrase not known here
+_MAYBE_EACH = re.compile(r"\b(?:each|every|per|times?|doses?|after|before|when|needed)\b|毎|[^\d]回|[一二両再]度|ごと|時に|とき|食後|食前", re.I)
 
 
 def doses(t, lang):
@@ -809,7 +869,7 @@ def check_each(ta, la, tb, lb):
         often = re.search(r"\d\s?(?:times\b|回)", o) or intervals(o, o_lang)
         if one and often or EACH not in t and re.search(r"\bdoses?\b", o, re.I):
             continue
-        clear = one and EACH in t and "per-" not in o
+        clear = one and EACH in t and "per-" not in o and not _MAYBE_EACH.search(o)
         (errors if clear else warnings).append(("each time", msg))
     return errors, warnings
 
@@ -822,21 +882,33 @@ _BARE = {"en": (r"\s*(?:$|[.;!?)](?!\d)|,(?!\s?\d)|\s(?:and|or|then|before|after
                 r"機区丁目市町村校社組班列両車室部食晩夜桁字次等位品皿束着足膳畳坪里尺寸円万億千百十弱強輪県府都道団体系列世])")}
 
 
+# "day 3" = 3日目, "grade 6" = 6年生: the word stands before the number
+_LABEL = re.compile(r"\b(day|week|month|year|grade|class|level|phase|stage)s?\s+$", re.I)
+_UNIT_WORDS = {"day": r"\bday|日", "week": r"\bweek|週", "month": r"\bmonth|月", "year": r"\byear|\bage|年|歳|才",
+               "mm": r"mm|\bmillimet|ミリ", "cm": r"cm|\bcentimet|センチ", "m": r"\bm\b|\bmet(?:er|re)|(?<=\d)m(?![a-z])|メートル",
+               "km": r"km|\bkilomet|キロ"}
+
+
 def check_bare(au, tb, lb, bu, here):
     """3 days / 「3」: a time or a length without its unit. au: the units of
-    one side; tb and bu: the text and the units of the other."""
+    one side; tb and bu: the text and the units of the other. A warning when
+    the unit is said elsewhere in the sentence ("for 3 days, ideally 7")."""
     errors, warnings = [], []
     dates = r"\d monthname\b[^.]{0,25}$"
     for n, units in sorted(au.items(), key=lambda i: float(i[0])):
         lost = {u for u in units if u in TIMES - SHORT_TIMES or u in LENGTHS}
         if not lost or bu.get(n) or abs(float(n)) >= 1000:
             continue
-        for m in re.finditer(NUM, tb):
-            if _canon(m[1]) != n.lstrip("-") or lb == "en" and re.search(dates, tb[max(0, m.start() - 35):m.start()]):
+        for m in _places(tb).get(n.lstrip("-"), []):
+            before = tb[max(0, m.start() - 35):m.start()]
+            label = _LABEL.search(before) if lb == "en" else None
+            if lb == "en" and re.search(dates, before) or label and (label[1].lower() in lost or label[1].lower() not in TIMES):
                 continue
             rest = tb[m.end():m.end() + 12]
             clear, maybe = _BARE[lb]
             level = errors if re.match(clear, rest) else warnings if maybe and re.match(maybe, rest) else None
+            if level is errors and (label or any(re.search(_UNIT_WORDS[u], _near(tb, m), re.I) for u in lost)):
+                level = warnings
             if level is not None:
                 level.append((f"unit {n}", f"{n} {'/'.join(sorted(lost))} in the {here}, {n} without a unit on the other side"))
                 break
@@ -849,14 +921,11 @@ def check_meaning(src, src_lang, dst, dst_lang, au=None, bu=None):
         au, bu = numbers(src, src_lang)[1], numbers(dst, dst_lang)[1]
     ta, tb = _normalize(src, src_lang), _normalize(dst, dst_lang)
     pa, pb = _plain(src, src_lang), _plain(dst, dst_lang)
-    each = check_each(ta, src_lang, tb, dst_lang)
-    limit = check_limits(pa, src_lang, pb, dst_lang, au, bu)
-    bare = [check_bare(au, pb, dst_lang, bu, "original"),
-            check_bare(bu, pa, src_lang, au, "translation")]
-    return {"error": each[0] + limit[0] + check_ranges(pa, src_lang, pb, dst_lang)
-            + check_intervals(pa, src_lang, pb, dst_lang, au, bu) + check_amounts(pa, src_lang, pb, dst_lang)
-            + bare[0][0] + bare[1][0],
-            "warning": each[1] + limit[1] + bare[0][1] + bare[1][1]}
+    found = [check_each(ta, src_lang, tb, dst_lang), check_limits(pa, src_lang, pb, dst_lang, au, bu),
+             (check_ranges(pa, src_lang, pb, dst_lang), []), check_intervals(pa, src_lang, pb, dst_lang, au, bu),
+             check_amounts(pa, src_lang, pb, dst_lang), check_bare(au, pb, dst_lang, bu, "original"),
+             check_bare(bu, pa, src_lang, au, "translation")]
+    return {"error": [f for errors, _ in found for f in errors], "warning": [f for _, warnings in found for f in warnings]}
 
 
 def _base(unit):
