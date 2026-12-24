@@ -1,0 +1,447 @@
+{
+  "id": "jp.bousai.snow",
+  "title": "大雪・雪崩",
+  "language": "ja",
+  "version": "2026.12.3",
+  "area": [
+    "JP"
+  ],
+  "note": "Heavy snow for people at home and on the road (issues #4 and #16): cars stuck in snow, carbon monoxide, power cuts, frozen water pipes, snow blowers, chain rules, what snow warnings mean, and how to tell the two kinds of avalanche and their signs. National government pages under PDL1.0 only, whole sentences as published. The basics (clearing roofs, driving, walking, being caught in an avalanche) are in jp.bousai.core. The signs of an avalanche are in both: here with what each sign means and the advice never to go near.",
+  "sources": [
+    {
+      "id": "jma-snow",
+      "title": "大雪に関する情報について",
+      "publisher": "気象庁",
+      "url": "https://www.jma.go.jp/jma/kishou/know/snow/snow.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+      "attribution": "出典：気象庁「大雪に関する情報について」（https://www.jma.go.jp/jma/kishou/know/snow/snow.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/jma-know-snow.txt",
+      "note": "Page read on 2026-12-25; it carries no date and uses the names of information valid since May 2026. Left out: the stages of information (already in jp.bousai.core), the calls for extra caution before very heavy snow (厳重警戒), JPCZ, the 2018 events, example images. Headings written by us from words of the sections; one says that 気象防災速報（短時間大雪） is issued only in some areas."
+    },
+    {
+      "id": "jma-warning-kind",
+      "title": "気象警報・注意報の種類",
+      "publisher": "気象庁",
+      "url": "https://www.jma.go.jp/jma/kishou/know/bosai/warning_kind.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+      "attribution": "出典：気象庁「気象警報・注意報の種類」（https://www.jma.go.jp/jma/kishou/know/bosai/warning_kind.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/jma-warning-kind.txt",
+      "note": "Page read on 2026-12-25. Only the kinds about snow and cold; they explain what a warning means and are not a warning (気象業務法 第17条・第23条). Headings written by us."
+    },
+    {
+      "id": "yukinavi-support",
+      "title": "雪みちで困ったら（おしえて！雪ナビ）",
+      "publisher": "国土交通省 北陸雪害対策技術センター（北陸地方整備局 北陸技術事務所）",
+      "url": "https://www.hrr.mlit.go.jp/hokugi/yukinavi/support/index.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.hrr.mlit.go.jp/hokugi/policy/",
+      "attribution": "出典：国土交通省 北陸雪害対策技術センター（北陸地方整備局 北陸技術事務所）「雪みちで困ったら（おしえて！雪ナビ）」（https://www.hrr.mlit.go.jp/hokugi/yukinavi/support/index.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/yukinavi-support.txt",
+      "note": "National site 国土交通省 冬の道路情報, kept by 北陸技術事務所; the page is under the address its terms cover. Page read on 2026-12-25. Left out: starting a car with booster cables, and the line on taking turns to sleep at night (intl.firstaid.basics says nobody should sleep in a car with the engine running). The lines on exhaust gas are at the top of the passage on waiting for rescue and repeated in the ones on staying with the car and on getting it out. The passage on waiting for rescue is first: the app takes the first passage with the sentence of a safety line. Headings written by us from the headings of the page."
+    },
+    {
+      "id": "fdma-ugoki-2022-12",
+      "title": "雪害に対する備え（消防の動き 2022年12月号）",
+      "publisher": "総務省消防庁",
+      "url": "https://www.fdma.go.jp/publication/ugoki/items/rei_0412_28.pdf",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.fdma.go.jp/about/others/post3.html",
+      "attribution": "出典：総務省消防庁「雪害に対する備え（消防の動き 2022年12月号）」（https://www.fdma.go.jp/publication/ugoki/items/rei_0412_28.pdf）を加工してLychnionが作成",
+      "snapshot": "snapshots/fdma-ugoki-2022-12.txt",
+      "note": "Document date: December 2022. Left out: casualty numbers of that winter and the 10 rules for clearing snow (already in jp.bousai.core). Headings written by us from words of the page."
+    },
+    {
+      "id": "fdma-oukyu-hoon",
+      "title": "応急手当WEB講習 保温",
+      "publisher": "総務省消防庁",
+      "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/02jokyu/09hoon/02_09_01.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.fdma.go.jp/about/others/post3.html",
+      "attribution": "出典：総務省消防庁「応急手当WEB講習 保温」（https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/02jokyu/09hoon/02_09_01.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/fdma-oukyu-hoon.txt",
+      "note": "Page read on 2026-12-25; no date on it. Left out: the definition (保温 is not adding heat; an AI model could use it against warming a chilled person) and one example sentence. Heading written by us: the page is about any injured or sick person. Treating hypothermia and frostbite is in intl.firstaid.basics."
+    },
+    {
+      "id": "cbr-iikoku-mind",
+      "title": "出発前の心がけ（雪道情報）",
+      "publisher": "国土交通省 中部地方整備局 飯田国道事務所",
+      "url": "https://www.cbr.mlit.go.jp/iikoku/yuki/mind.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.cbr.mlit.go.jp/policy.htm",
+      "attribution": "出典：国土交通省 中部地方整備局 飯田国道事務所「出発前の心がけ（雪道情報）」（https://www.cbr.mlit.go.jp/iikoku/yuki/mind.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/cbr-iikoku-mind.txt",
+      "note": "Page of a local road office; only advice that is not tied to its area. Page read on 2026-12-25; no date on it. Left out: two sentences an AI model can turn into permission to keep the engine running (drivers who park for long with the engine on and died; the heater stops without the engine), buying diesel at a local filling station and opening hours (true for that area only). The page gives no tyres or vehicle for the stopping distances, so the heading calls them an example. Headings written by us."
+    },
+    {
+      "id": "mlit-tirechains",
+      "title": "チェーン規制について",
+      "publisher": "国土交通省",
+      "url": "https://www.mlit.go.jp/road/bosai/fuyumichi/tirechains.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.mlit.go.jp/link.html",
+      "attribution": "出典：国土交通省「チェーン規制について」（https://www.mlit.go.jp/road/bosai/fuyumichi/tirechains.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/mlit-tirechains.txt",
+      "note": "Page read on 2026-12-25; no date on it (it gives numbers for fiscal 2017). Left out: the list of sections (it may change), the JAF test links, the legal reference. Headings joined from the questions of the page."
+    },
+    {
+      "id": "caa-caution-078",
+      "title": "災害時にも活躍する携帯発電機やポータブル電源の事故と停電復旧後の通電火災に注意!",
+      "publisher": "消費者庁",
+      "url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_078/",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.caa.go.jp/terms_of_use/",
+      "attribution": "出典：消費者庁「災害時にも活躍する携帯発電機やポータブル電源の事故と停電復旧後の通電火災に注意!」（https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_078/）を加工してLychnionが作成",
+      "snapshot": "snapshots/caa-caution-078.txt",
+      "note": "Page date: 2024-08-27. Left out: portable power stations, securing furniture against earthquakes. The sentence on things that burn near heaters was moved behind the one on unplugging heaters. The text on generators is split in two passages, the ban and the place outdoors; their two headings are ours. The heading of the passage on fires is the one of the page."
+    },
+    {
+      "id": "caa-caution-079",
+      "title": "「除雪機の事故」を招く5つのNG行動～安全機能の無効化は絶対やめて～",
+      "publisher": "消費者庁",
+      "url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_079/",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.caa.go.jp/terms_of_use/",
+      "attribution": "出典：消費者庁「「除雪機の事故」を招く5つのNG行動～安全機能の無効化は絶対やめて～」（https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_079/）を加工してLychnionが作成",
+      "snapshot": "snapshots/caa-caution-079.txt",
+      "note": "Page date: 2024-11-26. Left out: accident numbers, the accident examples (an AI model can take a described misuse for advice), the SSS mark of an industry body."
+    },
+    {
+      "id": "gov-online-seihin",
+      "title": "あなたは大丈夫？　冬の製品事故",
+      "publisher": "政府広報オンライン",
+      "url": "https://www.gov-online.go.jp/article/201101/entry-10349.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.gov-online.go.jp/tos/",
+      "attribution": "出典：政府広報オンライン「あなたは大丈夫？　冬の製品事故」（https://www.gov-online.go.jp/article/201101/entry-10349.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/gov-online-entry-10349.txt",
+      "note": "Page date: 2024-02-20. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). Only gas and oil heaters and the box on carbon monoxide. The sentence on preventing carbon monoxide poisoning is in both passages. Left out: the accident examples, gas hoses, all other appliances. Headings written by us."
+    },
+    {
+      "id": "jma-wakkanai-fuyu-jishin",
+      "title": "冬の地震に備えて（稚内地方気象台 防災メモ 2021年1月）",
+      "publisher": "気象庁 稚内地方気象台",
+      "url": "https://www.data.jma.go.jp/wakkanai/jisin/bmemo/bmemo202101.pdf",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+      "attribution": "出典：気象庁 稚内地方気象台「冬の地震に備えて（稚内地方気象台 防災メモ 2021年1月）」（https://www.data.jma.go.jp/wakkanai/jisin/bmemo/bmemo202101.pdf）を加工してLychnionが作成",
+      "snapshot": "snapshots/jma-wakkanai-bmemo202101.txt",
+      "note": "Document date: January 2021. Written for an earthquake in winter, and both headings say so. The terms of 気象庁 name the pages of its observatories. Left out: the advice to have a portable heater ready (it has no warning about carbon monoxide), the section on fire (消費者庁 covers it)."
+    },
+    {
+      "id": "mlit-kyusuikan",
+      "title": "給水管の凍結に注意してください",
+      "publisher": "国土交通省",
+      "url": "https://www.mlit.go.jp/mizukokudo/watersupply/mizukokudo_watersupply_tk_000001_00092.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.mlit.go.jp/link.html",
+      "attribution": "出典：国土交通省「給水管の凍結に注意してください」（https://www.mlit.go.jp/mizukokudo/watersupply/mizukokudo_watersupply_tk_000001_00092.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/mlit-kyusuikan-touketsu.txt",
+      "note": "Page read on 2026-12-25; no date on it. Whole text, split into two passages. Headings written by us, with 水道管, the everyday word."
+    },
+    {
+      "id": "gov-online-nadare",
+      "title": "雪崩(なだれ)は最大で時速200㎞ものスピードに！雪崩から身を守るためには？",
+      "publisher": "政府広報オンライン",
+      "url": "https://www.gov-online.go.jp/article/201311/entry-8964.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.gov-online.go.jp/tos/",
+      "attribution": "出典：政府広報オンライン「雪崩(なだれ)は最大で時速200㎞ものスピードに！雪崩から身を守るためには？」（https://www.gov-online.go.jp/article/201311/entry-8964.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/gov-online-entry-8964.txt",
+      "note": "Page date: 2026-01-23. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). The table of the two kinds is written as one line per cell, with the row names in front; the cells are unchanged. The sentence on reporting signs was put at the start of both passages on signs. The page credits only the photos of the signs to others (防災科学技術研究所, 新潟県), not the text; no photos are used. Left out: the conditions for avalanches (most of them are in jp.bousai.core), what to do when caught (also there, and from a guidebook of another body), the part on plants on slopes and the way to measure an angle, numbers per prefecture, protection works."
+    }
+  ],
+  "alerts": [
+    {
+      "id": "snow-car-exhaust",
+      "all": [
+        [
+          "車",
+          "クルマ",
+          "立ち往生"
+        ],
+        [
+          "雪"
+        ],
+        [
+          "動けな",
+          "動かな",
+          "出られな",
+          "立ち往生",
+          "はまっ",
+          "ハマっ",
+          "スタック",
+          "閉じ込め",
+          "埋ま",
+          "埋も",
+          "止まっ",
+          "車中泊",
+          "エンジン",
+          "マフラー",
+          "抜け出せ",
+          "暖房",
+          "ヒーター",
+          "アイドリング",
+          "寝",
+          "眠",
+          "救助",
+          "一酸化炭素",
+          "排ガス",
+          "排気"
+        ]
+      ],
+      "source": "yukinavi-support",
+      "text": "排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。マフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。",
+      "all_en": [
+        [
+          "car ",
+          "car,",
+          "car.",
+          "car?",
+          "vehicle",
+          "truck",
+          "cars",
+          " van",
+          "my car",
+          "the car",
+          "a car",
+          " suv"
+        ],
+        [
+          "snow",
+          "blizzard"
+        ],
+        [
+          "stuck",
+          "trapped",
+          "stranded",
+          "buried",
+          "stopped",
+          "engine",
+          "exhaust",
+          "heater",
+          "heating",
+          "sleep",
+          "idling",
+          "rescue",
+          "carbon monoxide"
+        ]
+      ],
+      "text_en": "If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning. Clear the snow regularly around the exhaust pipe, so that this area does not get buried. Also open a window a little to let in air.",
+      "text_en_reviewed": {
+        "date": "2026-12-25",
+        "for": "681b0280b6937242"
+      },
+      "text_en_note": "Translation by Lychnion, not an official text."
+    },
+    {
+      "id": "generator-never-indoors",
+      "all": [
+        [
+          "発電機",
+          "発電器",
+          "ジェネレーター",
+          "ジェネレータ"
+        ]
+      ],
+      "source": "caa-caution-078",
+      "text": "屋内では絶対に使用しないでください。発電機運転中の排ガスには一酸化炭素(CO)が含まれており、屋内で使用すると一酸化炭素(CO)中毒になるおそれがあります。屋外であっても、自動車内やテント内で使用すると屋内と同等の危険性があります。",
+      "all_en": [
+        [
+          "generator"
+        ]
+      ],
+      "text_en": "Never use a portable generator indoors. Its exhaust gas contains carbon monoxide (CO), and using it indoors may cause carbon monoxide (CO) poisoning. Never use it in a car or tent, even outdoors: the danger is the same as indoors.",
+      "text_en_reviewed": {
+        "date": "2026-12-25",
+        "for": "a686a78b41f5447e"
+      },
+      "text_en_note": "Translation by Lychnion, not an official text."
+    },
+    {
+      "id": "avalanche-sign-stay-away",
+      "all": [
+        [
+          "雪",
+          "なだれ"
+        ],
+        [
+          "雪崩",
+          "なだれ",
+          "斜面",
+          "裏山",
+          "法面",
+          "がけ",
+          "崖"
+        ],
+        [
+          "前兆",
+          "前触れ",
+          "兆候",
+          "サイン",
+          "ひび",
+          "割れ目",
+          "裂け目",
+          "亀裂",
+          "クラック",
+          "雪庇",
+          "雪しわ",
+          "スノーボール",
+          "予兆",
+          "前ぶれ",
+          "シワ",
+          "ヒビ"
+        ]
+      ],
+      "source": "gov-online-nadare",
+      "text": "もしも、雪崩の前兆を発見した場合は決して近づかずに、最寄りの市町村役場や警察署、又は消防署へすぐに通報してください。",
+      "all_en": [
+        [
+          "snow",
+          "avalanche"
+        ],
+        [
+          "avalanche",
+          "slope",
+          "hill",
+          "mountain"
+        ],
+        [
+          "sign",
+          "crack",
+          "cornice",
+          "wrinkle",
+          "snowball"
+        ]
+      ],
+      "text_en": "Never go near a slope with signs of an avalanche. If you find such a sign, report it at once to the nearest town hall, police station or fire station.",
+      "text_en_reviewed": {
+        "date": "2026-12-25",
+        "for": "efbec23175d00706"
+      },
+      "text_en_note": "Translation by Lychnion, not an official text."
+    }
+  ],
+  "gaps": [
+    "Avalanche risk for backcountry skiing and winter climbing: not covered; the training sources need permission (issue #16). The NHESS paper on the EAWS matrix (CC BY 4.0) is written for forecasters and was not used.",
+    "Keeping warm at home in a power cut: only short official text found. 政府広報 has a list for shelters, but the page says it comes from an outside project, so it is not used.",
+    "Heavy snow handbook of 内閣府 (市町村のための降雪対応の手引き): good text on exhaust outlets, but the site of 内閣府（防災担当） has no reuse terms (issue #17). Not used.",
+    "When to clear a roof, and help with it for older people: differs by city; no general official text found.",
+    "NITE pages on heaters blocked by snow: terms not checked, not used."
+  ],
+  "synonyms": {
+    "大雪警報": [
+      "大雪、暴風雪等が予想される場合",
+      "不要不急"
+    ],
+    "暴風雪警報": [
+      "大雪、暴風雪等が予想される場合"
+    ],
+    "雪崩": [
+      "なだれ"
+    ],
+    "スタック": [
+      "動けない"
+    ],
+    "立ち往生": [
+      "動けない"
+    ],
+    "はまった": [
+      "動けない",
+      "スタック"
+    ],
+    "車が埋まった": [
+      "動けない"
+    ],
+    "車に閉じ込め": [
+      "動けない"
+    ],
+    "水道": [
+      "給水管",
+      "水道管"
+    ],
+    "凍った": [
+      "凍結"
+    ],
+    "凍る": [
+      "凍結"
+    ],
+    "ストーブ": [
+      "石油暖房器具",
+      "暖房器具"
+    ],
+    "ファンヒーター": [
+      "石油暖房器具"
+    ],
+    "発電機": [
+      "携帯発電機"
+    ],
+    "スタッドレス": [
+      "スタッドレスタイヤ"
+    ],
+    "排気ガス": [
+      "一酸化炭素中毒",
+      "マフラー"
+    ],
+    "CO中毒": [
+      "一酸化炭素中毒"
+    ],
+    "前触れ": [
+      "前兆"
+    ]
+  },
+  "notice": {
+    "ja": [
+      "このガイドは警報や予報ではありません。発表中の警報・注意報は気象庁、通行止めは道路の管理者の最新の情報で確認してください。",
+      "雪崩の危険度の判断には使えません。冬山登山やバックカントリーのための資料ではありません。"
+    ],
+    "en": [
+      "This guide is not a warning or a forecast. Check the latest information: warnings in force from the Japan Meteorological Agency, closed roads from the road operators.",
+      "Not suitable for judging avalanche risk. Not made for winter climbing or backcountry skiing."
+    ]
+  },
+  "name": {
+    "ja": "大雪・雪崩",
+    "en": "Heavy snow"
+  },
+  "icon": "snow",
+  "suggestions": {
+    "ja": [
+      {
+        "icon": "snow",
+        "text": "車が雪で動けなくなったら？"
+      },
+      {
+        "icon": "water_drop",
+        "text": "水道管が凍ったときは？"
+      },
+      {
+        "icon": "fire",
+        "text": "停電中に発電機を家の中で使える？"
+      },
+      {
+        "icon": "snow",
+        "text": "雪崩の前兆は？"
+      }
+    ],
+    "en": [
+      {
+        "icon": "snow",
+        "text": "My car is stuck in the snow. What should I do?"
+      },
+      {
+        "icon": "water_drop",
+        "text": "My water pipes are frozen. What can I do?"
+      },
+      {
+        "icon": "fire",
+        "text": "Can I use a generator indoors in a power cut?"
+      },
+      {
+        "icon": "snow",
+        "text": "What are the signs of an avalanche?"
+      }
+    ]
+  }
+}

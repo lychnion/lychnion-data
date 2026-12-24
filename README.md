@@ -447,6 +447,7 @@ record) and writes a `catalog.json` that points to them.
 | `jp.outdoor.hiking` | `jp.outdoor.hiking.sqlite` | Knowledge package "登山（基本）" (hiking basics): getting lost, lightning, heat, ticks, hornets, volcanoes |
 | `intl.firstaid.basics` | `intl.firstaid.basics.sqlite` | Knowledge package "応急手当" (first aid): bites, cold injuries, heat illness, from US government manuals, with a Japanese translation |
 | `jp.bousai.recovery` | `jp.bousai.recovery.sqlite` | Knowledge package "被災後の生活再建" (the weeks after a disaster): damage certificate (罹災証明書), support money, housing and repair, taxes, loans, fraud |
+| `jp.bousai.snow` | `jp.bousai.snow.sqlite` | Knowledge package "大雪・雪崩" (heavy snow at home and on the road): cars stuck in snow, carbon monoxide, power cuts, frozen pipes, snow blowers, chain rules, what snow warnings mean, signs of an avalanche |
 | `jp.map.nishinomiya` | `.pmtiles`, `.sites.sqlite`, `.routes.bin`, `.inundation.mbtiles` | Offline map of the Nishinomiya area (eastern Kobe to western Osaka) |
 | `jp.map.kushimoto` | `.pmtiles`, `.sites.sqlite`, `.routes.bin`, `.inundation.mbtiles` | Offline map of Kushimoto (Wakayama) and around |
 | `jp.map.tokyo-central` | `.pmtiles`, `.sites.sqlite`, `.routes.bin` | Offline map of central Tokyo (Chiyoda, Chūō, Minato, Shinjuku and around); no tsunami inundation data |
@@ -530,6 +531,28 @@ The exact page addresses are in the package and shown in the app. What was
 left out of each page, and its date, is in the manifest's notes. Pages of
 防災庁 (bousai.go.jp) are not used: the site names no licence (#17).
 Amounts and rules change, so check the sources again before each new version.
+
+### 大雪・雪崩 `jp.bousai.snow`
+
+PDL 1.0, as above; every site's own terms page was read on 2026-12-25.
+Whole sentences as published, chosen sections (加工). The English text is
+Lychnion's translation; no person has reviewed it yet, except the three
+safety lines. The passages explain what warnings mean; they are not a
+warning or a forecast.
+
+- 出典：気象庁ホームページ「大雪に関する情報について」「気象警報・注意報の種類」、
+  稚内地方気象台「防災メモ 2021年1月」
+- 出典：国土交通省「チェーン規制について」「給水管の凍結に注意してください」、
+  北陸雪害対策技術センター「おしえて！雪ナビ」、飯田国道事務所「出発前の心がけ」
+- 出典：総務省消防庁「雪害に対する備え」（消防の動き 2022年12月号）、
+  応急手当WEB講習「保温」
+- 出典：消費者庁「除雪機の事故」（2024年11月）、携帯発電機と通電火災（2024年8月）
+- 出典：政府広報オンライン「冬の製品事故」「雪崩から身を守るためには？」
+
+The exact page addresses are in the package and shown in the app. What was
+left out of each page, and its date, is in the manifest's notes. Not for
+backcountry skiing or winter climbing: the training sources need permission
+(#16).
 
 ### 応急手当 `intl.firstaid.basics`
 

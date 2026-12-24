@@ -246,6 +246,27 @@
       ]
     },
     {
+      "id": "jp.bousai.snow",
+      "kind": "package",
+      "version": "2026.12.3",
+      "title": {
+        "ja": "大雪・雪崩",
+        "en": "Heavy snow and avalanches"
+      },
+      "note": {
+        "ja": "雪で動けない車、一酸化炭素中毒、停電、水道管の凍結、除雪機、チェーン規制、雪崩の前兆。警報や予報ではありません",
+        "en": "Cars stuck in snow, carbon monoxide, power cuts, frozen pipes, snow blowers, chain rules, signs of an avalanche. Not a warning or forecast"
+      },
+      "licence": "PDL 1.0（出典は各回答に表示）",
+      "files": [
+        {
+          "name": "jp.bousai.snow.sqlite",
+          "path": "build/packages/jp.bousai.snow.sqlite",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.3/jp.bousai.snow.sqlite"
+        }
+      ]
+    },
+    {
       "id": "jp.map.kushimoto",
       "kind": "map",
       "version": "2026.11.1",

@@ -77,6 +77,81 @@ class Marks(unittest.TestCase):
                     self.assertEqual(sl.main([p]), status)
 
 
+class SnowTriggers(unittest.TestCase):
+    """Which questions bring up the safety lines of jp.bousai.snow. The rule
+    is the app's: one word from every group, anywhere in the question."""
+
+    CAR, GENERATOR, AVALANCHE = "snow-car-exhaust", "generator-never-indoors", "avalanche-sign-stay-away"
+
+    @classmethod
+    def setUpClass(cls):
+        manifest = json.loads((TOOL.parent / "packages" / "jp.bousai.snow.json").read_text(encoding="utf-8"))
+        cls.alerts = manifest["alerts"]
+
+    def shown(self, question):
+        def match(groups):
+            return bool(groups) and all(
+                any(w.strip() and (w in question or w in question.lower()) for w in g) for g in groups)
+        return [a["id"] for a in self.alerts if match(a["all"]) or match(a["all_en"])]
+
+    def test_the_package_has_these_lines(self):
+        self.assertEqual([a["id"] for a in self.alerts], [self.CAR, self.GENERATOR, self.AVALANCHE])
+
+    def test_questions_that_need_a_line(self):
+        for line, questions in {
+            self.CAR: ("車が雪で動けなくなったら？", "雪で動けない車の中で寝ても大丈夫？",
+                       "吹雪で車が止まっています。暖房のためにエンジンをかけていてもいいですか？",
+                       "雪の中で暖房をつけて車で寝てもいい？", "吹雪の中、車内で救助を待っています", "雪で車が抜け出せない",
+                       "雪の中の車で一酸化炭素中毒が心配", "雪で車内の排ガスが心配", "雪で車の排気が心配",
+                       "Carbon monoxide risk in my car in snow",
+                       "My car is stuck in the snow. What should I do?", "My van is stuck in snow",
+                       "I'm stranded on a snowy road in my car",
+                       "Can I sleep in my car in the snow with the heater on?",
+                       "We are waiting in the car in a snowstorm. Is it safe to run the engine for heat?"),
+            self.GENERATOR: ("停電中に発電機を家の中で使える？", "発電機を車の中で使ってもいい？", "発電機はどこに置けばいい？",
+                             "発電器を室内で使える？", "ジェネレーターを車の中で使ってもいい？",
+                             "Can I use a generator in my car or tent?", "Can I run a generator in the garage?"),
+            self.AVALANCHE: ("雪崩の前兆は？", "雪崩の予兆は？", "家の裏の斜面の雪にひびが入っています",
+                             "雪崩の前兆を見つけました。近くで確認してもいい？",
+                             "There are cracks in the snow on the slope behind my house",
+                             "I think I see signs of an avalanche. Should I go closer to check?"),
+        }.items():
+            for q in questions:
+                self.assertEqual(self.shown(q), [line], q)
+
+    def test_words_that_bring_up_a_line_alone(self):
+        # Each question fails when its word is taken out of the manifest.
+        for line, questions in {
+            self.CAR: ("雪の日に車で暖房", "雪の日に車でヒーター", "雪の日に車でアイドリング", "雪の日に車で寝る", "雪の日に車で眠る",
+                       "Cars in snow with the heater on", "Snow is heavy, can I sleep in the car",
+                       "Sleeping in a car! Snow", "Our SUV is idling in the snow", "My car in snow, heater on",
+                       "My car in snow, heating on", "My car in snow, can I sleep", "My car idling in snow",
+                       "My car in snow, waiting for rescue"),
+            self.GENERATOR: ("ジェネレータを室内で使える？",),
+            self.AVALANCHE: ("雪の斜面の前ぶれ", "斜面の雪にシワ", "斜面の雪にヒビ"),
+        }.items():
+            for q in questions:
+                self.assertEqual(self.shown(q), [line], q)
+
+    def test_questions_that_need_no_line(self):
+        for q in ("雪の日に車で出かける前に何を準備する？", "東京で少し雪が積もっただけでも車は危ない？", "雪崩に巻き込まれたら？",
+                  "表層雪崩と全層雪崩の違いは？", "地震で壁にひびが入った", "水道管が凍って水が出ません", "除雪機に雪が詰まりました",
+                  "What should I do if I am caught in an avalanche?", "What should I prepare before driving in snow?",
+                  "Snow is blocking the exhaust of my water heater",
+                  "雪の日の暖房の節電", "雪で救助を呼ぶには", "雪道で車を運転するコツ", "登山で雪の中で寝る",
+                  "雪で家の中の一酸化炭素が心配",
+                  "How do I drive a car in snow?", "Is my car insurance valid for snow damage?",
+                  # " van" has a leading space for this:
+                  "Do I need advance tickets for the snow festival bus with heating?"):
+            self.assertEqual(self.shown(q), [], q)
+
+    def test_known_wrong_hits(self):
+        # 電車, 救急車, 車椅子 and 除雪車 contain 車, and a rule cannot leave
+        # a word out. Accepted.
+        for q in ("電車が雪で動けなくなりました", "雪で救急車の救助が遅れる", "車椅子で雪の中、救助を待つ", "除雪車の排ガス"):
+            self.assertEqual(self.shown(q), [self.CAR], q)
+
+
 class Build(unittest.TestCase):
     """The real build, with a saved text as its only source."""
 
