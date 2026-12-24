@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "jp.bousai.recovery",
+  "kind": "package",
+  "version": "2026.12.2",
+  "publisher": "lychnion",
+  "title": {
+    "ja": "被災後の生活再建",
+    "en": "After a disaster (certificates, money, housing)"
+  },
+  "note": {
+    "ja": "罹災証明書、支援金、住まいと修理、税金、ローン、詐欺への注意。申請の期限や場所は市区町村の窓口で確認",
+    "en": "Damage certificate, support money, housing and repair, taxes, loans, fraud. Check dates and places with your city"
+  },
+  "licence": "PDL 1.0（出典は各回答に表示）",
+  "notice": {
+    "ja": [
+      "支援の金額や制度は変わります。各ページの日付のあとに変わっていることがあります。",
+      "申請の期限・場所・必要書類は市区町村ごとに決まります。対象になるかどうかは市区町村が決めますので、必ずお住まいの市区町村の窓口に確認してください。",
+      "一部の説明は、特定の災害で被災した方のための国の案内から、一般的な部分だけを取っています。"
+    ],
+    "en": [
+      "Amounts and rules change. They may have changed since the date of each page.",
+      "Each city sets its own dates, places and papers for applications, and the city decides who gets help. Always check with your city's help desk (窓口).",
+      "Some explanations come from national guides made for the people affected by one disaster; only their general parts are used."
+    ]
+  },
+  "area": [
+    "JP"
+  ],
+  "files": [
+    {
+      "name": "jp.bousai.recovery.sqlite",
+      "size": 798720,
+      "sha256": "aab90045fede291f9fc828174429a36d22a8bb78914a4e355fc717fceb9732ff"
+    }
+  ],
+  "signed": "2026-12-25T06:28:10+09:00",
+  "key": "vRIbo4Gi",
+  "signature": "rIbhgBD5atBLqoscijE7QuX_YtJvYDijOy2dEsjZLREqQ_xdbcEa1Nr5_VDTLb-rnQLZkblpVfr4oIpc1XhVDw"
+}
