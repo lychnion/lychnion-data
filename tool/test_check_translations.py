@@ -488,6 +488,150 @@ class Numbers(unittest.TestCase):
                           ("119", "119 in the original, missing in the translation")])
 
 
+class Meaning(unittest.TestCase):
+    """The same number that says something else (lychnion/lychnion-data#26)."""
+
+    def errors(self, src, dst):
+        a, b = ("ja", "en") if not src.isascii() and dst.isascii() else ("en", "ja")
+        return ct.check_numbers(src, a, dst, b)
+
+    def warnings(self, src, dst):
+        return ct.check_meaning(src, "en", dst, "ja")["warning"]
+
+    def flagged(self, pairs):
+        for en, ja in pairs:
+            with self.subTest(flagged=en, ja=ja):
+                self.assertTrue(self.errors(en, ja))
+
+    def passes(self, pairs):
+        for en, ja in pairs:
+            with self.subTest(passes=en, ja=ja):
+                self.assertEqual(self.errors(en, ja), [])
+                self.assertEqual(self.warnings(en, ja), [])
+
+    def warned(self, pairs):
+        for en, ja in pairs:
+            with self.subTest(warned=en, ja=ja):
+                self.assertEqual(self.errors(en, ja), [])
+                self.assertTrue(self.warnings(en, ja))
+
+    def test_each_time_and_per_dose(self):
+        self.flagged((("Take 5 mg per dose.", "5mgを服用する。"), ("Take 5 mg each time.", "5mgを服用する。"),
+                      ("Take 5 mg.", "毎回5mgを服用する。"),
+                      ("1000 mg per dose, 4000 mg per day", "1日1000mg、1回4000mg")))
+        self.warned((("Rinse each time.", "すすぐ。"), ("Take 5 mg per dose, up to 20 mg per day.", "5mg、1日20mgまで"),
+                     ("400 mg, up to 1200 mg a day", "1日400mg、最大1200mg")))
+        self.passes((("Take 5 mg per dose.", "1回5mgを服用する。"), ("Take 5 mg each time.", "毎回5mgを服用する。"),
+                     ("Take 5 mg each time.", "5mgずつ服用する。"), ("Take 2 tablets at a time, 3 times a day.", "2錠を1日3回服用する。"),
+                     ("5 mg per dose, up to 20 mg per day", "1回5mg、1日20mgまで"),
+                     ("Wash your hands every time you go out.", "外出するたびに手を洗う。")))
+
+    def test_daily_limit(self):
+        self.flagged((("Take up to 1000 mg.", "1日1000mgまで。"), ("Take up to 1000 mg per day.", "1000mgまで。"),
+                      ("Take 1 tablet, up to 1000 mg.", "1錠、1日1000mgまで。"), ("up to 1000 mg", "1日最大1000mg"),
+                      ("up to 1000 mg for 1 day", "1日最大1000mg")))
+        self.passes((("up to 1000 mg a day", "1日1000mgまで"), ("a maximum of 1000 mg daily", "1日最大1000mg"),
+                     ("maximum 1000 mg per day", "1日の上限は1000mg")))
+
+    def test_substances_and_spoons(self):
+        en = "1 tsp salt and 8 tsp sugar"
+        self.flagged(((en, "塩小さじ8、砂糖小さじ1"), (en, "塩を小さじ8杯、砂糖を小さじ1杯混ぜる。"),
+                      ("Mix 6 level teaspoons of sugar and 1/2 teaspoon of salt.", "小さじ6の塩と小さじ1/2の砂糖を混ぜる。")))
+        self.passes(((en, "塩小さじ1、砂糖小さじ8"), (en, "砂糖小さじ8、塩小さじ1"),
+                     ("Mix 6 level teaspoons of sugar and 1/2 teaspoon of salt in 1 liter of water.",
+                      "水1リットルに砂糖小さじ6杯と塩小さじ1/2杯を溶かす。"),
+                     ("Add 1 teaspoon of salt to 1 liter of water.", "1リットルの水に小さじ1の塩を入れる。")))
+
+    def test_interval_or_duration(self):
+        self.flagged((("Take 1 tablet every 6 hours.", "1錠を6時間服用する。"), ("every 4 hours", "4時間"),
+                      ("for 4 hours", "4時間に1回"), ("for 4 hours", "4時間ごと"), ("every 4 hours", "4時間に2回"),
+                      ("every 4 hours", "6時間に1回"), ("Take 1 tablet every 6 hours.", "6時間に1回服用する。")))
+        self.passes((("every 4 hours", "4時間に1回"), ("once every 4 hours", "4時間に1回"), ("once every 4 hours", "4時間ごと"),
+                     ("Take 1 tablet every 4 to 6 hours.", "4〜6時間に1回、1錠を服用する。"), ("once every two days", "2日に1回"),
+                     ("every 2 days", "2日に一度"), ("at 30-minute intervals", "30分間隔で"),
+                     ("Leave at least 4 hours between doses.", "4時間以上の間隔をあける。")))
+
+    def test_direction_of_a_limit(self):
+        self.flagged((("under 12", "12歳以上"), ("aged 12 and over", "12歳未満"), ("12 or younger", "12歳以上"),
+                      ("Do not give to children under 12.", "12歳以上の子どもには与えない。"),
+                      ("Take no more than 4 tablets a day.", "1日4錠以上服用する。"), ("up to 4 tablets", "4錠以上"),
+                      ("38 °C or higher", "38℃以下"), ("Stay at least 10 m away.", "10m以内にいる。"),
+                      ("12歳以上", "under 12")))
+        self.passes((("under 12", "12歳未満"), ("aged 12 or over", "12歳以上"), ("over 38 °C", "38℃を超える"),
+                     ("Do not give to children under 12.", "12歳未満の子どもには与えない。"),
+                     ("Do not take more than 4 g a day.", "1日4gを超えて服用しないでください。"),
+                     ("Do not take more than 4 g a day.", "1日4gまでにしてください。"),
+                     ("Never exceed 4 tablets in 24 hours.", "24時間に4錠を超えてはいけない。"),
+                     ("above 104 °F or 40 °C", "104°Fまたは40°Cを超える"), ("at least 2 times a day", "少なくとも1日2回"),
+                     ("Over the past 10 years it increased.", "過去10年間に増えた。")))
+        # Lost on one side, or the same thing said the other way round
+        self.warned((("up to 1000 mg", "1000 mg"), ("at least 5 minutes", "5分"),
+                     ("Do not eat for at least 2 hours.", "2時間以内は食べない。")))
+
+    def test_dropped_unit(self):
+        self.flagged((("Rest for 3 days.", "3の間休む。"), ("for 3 weeks", "3。"), ("3日間休む。", "Rest for 3.")))
+        self.warned((("Rest for 3 days.", "3休む。"), ("Press 5 cm deep.", "5押す。")))
+        self.passes((("Rest for 3 days.", "3日間休む。"), ("2 or 3 days", "2、3日"), ("a 3-day holiday", "3連休"),
+                     ("a 1 year old", "1歳"), ("October 15 and 16", "10月15日・16日"), ("a 5 m by 3 m room", "5m×3mの部屋")))
+
+    def test_unit_change_of_one_occurrence(self):
+        self.flagged((("Wait 5 minutes, then 5 minutes.", "5分待ち、次に5時間待つ。"), ("5 days, then 5 days", "5日、次に5週間"),
+                      ("5 days and 5 weeks", "5日と5日"), ("in May", "5か月で")))
+        self.passes((("Wait 5 minutes, then 5 minutes.", "5分待ち、次に5分待つ。"), ("5 days and 5 weeks", "5日と5週間"),
+                     ("in May", "5月に")))
+
+    def test_reversed_range(self):
+        self.flagged((("10–15 minutes", "15〜10分"), ("10 to 15 mL", "15〜10mL"), ("5 °C to 10 °C", "10℃〜5℃")))
+        self.passes((("10–15 minutes", "10〜15分"), ("from 15 to 10 minutes", "15分から10分"), ("5 °C to 10 °C", "5℃〜10℃")))
+
+    def test_area_is_not_length(self):
+        self.flagged((("10 m²", "10m"), ("10 m2", "10 m"), ("10 m³", "10㎡"), ("10 m²", "10"),
+                      ("10 square meters", "10平方センチメートル"), ("50 mg per m²", "50 mg/m")))
+        self.passes((("10 m²", "10㎡"), ("10 square meters", "10平方メートル"), ("10 cm²", "10平方センチメートル"),
+                     ("3 cubic meters", "3m³"), ("50 mg per m²", "50 mg/m²")))
+
+    def test_comma_list_of_phone_numbers(self):
+        self.passes((("Call 119,110,118.", "119、110、118に電話する。"),))
+        self.flagged((("Call 119,110,118.", "119、110、117に電話する。"), ("119,110,118", "119、110"),
+                      ("119,110 people", "119人と110人"), ("1,000,000 people", "1人")))
+
+    def test_minus_sign_as_range(self):
+        self.passes((("5−10 °C", "5〜10℃"), ("5 − 10 °C", "5〜10℃"), ("5 to 10 °C", "5℃−10℃"), ("−5−10 °C", "−5〜10℃")))
+        self.flagged((("5−10 °C", "5〜−10℃"), ("5−10 °C", "−5〜10℃"), ("−10 °C", "10℃"), ("5 to −10 °C", "5〜10℃"),
+                      ("Keep for 3 days at 5 °C.", "3日間−5℃で保管する。")))
+
+    def test_kanji_numbers_before_units(self):
+        self.passes((("50 mg", "五十mg"), ("100 mg", "百mg"), ("150 mL", "百五十mL"), ("200 milliliters", "二百ミリリットル"),
+                     ("120 compressions", "百二十回の胸骨圧迫")))
+        self.flagged((("50 mg", "五mg"), ("50 mg", "五百mg"), ("150 mL", "百五mL"), ("100 mg", "百g")))
+        self.assertEqual(ct.numbers("十分に、百貨店、百分率、千葉県、二度と", "ja")[0], {})
+
+    def test_composed_number_words(self):
+        self.passes((("two hundred mg", "200mg"), ("one hundred twenty mL", "120mL"), ("three thousand people", "3000人"),
+                     ("one hundred and twenty-five", "125"), ("two hundred and five people", "205人")))
+        self.flagged((("two hundred mg", "100mg"), ("two hundred mg", "2mg"), ("one hundred and twenty mL", "100mL"),
+                      ("three thousand people", "3人"), ("one hundred 20-mg tablets", "120mg")))
+
+    def test_new_flags_reach_headings_and_can_be_accepted(self):
+        accept = [{"check": "numbers", "item": "limit 12", "for": ct.passage_key("12歳以上"), "reason": "test"}]
+        for given, level in (([], "error"), (accept, "accepted")):
+            found, _ = ct.check_heading("Children under 12", "12歳以上", given, "en", "ja")
+            self.assertEqual([lvl for _, _, _, lvl in found], [level])
+        found, _ = flags("up to 1000 mg", "1000 mg")
+        self.assertEqual([lvl for _, _, _, lvl in found if lvl == "error"], [])
+        self.assertIn(("numbers", "limit 1000"), [(c, i) for c, i, _, _ in found])
+
+    def test_long_input_is_fast(self):
+        import time
+        for text, lang in (("Take 5 mg every 4 hours, up to 20 mg per day, " * 200, "en"), ("at least about the " * 500, "en"),
+                           ("1 tsp a " * 1000, "en"), ("one hundred " * 1000, "en"), ("1回5mgを4時間に1回、1日20mgまで、" * 200, "ja"),
+                           ("百" * 10000, "ja"), ("塩" * 10000, "ja"), ("毎回" * 5000, "ja")):
+            with self.subTest(text=text[:20]):
+                start = time.monotonic()
+                ct.check_numbers(text, lang, "5分" if lang == "en" else "5 minutes", "ja" if lang == "en" else "en")
+                self.assertLess(time.monotonic() - start, 2)
+
+
 class Words(unittest.TestCase):
     def items(self, src, dst, a="en", b="ja"):
         return [g for g, _ in ct.check_words(src, a, dst, b, TERMS)]
