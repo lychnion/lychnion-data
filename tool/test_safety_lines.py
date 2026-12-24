@@ -117,6 +117,20 @@ class SnowTriggers(unittest.TestCase):
             for q in questions:
                 self.assertEqual(self.shown(q), [line], q)
 
+    def test_words_that_bring_up_a_line_alone(self):
+        # Each question fails when its word is taken out of the manifest.
+        for line, questions in {
+            self.CAR: ("雪の日に車で暖房", "雪の日に車でヒーター", "雪の日に車でアイドリング", "雪の日に車で寝る", "雪の日に車で眠る",
+                       "Cars in snow with the heater on", "Snow is heavy, can I sleep in the car",
+                       "Sleeping in a car! Snow", "Our SUV is idling in the snow", "My car in snow, heater on",
+                       "My car in snow, heating on", "My car in snow, can I sleep", "My car idling in snow",
+                       "My car in snow, waiting for rescue"),
+            self.GENERATOR: ("ジェネレータを室内で使える？",),
+            self.AVALANCHE: ("雪の斜面の前ぶれ", "斜面の雪にシワ", "斜面の雪にヒビ"),
+        }.items():
+            for q in questions:
+                self.assertEqual(self.shown(q), [line], q)
+
     def test_questions_that_need_no_line(self):
         for q in ("雪の日に車で出かける前に何を準備する？", "東京で少し雪が積もっただけでも車は危ない？", "雪崩に巻き込まれたら？",
                   "表層雪崩と全層雪崩の違いは？", "地震で壁にひびが入った", "水道管が凍って水が出ません", "除雪機に雪が詰まりました",
