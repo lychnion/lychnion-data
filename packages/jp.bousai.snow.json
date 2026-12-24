@@ -152,7 +152,136 @@
       "note": "Page date: 2026-01-23. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). The table of the two kinds is written as one line per cell, with the row names in front; the cells are unchanged. The sentence on reporting signs was put at the start of both passages on signs. The page credits only the photos of the signs to others (防災科学技術研究所, 新潟県), not the text; no photos are used. Left out: the conditions for avalanches (most of them are in jp.bousai.core), what to do when caught (also there, and from a guidebook of another body), the part on plants on slopes and the way to measure an angle, numbers per prefecture, protection works."
     }
   ],
-  "alerts": [],
+  "alerts": [
+    {
+      "id": "snow-car-exhaust",
+      "all": [
+        [
+          "車",
+          "クルマ",
+          "立ち往生"
+        ],
+        [
+          "雪"
+        ],
+        [
+          "動けな",
+          "動かな",
+          "出られな",
+          "立ち往生",
+          "はまっ",
+          "ハマっ",
+          "スタック",
+          "閉じ込め",
+          "埋ま",
+          "埋も",
+          "止まっ",
+          "車中泊",
+          "エンジン",
+          "マフラー"
+        ]
+      ],
+      "source": "yukinavi-support",
+      "text": "排気口が雪に埋まると、車内に排気ガスが逆流し一酸化炭素中毒になるおそれがあります。マフラー付近が埋まらないように定期的に除雪し、窓を少し開けて換気を行いましょう。",
+      "all_en": [
+        [
+          "car ",
+          "car,",
+          "car.",
+          "car?",
+          "vehicle",
+          "truck"
+        ],
+        [
+          "snow",
+          "blizzard"
+        ],
+        [
+          "stuck",
+          "trapped",
+          "stranded",
+          "buried",
+          "stopped",
+          "engine",
+          "exhaust"
+        ]
+      ],
+      "text_en": "If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning. Clear the snow regularly around the exhaust pipe, so that this area does not get buried. Also open a window a little to let in air.",
+      "text_en_note": "Translation by Lychnion, not an official text."
+    },
+    {
+      "id": "generator-never-indoors",
+      "all": [
+        [
+          "発電機"
+        ]
+      ],
+      "source": "caa-caution-078",
+      "text": "屋内では絶対に使用しないでください。発電機運転中の排ガスには一酸化炭素(CO)が含まれており、屋内で使用すると一酸化炭素(CO)中毒になるおそれがあります。屋外であっても、自動車内やテント内で使用すると屋内と同等の危険性があります。",
+      "all_en": [
+        [
+          "generator"
+        ]
+      ],
+      "text_en": "Never use a portable generator indoors. Its exhaust gas contains carbon monoxide (CO), and using it indoors may cause carbon monoxide (CO) poisoning. Never use it in a car or tent, even outdoors: the danger is the same as indoors.",
+      "text_en_note": "Translation by Lychnion, not an official text."
+    },
+    {
+      "id": "avalanche-sign-stay-away",
+      "all": [
+        [
+          "雪",
+          "なだれ"
+        ],
+        [
+          "雪崩",
+          "なだれ",
+          "斜面",
+          "裏山",
+          "法面",
+          "がけ",
+          "崖"
+        ],
+        [
+          "前兆",
+          "前触れ",
+          "兆候",
+          "サイン",
+          "ひび",
+          "割れ目",
+          "裂け目",
+          "亀裂",
+          "クラック",
+          "雪庇",
+          "雪しわ",
+          "スノーボール"
+        ]
+      ],
+      "source": "gov-online-nadare",
+      "text": "もしも、雪崩の前兆を発見した場合は決して近づかずに、最寄りの市町村役場や警察署、又は消防署へすぐに通報してください。",
+      "all_en": [
+        [
+          "snow",
+          "avalanche"
+        ],
+        [
+          "avalanche",
+          "slope",
+          "hill",
+          "mountain"
+        ],
+        [
+          "sign",
+          "crack",
+          "cornice",
+          "wrinkle",
+          "snowball"
+        ]
+      ],
+      "text_en": "Never go near a slope with signs of an avalanche. If you find such a sign, report it at once to the nearest town hall, police station or fire station.",
+      "text_en_note": "Translation by Lychnion, not an official text."
+    }
+  ],
   "gaps": [
     "Avalanche risk for backcountry skiing and winter climbing: not covered; the training sources need permission (issue #16). The NHESS paper on the EAWS matrix (CC BY 4.0) is written for forecasters and was not used.",
     "Keeping warm at home in a power cut: only short official text found. 政府広報 has a list for shelters, but the page says it comes from an outside project, so it is not used.",
