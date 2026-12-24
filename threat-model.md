@@ -671,9 +671,12 @@ goes upstream; feeding a dependency an unchecked file is in model
 - **`english-safety-lines-reviewed`** (`package-builds`): a package ships
   only when every English safety line (`text_en`) has been reviewed by a
   person; other translations may ship unreviewed, with the count shown.
-  This is the intended rule; the build does not enforce it yet
-  (candidate issue 3 in `docs/threat-model-notes.md`). *Violation
-  symptom*: x-unreviewed-safety-line. *Tier*: security-critical. *Voided
+  The person sets a mark (`text_en_reviewed`) that holds the hash of the
+  Japanese and English text, so an edit to either needs a new review; the
+  build, also with `--meta-only`, and CI fail without a valid mark, and
+  `sign` refuses a built package whose lines are not the reviewed ones
+  (`tool/safety_lines.py`). The mark is not signed; that a person set it
+  is kept by review. *Violation symptom*: x-unreviewed-safety-line. *Tier*: security-critical. *Voided
   by*: nothing switches it off: there is no option to skip a review
   (`grep -rnE "no-review|skip-review" tool` has 0 hits). *(maintainer, 2026-12)*
 - **`files-pinned-by-signed-hash`** (`published-files`): every file a

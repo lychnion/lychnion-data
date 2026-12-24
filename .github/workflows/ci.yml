@@ -84,3 +84,6 @@ jobs:
           else
             dart run tool/records.dart check-attestations attestations
           fi
+      # Last, so an unreviewed line does not hide the other checks.
+      - name: English safety lines are reviewed by a person
+        run: python -I tool/safety_lines.py

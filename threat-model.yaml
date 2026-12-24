@@ -2,7 +2,7 @@
 # Regenerate after every change to threat-model.md.
 schema: threat-model-sidecar/v2
 project: lychnion-data
-prose_version: threat-model.md@sha256:826e400bd2a0b0c9847a050a543d91a4dd37befae86747fbac29c5df00d136d3
+prose_version: threat-model.md@sha256:6f87cc0d160976032172467bb6c513458ba565e582f9564795883caaf3ac02a3
 model_status: accepted
 triage_policy: strict
 confidence:
@@ -1640,8 +1640,11 @@ properties_claimed:
   - package-builds
   tier: security-critical
   conditions: a package ships only when every English safety line (text_en) has been reviewed by a person; other
-    translations may ship unreviewed, with the count shown. This is the intended rule; the build does not enforce
-    it yet (candidate issue 3 in docs/threat-model-notes.md).
+    translations may ship unreviewed, with the count shown. The person sets a mark (text_en_reviewed) that
+    holds the hash of the Japanese and English text, so an edit to either needs a new review; the build, also
+    with --meta-only, and CI fail without a valid mark, and sign refuses a
+    built package whose lines are not the reviewed ones (tool/safety_lines.py). The mark is not signed; that a
+    person set it is kept by review.
   violation_symptoms:
   - x-unreviewed-safety-line
   provenance:

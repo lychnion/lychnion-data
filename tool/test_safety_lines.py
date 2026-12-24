@@ -1,0 +1,204 @@
+"""tool/safety_lines.py: a package builds only when a person has reviewed
+every English safety line as it is now (lychnion/lychnion-data#51)."""
+import contextlib
+import importlib.util
+import io
+import json
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TOOL = Path(__file__).resolve().parent
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, TOOL / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+sl = _load("safety_lines")
+JA, EN = "高い場所へ避難してください。", "Go to high ground."
+
+
+def alert(**more):
+    return {"id": "a", "all": [["津波"]], "source": "s", "text": JA, "text_en": EN, **more}
+
+
+def reviewed(**more):
+    return alert(text_en_reviewed={"date": "2026-12-24", "for": sl.line_hash(JA, EN)}, **more)
+
+
+class Marks(unittest.TestCase):
+    def check(self, a):
+        return sl.problems({"alerts": [a]})
+
+    def test_reviewed_line_passes(self):
+        self.assertEqual(self.check(reviewed()), [])
+
+    def test_unreviewed_line_fails_and_shows_both_texts_and_the_hash(self):
+        [m] = self.check(alert())
+        for part in ("not reviewed", JA, EN, sl.line_hash(JA, EN)):
+            self.assertIn(part, m)
+
+    def test_edit_of_either_text_needs_a_new_review(self):
+        for key in ("text", "text_en"):
+            a = reviewed()
+            a[key] += "x"
+            [m] = self.check(a)
+            self.assertIn("changed since its review", m)
+
+    def test_a_mark_without_date_or_hash_does_not_count(self):
+        h = sl.line_hash(JA, EN)
+        for mark in (True, "yes", {}, {"date": "2026-12-24"}, {"for": h}, {"date": "", "for": h},
+                     {"date": "2026-13-01", "for": h}, {"date": "20261224", "for": h}):
+            self.assertEqual(len(self.check(alert(text_en_reviewed=mark))), 1, mark)
+
+    def test_line_without_english_text_needs_no_review(self):
+        a = alert()
+        del a["text_en"]
+        self.assertEqual(self.check(a), [])
+        self.assertEqual(self.check(alert(text_en=None)), [])
+        self.assertEqual(len(self.check(alert(text_en=""))), 1)
+        self.assertEqual(sl.problems({}), [])
+
+    def test_command_exit_status(self):
+        with tempfile.TemporaryDirectory() as d:
+            for a, status in ((reviewed(), 0), (alert(), 1)):
+                p = Path(d) / "m.json"
+                p.write_text(json.dumps({"alerts": [a]}), encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(sl.main([p]), status)
+
+
+class Build(unittest.TestCase):
+    """The real build, with a saved text as its only source."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        # The tools write next to themselves (build/), so run copies.
+        (self.dir / "tool").mkdir()
+        for name in ("build_package.py", "safety_lines.py"):
+            (self.dir / "tool" / name).write_bytes((TOOL / name).read_bytes())
+        (self.dir / "s.txt").write_text(f"## 津波\n{JA}\n海岸から離れて、警報が解除されるまで戻らないでください。\n",
+                                        encoding="utf-8")
+        self.out = self.dir / "build" / "packages" / "t.sqlite"
+
+    def build(self, *alerts, version="1", flags=()):
+        m = {"id": "t", "title": "t", "language": "ja", "version": version, "alerts": list(alerts),
+             "sources": [{"id": "s", "title": "s", "url": "https://example.com/", "snapshot": "s.txt"}]}
+        (self.dir / "t.json").write_text(json.dumps(m), encoding="utf-8")
+        return subprocess.run([sys.executable, "-I", str(self.dir / "tool" / "build_package.py"),
+                               str(self.dir / "t.json"), *flags], capture_output=True, text=True)
+
+    def read(self, sql):
+        db = sqlite3.connect(self.out)
+        try:
+            return db.execute(sql).fetchone()[0]
+        finally:
+            db.close()
+
+    def test_build_needs_the_review(self):
+        r = self.build(alert())
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not reviewed", r.stderr)
+        self.assertFalse(self.out.exists())
+        r = self.build(reviewed())
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.read("SELECT text_en FROM alerts"), EN)
+
+    def test_meta_only_needs_the_review_too(self):
+        self.assertEqual(self.build(reviewed()).returncode, 0)
+        r = self.build(alert(), version="2", flags=["--meta-only"])
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "1")
+        r = self.build(reviewed(), version="2", flags=["--meta-only"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "2")
+
+    def test_meta_only_refuses_a_package_built_with_another_line(self):
+        self.assertEqual(self.build(reviewed()).returncode, 0)
+        en = "Leave the coast."
+        other = alert(text_en=en, text_en_reviewed={"date": "2026-12-24", "for": sl.line_hash(JA, en)})
+        for alerts in ([other], []):
+            r = self.build(*alerts, version="2", flags=["--meta-only"])
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("build it again", r.stderr)
+            self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "1")
+
+    def test_export_option_does_not_skip_the_review(self):
+        # Without "translate_to" the option is ignored and a package is built.
+        r = self.build(alert(), flags=["--export-untranslated", str(self.dir / "out.json")])
+        self.assertIn("not reviewed", r.stderr)
+        self.assertFalse(self.out.exists())
+
+
+@unittest.skipUnless(shutil.which("dart"), "needs Dart")
+class Sign(unittest.TestCase):
+    """`records.dart sign` looks into the built file: one built before the
+    review rule, or from another manifest, is not signed."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.dir = Path(tmp.name)
+        r = cls.dart("keygen")
+        cls.pub = r.stderr.strip().removeprefix("public key: ")
+        (cls.dir / "key").write_text(r.stdout, encoding="utf-8")
+        (cls.dir / "packages").mkdir()
+
+    @staticmethod
+    def dart(*args):
+        return subprocess.run(["dart", "run", "tool/records.dart", *args], cwd=TOOL.parent,
+                              capture_output=True, text=True)
+
+    def sign(self, name, text_en, manifest, suffix=".sqlite"):
+        package = self.dir / f"{name}{suffix}"
+        db = sqlite3.connect(package)
+        db.executescript("CREATE TABLE meta(key TEXT, value TEXT); INSERT INTO meta VALUES('version', '1');"
+                         "CREATE TABLE alerts(id TEXT, text TEXT, text_en TEXT)")
+        db.execute("INSERT INTO alerts VALUES('a', ?, ?)", (JA, text_en))
+        db.commit()
+        db.close()
+        if manifest is not None:
+            (self.dir / "packages" / f"{name}.json").write_text(json.dumps({"alerts": [manifest]}), encoding="utf-8")
+        items = self.dir / "items.json"
+        items.write_text(json.dumps({"publisher": "lychnion", "items": [
+            {"id": name, "kind": "package", "version": "1", "title": {"ja": "t"}, "licence": "t",
+             "files": [{"name": f"{name}.sqlite", "path": str(package)}]}]}), encoding="utf-8")
+        r = self.dart("sign", "--key", str(self.dir / "key"), "--public-key", self.pub,
+                      "--items", str(items), "--records", str(self.dir / "records"), name)
+        self.assertEqual((self.dir / "records" / name / "1.json").exists(), r.returncode == 0)
+        return r
+
+    def test_only_reviewed_lines_are_signed(self):
+        r = self.sign("reviewed", EN, reviewed())
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = self.sign("unreviewed", EN, alert())
+        self.assertIn("not reviewed", r.stdout + r.stderr)
+        self.assertNotEqual(r.returncode, 0)
+        r = self.sign("renamed", EN, alert(), suffix=".db")
+        self.assertIn("not reviewed", r.stdout + r.stderr)
+        self.assertNotEqual(r.returncode, 0)
+        r = self.sign("stale", "An older text.", reviewed())
+        self.assertIn("build it again", r.stdout + r.stderr)
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_without_a_manifest_only_japanese_lines_are_signed(self):
+        r = self.sign("other-en", EN, None)
+        self.assertIn("without a review", r.stdout + r.stderr)
+        self.assertNotEqual(r.returncode, 0)
+        r = self.sign("other-ja", None, None)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

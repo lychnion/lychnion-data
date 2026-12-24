@@ -74,10 +74,12 @@ proven. Severity is a first guess for the maintainer. The property is the
    (`tool/build_routes.py:117`, `tool/build_map.py:56`), so they leave a
    short file only if the write itself is interrupted.
 3. **English safety lines can ship unreviewed** (confirmed, medium,
-   `english-safety-lines-reviewed`, ruling Q22; filed as #51). The build shows
-   the count
-   of reviewed passages but requires none (`tool/build_package.py:254`),
-   and `text_en` of an alert is not marked or checked at all.
+   `english-safety-lines-reviewed`, ruling Q22; filed as #51). Fixed: each
+   `text_en` needs the mark of the person who reviewed it, tied to both
+   texts, or the build, CI and `sign` fail (`tool/safety_lines.py`). The
+   packages signed before this (up to 2026.11.10) carry unmarked lines
+   until the next release. Other
+   translated passages still ship with only the count shown, as ruled.
 
 `built-files-data-only` has no known break.
 
@@ -112,7 +114,7 @@ proven. Severity is a first guess for the maintainer. The property is the
    cached copy** (confirmed, medium, `safety-line-in-source`). Each
    sentence is checked on its own (`tool/build_package.py:260`), so
    sentences from different parts of a page can be joined into a line the
-   page never says; `text_en` and the trigger words are not checked; a
+   page never says; the trigger words are not checked; a
    downloaded source is never fetched again once cached
    (`tool/build_package.py:78`), so a changed or withdrawn official page
    is not noticed.
