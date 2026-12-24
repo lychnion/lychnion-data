@@ -3,8 +3,9 @@
 Working notes for [threat-model.md](../threat-model.md): how the first
 version was made, and the candidate issues found on the way. The model
 describes the contract; defects and follow-ups are listed here, not in the
-model. The three that break a claimed property are filed as #49 to #51;
-the rest are not filed. Code lines are cited at the bound commit
+model. The three that break
+a claimed property were filed as #49 to #51 and are fixed; the rest are
+not filed. Code lines are cited at the bound commit
 `113569f`; later commits may move them.
 
 ## How the first version was made (2026-12-16)
@@ -54,7 +55,7 @@ proven. Severity is a first guess for the maintainer. The property is the
 
 ### Break a claimed property
 
-1. **An explicit `--public-key <granted key>` silently drops the
+1. **An explicit `--public-key <granted key>` silently dropped the
    attestations and Lychnion's key statements** (confirmed, low,
    `catalog-complete`, ruling Q8; filed as #49). `othersCatalog` is true for
    every key
@@ -63,16 +64,23 @@ proven. Severity is a first guess for the maintainer. The property is the
    signed, but the attestations are left out (`tool/records.dart:699`)
    and Lychnion's key statements are not counted under that trust
    (`tool/records.dart:346`). The normal path, `catalog --key -` without
-   `--public-key`, is not affected.
-2. **An interrupted download is reused** (confirmed, low,
+   `--public-key`, was not affected. Fixed: a granted key makes Lychnion's
+   catalog, and a key no longer trusted is refused.
+2. **An interrupted download was reused** (confirmed, low,
    `no-incomplete-download-reused`, ruling Q17; filed as #50). `fetch` in
    `tool/build_routes.py:89` writes the OSM extract straight into the
    cache file, and `tool/build_routes.py:86` reuses any file that exists.
    A short file makes a later build fail or, if `osmium` reads a cut file
    without error, miss roads. The height tiles and the other caches write
    the file in one call after the whole body is read
-   (`tool/build_routes.py:117`, `tool/build_map.py:56`), so they leave a
-   short file only if the write itself is interrupted.
+   (`tool/build_routes.py:117`, `tool/build_map.py:56`), so they left a
+   short file only if the write itself was interrupted. The
+   base map extract (`pmtiles extract` in `tool/build_map.py`) had the same
+   gap: interrupted, it left a file of full size with tiles missing.
+   Fixed: every download and extract goes through `tool/downloads.py` (a
+   `.part` file of its own, size check, rename). A short file cached
+   before the fix is still reused: delete `build/map-cache/` and
+   `build/maps/` when in doubt.
 3. **English safety lines can ship unreviewed** (confirmed, medium,
    `english-safety-lines-reviewed`, ruling Q22; filed as #51). Fixed: each
    `text_en` needs the mark of the person who reviewed it, tied to both

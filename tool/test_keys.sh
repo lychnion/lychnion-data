@@ -334,6 +334,40 @@ expect_fail_says "but it cannot name a second successor" "already named a succes
 expect_ok "check-keys accepts the chain" R check-keys "$K" --public-key "$RP"
 grep -c '"type": "replace"' "$K" | grep -q '^2$' && ok "two replacements in the file" || bad "two replacements in the file"
 
+# Whose catalog `catalog --public-key` makes (#49). The built-in root's
+# private key is not here, so the rule itself, with a test root.
+cat >"$T/catalogof.dart" <<DART
+import 'package:lychnion_format/lychnion_format.dart';
+import 'file://$PWD/tool/records.dart';
+Future<void> main() async {
+  Future<(dynamic, String)> key() async {
+    final p = await keyPairFromSeed((await newKeyPair()).seed);
+    return (p, TrustedKeys.canonicalKey(await publicKeyOf(p)));
+  }
+  final (root, rootKey) = await key();
+  final (every, everyKey) = await key();
+  final (_, otherKey) = await key();
+  final builtIn = TrustedKeys({'lychnion': [rootKey]});
+  final grant = await KeyStatement.grant(
+      publisher: 'lychnion', granter: root, newKey: every,
+      scope: ['data', 'attestations'], signed: '2026-12-01');
+  final revoke = await KeyStatement.revoke(
+      publisher: 'lychnion', key: every, signed: '2026-12-02');
+  void check(String what, CatalogOf want, String k, List<KeyStatement> s) {
+    final got = catalogOf(k, builtIn, s);
+    if (got != want) throw '\$what: \$got, not \$want';
+  }
+  check('root', CatalogOf.lychnion, rootKey, []);
+  check('granted key', CatalogOf.lychnion, everyKey, [grant]);
+  check('root with a grant', CatalogOf.lychnion, rootKey, [grant]);
+  check('revoked key', CatalogOf.formerKey, everyKey, [grant, revoke]);
+  check('key without a grant', CatalogOf.other, everyKey, []);
+  check('another publisher', CatalogOf.other, otherKey, [grant, revoke]);
+}
+DART
+expect_ok "a granted key makes Lychnion's catalog, a revoked one none" \
+  dart --packages=.dart_tool/package_config.json "$T/catalogof.dart"
+
 # Lychnion's own keys/lychnion.json, found next to the tool wherever it
 # runs from. Only when the repository has none (CI, a clean checkout):
 # the test file is removed again on exit.

@@ -298,7 +298,7 @@ No-surprise side-effects inventory. It comes from a scan of every file in
 | --- | --- | --- |
 | Analytics, crash reporting, telemetry | absent | all tools |
 | Outbound HTTPS | conditional | builds only: source pages, GSI, Protomaps, Geofabrik; `records.dart` makes none |
-| Child processes | conditional | `records.dart`: `sqlite3` (sign), `sh -c stty` (passphrase), `chmod` (backup); builds: `textutil`, `swift`, `pmtiles` |
+| Child processes | conditional | `records.dart`: `sqlite3` and `python3` (sign), `sh -c stty` (passphrase), `chmod` (backup); builds: `textutil`, `swift`, `pmtiles` |
 | Environment variables read | conditional | `LYCHNION_REGIONS` (region file), `LYCHNION_PASSPHRASE_FILE` and `LYCHNION_TEST` (tests only) |
 | Terminal mode changes | conditional | the passphrase prompt; set back however it ends |
 | Files written | present | `build/`, `records/`, `attestations/`, `keys/lychnion.json`, and paths given with `--out` |
@@ -310,7 +310,7 @@ No-surprise side-effects inventory. It comes from a scan of every file in
 | --- | --- | --- | --- | --- |
 | `--public-key K` naming a key Lychnion does not trust | none | Trusts `K` as Lychnion for that run: `sign` signs and `catalog` builds another publisher's catalog, without Lychnion's status or attestations | supported for tests and other publishers' catalogs, never for Lychnion's release | *(documented, tool/records.dart _trust doc comment)* |
 | `--public-key K` naming Lychnion's built-in root, however spelled | none | Lychnion's catalog: every check holds | supported | *(documented, README § Status)* |
-| `catalog --key - --public-key K` naming a key Lychnion granted, such as the everyday key | none | Meant to be Lychnion's catalog under `catalog-complete`; today the attestations and key statements are left out (candidate issue 1 in `docs/threat-model-notes.md`) | supported | *(maintainer, 2026-12)* |
+| `catalog --key - --public-key K` naming a key Lychnion granted, such as the everyday key | none | Lychnion's catalog under `catalog-complete`: every check holds; a key `keys/lychnion.json` shows as no longer trusted is refused | supported | *(maintainer, 2026-12)* |
 | `catalog --no-status` | off | A catalog without Lychnion's status; prints "NO STATUS: not for release" | tests only | *(documented, README § Status)* |
 | `catalog --no-attestations` | off | A catalog without attestations | not for Lychnion's release | *(maintainer, 2026-12)* |
 | `LYCHNION_PASSPHRASE_FILE` with `LYCHNION_TEST=1` | unset | The passphrase comes from a file, not the terminal | tests only | *(documented, tool/records.dart _askPassphrase doc comment)* |
@@ -564,10 +564,9 @@ goes upstream; feeding a dependency an unchecked file is in model
   status (`--key`), at an items file newer than the signed records
   (`tool/records.dart:723`); without `--key` it only prints a note. This
   holds also when `--public-key` names the built-in root, however
-  spelled, or a key Lychnion granted, such as the everyday key; for a
-  granted key this is the intended rule, and today's code leaves out the
-  attestations and key statements (candidate issue 1 in
-  `docs/threat-model-notes.md`) *(maintainer, 2026-12)*. *Violation symptom*:
+  spelled, or a key Lychnion granted, such as the everyday key; there, a key that
+  `keys/lychnion.json` shows as revoked, or whose grant lapsed, is
+  refused *(maintainer, 2026-12)*. *Violation symptom*:
   integrity-bypass. *Tier*: security-critical. *Voided by*: `--no-status`
   (`tool/records.dart:686`), `--no-attestations`
   (`tool/records.dart:708`), and `--public-key` naming a key Lychnion
@@ -644,11 +643,12 @@ goes upstream; feeding a dependency an unchecked file is in model
   (`tool/contours.py:246`, `tool/contours.py:277`). *(documented, README
   § Contour lines)*
 - **`no-incomplete-download-reused`** (`map-builds`): a map build never
-  reuses an incomplete download: the cached OSM extract and height tiles
-  are either complete or absent. This is the intended rule; today's code
-  does not keep it for the OSM extract (candidate issue 2 in
-  `docs/threat-model-notes.md`). *Violation symptom*: wrong-output.
-  *Tier*: correctness-only. *Voided by*: nothing switches it off: no
+  reuses an incomplete download: the cached OSM extract, height tiles and
+  map extracts are either complete or absent. Each is written to a
+  `.part` file of its own and renamed only when the download or the
+  `pmtiles` command succeeded (`tool/downloads.py`); a download is also
+  compared with the size the server announced. Without an announced size,
+  a cut can go unnoticed. *Violation symptom*: wrong-output. *Tier*: correctness-only. *Voided by*: nothing switches it off: no
   option controls the cache (`grep -rn -- "--no-cache" tool` has 0
   hits).
   *(maintainer, 2026-12)*

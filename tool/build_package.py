@@ -26,7 +26,6 @@ import re
 import sqlite3
 import subprocess
 import sys
-import urllib.request
 import importlib.util
 from html.parser import HTMLParser
 from pathlib import Path
@@ -68,6 +67,12 @@ class _Text(HTMLParser):
             self.out.append(data)
 
 
+_spec = importlib.util.spec_from_file_location(
+    "downloads", Path(__file__).resolve().parent / "downloads.py")
+downloads = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(downloads)
+
+
 def fetch(src, manifest_dir):
     if src.get("snapshot"):
         # Text saved from a browser for sites that refuse scripted downloads.
@@ -77,9 +82,7 @@ def fetch(src, manifest_dir):
         ext = ".html"  # .php, .aspx and pages without an extension
     path = CACHE / f"{src['id']}{ext}"
     if not path.exists():
-        req = urllib.request.Request(src["url"], headers={"User-Agent": "lychnion-package-builder"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            path.write_bytes(r.read())
+        downloads.download(src["url"], path, "lychnion-package-builder", 60)
     return path
 
 

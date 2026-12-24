@@ -48,12 +48,16 @@ HAZARDS = {
 }
 
 
+_spec = importlib.util.spec_from_file_location(
+    "downloads", Path(__file__).resolve().parent / "downloads.py")
+downloads = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(downloads)
+
+
 def fetch(url, name):
     path = CACHE / name
     if not path.exists():
-        req = urllib.request.Request(url, headers={"User-Agent": "lychnion-map-builder"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            path.write_bytes(r.read())
+        downloads.download(url, path, "lychnion-map-builder", 120)
     return path
 
 
@@ -197,8 +201,10 @@ def main(manifest_path):
             sys.exit("pmtiles not found: brew install pmtiles")
         check_basemap_build(m["basemap"]["source"])
         tiles.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["pmtiles", "extract", m["basemap"]["source"], str(tiles),
-                        "--bbox=" + ",".join(str(v) for v in bbox), f"--maxzoom={m['maxzoom']}"], check=True)
+        # An interrupted extract has its full size already, with tiles missing.
+        with downloads.complete(tiles) as part:
+            subprocess.run(["pmtiles", "extract", m["basemap"]["source"], str(part),
+                            "--bbox=" + ",".join(str(v) for v in bbox), f"--maxzoom={m['maxzoom']}"], check=True)
     print(f"base map: {tiles.relative_to(ROOT)} ({tiles.stat().st_size // (1024 * 1024)} MB)")
 
     if "contours" in m:

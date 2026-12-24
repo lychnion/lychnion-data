@@ -2,7 +2,7 @@
 # Regenerate after every change to threat-model.md.
 schema: threat-model-sidecar/v2
 project: lychnion-data
-prose_version: threat-model.md@sha256:6f87cc0d160976032172467bb6c513458ba565e582f9564795883caaf3ac02a3
+prose_version: threat-model.md@sha256:92e285b9abc720acfffb1648e3a5438a0a7cf2e0e10b4dc0f778ce34a1d0e099
 model_status: accepted
 triage_policy: strict
 confidence:
@@ -105,7 +105,7 @@ host_side_effects:
   - signing
   - package-builds
   - map-builds
-  conditions: 'records.dart: sqlite3, sh -c stty, chmod; builds: textutil, swift, pmtiles'
+  conditions: 'records.dart: sqlite3, python3, sh -c stty, chmod; builds: textutil, swift, pmtiles'
   provenance:
     kind: maintainer
     date: 2026-12
@@ -1477,8 +1477,7 @@ properties_claimed:
     renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file
     newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also
     when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday
-    key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements
-    (candidate issue 1 in docs/threat-model-notes.md).
+    key; there, a key that keys/lychnion.json shows as revoked, or whose grant lapsed, is refused.
   violation_symptoms:
   - integrity-bypass
   provenance:
@@ -1596,9 +1595,10 @@ properties_claimed:
   components:
   - map-builds
   tier: correctness-only
-  conditions: 'a map build never reuses an incomplete download: the cached OSM extract and height tiles are either
-    complete or absent. This is the intended rule; today''s code does not keep it for the OSM extract (candidate
-    issue 2 in docs/threat-model-notes.md).'
+  conditions: 'a map build never reuses an incomplete download: the cached OSM extract, height tiles and
+    map extracts are either complete or absent. Each is written to a .part file of its own and renamed only when
+    the download or the pmtiles command succeeded (tool/downloads.py); a download is also compared with the size
+    the server announced. Without an announced size, a cut can go unnoticed.'
   violation_symptoms:
   - wrong-output
   provenance:

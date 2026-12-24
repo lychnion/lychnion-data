@@ -49,7 +49,6 @@ import re
 import struct
 import sys
 import urllib.error
-import urllib.request
 from array import array
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -65,6 +64,10 @@ _spec = importlib.util.spec_from_file_location(
     "routes_format", Path(__file__).resolve().parent / "routes_format.py")
 routes_format = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(routes_format)
+_spec = importlib.util.spec_from_file_location(
+    "downloads", Path(__file__).resolve().parent / "downloads.py")
+downloads = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(downloads)
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "build" / "map-cache"
@@ -85,10 +88,7 @@ def fetch(url, name):
     path = CACHE / name
     if not path.exists():
         print(f"downloading {url}")
-        req = urllib.request.Request(url, headers={"User-Agent": "lychnion-route-builder"})
-        with urllib.request.urlopen(req, timeout=600) as r, open(path, "wb") as f:
-            while chunk := r.read(1 << 20):
-                f.write(chunk)
+        downloads.download(url, path, "lychnion-route-builder", 600)
     return path
 
 
@@ -111,10 +111,8 @@ def _get_tile(name, z, x, y):
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         url = f"https://cyberjapandata.gsi.go.jp/xyz/{name}/{z}/{x}/{y}.png"
-        req = urllib.request.Request(url, headers={"User-Agent": "lychnion-route-builder"})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                path.write_bytes(r.read())
+            downloads.download(url, path, "lychnion-route-builder", 60)
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise

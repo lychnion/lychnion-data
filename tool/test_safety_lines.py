@@ -85,7 +85,7 @@ class Build(unittest.TestCase):
         self.dir = Path(tmp.name)
         # The tools write next to themselves (build/), so run copies.
         (self.dir / "tool").mkdir()
-        for name in ("build_package.py", "safety_lines.py"):
+        for name in ("build_package.py", "downloads.py", "safety_lines.py"):
             (self.dir / "tool" / name).write_bytes((TOOL / name).read_bytes())
         (self.dir / "s.txt").write_text(f"## 津波\n{JA}\n海岸から離れて、警報が解除されるまで戻らないでください。\n",
                                         encoding="utf-8")
