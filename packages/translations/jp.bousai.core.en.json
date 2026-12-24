@@ -90,7 +90,7 @@
   "雪崩の前兆現象と発生しやすい場所": "Warning signs of avalanches and places where they are likely",
   "雪道での車の事故に遭わないためには ～雪道での運転のポイント～": "How to avoid car accidents on snowy roads: key points for driving on snowy roads",
   "雪道を安全に歩くポイント": "Key points for walking safely on snowy roads",
-  "静かにゆっくり移動する": "Move away quietly and slowly",
+  "静かにゆっくり移動する": "Move quietly and slowly",
   "非常用持ち出しバッグ（防災リュック）の準備": "Preparing an emergency grab bag (disaster rucksack)",
   "食料・飲料の備蓄（3日分〜1週間分）": "Stocking food and drink (3 days' to 1 week's worth)",
   "（1）事前の情報収集を万全に": "(1) Collect information thoroughly in advance",
@@ -129,6 +129,11 @@
   "7cf1ed90ac0cfe10": {
    "source": "01\n飲料水 3日分（1人1日3リットルが目安）\n02\n非常食 3日分の食料として、ご飯（アルファ米など）、缶詰、干物、乾パンなど\n03\nトイレットペーパー、ティッシュペーパー、携帯トイレ・簡易トイレ、マッチ、ろうそく・カセットコンロ など\n※大規模災害発生時には、「1週間分」の備蓄が望ましいとされています。※飲料水とは別に、トイレを流したりするための生活用水も必要です。日頃から、水道水を入れたポリタンクを用意する、お風呂の水をいつも張っておく、などの備えをしておきましょう。\n防災に関する詳しい情報や、日頃の備えに役立つ情報をご紹介します。\n今日からできる食品備蓄。ローリングストックの始め方（政府広報オンライン）\n家庭備蓄ポータル お家で楽しく食品ストック（農林水産省）\n非常用持ち出しバッグ",
    "text": "01\nDrinking water for 3 days (a guide is 3 litres per person per day)\n02\nEmergency food: as food for 3 days, rice (such as alpha rice / instant dried rice), canned food, dried fish, hardtack (kanpan) and similar\n03\nToilet paper, tissues, portable toilets / simple toilets, matches, candles, a portable gas stove, etc.\n* For large-scale disasters, a stock for \"1 week\" is considered desirable. * Apart from drinking water, you also need water for daily use, such as flushing the toilet. Prepare in daily life, for example by keeping plastic water tanks filled with tap water, or always keeping the bathtub filled.\nHere is more detailed information on disaster prevention and information that helps with everyday preparation.\nFood stockpiling you can start today: how to start a rolling stock (Government Public Relations Online)\nHousehold stockpiling portal: enjoyable food stocks at home (Ministry of Agriculture, Forestry and Fisheries)\nEmergency grab bag",
+   "reviewed": false
+  },
+  "311fbdeea09fa3c0": {
+   "source": "飲料水 3日分（1人1日3リットルが目安）\n※大規模災害発生時には、「1週間分」の備蓄が望ましいとされています。",
+   "text": "Drinking water for 3 days (a guide is 3 litres per person per day)\n* For large-scale disasters, a stock for \"1 week\" is considered desirable.",
    "reviewed": false
   },
   "9fbf8af6ec13b84f": {
@@ -466,9 +471,9 @@
    "text": "In case of emergency, carry a radio, a mobile phone and a spare battery.\nFor winter mountain climbing, get information from the mountain-related websites below and similar sources, and follow the rules.",
    "reviewed": false
   },
-  "460f415bb269c9be": {
-   "source": "視界が悪くなったら、動き回らずに天候の回復を待ちましょう。\n遭難したら、携行した無線機や携帯電話で必要に応じて110番や119番通報し救助を求め、状況や現在地の地形など分かる限りの情報を伝えましょう。\n救助まで時間が掛かりそうな場合は、携帯電話等の電池消費を抑えるためにこまめに電源を切り、低温による動作不良を避けるために、体に近い場所に置いて暖めておきましょう。\nその場にとどまらないといけない場合は、目印になるものを木などに付け、根元などに雪洞を作ってその中で寒さをしのぎ、カイロがあれば暖を取り、救助隊を待ちましょう。むやみに動き回るのはやめましょう\n谷川岳（西黒尾根）\n出典：群馬県警察\n詳しくはこちらの資料をご覧ください。\n「令和７年冬山登山情報」（PDF、警察庁）\n山岳遭難救助隊長にきく 冬山登山 最低限の心がけ【字幕付】（政府広報オンライン）\n山岳事故防止キャンペーン（公益社団法人日本山岳・スポーツクライミング協会）\n雪崩による事故\n05",
-   "text": "If visibility becomes poor, do not move around; wait for the weather to recover.\nIf you get lost or stranded, call 110 or 119 as needed with the radio or mobile phone you are carrying to ask for rescue, and give as much information as you can, such as your situation and the terrain where you are.\nIf rescue looks likely to take time, turn off your mobile phone or similar often to save battery, and keep it close to your body to keep it warm and prevent it from failing in the cold.\nIf you have to stay where you are, attach something to a tree or similar as a marker, make a snow cave at its base or similar, shelter from the cold inside it, keep warm with a heat pack if you have one, and wait for the rescue team. Do not move around without good reason\nMt. Tanigawa (Nishikuro Ridge)\nSource: Gunma Prefectural Police\nFor details, see the materials here.\n\"Reiwa 7 (2025) winter mountain climbing information\" (PDF, National Police Agency)\nAsk the head of a mountain rescue team: the minimum to keep in mind for winter mountain climbing [with subtitles] (Government Public Relations Online)\nMountain accident prevention campaign (Japan Mountaineering and Sport Climbing Association)\nAvalanche accidents\n05",
+  "4422b40618dd66a0": {
+   "source": "視界が悪くなったら、動き回らずに天候の回復を待ちましょう。\n遭難したら、携行した無線機や携帯電話で必要に応じて110番や119番通報し救助を求め、状況や現在地の地形など分かる限りの情報を伝えましょう。\n救助まで時間が掛かりそうな場合は、携帯電話等の電池消費を抑えるためにこまめに電源を切り、低温による動作不良を避けるために、体に近い場所に置いて暖めておきましょう。\nその場にとどまらないといけない場合は、目印になるものを木などに付け、根元などに雪洞を作ってその中で寒さをしのぎ、カイロがあれば暖を取り、救助隊を待ちましょう。むやみに動き回るのはやめましょう\n谷川岳（西黒尾根）\n出典：群馬県警察\n詳しくはこちらの資料をご覧ください。\n「令和８年冬山登山情報」（PDF、警察庁）\n山岳遭難救助隊長にきく 冬山登山 最低限の心がけ【字幕付】（政府広報オンライン）\n山岳事故防止キャンペーン（公益社団法人日本山岳・スポーツクライミング協会）\n雪崩による事故\n05",
+   "text": "If visibility becomes poor, do not move around; wait for the weather to recover.\nIf you get lost or stranded, call 110 or 119 as needed with the radio or mobile phone you are carrying to ask for rescue, and give as much information as you can, such as your situation and the terrain where you are.\nIf rescue looks likely to take time, turn off your mobile phone or similar often to save battery, and keep it close to your body to keep it warm and prevent it from failing in the cold.\nIf you have to stay where you are, attach something to a tree or similar as a marker, make a snow cave at its base or similar, shelter from the cold inside it, keep warm with a heat pack if you have one, and wait for the rescue team. Do not move around without good reason\nMt. Tanigawa (Nishikuro Ridge)\nSource: Gunma Prefectural Police\nFor details, see the materials here.\n\"Reiwa 8 (2026) winter mountain climbing information\" (PDF, National Police Agency)\nAsk the head of a mountain rescue team: the minimum to keep in mind for winter mountain climbing [with subtitles] (Government Public Relations Online)\nMountain accident prevention campaign (Japan Mountaineering and Sport Climbing Association)\nAvalanche accidents\n05",
    "reviewed": false
   },
   "2fc18ee57899f5ae": {
