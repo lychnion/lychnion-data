@@ -17,7 +17,7 @@
       "licence_url": "https://www.jma.go.jp/jma/kishou/info/coment.html",
       "attribution": "出典：気象庁「大雪に関する情報について」（https://www.jma.go.jp/jma/kishou/know/snow/snow.html）を加工してLychnionが作成",
       "snapshot": "snapshots/jma-know-snow.txt",
-      "note": "Page read on 2026-12-25; it carries no date and uses the names of information valid since May 2026. Left out: the stages of information and the emergency calls before very heavy snow (already in jp.bousai.core), JPCZ, the 2018 events, example images. Headings written by us from words of the sections; one says that 気象防災速報（短時間大雪） is issued only in some areas."
+      "note": "Page read on 2026-12-25; it carries no date and uses the names of information valid since May 2026. Left out: the stages of information (already in jp.bousai.core), the calls for extra caution before very heavy snow (厳重警戒), JPCZ, the 2018 events, example images. Headings written by us from words of the sections; one says that 気象防災速報（短時間大雪） is issued only in some areas."
     },
     {
       "id": "jma-warning-kind",
@@ -94,7 +94,7 @@
       "licence_url": "https://www.caa.go.jp/terms_of_use/",
       "attribution": "出典：消費者庁「災害時にも活躍する携帯発電機やポータブル電源の事故と停電復旧後の通電火災に注意!」（https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_078/）を加工してLychnionが作成",
       "snapshot": "snapshots/caa-caution-078.txt",
-      "note": "Page date: 2024-08-27. Left out: portable power stations, securing furniture against earthquakes. Headings: the ones of the page, with 停電のとき and 一酸化炭素中毒 added."
+      "note": "Page date: 2024-08-27. Left out: portable power stations, securing furniture against earthquakes. The sentence on things that burn near heaters was moved behind the one on unplugging heaters. Headings: the ones of the page, with 停電のとき and 一酸化炭素中毒 added."
     },
     {
       "id": "caa-caution-079",
@@ -149,7 +149,7 @@
       "licence_url": "https://www.gov-online.go.jp/tos/",
       "attribution": "出典：政府広報オンライン「雪崩(なだれ)は最大で時速200㎞ものスピードに！雪崩から身を守るためには？」（https://www.gov-online.go.jp/article/201311/entry-8964.html）を加工してLychnionが作成",
       "snapshot": "snapshots/gov-online-entry-8964.txt",
-      "note": "Page date: 2026-01-23. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). The table of the two kinds is written as one line per cell, with the row names in front; the cells are unchanged. The sentence on reporting signs was put at the start of both passages on signs. The page credits only the photos of the signs to others (防災科学技術研究所, 新潟県), not the text; no photos are used. Left out: the conditions for avalanches (already in jp.bousai.core), what to do when caught (also there, and from a guidebook of another body), the part on plants on slopes and the way to measure an angle, numbers per prefecture, protection works."
+      "note": "Page date: 2026-01-23. Text read in the browser on 2026-12-25 (the site refuses scripted downloads). The table of the two kinds is written as one line per cell, with the row names in front; the cells are unchanged. The sentence on reporting signs was put at the start of both passages on signs. The page credits only the photos of the signs to others (防災科学技術研究所, 新潟県), not the text; no photos are used. Left out: the conditions for avalanches (most of them are in jp.bousai.core), what to do when caught (also there, and from a guidebook of another body), the part on plants on slopes and the way to measure an angle, numbers per prefecture, protection works."
     }
   ],
   "alerts": [],
