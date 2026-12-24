@@ -133,9 +133,11 @@ class Build(unittest.TestCase):
             self.assertIn("build it again", r.stderr)
             self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "1")
 
-    def test_export_of_untranslated_passages_needs_no_review(self):
+    def test_export_option_does_not_skip_the_review(self):
+        # Without "translate_to" the option is ignored and a package is built.
         r = self.build(alert(), flags=["--export-untranslated", str(self.dir / "out.json")])
-        self.assertNotIn("not reviewed", r.stderr)
+        self.assertIn("not reviewed", r.stderr)
+        self.assertFalse(self.out.exists())
 
 
 @unittest.skipUnless(shutil.which("dart"), "needs Dart")
@@ -158,8 +160,8 @@ class Sign(unittest.TestCase):
         return subprocess.run(["dart", "run", "tool/records.dart", *args], cwd=TOOL.parent,
                               capture_output=True, text=True)
 
-    def sign(self, name, text_en, manifest):
-        package = self.dir / f"{name}.sqlite"
+    def sign(self, name, text_en, manifest, suffix=".sqlite"):
+        package = self.dir / f"{name}{suffix}"
         db = sqlite3.connect(package)
         db.executescript("CREATE TABLE meta(key TEXT, value TEXT); INSERT INTO meta VALUES('version', '1');"
                          "CREATE TABLE alerts(id TEXT, text TEXT, text_en TEXT)")
@@ -171,7 +173,7 @@ class Sign(unittest.TestCase):
         items = self.dir / "items.json"
         items.write_text(json.dumps({"publisher": "lychnion", "items": [
             {"id": name, "kind": "package", "version": "1", "title": {"ja": "t"}, "licence": "t",
-             "files": [{"name": package.name, "path": str(package)}]}]}), encoding="utf-8")
+             "files": [{"name": f"{name}.sqlite", "path": str(package)}]}]}), encoding="utf-8")
         r = self.dart("sign", "--key", str(self.dir / "key"), "--public-key", self.pub,
                       "--items", str(items), "--records", str(self.dir / "records"), name)
         self.assertEqual((self.dir / "records" / name / "1.json").exists(), r.returncode == 0)
@@ -181,6 +183,9 @@ class Sign(unittest.TestCase):
         r = self.sign("reviewed", EN, reviewed())
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         r = self.sign("unreviewed", EN, alert())
+        self.assertIn("not reviewed", r.stdout + r.stderr)
+        self.assertNotEqual(r.returncode, 0)
+        r = self.sign("renamed", EN, alert(), suffix=".db")
         self.assertIn("not reviewed", r.stdout + r.stderr)
         self.assertNotEqual(r.returncode, 0)
         r = self.sign("stale", "An older text.", reviewed())

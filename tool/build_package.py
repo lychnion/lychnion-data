@@ -188,8 +188,7 @@ def _safety_lines():
 def main(manifest_path, max_chars=MAX_CHARS):
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     # Before any download: the app shows these lines as the safety advice.
-    # (--export-untranslated writes no package.)
-    if not EXPORT and (unreviewed := _safety_lines().problems(manifest)):
+    if unreviewed := _safety_lines().problems(manifest):
         sys.exit("\n".join(unreviewed))
     area = area_meta(manifest, manifest_path)
     if max_chars != MAX_CHARS:

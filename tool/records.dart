@@ -2332,8 +2332,8 @@ Future<void> _checkSafetyLines(
     if (path == null) {
       _fail('$id: a package needs a local file, to check its safety lines');
     }
-    // The app reads a package only from its .sqlite.
-    if (!path.endsWith('.sqlite')) continue;
+    // Every file of a package, whatever its name here or in the record:
+    // one that is not a package database fails the check.
     final ProcessResult r;
     try {
       r = await Process.run('python3', [
