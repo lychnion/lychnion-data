@@ -48,12 +48,16 @@ HAZARDS = {
 }
 
 
+_spec = importlib.util.spec_from_file_location(
+    "downloads", Path(__file__).resolve().parent / "downloads.py")
+downloads = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(downloads)
+
+
 def fetch(url, name):
     path = CACHE / name
     if not path.exists():
-        req = urllib.request.Request(url, headers={"User-Agent": "lychnion-map-builder"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            path.write_bytes(r.read())
+        downloads.download(url, path, "lychnion-map-builder", 120)
     return path
 
 

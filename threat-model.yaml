@@ -2,7 +2,7 @@
 # Regenerate after every change to threat-model.md.
 schema: threat-model-sidecar/v2
 project: lychnion-data
-prose_version: threat-model.md@sha256:6f87cc0d160976032172467bb6c513458ba565e582f9564795883caaf3ac02a3
+prose_version: threat-model.md@sha256:0aab17608eda978aa2555ae49b356058e4ea5626f3a577d027e227245ffe53e1
 model_status: accepted
 triage_policy: strict
 confidence:
@@ -105,7 +105,7 @@ host_side_effects:
   - signing
   - package-builds
   - map-builds
-  conditions: 'records.dart: sqlite3, sh -c stty, chmod; builds: textutil, swift, pmtiles'
+  conditions: 'records.dart: sqlite3, python3, sh -c stty, chmod; builds: textutil, swift, pmtiles'
   provenance:
     kind: maintainer
     date: 2026-12
@@ -1477,8 +1477,7 @@ properties_claimed:
     renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file
     newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also
     when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday
-    key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements
-    (candidate issue 1 in docs/threat-model-notes.md).
+    key; a key Lychnion revoked, or whose grant lapsed, is refused there.
   violation_symptoms:
   - integrity-bypass
   provenance:
@@ -1597,8 +1596,7 @@ properties_claimed:
   - map-builds
   tier: correctness-only
   conditions: 'a map build never reuses an incomplete download: the cached OSM extract and height tiles are either
-    complete or absent. This is the intended rule; today''s code does not keep it for the OSM extract (candidate
-    issue 2 in docs/threat-model-notes.md).'
+    complete or absent. A download is written to a .part file, compared with the size the server announced, and only then renamed (tool/downloads.py); without an announced size, a cut can go unnoticed.'
   violation_symptoms:
   - wrong-output
   provenance:

@@ -666,6 +666,44 @@ Future<Map<String, Object?>> _recordFor(
   };
 }
 
+/// Whose catalog a `--public-key` asks for (see [catalogOf]).
+enum CatalogOf {
+  /// Lychnion's: every check holds.
+  lychnion,
+
+  /// A key Lychnion's statements name, but that is not trusted any more
+  /// (revoked, or its grant lapsed).
+  formerKey,
+
+  /// Another publisher's, or a test's.
+  other,
+}
+
+/// Whose catalog `catalog --public-key` [key] (canonical) makes: Lychnion's
+/// for a root in [builtIn] and for every key [statements]
+/// (keys/lychnion.json) lead to, such as the everyday key (#49).
+CatalogOf catalogOf(
+  String key,
+  TrustedKeys builtIn,
+  List<KeyStatement> statements,
+) {
+  if (builtIn
+      .withStatements(statements)
+      .keysOf(attesterPublisher)
+      .contains(key)) {
+    return CatalogOf.lychnion;
+  }
+  final named = {
+    ...builtIn.keysOf(attesterPublisher),
+    for (final s in statements)
+      if (s.publisher == attesterPublisher) ...[
+        TrustedKeys.canonicalKey(s.oldKey),
+        if (s.newKey case final n?) TrustedKeys.canonicalKey(n),
+      ],
+  };
+  return named.contains(key) ? CatalogOf.formerKey : CatalogOf.other;
+}
+
 Future<void> _catalog(_Args args) async {
   // Before the options are read: another publisher's catalog (not with
   // Lychnion's own key, however it is spelled: that would only skip the
@@ -682,10 +720,18 @@ Future<void> _catalog(_Args args) async {
   final given0 = i >= 0 && i + 1 < args.rest.length
       ? canon(args.rest[i + 1])
       : null;
-  final othersCatalog =
-      i >= 0 &&
-      !(given0 != null &&
-          builtInPublishers.keysOf(attesterPublisher).contains(given0));
+  final whose = i < 0
+      ? CatalogOf.lychnion
+      : given0 == null
+      ? CatalogOf.other
+      : catalogOf(given0, builtInPublishers, await _lychnionStatements());
+  if (whose == CatalogOf.formerKey) {
+    _fail(
+      '--public-key: a key Lychnion no longer trusts (see $_lychnionKeys). '
+      "For Lychnion's catalog, leave --public-key out",
+    );
+  }
+  final othersCatalog = whose == CatalogOf.other;
   final items = _readJson(args.req('--items'));
   final dir = Directory(args.req('--records'));
   final base = args.req('--base');
@@ -700,7 +746,10 @@ Future<void> _catalog(_Args args) async {
       _fail('--mirror $m: not an http(s) address');
     }
   }
-  final given = _trust(args);
+  // Lychnion's catalog always starts from the built-in root: from a
+  // granted key alone, the root's own statements would not count (#49).
+  final asGiven = _trust(args);
+  final given = othersCatalog ? asGiven : builtInPublishers;
   final keyFiles = args.all('--keys');
   final givenDir = args.opt('--attestations');
   final noAttestations = args.flag('--no-attestations');

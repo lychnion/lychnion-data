@@ -611,7 +611,7 @@
       "property": "catalog-complete",
       "violation_symptom": "integrity-bypass",
       "severity_tier": "security",
-      "conditions": "Lychnion's catalog always carries Lychnion's signed status, every key statement of keys/lychnion.json and --keys, and every attestation in attestations/. It is written only when all of them fit in 2 MB; it stops at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday key; for a granted key this is the intended rule, and today's code leaves out the attestations and key statements (candidate issue 1 in docs/threat-model-notes.md).",
+      "conditions": "Lychnion's catalog always carries Lychnion's signed status, every key statement of keys/lychnion.json and --keys, and every attestation in attestations/. It is written only when all of them fit in 2 MB; it stops at any entry in attestations/ that is not a valid <publisher>/<signed time>.json at its own path (a link, a renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday key; a key Lychnion revoked, or whose grant lapsed, is refused there.",
       "provenance": "documented",
       "source": "README § Status"
     },
@@ -683,7 +683,7 @@
       "property": "no-incomplete-download-reused",
       "violation_symptom": "wrong-output",
       "severity_tier": "correctness",
-      "conditions": "a map build never reuses an incomplete download: the cached OSM extract and height tiles are either complete or absent. This is the intended rule; today's code does not keep it for the OSM extract (candidate issue 2 in docs/threat-model-notes.md).",
+      "conditions": "a map build never reuses an incomplete download: the cached OSM extract and height tiles are either complete or absent. A download is written to a .part file, compared with the size the server announced, and only then renamed (tool/downloads.py); without an announced size, a cut can go unnoticed.",
       "provenance": "documented",
       "source": "maintainer ruling, 2026-12"
     },
