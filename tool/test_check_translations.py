@@ -560,12 +560,11 @@ class Meaning(unittest.TestCase):
         self.passes((("under 12", "12歳未満"), ("aged 12 or over", "12歳以上"), ("over 38 °C", "38℃を超える"),
                      ("Do not give to children under 12.", "12歳未満の子どもには与えない。"),
                      ("Do not take more than 4 g a day.", "1日4gを超えて服用しないでください。"),
-                     ("Do not take more than 4 g a day.", "1日4gまでにしてください。"),
                      ("Never exceed 4 tablets in 24 hours.", "24時間に4錠を超えてはいけない。"),
                      ("above 104 °F or 40 °C", "104°Fまたは40°Cを超える"), ("at least 2 times a day", "少なくとも1日2回"),
                      ("Over the past 10 years it increased.", "過去10年間に増えた。")))
         # Lost on one side, or the same thing said the other way round
-        self.warned((("up to 1000 mg", "1000 mg"), ("at least 5 minutes", "5分"),
+        self.warned((("up to 1000 mg", "1000 mg"), ("Do not take more than 4 g a day.", "1日4gまでにしてください。"), ("at least 5 minutes", "5分"),
                      ("Do not eat for at least 2 hours.", "2時間以内は食べない。")))
 
     def test_dropped_unit(self):
@@ -646,7 +645,9 @@ class Meaning(unittest.TestCase):
 
     def test_limits_with_exceptions_and_negations(self):
         unless = "Do not take this unless you are 12 or older."
-        self.both_ways(self.passes, ((unless, "12歳未満は服用しないでください。"), (unless, "12歳以上でなければ服用しないでください。"),
+        self.warned(((unless, "12歳未満は服用しないでください。"),))
+        self.assertEqual(ct.check_numbers("12歳未満は服用しないでください。", "ja", unless, "en"), [])
+        self.both_ways(self.passes, ((unless, "12歳以上でなければ服用しないでください。"),
                                      ("Do not give it except to people aged 12 or older.", "12歳以上の人以外には与えない。"),
                                      ("aged 6 to under 12", "6歳以上12歳未満")))
         self.both_ways(self.flagged, (("Do not take this if you are under 12.", "12歳以上は服用しないでください。"),
@@ -690,10 +691,37 @@ class Meaning(unittest.TestCase):
                                       ("Boil 1 litre of water.", "塩1Lを沸かす。"), ("Dissolve 1 tsp of salt.", "砂糖小さじ1を溶かす。")))
 
     def test_more_ways_to_turn_a_limit(self):
-        self.both_ways(self.passes, (("Not for children under 12.", "12歳以上しか使えません。"),
-                                     ("Do not give it until the child is 12 or older.", "12歳未満には与えない。"),
-                                     ("Never carry it with fewer than 2 people.", "2人以上でないと運ばない。"),
-                                     ("Cool the burn for no less than 10 minutes.", "10分未満でやめずに冷やす。")))
+        # Correct: not an error, but always a warning, because the directions are opposite
+        pairs = (("Not for children under 12.", "12歳以上しか使えません。"),
+                 ("Not for children under 12.", "12歳以上しかしない。"),
+                 ("Do not give it until the child is 12 or older.", "12歳未満には与えない。"),
+                 ("Never carry it with fewer than 2 people.", "2人以上でないと運ばない。"),
+                 ("Cool the burn for no less than 10 minutes.", "10分未満でやめずに冷やす。"))
+        self.warned(pairs)
+        for en, ja in pairs:
+            self.assertEqual(ct.check_numbers(ja, "ja", en, "en"), [])
+        self.both_ways(self.passes, (("Cool it until it is below 40 °C.", "40℃未満になるまで冷ます。"),
+                                     ("However, give it to children under 12.", "しかし、12歳未満の子供には与える。"),
+                                     ("Constantly keep it at 40 °C or less.", "絶えず40℃以下に保つ。")))
+
+    def test_words_that_only_look_like_an_exception(self):
+        self.both_ways(self.flagged, (("However, give it to children under 12.", "しかし、12歳以上の子供には与える。"),
+                                      ("However, keep the water below 40 °C.", "しかし、お湯は40℃以上に保つ。"),
+                                      ("Also, keep the water below 40 °C.", "しかも、お湯は40℃以上に保つ。"),
+                                      ("Heat to at least 75 °C.", "75℃以下になるまで加熱する。"),
+                                      ("Cool it to below 40 °C.", "40℃以上になるまで冷ます。"),
+                                      ("Cool it until it is below 40 °C.", "40℃以上になるまで冷ます。"),
+                                      ("Wait until it is under 40 °C.", "40℃以上で待つ。"),
+                                      ("Constantly keep it at 40 °C or less.", "絶えず40℃以上に保つ。"),
+                                      ("Children under 12 can take it.", "もしかして12歳以上の子供が服用できる。")))
+
+    def test_amount_per_interval_and_range_labels(self):
+        self.both_ways(self.passes, (("Take 1 tablet every 6 hours.", "6時間に1錠服用する。"), ("Take 1 tablet every 6 hours.", "6時間につき1錠"),
+                                     ("Children in grades 1 to 3 can help.", "1〜3年生は手伝える。"), ("Check it every 5 minutes.", "5分刻みで確認する。")))
+        self.both_ways(self.flagged, (("Take 3 tablets every 6 hours.", "6時間に1錠服用する。"), ("Take 1 tablet every 6 hours.", "6時間、1錠服用する。"),
+                                      ("Check it for 5 minutes.", "5分刻みで確認する。")))
+        self.warned((("Replace it every 5 years.", "5年で交換する。"),))
+        self.assertEqual(ct.check_numbers("5年で交換する。", "ja", "Replace it every 5 years.", "en"), [])
 
     def test_kanji_numbers_before_units(self):
         self.passes((("50 mg", "五十mg"), ("100 mg", "百mg"), ("150 mL", "百五十mL"), ("200 milliliters", "二百ミリリットル"),

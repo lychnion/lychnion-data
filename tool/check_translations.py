@@ -617,13 +617,18 @@ _JA_AFTER = re.compile(NUM + r"\s?[^\d、。,!?()\s]{0,8}?(?:\([^()]{0,30}\))?\s
 _JA_BEFORE = re.compile(r"(?:(少なくとも|最低|最小|最短|下限)|最大|最高|最長|多くとも|上限)(?:でも|限|で|は|が)?\s*(?:約|およそ)?\s*"
                         r"(?:1 per-\w+\s+)?" + NUM)
 _NOT = {"en": re.compile(r"\b(?:not|no|never|cannot|avoid|without)\b|n['’]t\b", re.I),
-        "ja": re.compile(r"(?<!少)(?<!危)(?<!まっ)な(?:い|く|けれ)|ません|禁止|禁忌|避け|控え|(?:[せさらかめべけえばた]|わ(?!ずか))ず(?!ら)")}
+        "ja": re.compile(r"(?<!少)(?<!危)(?<!まっ)な(?:い|く|けれ)|ません|禁止|禁忌|避け|控え|(?:[せさらかめべけえばた]|わ(?!ずか))(?<!絶え)(?<!たえ)ず(?!ら)")}
 
 
 _NOT_NEAR = {"en": re.compile(r"(?:\b(?:not|never|cannot)\b|n['’]t\b)[^.,;:]{0,40}$", re.I),
              "ja": re.compile(r"^[^、,]{0,25}?(?:" + _NOT["ja"].pattern + ")")}
-_EXCEPT = {"en": re.compile(r"\b(?:unless|until|except|other than|(?:no one|nobody|anyone|anybody) but)\b", re.I),
-           "ja": re.compile(r"以外|を除|なければ(?!な[らりい])|でない限り|でないかぎり|でないと|しか|[るつ]まで")}
+_EXCEPT = {"en": re.compile(r"\b(?:unless|except|other than|(?:no one|nobody|anyone|anybody) but)\b", re.I),
+           "ja": re.compile(r"以外|を除|なければ(?!な[らりい])|でない限り|でないかぎり|でないと"
+                           r"|(?<!も)しか(?!し(?!ない|ません)|も(?!ら))[^。]{0,30}?(?:ない|ません)")}
+
+
+# "not until you are 12": an exception only in a negated sentence
+_UNTIL = {"en": re.compile(r"\buntil\b", re.I), "ja": re.compile(r"[るつ]まで")}
 
 
 def limits(t, lang):
@@ -655,8 +660,8 @@ def limits(t, lang):
             for m in _JA_BEFORE.finditer(clause):
                 hits.add((m.start(2), m[2], 1 if m[1] else -1))
                 clear.add(_canon(m[2]))
-        excepted = bool(_EXCEPT[lang].search(clause))
         nots = [m.span() for m in _NOT[lang].finditer(clause)]
+        excepted = bool(_EXCEPT[lang].search(clause) or nots and _UNTIL[lang].search(clause))
         for pos, n, way in hits:
             n = _canon(n)
             if lang == "en":
@@ -687,8 +692,9 @@ def check_limits(ta, la, tb, lb, au, bu):
     ("up to 4 tablets" / 「4錠」) a warning. A negation or an exception turns a
     limit round: "not more than 4" can be 「4まで」, "not unless you are 12 or
     older" 「12歳未満は…ない」. So a different direction is an error only when
-    both sentences have the same of these; otherwise a warning when the
-    turned limits differ ("not more than 4" / 「4以上」)."""
+    both sentences have the same of these; otherwise it is always a warning,
+    never silent. The same direction is a warning when only one side is
+    turned round ("not more than 4" / 「4以上」)."""
     x, xclear, xnear = limits(ta, la)
     y, yclear, ynear = limits(tb, lb)
     names = {1: "or more", -1: "or less"}
@@ -702,6 +708,9 @@ def check_limits(ta, la, tb, lb, au, bu):
             way, no = against[0]
             (warnings if no and timed else errors).append(
                 (f"limit {n}", f"{n} {names[way]} in the original, {n} {names[-way]} in the translation"))
+        elif any((b - a)[-way, no, out] for way, *_ in a - b for no in (True, False) for out in (True, False)):
+            warnings.append((f"limit {n}", f"{n} \"or more\" on one side, \"or less\" on the other, with a negation or an "
+                                           "exception: check that they mean the same"))
         elif sum(a.values()) == sum(b.values()) == 1 and _turned(*next(iter(a))) != _turned(*next(iter(b))) \
                 and n in xnear | ynear and not timed:
             warnings.append((f"limit {n}", f"the limit {n} is negated or has an exception on one side only"))
@@ -735,17 +744,19 @@ _JA_EVERY = rf"(?<!月){NUM}{_JA_SPAN}\s?{_JA_TIME}(?:くらい|ぐらい|程度
 _EVERY = {"en": (re.compile(rf"\bevery {NUM}{_SPAN}\s+{_EN_TIME}", re.I),
                  re.compile(rf"{NUM}{_SPAN}[\s-]+{_EN_TIME}\s+intervals?\b", re.I),
                  re.compile(rf"\bintervals? (?:of|(?:between [a-z ]{{1,20}})?is) {NUM}{_SPAN}\s+{_EN_TIME}", re.I)),
-          "ja": (re.compile(_JA_EVERY + r"(?:の?間隔|(?:が?経つ|が?たつ)?ごと|毎|おき|に\d+[回度])"),
+          "ja": (re.compile(_JA_EVERY + r"(?:の?間隔|(?:が?経つ|が?たつ)?ごと|毎|おき|刻み|に\d+[回度])"),
                  re.compile(rf"間隔[はをが]?(?:約|およそ)?{NUM}{_JA_SPAN}\s?{_JA_TIME}(?!以上)"))}
 # A gap to keep ("wait at least 4 hours before the next dose", 4時間以上あける) can
 # stand for "every 4 hours", but also for "do not eat for 4 hours".
 _GAP = {"en": (re.compile(rf"{NUM}{_SPAN}\s+{_EN_TIME}\s+(?:or more |or longer )?(?:apart|between|before (?:the next|another|taking|giving))\b", re.I),
                re.compile(rf"\bintervals? (?:of|(?:between [a-z ]{{1,20}})?is) (?:at least|about) {NUM}{_SPAN}\s+{_EN_TIME}", re.I)),
-        "ja": (re.compile(_JA_EVERY + r"(?:以上)?(?:の?間隔|(?:の間|ずつ)?を?(?:[あ空開]け(?!ず|な)|おい|置い)|が?(?:たっ|経っ|経過))"),
+        "ja": (re.compile(_JA_EVERY + r"(?:以上)?(?:の?間隔|(?:の間|ずつ)?を?(?:[あ空開]け(?!ず|な)|おい|置い)|が?(?:たっ|経っ|経過)"
+                          r"|に(?:つき)?\s?\d)"),  # 6時間に1錠: also "2 litres over 6 hours"
                re.compile(rf"間隔[はをが]?(?:約|およそ)?{NUM}{_JA_SPAN}\s?{_JA_TIME}以上"))}
 # Any other word that may say "every" near the number: 2分を目安に交代する
 _MAYBE_EVERY = {"en": re.compile(r"\b(?:every|each|intervals?|apart|between|again|repeat(?:ed)?|next|once|after|later|spaced?|gaps?|hourly)\b", re.I),
-                "ja": re.compile(r"間隔|[あ空開]け(?!ず|な)|(?:間|分|日|月|週|年)を?(?:おい|置い)|おき|ごと|毎|たっ|たつ|経|目安|再び|再度|もう[1一]|次の|次[はをに]|繰り返")}
+                "ja": re.compile(r"間隔|[あ空開]け(?!ず|な)|(?:間|分|日|月|週|年)を?(?:おい|置い)|おき|ごと|毎|たっ|たつ|経|目安|再び|再度|もう[1一]|次の|次[はをに]|繰り返"
+                                 r"|[間分日月週年]で(?:交換|取り替え|取りかえ|買い替え|更新)")}
 
 
 def intervals(t, lang, patterns=_EVERY):
@@ -883,7 +894,7 @@ _BARE = {"en": (r"\s*(?:$|[.;!?)](?!\d)|,(?!\s?\d)|\s(?:and|or|then|before|after
 
 
 # "day 3" = 3日目, "grade 6" = 6年生: the word stands before the number
-_LABEL = re.compile(r"\b(day|week|month|year|grade|class|level|phase|stage)s?\s+$", re.I)
+_LABEL = re.compile(r"\b(day|week|month|year|grade|class|level|phase|stage)s?\s+(?:\d+\s?(?:to|and|or|-)\s?)?$", re.I)
 _UNIT_WORDS = {"day": r"\bday|日", "week": r"\bweek|週", "month": r"\bmonth|月", "year": r"\byear|\bage|年|歳|才",
                "mm": r"mm|\bmillimet|ミリ", "cm": r"cm|\bcentimet|センチ", "m": r"\bm\b|\bmet(?:er|re)|(?<=\d)m(?![a-z])|メートル",
                "km": r"km|\bkilomet|キロ"}
