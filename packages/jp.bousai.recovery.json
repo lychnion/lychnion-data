@@ -1,0 +1,220 @@
+{
+ "id": "jp.bousai.recovery",
+ "title": "被災後の生活再建",
+ "language": "ja",
+ "version": "2026.12.2",
+ "area": [
+  "JP"
+ ],
+ "note": "The weeks after a disaster (issue #44): 罹災証明書, damage surveys, support money, housing and repair, tax, loans, fraud. National government pages under PDL1.0 only; whole sentences as published, chosen sections. Amounts that are set anew every year (e.g. the limit for 応急修理) are left out on purpose.",
+ "sources": [
+  {
+   "id": "gov-online-saisho",
+   "title": "住まいが被害を受けたとき　最初にすること",
+   "publisher": "政府広報オンライン",
+   "url": "https://www.gov-online.go.jp/article/202003/entry-9034.html",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.gov-online.go.jp/tos/",
+   "attribution": "出典：政府広報オンライン「住まいが被害を受けたとき　最初にすること」（https://www.gov-online.go.jp/article/202003/entry-9034.html）を加工して作成",
+   "snapshot": "snapshots/gov-online-entry-9034.txt",
+   "note": "Page date: 2025-09-08. Text saved from the browser on 2026-12-24 (the site refuses scripted downloads). Left out: power, gas (the steps come from an industry body), water and toilets; the limits for 応急修理 (73万9千円, 35万8千円) and 障害物の除去 (14万3千9百円), because the limits are set anew every year and the 2026 ones are higher; the sentences on who can get 応急修理 (without the outdated amounts they would leave out 準半壊; the 総務省 guide has the conditions)."
+  },
+  {
+   "id": "soumu-chiba-shien",
+   "title": "令和８年８月千葉豪雨及び令和8年台風第25号により被災された方への生活支援 窓口案内（ガイドブック）",
+   "publisher": "総務省千葉行政監視行政相談センター",
+   "url": "https://www.soumu.go.jp/main_content/001087238.pdf",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+   "attribution": "出典：「令和８年８月千葉豪雨及び令和8年台風第25号により被災された方への生活支援 窓口案内（ガイドブック）」（総務省）（https://www.soumu.go.jp/main_content/001087238.pdf）を加工して作成",
+   "snapshot": "snapshots/soumu-chiba-shien-guidebook.txt",
+   "note": "Document date: 2026-12-23 (50th edition); the file at this address is replaced often. Made for one disaster in Chiba: only its general explanations are used. Contact lists, deadlines, places and repair limits left out. Some headings were extended with words from their own section, so that search tells the parts apart: 罹災証明書の再申請 判定に納得がいかず再調査を希望される場合; 住宅の応急修理 対象者."
+  },
+  {
+   "id": "soumu-kumamoto-shien",
+   "title": "令和8年熊本地震により被災された皆様への生活支援 窓口案内（熊本県版ガイドブック）",
+   "publisher": "総務省熊本行政評価事務所",
+   "url": "https://www.soumu.go.jp/main_content/001084949.pdf",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+   "attribution": "出典：「令和8年熊本地震により被災された皆様への生活支援 窓口案内（熊本県版ガイドブック）」（総務省）（https://www.soumu.go.jp/main_content/001084949.pdf）を加工して作成",
+   "snapshot": "snapshots/soumu-kumamoto-shien-guidebook.txt",
+   "note": "Document date: 2026-12-01 (20th edition); the file at this address is replaced often. Made for one earthquake: only general explanations, and the rented temporary housing as offered there. Contact lists, deadlines, places, repair limits and the page of photos from 内閣府 left out. Headings joined from the title and the subtitle: 罹災（りさい）証明書の発行 被害状況調査; 被災者生活再建支援金の支給 支援金の申請等."
+  },
+  {
+   "id": "mlit-hisai-seido",
+   "title": "被災マンション再生等のための制度解説",
+   "publisher": "国土交通省",
+   "url": "https://www.mlit.go.jp/jutakukentiku/house/content/001994102.pdf",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.mlit.go.jp/link.html",
+   "attribution": "出典：「被災マンション再生等のための制度解説」（国土交通省）（https://www.mlit.go.jp/jutakukentiku/house/content/001994102.pdf）を加工して作成",
+   "snapshot": "snapshots/mlit-hisai-mansion-seido.txt",
+   "note": "Document date: March 2026 (令和８年３月). Sections 2.3 and 8.1 only. Table 2-3 (damage levels) is written as one line per level; the cells are unchanged. Headings extended with words from the section: 罹災証明の申請 マンションの場合; 罹災証明の申請 損害箇所の撮影."
+  },
+  {
+   "id": "nta-kurashi-saigai",
+   "title": "暮らしの税情報（令和８年度版） 災害等にあったとき",
+   "publisher": "国税庁",
+   "url": "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/04_4.htm",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.nta.go.jp/chuijiko/copy.htm",
+   "attribution": "出典：「暮らしの税情報」（国税庁）（https://www.nta.go.jp/publication/pamph/koho/kurashi/html/04_4.htm）を加工して作成",
+   "snapshot": "snapshots/nta-kurashi-saigai-r8.txt",
+   "note": "Edition: 令和８年度版 (2026). Saved on 2026-12-24 (the page is Shift_JIS, which the build does not read). The tables on 予定納税, 源泉徴収 and the comparison of the two methods left out."
+  },
+  {
+   "id": "nta-8004",
+   "title": "No.8004 災害により被害を受けたときの所得税の取扱い",
+   "publisher": "国税庁",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/saigai/8004.htm",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.nta.go.jp/chuijiko/copy.htm",
+   "attribution": "出典：国税庁ホームページ（https://www.nta.go.jp/taxes/shiraberu/taxanswer/saigai/8004.htm）",
+   "end_marker": "根拠法令等",
+   "skip_headings": [
+    ""
+   ],
+   "note": "Law as of 2026-04-01 (令和8年4月1日現在法令等), as the page says."
+  },
+  {
+   "id": "gov-online-loan",
+   "title": "大規模な自然災害でローンの返済が困難になったかたへ。「自然災害債務整理ガイドライン」をご利用ください。",
+   "publisher": "政府広報オンライン",
+   "url": "https://www.gov-online.go.jp/article/201607/entry-10613.html",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.gov-online.go.jp/tos/",
+   "attribution": "出典：政府広報オンライン「大規模な自然災害でローンの返済が困難になったかたへ。「自然災害債務整理ガイドライン」をご利用ください。」（https://www.gov-online.go.jp/article/201607/entry-10613.html）を加工して作成",
+   "snapshot": "snapshots/gov-online-entry-10613.txt",
+   "note": "Page date: 2025-08-18. Text saved from the browser on 2026-12-24 (the site refuses scripted downloads). Left out: the steps of the procedure (credited to 自然災害被災者債務整理ガイドライン運営機関, a third party), bankruptcy law, phone numbers, the COVID-19 column. Heading joined: ガイドラインを利用できるかた 要件."
+  },
+  {
+   "id": "gov-online-trouble",
+   "title": "被災地以外でも発生！自然災害に関連した消費者トラブル",
+   "publisher": "政府広報オンライン",
+   "url": "https://www.gov-online.go.jp/article/201602/entry-9668.html",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.gov-online.go.jp/tos/",
+   "attribution": "出典：政府広報オンライン「被災地以外でも発生！自然災害に関連した消費者トラブル」（https://www.gov-online.go.jp/article/201602/entry-9668.html）を加工して作成",
+   "snapshot": "snapshots/gov-online-entry-9668.txt",
+   "note": "Page date: 2025-10-17. Text saved from the browser on 2026-12-24 (the site refuses scripted downloads). Left out: most of the example cases, cancelled trips, the column on 劇場型勧誘."
+  },
+  {
+   "id": "caa-gienkin",
+   "title": "震災に関する義援金(ぎえんきん)詐欺に御注意ください",
+   "publisher": "消費者庁",
+   "url": "https://www.caa.go.jp/disaster/caution_001/index.html",
+   "licence": "PDL1.0",
+   "licence_url": "https://www.caa.go.jp/terms_of_use/",
+   "attribution": "出典：消費者庁ウェブサイト（https://www.caa.go.jp/disaster/caution_001/index.html）",
+   "end_marker": "不当な寄附勧誘はNO!",
+   "skip_headings": [
+    ""
+   ],
+   "note": "No date on the page; read on 2026-12-24, when 消費者庁 linked it for the 2026 Kumamoto earthquake."
+  }
+ ],
+ "alerts": [],
+ "gaps": [
+  "防災庁 (bousai.go.jp) pages on 罹災証明, 被害認定, 被災者生活再建支援 and 災害救助法 are the best sources, but the site has no licence since 2026-11-02 (issue #17). Not used.",
+  "Second survey (再調査): only one short official sentence under a clear licence; how to ask, and by when, differs by city.",
+  "Not covered: amounts of 応急修理 (new every year), the table of 被災者生活再建支援金 amounts, 義援金, help for businesses and farms, schools, work and unemployment, health."
+ ],
+ "synonyms": {
+  "り災証明": [
+   "罹災証明"
+  ],
+  "被災証明": [
+   "罹災証明"
+  ],
+  "再審査": [
+   "再調査"
+  ],
+  "二次調査": [
+   "再調査"
+  ],
+  "不服": [
+   "再調査",
+   "納得"
+  ],
+  "仮設住宅": [
+   "応急住宅",
+   "応急仮設住宅"
+  ],
+  "みなし仮設": [
+   "賃貸型応急住宅"
+  ],
+  "修理": [
+   "応急修理"
+  ],
+  "税金": [
+   "所得税",
+   "減免"
+  ],
+  "ローン": [
+   "債務整理"
+  ],
+  "詐欺": [
+   "悪質商法",
+   "便乗商法"
+  ],
+  "赤い紙": [
+   "応急危険度判定"
+  ]
+ },
+ "notice": {
+  "ja": [
+   "支援の金額や制度は変わります。各ページの日付のあとに変わっていることがあります。",
+   "申請の期限・場所・必要書類は市区町村ごとに決まります。対象になるかどうかは市区町村が決めますので、必ずお住まいの市区町村の窓口に確認してください。",
+   "一部の説明は、特定の災害（令和８年熊本地震、千葉豪雨）のための国の案内から取っています。"
+  ],
+  "en": [
+   "Amounts and rules change. They may have changed since the date of each page.",
+   "Each city sets its own dates, places and papers for applications, and the city decides who gets help. Always check with your city's help desk (窓口).",
+   "Some explanations come from national guides made for one disaster (the 2026 Kumamoto earthquake, the 2026 Chiba heavy rain)."
+  ]
+ },
+ "name": {
+  "ja": "被災後の手続き",
+  "en": "After a disaster"
+ },
+ "icon": "book",
+ "suggestions": {
+  "ja": [
+   {
+    "icon": "book",
+    "text": "罹災証明の申請には何が必要？"
+   },
+   {
+    "icon": "health_and_safety",
+    "text": "罹災証明の再調査を頼むには？"
+   },
+   {
+    "icon": "healing",
+    "text": "壊れた家の応急修理は頼める？"
+   },
+   {
+    "icon": "book",
+    "text": "保険で無料で直せると言われたら？"
+   }
+  ],
+  "en": [
+   {
+    "icon": "book",
+    "text": "What do I need to apply for a disaster certificate?"
+   },
+   {
+    "icon": "health_and_safety",
+    "text": "What if I disagree with the damage survey?"
+   },
+   {
+    "icon": "healing",
+    "text": "Can I get emergency repairs for my damaged house?"
+   },
+   {
+    "icon": "book",
+    "text": "Someone says insurance will pay for free repairs. Is it safe?"
+   }
+  ]
+ }
+}

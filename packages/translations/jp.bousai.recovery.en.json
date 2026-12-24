@@ -1,0 +1,412 @@
+{
+ "headings": {
+  "1.過去に寄せられた事例・手口": "1. Past cases and methods",
+  "2.消費者へのアドバイス": "2. Advice for consumers",
+  "【事例2-1】屋根の修理に「火災保険の保険金が使える」と業者に勧誘された": "[Case 2-1] A builder said \"the money from your fire insurance can be used\" for roof repairs",
+  "【事例2-2】不安をあおられ、工事の契約を強いられた": "[Case 2-2] Made to feel anxious and pushed into a contract for building work",
+  "ガイドラインを利用した手続きの流れは？": "How does the procedure under the Guideline work?",
+  "ガイドラインを利用できるかた": "Who can use the Guideline",
+  "ガイドラインを利用できるかた 要件": "Who can use the Guideline: conditions",
+  "ボランティアの手助け": "Help from volunteers",
+  "マイナポータルからの罹災証明書のオンライン申請": "Applying online for a disaster damage certificate (罹災証明書) through Mynaportal (マイナポータル)",
+  "メリット1：個人信用情報として登録されないため、新たな借入れに影響が及びません。": "Advantage 1: It is not registered as personal credit information, so it does not affect new borrowing.",
+  "メリット2：国の補助により弁護士等の「登録支援専門家」が無料で手続きを支援します。": "Advantage 2: With a subsidy from the national government, \"registered support experts\" (登録支援専門家) such as lawyers help with the procedure free of charge.",
+  "メリット3：財産の一部をローンの支払いに充てずに手元に残すことができます。": "Advantage 3: You can keep part of your property and do not have to use it to pay the loan.",
+  "不安や疑問を感じたとき、トラブルに遭ったときは・・・": "When you feel worried or unsure, or when you have had trouble",
+  "仮設住宅など当面の住まいのあっせん": "Help with a place to live for the time being, such as temporary housing (仮設住宅)",
+  "住まい・生活への公的支援": "Public support for housing and daily life",
+  "住宅などの修理・リフォーム――強引な勧誘、施工不良、便乗商法など": "Repairs and renovation of homes: pushy sales, poor work, businesses taking advantage of a disaster",
+  "住宅などの賃貸契約――家主が修理してくれない、など": "Rental contracts for homes: the landlord does not make repairs, and similar cases",
+  "住宅など建物に関する消費者トラブルの状況は？": "What consumer troubles happen with homes and other buildings?",
+  "住宅の応急修理": "Emergency repair of homes (応急修理)",
+  "住宅の応急修理 対象者": "Emergency repair of homes (応急修理): who can get it",
+  "住宅の緊急の修理制度": "Urgent repair scheme for homes (緊急の修理)",
+  "公共料金の減免措置": "Reductions and other measures for utility charges",
+  "内容": "Details",
+  "土地・建物の権利証（登記済証等）を紛失した場合等": "If you have lost the title documents for land or buildings (権利証), and similar cases",
+  "地震保険における区分": "Damage levels in earthquake insurance",
+  "大規模な自然災害でローンの返済が困難になったときは？": "When a major natural disaster has made it hard to repay your loans",
+  "家の中の写真の撮り方のポイント": "Tips for taking photos inside the house",
+  "家の修理などにまつわる不審な勧誘への注意": "Beware of suspicious sales approaches about house repairs and similar matters",
+  "家の外の写真の撮り方のポイント": "Tips for taking photos of the outside of the house",
+  "家屋等の公費解体制度": "Demolition of houses and other buildings at public expense (公費解体)",
+  "市町村税の特別措置": "Special measures for municipal taxes",
+  "年金保険料の免除等": "Exemption from pension contributions, and related matters",
+  "建物の被害の程度を判定する他の制度との関係": "How this relates to other systems that judge the degree of damage to a building",
+  "悪質商法・詐欺的行為――実態の曖昧な投資勧誘や募金勧誘、義援金詐欺、など": "Dishonest sales and fraud: vague investment offers, requests for donations, relief money fraud (義援金詐欺) and others",
+  "所得税の全部又は一部の軽減（確定申告）": "Reduction of all or part of income tax (final tax return, 確定申告)",
+  "概要": "Overview",
+  "災害の被害認定基準（令和３年６月24日付府政防670号内閣府政策統括官（防災担当））": "Damage certification standards for disasters (府政防 No. 670 of June 24, Reiwa 3 (2021), Director-General for Disaster Management, Cabinet Office)",
+  "災害弔慰金、災害障害見舞金": "Disaster condolence money (災害弔慰金) and disaster disability money (災害障害見舞金)",
+  "災害弔慰金・見舞金の支給": "Payment of disaster condolence money (災害弔慰金) and sympathy money (見舞金)",
+  "災害復興住宅融資": "Housing loans for recovery from disasters (災害復興住宅融資)",
+  "災害援護資金貸付金": "Disaster relief loans (災害援護資金貸付金)",
+  "片付けや修復作業をするとき": "When you clean up and do repair work",
+  "申告・納付などの期限の延長": "Longer deadlines for tax returns, tax payments and similar",
+  "納税の猶予": "Postponement of tax payment (納税の猶予)",
+  "罹災証明の申請": "Applying for a disaster damage certificate (罹災証明)",
+  "罹災証明の申請 マンションの場合": "Applying for a disaster damage certificate (罹災証明): condominiums",
+  "罹災証明の申請 損害箇所の撮影": "Applying for a disaster damage certificate (罹災証明): photos of the damage",
+  "罹災証明書と住まい・生活への公的支援": "The disaster damage certificate (罹災証明書) and public support for housing and daily life",
+  "罹災証明書の再申請 判定に納得がいかず再調査を希望される場合": "Applying again for a disaster damage certificate (罹災証明書): when you do not agree with the result and want a second survey (再調査)",
+  "罹災証明書の申請に関する必要書類等": "Documents needed to apply for a disaster damage certificate (罹災証明書)",
+  "罹災証明書の発行手続き": "How a disaster damage certificate (罹災証明書) is issued",
+  "罹災証明書（災害に係る住家の被害認定）": "Disaster damage certificate (罹災証明書): certification of damage to homes in a disaster",
+  "罹災（りさい）証明書の発行": "Issue of disaster damage certificates (罹災証明書)",
+  "罹災（りさい）証明書の発行 被害状況調査": "Issue of disaster damage certificates (罹災証明書): the damage survey",
+  "罹災（被災）証明書の発行": "Issue of disaster damage certificates (罹災証明書) and certificates for other damaged property (被災証明書)",
+  "自然災害を口実にした消費者トラブルの状況は？": "What consumer troubles use a natural disaster as an excuse?",
+  "被害状況を写真で記録する": "Record the damage in photos",
+  "被災建築物応急危険度判定": "Emergency safety check of damaged buildings (被災建築物応急危険度判定)",
+  "被災者のための住宅提供": "Housing for people affected by a disaster",
+  "被災者生活再建支援金": "Support money for rebuilding the lives of disaster victims (被災者生活再建支援金)",
+  "被災者生活再建支援金の支給 支援金の申請等": "Payment of the support money for rebuilding lives (被災者生活再建支援金): how to apply",
+  "被災証明書の申請に関する必要書類等": "Documents needed to apply for a certificate for other damaged property (被災証明書)",
+  "賃貸型応急住宅の供与": "Rented temporary housing (賃貸型応急住宅)",
+  "通帳、保険証書、印鑑を紛失した場合": "If you have lost your bankbook, insurance policy or personal seal",
+  "障害物の除去": "Removal of obstacles (障害物の除去)",
+  "震災に関する義援金(ぎえんきん)詐欺に御注意ください": "Beware of earthquake relief money fraud (義援金詐欺)"
+ },
+ "passages": {
+  "06e975266fb6d43c": {
+   "source": "災害弔慰金とは、災害弔慰金の支給等に関する法律（昭和48年法律第82号。以下「災害弔慰金法」という。）第３条に基づき、一定の自然災害により死亡した方のご遺族に対し、弔慰金が支給される制度であり、支給額は、生計維持者が死亡した場合は500万円、その他の者が死亡した場合は250万円となります。\n災害障害見舞金とは、災害弔慰金法第８条に基づき、一定の自然災害により重度の障害を受けた方に対し、見舞金が支給される制度であり、支給額は、生計維持者の場合は250万円、その他の者の場合は125万円となります。",
+   "text": "Disaster condolence money (災害弔慰金) is paid to the families of people who died in certain natural disasters, under Article 3 of the Act on Provision of Disaster Condolence Grant (災害弔慰金の支給等に関する法律, Act No. 82 of Showa 48 (1973), \"the Act\" below). The amount is 5,000,000 yen if the person who died was the main earner of the household, and 2,500,000 yen if another person died.\nDisaster disability money (災害障害見舞金) is paid to people who were left with a severe disability by certain natural disasters, under Article 8 of the Act. The amount is 2,500,000 yen for the main earner of the household, and 1,250,000 yen for other people.",
+   "reviewed": false
+  },
+  "090c19feff77bf05": {
+   "source": "電気、ガス、電話等の公共料金については、各事業者において、災害救助法の適用区域の被災者に対し、支払期限の延長、料金の減免、工事費の免除、修理費用の軽減等の特別措置が講じられる場合があります。",
+   "text": "For electricity, gas, telephone and other utility charges, each company may take special measures for disaster victims in areas where the Disaster Relief Act (災害救助法) is applied, such as extending payment deadlines, reducing or waiving charges, waiving construction costs, or lowering repair costs.",
+   "reviewed": false
+  },
+  "0c40967a16391c6c": {
+   "source": "家の被害状況を写真に撮っておきましょう。市区町村から罹災証明書（第4章「罹災証明書と住まい・生活への公的支援」参照）を取得して支援を受ける際や、損害保険を請求する際などに、たいへん役に立ちます。",
+   "text": "Take photos of the damage to your house. They are very useful when you get a disaster damage certificate (罹災証明書) from your city, ward, town or village (see chapter 4, \"The disaster damage certificate and public support for housing and daily life\") to receive support, and when you claim on property insurance.",
+   "reviewed": false
+  },
+  "0e355bbaca12e69e": {
+   "source": "ここで、損害箇所の撮影について、カメラ、スマートフォン等の手段は問われませんが、修理や片付けをした後に撮影してしまうと、正確な被害状況の調査、損害があったことの証明が困難となることから、修理や片付けの前に損害箇所を撮影することが必要です。",
+   "text": "You may use any device, such as a camera or a smartphone, to take photos of the damage. But if you take them after repairing or cleaning up, it becomes difficult to survey the damage correctly and to prove that there was damage. So you need to take photos of the damaged parts before you repair or clean up.",
+   "reviewed": false
+  },
+  "10e8ec64ba594fb9": {
+   "source": "災害によって大きな損害を受けた場合、固定資産税、住民税、国民健康保険税(保険料)、介護保険料等に関して、減免、徴収の猶予、申告・納付などの期間の延長等の救済措置が受けられる場合があります。\n詳しくは、各市町村の窓口にお問い合わせください。",
+   "text": "If you suffered major damage in a disaster, you may be able to get relief for fixed asset tax (固定資産税), resident tax (住民税), national health insurance tax (premiums), long-term care insurance premiums (介護保険料) and others, such as a reduction or exemption, a postponement of collection, or more time to file and pay.\nFor details, please ask at the help desk (窓口) of your municipality.",
+   "reviewed": false
+  },
+  "113436fe98944a81": {
+   "source": "破産手続・再生手続とは異なり、本ガイドラインに基づく債務整理の場合には、個人信用情報として登録されません。そのため、その後の新たな借入れにも影響が及びません。",
+   "text": "Unlike in bankruptcy and rehabilitation proceedings, debt restructuring under this Guideline is not registered as personal credit information. So it does not affect new borrowing afterwards.",
+   "reviewed": false
+  },
+  "1498c9a3588041de": {
+   "source": "罹災（被災）証明願、身分証明書の写し（運転免許証、マイナンバーカードなど）、被災現場の写真（被災物全体の写真、被害箇所が分かる写真）が必要です。",
+   "text": "You need the application form for the certificate (罹災（被災）証明願), a copy of proof of identity (driving licence, My Number Card or similar), and photos of the damage (photos of the whole damaged item, and photos that show the damaged parts).",
+   "reviewed": false
+  },
+  "15ddbad5ec66475e": {
+   "source": "土地・建物の権利証（登記済証・登記識別情報通知書）を紛失したことによって土地・建物の所有権等の権利を失うことはありません。",
+   "text": "Losing the title documents for land or buildings (権利証: 登記済証 or 登記識別情報通知書) does not make you lose ownership or other rights to the land or buildings.",
+   "reviewed": false
+  },
+  "169862f736455d74": {
+   "source": "災害後は、自然災害や家の修理などを口実とした消費者トラブルが多くなる傾向があります。不審な勧誘を受けたときは、「消費者ホットライン」（局番なしの188）にお電話を。最寄りの消費生活センターなどをご案内します。",
+   "text": "After a disaster, consumer troubles that use the natural disaster or house repairs as an excuse tend to increase. If you receive a suspicious sales approach, call the Consumer Hotline (消費者ホットライン, 188, no area code). It will direct you to your nearest consumer affairs centre (消費生活センター) or similar office.",
+   "reviewed": false
+  },
+  "1a9938bae2327b95": {
+   "source": "被災した住まいの片付けや修復作業は、ほこりなどを避け、釘や木材などでけがをしないような服装で行いましょう。焦らずに、体調を管理しながら作業を進めましょう。ボランティアの支援が得られることもありますので、手助けが必要なときは、災害ボランティアセンターに相談しましょう。",
+   "text": "When you clean up or repair a damaged home, wear clothes that keep out dust and protect you from injury by nails, wood and the like. Do not rush, and look after your health as you work. You may be able to get support from volunteers, so if you need help, ask a disaster volunteer centre (災害ボランティアセンター).",
+   "reviewed": false
+  },
+  "1f44030980098a9a": {
+   "source": "お住まいの市区町村に災害救助法が適用された場合、住家の全部又は一部に土石や竹木等の障害物が運び込まれ、日常生活に支障をきたすような場合、これらの土石や竹木等の除去に対する支援が受けられます。\n自力では当該障害物を除去できない方が対象です。\n詳しくはお住まいの市区町村に確認してください。",
+   "text": "If the Disaster Relief Act (災害救助法) is applied to your city, ward, town or village, and earth, stones, wood, bamboo or other obstacles were carried into all or part of your home and make daily life difficult, you can receive support to have them removed.\nIt is for people who cannot remove the obstacles by themselves.\nFor details, please check with your city, ward, town or village.",
+   "reviewed": false
+  },
+  "209bed5f105ee21c": {
+   "source": "被災した部屋ごとの全景を撮る\n被害箇所の「寄り」にて撮る。\nシステムキッチンや洗面台などの住宅設備、家電などの被害状況も撮っておく\n自動車、物置、農機具などの被害状況も撮っておく",
+   "text": "Take a photo of the whole of each damaged room\nTake close-up photos of the damaged parts.\nAlso take photos of damage to housing equipment such as fitted kitchens and washstands, and to home appliances\nAlso take photos of damage to cars, sheds, farm machines and the like",
+   "reviewed": false
+  },
+  "20bc0bb44ada24db": {
+   "source": "災害等により財産に相当の損失を受けたときは、所轄税務署長に申請をすることによって次のとおり納税の猶予を受けることができます。\n１ 損失を受けた日に納期限が到来していない国税\n〈イ〉損失を受けた日以後1年以内に納付すべき国税 納期限から1年以内\n〈ロ〉所得税等の予定納税や法人税・地方法人税・消費税の中間申告分 確定申告書の提出期限まで\n２ 既に納期限の到来している国税\n一時に納付することができないと認められる国税 原則として１年以内\n注：〈イ〉、〈ロ〉とも災害のやんだ日から2か月以内に申請する必要があります。",
+   "text": "If your property suffered considerable loss in a disaster or similar event, you can have tax payments postponed as follows by applying to the head of your tax office (税務署).\n1. National taxes that were not yet due on the day of the loss\n(A) National taxes to be paid within 1 year from the day of the loss: within 1 year from the payment deadline\n(B) Prepayments of income tax and the like, and interim returns for corporation tax, local corporation tax and consumption tax: until the deadline for the final tax return\n2. National taxes that were already due\nNational taxes that are recognised as impossible to pay all at once: in principle, within 1 year\nNote: For both (A) and (B), you need to apply within 2 months from the day the disaster ended.",
+   "reviewed": false
+  },
+  "21080b211f0e3100": {
+   "source": "罹災（被災）証明願、身分証明書の写し（運転免許証、マイナンバーカードなど）、被災現場の写真（建物全体の写真、被害箇所が分かる写真）が必要です。\n※自己判定方式による交付の場合を除き、被災現場の写真の提出は必須ではありませんが、早期の証明書交付のために、ご協力よろしくお願いします。\n※罹災者（被災者）もしくは同居している方以外が申請者の場合は、罹災証明願の下部にございます、委任状への記載が必要です。",
+   "text": "You need the application form for the certificate (罹災（被災）証明願), a copy of proof of identity (driving licence, My Number Card or similar), and photos of the damage (photos of the whole building, and photos that show the damaged parts).\nNote: Except when the certificate is issued by self-assessment (自己判定方式), you do not have to hand in photos of the damage, but please help by doing so, so that the certificate can be issued early.\nNote: If the person who applies is neither the disaster victim nor someone who lives with them, the letter of authorisation (委任状) at the bottom of the application form must be filled in.",
+   "reviewed": false
+  },
+  "2521c36922c6a182": {
+   "source": "災害援護資金貸付金とは、災害弔慰金法第10条に基づき、一定の自然災害による被災者に対し、生活再建のための貸付けを受けることができる制度であり、貸付限度額は350万円となります。",
+   "text": "Disaster relief loans (災害援護資金貸付金) are a scheme under Article 10 of the Act on Provision of Disaster Condolence Grant (災害弔慰金法). People affected by certain natural disasters can borrow money to rebuild their lives. The loan limit is 3,500,000 yen.",
+   "reviewed": false
+  },
+  "284a363b9e95351a": {
+   "source": "修理費の負担などについて、賃貸契約の内容をよく確認しましょう。",
+   "text": "Check carefully what your rental contract says about who pays for repairs and similar points.",
+   "reviewed": false
+  },
+  "2c64b3ca95588d8d": {
+   "source": "「地震保険」は、地震や噴火、又はこれらによる津波を原因として、建物や家財が損害を被った場合に保険金が支払われる保険です。\n支払われる保険金の額は、建物の損害の程度によって異なっており、「全損」、「大半損」、「小半損」、「一部損」の４つに分類されています。",
+   "text": "\"Earthquake insurance\" (地震保険) pays out when a building or household goods are damaged by an earthquake or a volcanic eruption, or by a tsunami caused by these.\nThe amount paid depends on the degree of damage to the building. There are 4 levels: \"total loss\" (全損), \"large half loss\" (大半損), \"small half loss\" (小半損) and \"partial loss\" (一部損).",
+   "reviewed": false
+  },
+  "2c9baafbf9c5590a": {
+   "source": "「罹災証明書」とは、地震等の災害によって被災した居住・所有する住家の被害の程度（大規模半壊、半壊等）を公的に証明する書面です。被災者生活再建支援金、各種融資、税金や保険料の減免等の申請に必要となる場合があります。\nまた、自動車など住家以外（店舗、事務所、倉庫、門、塀、車両などの動産）が被災した場合には、「被災証明書」を申請することができます。",
+   "text": "A \"disaster damage certificate\" (罹災証明書) is a document that officially certifies the degree of damage (such as 大規模半壊, largely half-destroyed, or 半壊, half-destroyed) to a home that you live in or own and that was damaged by an earthquake or other disaster. You may need it to apply for the support money for rebuilding lives (被災者生活再建支援金), various loans, reductions of taxes and insurance premiums, and so on.\nIf something other than a home was damaged, such as a car (shops, offices, warehouses, gates, walls, and movable property such as vehicles), you can apply for a \"certificate for other damaged property\" (被災証明書).",
+   "reviewed": false
+  },
+  "3737cc21d1c0a964": {
+   "source": "なお、マイナポータルからのオンライン申請には、マイナンバーカードまたはスマホ用署名用電子証明書設定済みのスマートフォンによる電子署名が必要となる場合があります。電子署名をしなかった場合には別途本人確認書類の提出が必要となる場合があります。",
+   "text": "For an online application through Mynaportal (マイナポータル), you may need to sign electronically with a My Number Card (マイナンバーカード) or a smartphone on which an electronic certificate for signatures has been set up. If you did not sign electronically, you may have to hand in identity documents separately.",
+   "reviewed": false
+  },
+  "3c718994bae04540": {
+   "source": "「住宅の緊急の修理制度」は、住宅が地震で被害を受けた後、雨水の侵入等を放置することにより被害が拡大することを防ぐため、住民からの申込みに基づき市町村が、屋根、外壁等の必要な部分に対して、施工者にブルーシートの展張等の修理を依頼するものです。\n修理業者に先に代金を支払ってしまうと、この制度は利用できません。",
+   "text": "The \"urgent repair scheme for homes\" (住宅の緊急の修理制度) is there to stop damage from spreading because rain gets in and nothing is done after an earthquake has damaged a home. Based on applications from residents, the municipality asks a builder to make repairs, such as putting up plastic sheets, on the parts that need it, such as the roof and outer walls.\nIf you pay the repair builder first, you cannot use this scheme.",
+   "reviewed": false
+  },
+  "45843e3ab3ae413d": {
+   "source": "「災害救助法」の適用により、被害を受けた住宅の応急修理について、住民からの申込みに基づき、市区町村が事業者に修理を依頼し、実施するものです。申込みにあたっては、ご自身で修理業者から見積書を取得するほか、罹災証明書や被災状況の写真等を提出していただく必要があります。\n本制度を利用した場合、今後、公費解体制度を利用できない場合があります。また、修理業者にすでに工事費を支払った場合は、制度の対象外となります。",
+   "text": "Under the Disaster Relief Act (災害救助法), the city, ward, town or village orders emergency repairs (応急修理) of damaged homes from a builder, based on applications from residents. To apply, you have to get an estimate from a repair builder yourself, and also hand in the disaster damage certificate (罹災証明書), photos of the damage and so on.\nIf you use this scheme, you may not be able to use the scheme for demolition at public expense (公費解体) later. If you have already paid the builder for the work, the scheme does not cover it.",
+   "reviewed": false
+  },
+  "48dcbbc057f7e390": {
+   "source": "それに加えて、主に以下のような要件を満たすことが必要です。\n災害が発生する以前に、対象債権者に対して負っている債務について期限の利益喪失事由に該当する行為がなかったこと\nこのガイドラインに基づく債務整理を行った場合に、破産手続や民事再生手続と同等額以上の回収を得られる見込みがあるなど、対象債権者にとっても経済的な合理性が期待できること\n債務者が事業の再建・継続を図ろうとする事業者の場合は、その事業に事業価値があり、対象債権者の支援により再建の可能性があること\nなど",
+   "text": "In addition, you have to meet conditions such as these.\nBefore the disaster, you had not done anything that would make you lose the right to repay in instalments (期限の利益) on your debts to the lenders concerned\nRestructuring the debt under this Guideline can be expected to make economic sense for the lenders too, for example because they are likely to recover at least as much as in bankruptcy or civil rehabilitation proceedings\nIf the debtor is a business owner who wants to rebuild or continue the business, the business has value and may be rebuilt with the support of the lenders\nand others",
+   "reviewed": false
+  },
+  "4d48d3cf4bed4d09": {
+   "source": "公的機関が、各家庭に電話等で義援金を求めることは考えられません。当該公的機関に確認しましょう。\n募っている団体等の活動状況や使途をよく確認し、納得した上で義援金を寄付しましょう。\n口座に振り込む場合は、振込先の名義をよく確認しましょう。\n不審に思ったとき、被害に遭ったときは、各地の消費生活センター等や警察まで御相談ください。\n各地の消費生活センター等(消費者ホットライン「188」番)\n最寄りの警察本部・警察署又は警察相談専用電話(「#9110」番)",
+   "text": "It is unthinkable that a public body would ask households for relief money by phone or similar means. Check with the public body concerned.\nCheck carefully what the group collecting the money does and how the money will be used, and give relief money only when you are satisfied.\nIf you pay by bank transfer, check the name of the account holder carefully.\nIf you find something suspicious or have been cheated, contact your local consumer affairs centre or the police.\nLocal consumer affairs centres (Consumer Hotline, 消費者ホットライン, 188)\nYour nearest police headquarters or police station, or the police consultation line (警察相談専用電話, #9110)",
+   "reviewed": false
+  },
+  "4f46e5a43925395b": {
+   "source": "災害の際の義援金をお願いしたいと訪問された。\n「○○市役所からです。義援金を募っています。あとから市の職員が訪問します。」と電話があった。\n「災害救済のために名産品を代引配達で送るので協力してほしい」と電話があった。\n災害復興支援団体を名乗り「震災で苦しんでいる人に義援金をお願いします」とのメールが届いた。\n災害の募金をしたら投資のツールを提供するという募金に応募したが全く儲からない。",
+   "text": "Someone visited and asked for relief money for a disaster.\nThere was a phone call: \"This is XX City Hall. We are collecting relief money. A city employee will visit you later.\"\nThere was a phone call: \"To help disaster victims, we will send you a local speciality by cash on delivery. Please support us.\"\nAn email came from someone claiming to be a disaster recovery support group: \"Please give relief money for people suffering from the earthquake.\"\nSomeone answered a call for disaster donations that promised an investment tool in return for a donation, but made no money at all.",
+   "reviewed": false
+  },
+  "527f127756ac8bdd": {
+   "source": "金融機関、証券会社、生命保険会社、損害保険会社等では預金通帳、保険証書や印鑑を紛失した場合でも、本人確認書類の提示により、預貯金の払戻しができます。また、本人確認書類を紛失してしまった場合でも、住所・氏名等から登録内容の一致を確認したうえで払戻しを行うことができます。",
+   "text": "Even if you have lost your bankbook, insurance policy or personal seal, banks, securities companies, life insurance companies, non-life insurance companies and others will let you withdraw your savings if you show identity documents. Even if you have lost your identity documents, you can withdraw money after they have checked that your address, name and other details match what is registered.",
+   "reviewed": false
+  },
+  "5706d891d69f7a36": {
+   "source": "・ ｢罹災証明書｣は、「住家」が対象で、カーポート、倉庫、門扉等は対象外です。\n・ 持ち家に限らず賃貸住宅の借主も申請が可能です。また、住民票がない場合でも実際に居住していれば申請が可能です。",
+   "text": "- The \"disaster damage certificate\" (罹災証明書) is for homes (住家). Carports, warehouses, gates and the like are not covered.\n- Not only owners: tenants of rented homes can also apply. Even if you have no residence record (住民票) there, you can apply if you actually live there.",
+   "reviewed": false
+  },
+  "6225e8a1d1bfd03c": {
+   "source": "「被災建築物応急危険度判定」とは、大地震で被災した建物について、その後の余震等で倒壊するリスクを応急的に判定して、その結果を「危険（赤）」、「要注意（黃）」、「調査済（緑）」の判定ステッカーで表示する仕組みです。\n判定結果を住民や歩行者等に情報提供することで、人命に係る二次的災害を防止することを目的としています。",
+   "text": "The \"emergency safety check of damaged buildings\" (被災建築物応急危険度判定) is a system that makes an emergency judgement of the risk that a building damaged in a major earthquake will collapse in aftershocks and the like, and shows the result with a sticker: \"dangerous (red)\" (危険), \"caution (yellow)\" (要注意) or \"inspected (green)\" (調査済).\nIts purpose is to prevent further disasters that threaten people's lives, by giving the results to residents, passers-by and others.",
+   "reviewed": false
+  },
+  "6435ad57f002aed2": {
+   "source": "債務整理の成立には、上記のとおり、ローンの借入先（金融機関等）の同意が必要となります。また、このガイドラインによる債務整理の結果として、収入や資産などの状況に応じた一定金額の返済が必要になる場合もあります。\n自然災害債務整理ガイドラインによる債務整理を希望する場合は、ローンの借入先の金融機関にお問い合わせください。",
+   "text": "As described above, the debt restructuring needs the agreement of the lenders (banks and others). Depending on your income, assets and other circumstances, you may also have to repay a certain amount as a result of debt restructuring under this Guideline.\nIf you want debt restructuring under the Natural Disaster Debt Restructuring Guideline (自然災害債務整理ガイドライン), please ask the bank or other lender of your loan.",
+   "reviewed": false
+  },
+  "6cc770cff7cc9eea": {
+   "source": "災害等の理由により申告・納付などをその期限までにできないときは、その理由のやんだ日から２か月以内の範囲でその期限を延長することができます。\n注：申告・納付等の期限延長の申請は、期限が経過した後でも行うことができますので、被災の状況が落ち着いてから、最寄りの税務署にご相談ください。",
+   "text": "If you cannot file a tax return, pay tax or do similar things by the deadline because of a disaster or a similar reason, the deadline can be extended by up to 2 months from the day that reason ended.\nNote: You can apply for an extension of the deadline for filing, paying and so on even after the deadline has passed, so please ask your nearest tax office (税務署) once your situation has settled down.",
+   "reviewed": false
+  },
+  "6d2cfc3011359438": {
+   "source": "業者の勧誘を受けて不安や疑問を感じたり、消費者トラブルに遭ったりしたときは、最寄りの消費生活センターにご相談ください。\n・消費者ホットライン（188）\n日本全国のお近くの消費生活相談窓口をご案内します。",
+   "text": "If a sales approach makes you worried or unsure, or if you have had consumer trouble, please ask your nearest consumer affairs centre (消費生活センター).\n- Consumer Hotline (消費者ホットライン, 188)\nIt directs you to a consumer advice desk near you, anywhere in Japan.",
+   "reviewed": false
+  },
+  "7268ecfb97c4b331": {
+   "source": "国民年金被保険者について、一定の要件に該当する場合は、申請に基づいて災害時の保険料が免除されます。",
+   "text": "People insured under the National Pension (国民年金) who meet certain conditions are exempted from contributions for the time of the disaster if they apply.",
+   "reviewed": false
+  },
+  "74422301aa993ab2": {
+   "source": "罹災証明書は、災害による住宅の被害の程度を証明するものです。支援金や災害義援金の受け取り、税金などの減免、仮設住宅への入居申請などの際に必要となります。",
+   "text": "A disaster damage certificate (罹災証明書) certifies how badly a home was damaged by a disaster. You need it when you receive support money or disaster relief money (義援金), ask for a reduction of or exemption from taxes and other charges, apply to move into temporary housing (仮設住宅), and so on.",
+   "reviewed": false
+  },
+  "7587280a25b0a300": {
+   "source": "熊本県及び熊本市では、令和８年熊本地震により住居が全壊等の被害を受け、自らの資力では住居が確保できない被災者に対し、民間賃貸住宅を借り上げて無償で提供します。\n入居期間は入居日から２年以内になります。",
+   "text": "Kumamoto Prefecture and Kumamoto City rent private rental housing and provide it free of charge to people whose home was completely destroyed (全壊) or similarly damaged by the Reiwa 8 (2026) Kumamoto earthquake and who cannot secure a home with their own means.\nYou can live there for up to 2 years from the day you move in.",
+   "reviewed": false
+  },
+  "7d3263166378d418": {
+   "source": "被災した家屋、事業所等で、「全壊」・「大規模半壊」・「中規模半壊」・「半壊」の被害を受けた家屋等について、所有者の申請に基づき、市町村が所有者に代わって、解体・撤去を行う制度です。",
+   "text": "Under this scheme, the municipality demolishes and removes damaged houses, business buildings and the like in place of the owner, based on the owner's application. It is for buildings that were \"completely destroyed\" (全壊), \"largely half-destroyed\" (大規模半壊), \"moderately half-destroyed\" (中規模半壊) or \"half-destroyed\" (半壊).",
+   "reviewed": false
+  },
+  "8184c6bd8cbf0e2d": {
+   "source": "「災害弔慰金の支給等に関する法律」に基づき、市内で住宅が５世帯以上滅失した災害等によって亡くなった方の遺族に対し、災害弔慰金が支給されます。\n支給の範囲・順位は、死亡した方の（１）配偶者、（2）子、（3）父母、（4）孫、（5）祖父母。\n※ 上記のいずれもが存在しない場合は、兄弟姉妹が受給することはできるが、死亡した者の死亡当時その者と同居し、又は生計を同じくしていた者に限られます。",
+   "text": "Under the Act on Provision of Disaster Condolence Grant (災害弔慰金の支給等に関する法律), disaster condolence money (災害弔慰金) is paid to the families of people who died in a disaster, for example one in which 5 or more homes in the city were destroyed.\nThe people who can receive it, in this order, are the deceased person's (1) spouse, (2) children, (3) parents, (4) grandchildren, (5) grandparents.\nNote: If there is none of these, brothers and sisters can receive it, but this is limited to those who lived with the deceased person or shared a household budget with them at the time of death.",
+   "reviewed": false
+  },
+  "819f74bf6d52a9cd": {
+   "source": "なお、この支援は、都道府県又は市区町村が修理業者に修理作業を委託し、その費用を支払うもので、被災者に費用が支給されるものではありません。\n詳しくはお住まいの市区町村に確認してください。",
+   "text": "Please note that in this support the prefecture or the city, ward, town or village orders the repair work from a builder and pays the cost. The money is not paid to the disaster victim.\nFor details, please check with your city, ward, town or village.",
+   "reviewed": false
+  },
+  "8500930cc39e92e3": {
+   "source": "住宅の損傷について不安をあおったり、契約を急がせる業者もいますが、住宅の修理などの工事をする際は、業者の説明をよく聞き、他の複数の業者から見積りを取ったり、周囲に相談したりして慎重に検討して判断しましょう。\n工事と保険金の請求をセットで契約させ、高額な手数料や解約料を請求される事例があります。保険会社に火災保険の保険金を請求するときは、必ず消費者自身が事実に基づいて行いましょう。\n訪問勧誘や電話勧誘などで契約した場合は、契約書面を受け取った日から8日間は、「クーリング・オフ制度」によって契約を取り消すことができます。",
+   "text": "Some businesses make you anxious about damage to your home or rush you into a contract. When you have repairs or other work done on your home, listen carefully to the builder's explanation, get estimates from several other builders, talk to people around you, and think it over carefully before you decide.\nThere are cases where people were made to sign a contract for the work and the insurance claim together and were then charged high fees or cancellation charges. When you claim fire insurance money from the insurance company, always do it yourself, based on the facts.\nIf you signed a contract because of a visit or a phone call from a seller, you can cancel it under the \"cooling-off system\" (クーリング・オフ制度) for 8 days from the day you received the contract document.",
+   "reviewed": false
+  },
+  "85af51799a1eab07": {
+   "source": "「自然災害債務整理ガイドライン」（正式名称：「自然災害による被災者の債務整理に関するガイドライン」）は平成27年（2015年）12月に取りまとめられた民間の自主的なルールであり、平成28年（2016年）4月から適用が開始されました。このガイドラインを利用することによって、住宅ローン等を借りている被災者が、破産手続などの法的な倒産手続きによらず、銀行などの金融機関との話合いにより、ローンの減額や免除を受けることができます。",
+   "text": "The \"Natural Disaster Debt Restructuring Guideline\" (自然災害債務整理ガイドライン; full name: 自然災害による被災者の債務整理に関するガイドライン) is a voluntary private-sector rule drawn up in December, Heisei 27 (2015) and in use since April, Heisei 28 (2016). With this Guideline, disaster victims who have a home loan or other loans can have the loans reduced or waived through talks with banks and other lenders, without legal insolvency procedures such as bankruptcy.",
+   "reviewed": false
+  },
+  "8a4309e22dfacaa2": {
+   "source": "発行された罹災証明書の判定について、その後新たな被害が確認されるなどして判定に納得がいかず再調査を希望される場合は、その申請が可能です。",
+   "text": "If you do not agree with the damage level on the disaster damage certificate (罹災証明書) that was issued, for example because new damage was found afterwards, and you want a second survey (再調査), you can apply for one.",
+   "reviewed": false
+  },
+  "9082c88dc89a441d": {
+   "source": "地震、火災、風水害などの災害によって、住宅や家財などに損害を受けたときは、確定申告で「所得税法」による雑損控除の方法、「災害減免法」による所得税の軽減免除による方法のどちらか有利な方法を選ぶことによって、所得税の全部又は一部を軽減することができます。",
+   "text": "If your home, household goods or other property were damaged by an earthquake, fire, storm, flood or other disaster, you can reduce all or part of your income tax in your final tax return (確定申告). You choose whichever is better for you: the deduction for casualty losses (雑損控除) under the Income Tax Act, or the reduction of or exemption from income tax under the Disaster Tax Relief Act (災害減免法).",
+   "reviewed": false
+  },
+  "9834536675c15299": {
+   "source": "この場合の住宅または家財とは、自己またはその者と生計を一にする配偶者その他の親族で、その年分の総所得金額等が62万円以下（注）である者が所有し、常時起居する住宅または日常生活に通常必要な家具、じゅう器、衣服、書籍その他の家庭用動産をいいますが、別荘や書画、骨とう、娯楽品等で生活に必要な程度を超えるものは含まれません。\n（注） 令和8年12月1日に施行され、令和8年分から適用される金額です。施行日前の適用関係などについては、「令和8年度税制改正（基礎控除の見直し等関係）Ｑ＆Ａ（令和8年5月）（PDF/298KB）」をご確認ください。\n具体的には、所得金額が500万円以下の方は所得税の全額が免除され、所得金額が500万円を超え750万円以下の方は所得税額の2分の1が、所得金額が750万円を超え1,000万円以下の方は所得税額の4分の1が、軽減されます。",
+   "text": "\"Home or household goods\" here means a home in which the owner normally lives, and furniture, utensils, clothes, books and other household movables that are normally needed for daily life. The owner must be you, or your spouse or another relative who shares your household budget and whose total income for the year is 620,000 yen or less (see note). It does not include holiday homes, or paintings, antiques, leisure goods and other things beyond what is needed for daily life.\n(Note) This amount took effect on December 1, Reiwa 8 (2026), and applies from the Reiwa 8 (2026) tax year. For the rules before that date and other points, please see \"Questions and answers on the Reiwa 8 (2026) tax reform (review of the basic deduction and others) (May, Reiwa 8 (2026)) (PDF/298KB)\".\nIn concrete terms, people with an income of 5,000,000 yen or less are exempted from all of their income tax. For people with an income of more than 5,000,000 yen and up to 7,500,000 yen, income tax is reduced by half (2分の1). For people with an income of more than 7,500,000 yen and up to 10,000,000 yen, it is reduced by a quarter (4分の1).",
+   "reviewed": false
+  },
+  "9e13ed43c7c11a2a": {
+   "source": "自然災害を口実にした便乗商法と思われる勧誘や不審な勧誘も起きています。便乗商法は、その時々で世間の注目を集めている話題を利用して、消費者の関心を引こうとします。特に大きな被害を伴う自然災害が起きた場合は、災害への関心の高まりを利用して、被災地の消費者はもとより被災地以外の消費者を狙った便乗商法などが現れる傾向があります。",
+   "text": "There are also sales approaches that seem to take advantage of a natural disaster, and other suspicious approaches. Businesses of this kind (便乗商法) use whatever topic has the public's attention at the time to interest consumers. Especially after a natural disaster with great damage, they tend to use the increased interest in disasters to target consumers in the disaster area, and also consumers elsewhere.",
+   "reviewed": false
+  },
+  "a168e55b8d0458fc": {
+   "source": "具体的には、債務者の被災状況や生活状況などの個別事情により異なりますが、預貯金などの財産の一部を「自由財産」として残すことができます。",
+   "text": "It depends on individual circumstances, such as how the debtor was affected by the disaster and how they live, but you can keep part of your savings and other property as \"free property\" (自由財産).",
+   "reviewed": false
+  },
+  "a181ff61943a4f24": {
+   "source": "ここでご紹介する「自然災害債務整理ガイドライン」を利用できるかたは、東日本大震災又は平成27年（2015年）9月2日以降に「災害救助法」（注）が適用された自然災害の影響によって、それまで抱えていた住宅ローンや自動車ローン、事業性ローンなどを返すことができない、又は近い将来に返せなくなることが確実と見込まれる個人又は個人事業者のかたです（法人（の債務）は対象となりません）。",
+   "text": "The \"Natural Disaster Debt Restructuring Guideline\" (自然災害債務整理ガイドライン) described here can be used by individuals and sole proprietors who cannot repay the home loans, car loans, business loans and other loans they already had, or who are certain to become unable to repay them in the near future, because of the Great East Japan Earthquake or a natural disaster to which the \"Disaster Relief Act\" (災害救助法) (see note) was applied on or after September 2, Heisei 27 (2015). (Corporations and their debts are not covered.)",
+   "reviewed": false
+  },
+  "ac0356e9610ede6f": {
+   "source": "本ガイドラインに基づく債務整理を的確かつ円滑に実施するために、弁護士などの「登録支援専門家」が、債務者及び債権者のいずれにも利害関係をもたない中立かつ公正な立場で本ガイドラインに基づく手続きを支援します。",
+   "text": "So that debt restructuring under this Guideline is carried out properly and smoothly, \"registered support experts\" (登録支援専門家) such as lawyers support the procedure from a neutral and fair position, with no interest in either the debtor or the lenders.",
+   "reviewed": false
+  },
+  "b340aae5eabb9ce9": {
+   "source": "ここでは、（１）被災建築物応急危険度判定、（２）罹災証明書（災害に係る住家の被害認定）、（３）地震保険における判定基準の概要を解説します。いずれも区分として似たような文言が使われていますが、同じ状態を意味しているわけではない、ということに留意してください。",
+   "text": "This part outlines the standards used in (1) the emergency safety check of damaged buildings (被災建築物応急危険度判定), (2) the disaster damage certificate (罹災証明書, certification of damage to homes in a disaster), and (3) earthquake insurance (地震保険). Please note that all of them use similar words for their levels, but these do not mean the same condition.",
+   "reviewed": false
+  },
+  "b3ca49b0d82564fa": {
+   "source": "「罹災証明書」は、住家の被害の程度を証明する公的な書類となります。大規模災害で住居が被害を受けたときに被災者が公的支援を受けるために必要なもので、「全壊」、「大規模半壊」、「中規模半壊」、「半壊」、「準半壊」、「一部損壊」の６つに分類されます。災害対策基本法に基づく仕組みであり、被災者からの申請に基づき、市町村が住居の被害調査を実施し、調査結果に応じて被害の程度を証明（被害認定）します。\n固定資産評価を参考に、原則として、部位（基礎、柱等）別の損害割合を算出し、それらを合計して住家全体の損害割合を算出して判定します。",
+   "text": "The \"disaster damage certificate\" (罹災証明書) is an official document that certifies the degree of damage to a home. Disaster victims need it to receive public support when their home was damaged in a major disaster. There are 6 levels: \"completely destroyed\" (全壊), \"largely half-destroyed\" (大規模半壊), \"moderately half-destroyed\" (中規模半壊), \"half-destroyed\" (半壊), \"nearly half-destroyed\" (準半壊) and \"partly damaged\" (一部損壊). The system is based on the Basic Act on Disaster Management (災害対策基本法). When a disaster victim applies, the municipality surveys the damage to the home and certifies the degree of damage according to the result (被害認定).\nIn principle, the damage ratio of each part (foundations, pillars and so on) is calculated with reference to the valuation for fixed asset tax, and these are added up to give the damage ratio of the whole home, which decides the level.",
+   "reviewed": false
+  },
+  "b64f2bb170e0026d": {
+   "source": "申請書に住民票、罹災証明書等の必要書類を添えて、被災当時に居住していた市町村に申請してください。",
+   "text": "Please apply to the municipality where you lived at the time of the disaster. Attach the necessary documents, such as your residence record (住民票) and disaster damage certificate (罹災証明書), to the application form.",
+   "reviewed": false
+  },
+  "b8515e872690e296": {
+   "source": "また、給与所得者が災害減免法により源泉所得税および復興特別所得税の徴収猶予または還付を受けた場合は年末調整されませんので、確定申告により所得税および復興特別所得税を精算することになります。\nこの軽減または免除に代えて雑損控除の適用を受けることもできます。",
+   "text": "If an employee had the collection of withholding income tax and special income tax for reconstruction postponed, or had these taxes refunded, under the Disaster Tax Relief Act (災害減免法), there is no year-end adjustment (年末調整). The employee settles the income tax and special income tax for reconstruction in a final tax return (確定申告).\nInstead of this reduction or exemption, you can also use the deduction for casualty losses (雑損控除).",
+   "reviewed": false
+  },
+  "c5165794b738729c": {
+   "source": "災害により住家が滅失した被災者のうち、自らの資力では住宅を確保出来ない方に対して、公営住宅、賃貸型応急住宅（民間賃貸住宅を借り上げたもの）等の提供がされる場合があります。",
+   "text": "People who lost their home in a disaster and cannot secure housing with their own means may be offered public housing (公営住宅), rented temporary housing (賃貸型応急住宅, private rental housing rented by the authorities) and so on.",
+   "reviewed": false
+  },
+  "c923e7b103d3ef3c": {
+   "source": "自然災害で屋根が破損した消費者宅を見知らぬ業者が訪問し、「火災保険に加入しているのならば、自然災害による破損箇所については保険金を請求でき、修理代金をまかなえる。請求手続を代行するので、是非修理工事を当社で」と勧誘され、屋根の修理工事を契約した。しかし、工事代金の見積りより少ない額の保険金しか下りなかったので解約したいと業者に伝えると、下りた保険金の額で工事をすると言う。業者が信用できないので解約したい。",
+   "text": "An unknown builder visited a consumer whose roof had been damaged in a natural disaster and said: \"If you have fire insurance, you can claim insurance money for the parts damaged by the natural disaster and pay for the repairs with it. We will make the claim for you, so please let us do the repair work.\" The consumer signed a contract for roof repairs. But the insurance paid less than the estimate for the work, and when the consumer told the builder they wanted to cancel, the builder said it would do the work for the amount the insurance had paid. The consumer cannot trust the builder and wants to cancel.",
+   "reviewed": false
+  },
+  "c97e9c26f7c33e26": {
+   "source": "住宅金融支援機構では、被災された方が被災住宅を復旧するために、建設、購入、補修等の資金の融資を行っています。\nこの融資は、建設、購入であれば災害で住宅が「全壊」、「大規模半壊」、「中規模半壊」又は「半壊」した旨の罹災証明書を交付されている方が、補修であれば罹災証明書を交付されている方が利用できます。",
+   "text": "The Japan Housing Finance Agency (住宅金融支援機構) lends money to people affected by a disaster to build, buy or repair a home so that they can restore their damaged housing.\nFor building or buying, this loan is for people who have been issued a disaster damage certificate (罹災証明書) stating that their home was \"completely destroyed\" (全壊), \"largely half-destroyed\" (大規模半壊), \"moderately half-destroyed\" (中規模半壊) or \"half-destroyed\" (半壊). For repairs, it is for people who have been issued a disaster damage certificate.",
+   "reviewed": false
+  },
+  "d0e5ae49e1299520": {
+   "source": "損害基準判定（住家の主要な構成要素の経済的被害の住家全体に占める存在割合）\n全壊 50%以上\n大規模半壊 40%以上50%未満\n中規模半壊 30%以上40%未満\n半壊 20%以上30%未満\n準半壊 10%以上20%未満\n準半壊に至らない(一部損壊) 10%未満",
+   "text": "Judgement by damage ratio (the economic damage to the main components of the home, as a share of the whole home)\nCompletely destroyed (全壊): 50% or more\nLargely half-destroyed (大規模半壊): 40% or more, less than 50%\nModerately half-destroyed (中規模半壊): 30% or more, less than 40%\nHalf-destroyed (半壊): 20% or more, less than 30%\nNearly half-destroyed (準半壊): 10% or more, less than 20%\nBelow nearly half-destroyed (partly damaged, 一部損壊): less than 10%",
+   "reviewed": false
+  },
+  "d8178c893e23cf20": {
+   "source": "申請主体としては、マンションの共用部分の罹災証明の申請主体は管理組合、各住戸の専有部分の罹災証明の申請主体は各区分所有者となることに留意が必要です。",
+   "text": "Please note who applies: for the shared parts of a condominium, the management association (管理組合) applies for the disaster damage certificate (罹災証明), and for the privately owned part of each home, the owner of that unit applies.",
+   "reviewed": false
+  },
+  "dc369bdbaca5976b": {
+   "source": "災害救助法が適用されると、民間賃貸住宅を借り上げた「賃貸型応急住宅」や新たに建設する「建設型応急住宅」への入居が、都道府県や市町村によってあっせんされます。また、公営住宅、UR賃貸住宅、国家公務員宿舎などがあっせんされることもあります。",
+   "text": "When the Disaster Relief Act (災害救助法) is applied, prefectures and municipalities help people move into \"rented temporary housing\" (賃貸型応急住宅), which is private rental housing rented by the authorities, or newly built \"constructed temporary housing\" (建設型応急住宅). They may also help you find a place in public housing, UR rental housing, housing for national government employees and so on.",
+   "reviewed": false
+  },
+  "dcc1cb3a811feac0": {
+   "source": "全ての要件を満たす方(世帯)が対象\n・ 当該災害により準半壊以上の住家被害を受けたこと\n※全壊の住家は、応急修理をすることにより居住が可能である場合は対象となります。\n・ 応急仮設住宅（民間賃貸住宅含む)を利用しないこと\n※被害を受けた住宅の工事中に限り、利用可能です。\n・ 自ら修理する資力がないこと（中規模半壊、半壊、準半壊の方）",
+   "text": "It is for people (households) who meet all of the conditions\n- The home was damaged in this disaster at the level of nearly half-destroyed (準半壊) or worse\nNote: A completely destroyed (全壊) home is covered if emergency repair makes it possible to live in it.\n- You do not use emergency temporary housing (応急仮設住宅, including private rental housing)\nNote: You can use it, limited to the time when the damaged home is being repaired.\n- You do not have the means to make the repairs yourself (for people whose home is 中規模半壊, moderately half-destroyed, 半壊, half-destroyed, or 準半壊, nearly half-destroyed)",
+   "reviewed": false
+  },
+  "e1e7b3aa421a5901": {
+   "source": "「被災者のためになる事業に投資しませんか」など、被災者への親切心につけこむようなあやしい勧誘も見られます。「話の内容があやしい」「よく理解できない」と思ったときは、話に乗らないようにしましょう。",
+   "text": "There are also suspicious approaches that take advantage of people's kindness towards disaster victims, such as \"Would you like to invest in a business that helps disaster victims?\" If you think \"this sounds suspicious\" or \"I do not really understand this\", do not go along with it.",
+   "reviewed": false
+  },
+  "e2ae382cc619b005": {
+   "source": "災害（注）によって住宅や家財に損害を受けたときは、災害減免法により所得税が軽減または免除されます。災害のあった年分の所得金額が1,000万円以下の方で、震災、風水害、火災等の災害によって受けた損害金額が住宅または家財の価額の2分の1以上で、かつ、雑損控除の適用を受けない場合は、所得金額に応じて所得税額が軽減または免除されます。\n（注）災害とは、震災、風水害等の天災の外、火災等の人為的災害で自己の意思によらないものをも含みます。したがって、失火を含みますが自己の放火は含みません。",
+   "text": "If your home or household goods were damaged by a disaster (see note), income tax is reduced or waived under the Disaster Tax Relief Act (災害減免法). It is for people whose income in the year of the disaster was 10,000,000 yen or less, whose damage from an earthquake, storm, flood, fire or other disaster was half (2分の1) or more of the value of the home or household goods, and who do not use the deduction for casualty losses (雑損控除). Income tax is reduced or waived depending on the amount of income.\n(Note) \"Disaster\" includes not only natural disasters such as earthquakes, storms and floods but also disasters caused by people, such as fires, that you did not intend. So it includes accidental fires but not arson by yourself.",
+   "reviewed": false
+  },
+  "e6aa736b5bb102d8": {
+   "source": "発行の窓口は市区町村です。申請すると、市区町村職員による被害認定調査が行われ、後日、調査結果に基づき罹災証明書が発行されます。\n手続きには、申請書・身分証明書などが必要になります。\n詳しくは、お住まいの市区町村にお問い合わせください。",
+   "text": "The city, ward, town or village office issues it. After you apply, its staff carry out a damage survey (被害認定調査), and the certificate (罹災証明書) is issued at a later date, based on the result of the survey.\nFor the procedure you need an application form, proof of identity and other documents.\nFor details, please ask your city, ward, town or village.",
+   "reviewed": false
+  },
+  "e85340311480224e": {
+   "source": "各市町村が被害状況調査を行います。この調査の前に、建物の撤去や修繕工事を実施する場合は特に、後日の被害認定ができるように、被害状況の写真をできるだけ多く撮影し、保管しておいてください。また、工事に係る事業者との契約書や見積書、領収書なども保管しておいてください。",
+   "text": "Each municipality carries out a survey of the damage. Especially if you demolish the building or have repair work done before this survey, please take as many photos of the damage as you can and keep them, so that the damage can be certified later. Please also keep the contracts, estimates, receipts and other papers from the builders who do the work.",
+   "reviewed": false
+  },
+  "f247831c3e6312dd": {
+   "source": "過去の震災時には、福祉団体や公的機関などを名乗り、義援金をだまし取ろうとする義援金詐欺と疑われる事例の情報が寄せられています。\n募っている団体等の活動状況や使途をよく確認し、納得した上で義援金を寄付しましょう。",
+   "text": "After past earthquakes, there have been reports of suspected relief money fraud (義援金詐欺), in which people claim to be from a welfare group or a public body and try to cheat others out of relief money.\nCheck carefully what the group collecting the money does and how the money will be used, and give relief money only when you are satisfied.",
+   "reviewed": false
+  },
+  "f68761fc39ae6fdd": {
+   "source": "カメラ・スマホなどでなるべく4方向から撮る\n浸水した場合は浸水の深さも分かるように撮る",
+   "text": "Use a camera or smartphone and take photos from 4 directions as far as you can\nIf the house was flooded, take photos that also show how deep the water was",
+   "reviewed": false
+  },
+  "f72622523c3ce07f": {
+   "source": "見知らぬ業者が消費者宅を訪問し、「屋根の一部が破れており、今度大雨が降ったらきっと雨漏りする」「外壁が傷んでいるので次に台風が来ると危ない」などと不安をあおり、契約を強いられた。",
+   "text": "An unknown builder visited a consumer's home, made them anxious by saying things like \"Part of your roof is torn, and it will surely leak in the next heavy rain\" and \"Your outer walls are damaged, so it will be dangerous when the next typhoon comes\", and pushed them into a contract.",
+   "reviewed": false
+  },
+  "f8521469c2c6a425": {
+   "source": "大きな災害のときは、市町村の社会福祉協議会などに災害ボランティアセンターが設けられます。家の片付けや修復作業などの手助けが必要なときは災害ボランティアセンターを通じてボランティアの派遣を依頼しましょう。",
+   "text": "After a major disaster, disaster volunteer centres (災害ボランティアセンター) are set up at places such as the municipal social welfare council (社会福祉協議会). If you need help with cleaning up or repairing your house, ask the disaster volunteer centre to send volunteers.",
+   "reviewed": false
+  },
+  "f98989b2751682b1": {
+   "source": "被災者生活再建支援法が適用されると、住宅が全壊するなど著しい被害を受けた世帯は、最大300万円の支援金を受けることができます。\n支援金は、住宅の被害程度に応じた「基礎支援金」と住宅の再建方法に応じた「加算支援金」を合わせた額になります。単身世帯はその3/4です。現金で支給（振込）され、使途に制限はありません。\n詳しくは、お住まいの市区町村に確認してください。",
+   "text": "When the Act on Support for Reconstructing Livelihoods of Disaster Victims (被災者生活再建支援法) is applied, households that suffered severe damage, such as a completely destroyed home, can receive support money of up to 3,000,000 yen.\nThe support money is the sum of the \"basic support money\" (基礎支援金), which depends on how badly the home was damaged, and the \"additional support money\" (加算支援金), which depends on how you rebuild your home. Single-person households receive 3/4 of the amount. It is paid in cash (by bank transfer), and there are no limits on what you use it for.\nFor details, please check with your city, ward, town or village.",
+   "reviewed": false
+  },
+  "faf79c73cadb6147": {
+   "source": "また、賃貸住宅が自然災害で破損した場合、一般的には大家・家主が修理や補償の責任を負いますが、どの程度修理・補償するかなど詳細は個別の事情によって様々ですし、賃借人の被害状況も様々で、必ずしも全てについて前もって契約書に明記されているとは限りません。",
+   "text": "If a rented home is damaged in a natural disaster, the landlord is generally responsible for repairs and compensation. But details such as how much is repaired or compensated vary with the circumstances, the damage to tenants also varies, and not everything is necessarily written in the contract in advance.",
+   "reviewed": false
+  },
+  "fed99c0e851a7797": {
+   "source": "申請後には、市町村職員による被害調査が実施され、その調査結果に応じて被害認定を受け、罹災証明書が交付され、各種被災者支援制度の活用につなげていくこととなります。\nなお、罹災証明書の申請期限は被災状況や各市町村によって異なることに加え、災害の規模に応じ、発行に相当の時間を要することも想定されるため、可能な限り早期の申請が推奨されます。\nまた、市町村ごとに提出が求められる書類、活用可能な各種支援制度等が異なる場合がありますので、罹災証明の申請を検討する場合には、マンションが所在する市町村のホームページ等で掲載される最新情報の確認等を行うことが重要です。",
+   "text": "After you apply, municipal staff survey the damage. The damage is certified according to the result, the disaster damage certificate (罹災証明書) is issued, and you can go on to use the various support schemes for disaster victims.\nThe deadline for applying for the certificate differs with the situation of the disaster and from municipality to municipality. Depending on the size of the disaster, it may also take a considerable time until it is issued, so you are advised to apply as early as possible.\nThe documents you have to hand in, the support schemes you can use and other points may also differ from municipality to municipality. If you are thinking of applying for the certificate, it is important to check the latest information, for example on the website of the municipality where the condominium is located.",
+   "reviewed": false
+  },
+  "ff0aa473f9ce13fb": {
+   "source": "被災者生活再建支援法に基づく「被災者生活再建支援金」や、災害救助法に基づく「応急仮設住宅」への入居や住宅の「応急修理制度」などの支援があります。これらを受ける際に、罹災証明書が必要になります。",
+   "text": "There is support such as the \"support money for rebuilding the lives of disaster victims\" (被災者生活再建支援金) under the Act on Support for Reconstructing Livelihoods of Disaster Victims, and, under the Disaster Relief Act (災害救助法), moving into \"emergency temporary housing\" (応急仮設住宅) and the \"emergency repair scheme\" (応急修理制度) for homes. You need a disaster damage certificate (罹災証明書) to receive these.",
+   "reviewed": false
+  }
+ }
+}
