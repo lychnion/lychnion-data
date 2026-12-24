@@ -185,7 +185,10 @@
           "アイドリング",
           "寝",
           "眠",
-          "救助"
+          "救助",
+          "一酸化炭素",
+          "排ガス",
+          "排気"
         ]
       ],
       "source": "yukinavi-support",
@@ -221,7 +224,8 @@
           "heating",
           "sleep",
           "idling",
-          "rescue"
+          "rescue",
+          "carbon monoxide"
         ]
       ],
       "text_en": "If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning. Clear the snow regularly around the exhaust pipe, so that this area does not get buried. Also open a window a little to let in air.",

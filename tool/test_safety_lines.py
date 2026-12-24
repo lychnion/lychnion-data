@@ -102,6 +102,8 @@ class SnowTriggers(unittest.TestCase):
             self.CAR: ("車が雪で動けなくなったら？", "雪で動けない車の中で寝ても大丈夫？",
                        "吹雪で車が止まっています。暖房のためにエンジンをかけていてもいいですか？",
                        "雪の中で暖房をつけて車で寝てもいい？", "吹雪の中、車内で救助を待っています", "雪で車が抜け出せない",
+                       "雪の中の車で一酸化炭素中毒が心配", "雪で車内の排ガスが心配", "雪で車の排気が心配",
+                       "Carbon monoxide risk in my car in snow",
                        "My car is stuck in the snow. What should I do?", "My van is stuck in snow",
                        "I'm stranded on a snowy road in my car",
                        "Can I sleep in my car in the snow with the heater on?",
@@ -137,15 +139,16 @@ class SnowTriggers(unittest.TestCase):
                   "What should I do if I am caught in an avalanche?", "What should I prepare before driving in snow?",
                   "Snow is blocking the exhaust of my water heater",
                   "雪の日の暖房の節電", "雪で救助を呼ぶには", "雪道で車を運転するコツ", "登山で雪の中で寝る",
+                  "雪で家の中の一酸化炭素が心配",
                   "How do I drive a car in snow?", "Is my car insurance valid for snow damage?",
                   # " van" has a leading space for this:
                   "Do I need advance tickets for the snow festival bus with heating?"):
             self.assertEqual(self.shown(q), [], q)
 
     def test_known_wrong_hits(self):
-        # 電車, 救急車 and 車椅子 contain 車, and a rule cannot leave a word
-        # out. Accepted.
-        for q in ("電車が雪で動けなくなりました", "雪で救急車の救助が遅れる", "車椅子で雪の中、救助を待つ"):
+        # 電車, 救急車, 車椅子 and 除雪車 contain 車, and a rule cannot leave
+        # a word out. Accepted.
+        for q in ("電車が雪で動けなくなりました", "雪で救急車の救助が遅れる", "車椅子で雪の中、救助を待つ", "除雪車の排ガス"):
             self.assertEqual(self.shown(q), [self.CAR], q)
 
 
