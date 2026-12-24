@@ -732,6 +732,12 @@ Future<void> _catalog(_Args args) async {
     );
   }
   final othersCatalog = whose == CatalogOf.other;
+  if (othersCatalog) {
+    stderr.writeln(
+      "--public-key: not a key of Lychnion's, so another publisher's catalog: "
+      "without Lychnion's attestations and key statements",
+    );
+  }
   final items = _readJson(args.req('--items'));
   final dir = Directory(args.req('--records'));
   final base = args.req('--base');

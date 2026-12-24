@@ -2,7 +2,7 @@
 # Regenerate after every change to threat-model.md.
 schema: threat-model-sidecar/v2
 project: lychnion-data
-prose_version: threat-model.md@sha256:0aab17608eda978aa2555ae49b356058e4ea5626f3a577d027e227245ffe53e1
+prose_version: threat-model.md@sha256:92e285b9abc720acfffb1648e3a5438a0a7cf2e0e10b4dc0f778ce34a1d0e099
 model_status: accepted
 triage_policy: strict
 confidence:
@@ -1477,7 +1477,7 @@ properties_claimed:
     renamed copy), at a status key Lychnion does not trust, and, when it signs the status (--key), at an items file
     newer than the signed records (tool/records.dart:723); without --key it only prints a note. This holds also
     when --public-key names the built-in root, however spelled, or a key Lychnion granted, such as the everyday
-    key; a key Lychnion revoked, or whose grant lapsed, is refused there.
+    key; there, a key that keys/lychnion.json shows as revoked, or whose grant lapsed, is refused.
   violation_symptoms:
   - integrity-bypass
   provenance:
@@ -1595,8 +1595,10 @@ properties_claimed:
   components:
   - map-builds
   tier: correctness-only
-  conditions: 'a map build never reuses an incomplete download: the cached OSM extract and height tiles are either
-    complete or absent. A download is written to a .part file, compared with the size the server announced, and only then renamed (tool/downloads.py); without an announced size, a cut can go unnoticed.'
+  conditions: 'a map build never reuses an incomplete download: the cached OSM extract, height tiles and
+    map extracts are either complete or absent. Each is written to a .part file of its own and renamed only when
+    the download or the pmtiles command succeeded (tool/downloads.py); a download is also compared with the size
+    the server announced. Without an announced size, a cut can go unnoticed.'
   violation_symptoms:
   - wrong-output
   provenance:

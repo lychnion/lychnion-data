@@ -20,6 +20,7 @@ byte, so their features and attributes stay exactly as GSI made them.
 import email.utils
 import gzip
 import hashlib
+import importlib.util
 import json
 import shutil
 import sqlite3
@@ -31,6 +32,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "build" / "map-cache"
+
+_spec = importlib.util.spec_from_file_location(
+    "downloads", Path(__file__).resolve().parent / "downloads.py")
+downloads = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(downloads)
 
 
 # --- Protocol buffers (only what MVT needs) --------------------------------
@@ -253,12 +259,10 @@ def build(m):
     key = hashlib.sha256(json.dumps([c["source"], m["bbox"], m["maxzoom"]]).encode()).hexdigest()[:10]
     full = CACHE / f"{m['id']}.gsi-bvmap-{date}-{key}.pmtiles"
     if not full.exists():
-        part = full.with_suffix(".part")
-        part.unlink(missing_ok=True)
-        subprocess.run(["pmtiles", "extract", c["source"], str(part),
-                        "--bbox=" + ",".join(str(v) for v in m["bbox"]),
-                        f"--maxzoom={m['maxzoom']}"], check=True)
-        part.rename(full)
+        with downloads.complete(full) as part:
+            subprocess.run(["pmtiles", "extract", c["source"], str(part),
+                            "--bbox=" + ",".join(str(v) for v in m["bbox"]),
+                            f"--maxzoom={m['maxzoom']}"], check=True)
     mbtiles = CACHE / f"{m['id']}.contours.mbtiles"
     result = filter_to_mbtiles(full, mbtiles, set(c["layers"]), m["bbox"],
                                m["center"], c["attribution"])

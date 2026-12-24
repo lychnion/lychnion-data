@@ -201,8 +201,10 @@ def main(manifest_path):
             sys.exit("pmtiles not found: brew install pmtiles")
         check_basemap_build(m["basemap"]["source"])
         tiles.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["pmtiles", "extract", m["basemap"]["source"], str(tiles),
-                        "--bbox=" + ",".join(str(v) for v in bbox), f"--maxzoom={m['maxzoom']}"], check=True)
+        # An interrupted extract has its full size already, with tiles missing.
+        with downloads.complete(tiles) as part:
+            subprocess.run(["pmtiles", "extract", m["basemap"]["source"], str(part),
+                            "--bbox=" + ",".join(str(v) for v in bbox), f"--maxzoom={m['maxzoom']}"], check=True)
     print(f"base map: {tiles.relative_to(ROOT)} ({tiles.stat().st_size // (1024 * 1024)} MB)")
 
     if "contours" in m:

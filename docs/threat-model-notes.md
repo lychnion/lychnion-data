@@ -74,9 +74,13 @@ proven. Severity is a first guess for the maintainer. The property is the
    without error, miss roads. The height tiles and the other caches write
    the file in one call after the whole body is read
    (`tool/build_routes.py:117`, `tool/build_map.py:56`), so they left a
-   short file only if the write itself was interrupted. Fixed: every build
-   tool downloads through `tool/downloads.py` (`.part` file, size check,
-   rename).
+   short file only if the write itself was interrupted. The
+   base map extract (`pmtiles extract` in `tool/build_map.py`) had the same
+   gap: interrupted, it left a file of full size with tiles missing.
+   Fixed: every download and extract goes through `tool/downloads.py` (a
+   `.part` file of its own, size check, rename). A short file cached
+   before the fix is still reused: delete `build/map-cache/` and
+   `build/maps/` when in doubt.
 3. **English safety lines can ship unreviewed** (confirmed, medium,
    `english-safety-lines-reviewed`, ruling Q22; filed as #51). Fixed: each
    `text_en` needs the mark of the person who reviewed it, tied to both

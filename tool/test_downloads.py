@@ -88,10 +88,17 @@ class Downloads(unittest.TestCase):
             self.get("missing")
         self.assertEqual(self.files(), [])
 
-    def test_a_leftover_part_is_never_used(self):
-        (self.dir / "x.osm.pbf.part").write_bytes(b"old")
-        self.get("full")
-        self.assertEqual(self.path.read_bytes(), BODY)
+    def test_builds_at_the_same_time_do_not_share_a_part(self):
+        with dl.complete(self.path) as a:
+            a.write_bytes(b"first")
+            with self.assertRaises(KeyboardInterrupt):
+                with dl.complete(self.path) as b:
+                    self.assertNotEqual(a, b)
+                    b.write_bytes(b"cut")
+                    raise KeyboardInterrupt
+            self.assertFalse(self.path.exists())
+        self.assertEqual(self.path.read_bytes(), b"first")
+        self.assertEqual(self.files(), ["x.osm.pbf"])
 
     def test_every_build_tool_downloads_this_way(self):
         # The builds with map libraries cannot run in CI, so by their text.
@@ -99,6 +106,12 @@ class Downloads(unittest.TestCase):
             text = (TOOL / f"{name}.py").read_text(encoding="utf-8")
             self.assertIn("downloads.download(", text, name)
             self.assertNotIn("r.read(", text, name)
+        # And each `pmtiles extract` writes to a part file.
+        for name in ("build_map", "contours"):
+            text = (TOOL / f"{name}.py").read_text(encoding="utf-8")
+            before, _, after = text.partition('"pmtiles", "extract"')
+            self.assertIn("with downloads.complete(", before.splitlines()[-2], name)
+            self.assertIn("str(part)", after.splitlines()[0], name)
 
 
 if __name__ == "__main__":
