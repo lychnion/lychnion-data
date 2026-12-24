@@ -20,9 +20,9 @@
   "住宅など建物に関する消費者トラブルの状況は？": "What consumer troubles happen with homes and other buildings?",
   "住宅の応急修理": "Emergency repair of homes (応急修理)",
   "住宅の応急修理 対象者": "Emergency repair of homes (応急修理): who can get it",
-  "住宅の緊急の修理制度": "Urgent repair scheme for homes (緊急の修理)",
-  "住宅の緊急の修理制度 対象者": "Urgent repair scheme for homes (緊急の修理): who can get it",
-  "修理や片付けの前に必要なこと 損害箇所の撮影": "What you need to do before you repair or clean up: take photos of the damage",
+  "住宅の緊急の修理制度 地震で被害を受けた屋根、外壁等": "Urgent repair scheme for homes (緊急の修理): roof, outer walls and other parts damaged by an earthquake",
+  "住宅の緊急の修理制度 地震の場合の対象者": "Urgent repair scheme for homes (緊急の修理) after an earthquake: who can get it",
+  "修理や片付けの前に必要なこと": "What you need to do before you repair or clean up: take photos of the damage",
   "公共料金の減免措置": "Reductions and other measures for utility charges",
   "内容": "Details",
   "土地・建物の権利証（登記済証等）を紛失した場合等": "If you have lost the title documents for land or buildings (権利証), and similar cases",
@@ -82,11 +82,6 @@
    "text": "Take photos of the damage to your house. They are very useful when you get a disaster damage certificate (罹災証明書) from your city, ward, town or village (see chapter 4, \"The disaster damage certificate and public support for housing and daily life\") to receive support, and when you claim on property insurance.",
    "reviewed": false
   },
-  "0e355bbaca12e69e": {
-   "source": "ここで、損害箇所の撮影について、カメラ、スマートフォン等の手段は問われませんが、修理や片付けをした後に撮影してしまうと、正確な被害状況の調査、損害があったことの証明が困難となることから、修理や片付けの前に損害箇所を撮影することが必要です。",
-   "text": "You may use any device, such as a camera or a smartphone, to take photos of the damage. But if you take them after repairing or cleaning up, it becomes difficult to survey the damage correctly and to prove that there was damage. So you need to take photos of the damaged parts before you repair or clean up.",
-   "reviewed": false
-  },
   "10e8ec64ba594fb9": {
    "source": "災害によって大きな損害を受けた場合、固定資産税、住民税、国民健康保険税(保険料)、介護保険料等に関して、減免、徴収の猶予、申告・納付などの期間の延長等の救済措置が受けられる場合があります。\n詳しくは、各市町村の窓口にお問い合わせください。",
    "text": "If you suffered major damage in a disaster, you may be able to get relief for fixed asset tax (固定資産税), resident tax (住民税), national health insurance tax (premiums), long-term care insurance premiums (介護保険料) and others, such as a reduction or exemption, a postponement of collection, or more time to file and pay.\nFor details, please ask at the help desk (窓口) of your municipality.",
@@ -122,9 +117,9 @@
    "text": "If your property suffered considerable loss in a disaster or similar event, you can have tax payments postponed as follows by applying to the head of your tax office (税務署).\n1. National taxes that were not yet due on the day of the loss\n(A) National taxes to be paid within 1 year from the day of the loss: within 1 year from the payment deadline\n(B) Prepayments of income tax and the like, and interim returns for corporation tax, local corporation tax and consumption tax: until the deadline for the final tax return\n2. National taxes that were already due\nNational taxes that are recognised as impossible to pay all at once: in principle, within 1 year\nNote: For both (A) and (B), you need to apply within 2 months from the day the disaster ended.",
    "reviewed": false
   },
-  "21080b211f0e3100": {
-   "source": "罹災（被災）証明願、身分証明書の写し（運転免許証、マイナンバーカードなど）、被災現場の写真（建物全体の写真、被害箇所が分かる写真）が必要です。\n※自己判定方式による交付の場合を除き、被災現場の写真の提出は必須ではありませんが、早期の証明書交付のために、ご協力よろしくお願いします。\n※罹災者（被災者）もしくは同居している方以外が申請者の場合は、罹災証明願の下部にございます、委任状への記載が必要です。",
-   "text": "You need the application form for the certificate (罹災（被災）証明願), a copy of proof of identity (driving licence, My Number Card or similar), and photos of the damage (photos of the whole building, and photos that show the damaged parts).\nNote: Except when the certificate is issued by self-assessment (自己判定方式), you do not have to hand in photos of the damage, but please help by doing so, so that the certificate can be issued early.\nNote: If the person who applies is neither the disaster victim nor someone who lives with them, the letter of authorisation (委任状) at the bottom of the application form must be filled in.",
+  "24fd100e5bf19cfd": {
+   "source": "罹災（被災）証明願、身分証明書の写し（運転免許証、マイナンバーカードなど）、被災現場の写真（建物全体の写真、被害箇所が分かる写真）が必要です。\n※詳細は、お問合せ先にご確認ください。\n※自己判定方式による交付の場合を除き、被災現場の写真の提出は必須ではありませんが、早期の証明書交付のために、ご協力よろしくお願いします。\n※罹災者（被災者）もしくは同居している方以外が申請者の場合は、罹災証明願の下部にございます、委任状への記載が必要です。",
+   "text": "You need the application form for the certificate (罹災（被災）証明願), a copy of proof of identity (driving licence, My Number Card or similar), and photos of the damage (photos of the whole building, and photos that show the damaged parts).\nNote: For details, please check with the office in charge.\nNote: Except when the certificate is issued by self-assessment (自己判定方式), you do not have to hand in photos of the damage, but please help by doing so, so that the certificate can be issued early.\nNote: If the person who applies is neither the disaster victim nor someone who lives with them, the letter of authorisation (委任状) at the bottom of the application form must be filled in.",
    "reviewed": false
   },
   "284a363b9e95351a": {
@@ -157,6 +152,11 @@
    "text": "The \"urgent repair scheme for homes\" (住宅の緊急の修理制度) is there to stop damage from spreading because rain gets in and nothing is done after an earthquake has damaged a home. Based on applications from residents, the municipality asks a builder to make repairs, such as putting up plastic sheets, on the parts that need it, such as the roof and outer walls.\nIf you pay the repair builder first, you cannot use this scheme.",
    "reviewed": false
   },
+  "460a5e2b7cdf336f": {
+   "source": "ここで、損害箇所の撮影について、カメラ、スマートフォン等の手段は問われませんが、修理や片付けをした後に撮影してしまうと、正確な被害状況の調査、損害があったことの証明が困難となることから、修理や片付けの前に損害箇所を撮影することが必要です。\nまた、安全には十分に留意の上、損害を受けたマンションの全景を４方向から撮影するとともに、具体の損害箇所が分かりやすい近景の写真も含めて複数枚撮影することが重要です。",
+   "text": "You may use any device, such as a camera or a smartphone, to take photos of the damage. But if you take them after repairing or cleaning up, it becomes difficult to survey the damage correctly and to prove that there was damage. So you need to take photos of the damaged parts before you repair or clean up.\nIt is also important, while taking good care of your safety, to photograph the whole of the damaged condominium building from 4 directions and to take several photos, including close-ups that show the damaged parts clearly.",
+   "reviewed": false
+  },
   "48dcbbc057f7e390": {
    "source": "それに加えて、主に以下のような要件を満たすことが必要です。\n災害が発生する以前に、対象債権者に対して負っている債務について期限の利益喪失事由に該当する行為がなかったこと\nこのガイドラインに基づく債務整理を行った場合に、破産手続や民事再生手続と同等額以上の回収を得られる見込みがあるなど、対象債権者にとっても経済的な合理性が期待できること\n債務者が事業の再建・継続を図ろうとする事業者の場合は、その事業に事業価値があり、対象債権者の支援により再建の可能性があること\nなど",
    "text": "In addition, you have to meet conditions such as these.\nBefore the disaster, you had not done anything that would make you lose the right to repay in instalments (期限の利益) on your debts to the lenders concerned\nRestructuring the debt under this Guideline can be expected to make economic sense for the lenders too, for example because they are likely to recover at least as much as in bankruptcy or civil rehabilitation proceedings\nIf the debtor is a business owner who wants to rebuild or continue the business, the business has value and may be rebuilt with the support of the lenders\nand others",
@@ -175,11 +175,6 @@
   "527f127756ac8bdd": {
    "source": "金融機関、証券会社、生命保険会社、損害保険会社等では預金通帳、保険証書や印鑑を紛失した場合でも、本人確認書類の提示により、預貯金の払戻しができます。また、本人確認書類を紛失してしまった場合でも、住所・氏名等から登録内容の一致を確認したうえで払戻しを行うことができます。",
    "text": "Even if you have lost your bankbook, insurance policy or personal seal, banks, securities companies, life insurance companies, non-life insurance companies and others will let you withdraw your savings if you show identity documents. Even if you have lost your identity documents, you can withdraw money after they have checked that your address, name and other details match what is registered.",
-   "reviewed": false
-  },
-  "5706d891d69f7a36": {
-   "source": "・ ｢罹災証明書｣は、「住家」が対象で、カーポート、倉庫、門扉等は対象外です。\n・ 持ち家に限らず賃貸住宅の借主も申請が可能です。また、住民票がない場合でも実際に居住していれば申請が可能です。",
-   "text": "- The \"disaster damage certificate\" (罹災証明書) is for homes (住家). Carports, warehouses, gates and the like are not covered.\n- Tenants who rent their home can also apply, not only people who own it. Even if you have no residence record (住民票) there, you can apply if you actually live there.",
    "reviewed": false
   },
   "573b8f7a9545846d": {
@@ -262,6 +257,11 @@
    "text": "The \"Natural Disaster Debt Restructuring Guideline\" (自然災害債務整理ガイドライン) described here can be used by individuals and sole proprietors who cannot repay the home loans, car loans, business loans and other loans they already had, or who are certain to become unable to repay them in the near future, because of the Great East Japan Earthquake or a natural disaster to which the \"Disaster Relief Act\" (災害救助法) (see note) was applied on or after September 2, Heisei 27 (2015). (Corporations and their debts are not covered.)",
    "reviewed": false
   },
+  "a8ca39c9ed966aed": {
+   "source": "罹災（被災）証明願、身分証明書の写し（運転免許証、マイナンバーカードなど）、被災現場の写真（被災物全体の写真、被害箇所が分かる写真）が必要です。\n※詳細は、お問合せ先にご確認ください。\n上記に加え、\n・ 非住家の場合は、被災者と建物の所有関係がわかるもの（登記簿の写しなど）をご提出ください。\n・ 人的被害の場合は、被害の事実を証明する書類をご提出ください。",
+   "text": "You need the application form for the certificate (罹災（被災）証明願), a copy of proof of identity (driving licence, My Number Card or similar), and photos of the damage (photos of the whole damaged item, and photos that show the damaged parts).\nNote: For details, please check with the office in charge.\nIn addition to the above,\n- For a building that is not a home (非住家), please hand in something that shows how the disaster victim and the ownership of the building are related (such as a copy of the land and building register, 登記簿).\n- For harm to people, please hand in documents that prove the harm.",
+   "reviewed": false
+  },
   "ac0356e9610ede6f": {
    "source": "本ガイドラインに基づく債務整理を的確かつ円滑に実施するために、弁護士などの「登録支援専門家」が、債務者及び債権者のいずれにも利害関係をもたない中立かつ公正な立場で本ガイドラインに基づく手続きを支援します。",
    "text": "So that debt restructuring under this Guideline is carried out properly and smoothly, \"registered support experts\" (登録支援専門家) such as lawyers support the procedure from a neutral and fair position, with no interest in either the debtor or the lenders.",
@@ -285,11 +285,6 @@
   "b8515e872690e296": {
    "source": "また、給与所得者が災害減免法により源泉所得税および復興特別所得税の徴収猶予または還付を受けた場合は年末調整されませんので、確定申告により所得税および復興特別所得税を精算することになります。\nこの軽減または免除に代えて雑損控除の適用を受けることもできます。",
    "text": "If an employee had the collection of withholding income tax and special income tax for reconstruction postponed, or had these taxes refunded, under the Disaster Tax Relief Act (災害減免法), there is no year-end adjustment (年末調整). The employee settles the income tax and special income tax for reconstruction in a final tax return (確定申告).\nInstead of this reduction or exemption, you can also use the deduction for casualty losses (雑損控除).",
-   "reviewed": false
-  },
-  "c08b75065d671f50": {
-   "source": "罹災（被災）証明願、身分証明書の写し（運転免許証、マイナンバーカードなど）、被災現場の写真（被災物全体の写真、被害箇所が分かる写真）が必要です。\n上記に加え、\n・ 非住家の場合は、被災者と建物の所有関係がわかるもの（登記簿の写しなど）をご提出ください。\n・ 人的被害の場合は、被害の事実を証明する書類をご提出ください。",
-   "text": "You need the application form for the certificate (罹災（被災）証明願), a copy of proof of identity (driving licence, My Number Card or similar), and photos of the damage (photos of the whole damaged item, and photos that show the damaged parts).\nIn addition to the above,\n- For a building that is not a home (非住家), please hand in something that shows how the disaster victim and the ownership of the building are related (such as a copy of the land and building register, 登記簿).\n- For harm to people, please hand in documents that prove the harm.",
    "reviewed": false
   },
   "c5165794b738729c": {
@@ -360,6 +355,11 @@
   "f247831c3e6312dd": {
    "source": "過去の震災時には、福祉団体や公的機関などを名乗り、義援金をだまし取ろうとする義援金詐欺と疑われる事例の情報が寄せられています。\n募っている団体等の活動状況や使途をよく確認し、納得した上で義援金を寄付しましょう。",
    "text": "After past earthquakes, there have been reports of suspected relief money fraud (義援金詐欺), in which people claim to be from a welfare group or a public body and try to cheat others out of relief money.\nCheck carefully what the group collecting the money does and how the money will be used, and give relief money only when you are satisfied.",
+   "reviewed": false
+  },
+  "f4e9a182b2d83bae": {
+   "source": "・ ｢罹災証明書｣は、「住家」が対象で、カーポート、倉庫、門扉等は対象外です。\n・ 持ち家に限らず賃貸住宅の借主も申請が可能です。また、住民票がない場合でも実際に居住していれば申請が可能です。\n・ なお、住家以外の店舗、事業所、工場、自動車、動産等について、｢被災証明｣等の名称で市町村が証明を行うことがあります。",
+   "text": "- The \"disaster damage certificate\" (罹災証明書) is for homes (住家). Carports, warehouses, gates and the like are not covered.\n- Tenants who rent their home can also apply, not only people who own it. Even if you have no residence record (住民票) there, you can apply if you actually live there.\n- For shops, offices, factories, cars, movable property and other things that are not homes, the municipality may issue a certificate under a name such as \"被災証明\" (certificate for other damaged property).",
    "reviewed": false
   },
   "f68761fc39ae6fdd": {

@@ -39,7 +39,7 @@
    "licence_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
    "attribution": "出典：「令和8年熊本地震により被災された皆様への生活支援 窓口案内（熊本県版ガイドブック）」（総務省）（https://www.soumu.go.jp/main_content/001084949.pdf）を加工して作成",
    "snapshot": "snapshots/soumu-kumamoto-shien-guidebook.txt",
-   "note": "Document date: 2026-12-01 (20th edition); the file at this address is replaced often. Made for one earthquake: only general explanations are used. 公費解体 and 賃貸型応急住宅 left out, because they are described as offered after that earthquake (models gave its rent limits as a general rule). Contact lists, deadlines, places, repair limits and the page of photos from 内閣府 left out. Headings joined from the title and the subtitle: 罹災（りさい）証明書の発行 被害状況調査; 被災者生活再建支援金の支給 支援金の申請等. Heading added: 住宅の緊急の修理制度 対象者 (its lines were moved after the one on paying the builder first). Heading extended: 罹災（りさい）証明書の発行 賃貸住宅の借主の申請."
+   "note": "Document date: 2026-12-01 (20th edition); the file at this address is replaced often. Made for one earthquake: only general explanations are used. 公費解体 and 賃貸型応急住宅 left out, because they are described as offered after that earthquake (models gave its rent limits as a general rule). Contact lists, deadlines, places, repair limits and the page of photos from 内閣府 left out. Headings joined from the title and the subtitle: 罹災（りさい）証明書の発行 被害状況調査; 被災者生活再建支援金の支給 支援金の申請等. Headings extended or added: 住宅の緊急の修理制度 地震で被害を受けた屋根、外壁等 (the guide describes it for an earthquake); 住宅の緊急の修理制度 地震の場合の対象者 (its lines were moved after the one on paying the builder first). Heading extended: 罹災（りさい）証明書の発行 賃貸住宅の借主の申請."
   },
   {
    "id": "mlit-hisai-seido",
@@ -50,7 +50,7 @@
    "licence_url": "https://www.mlit.go.jp/link.html",
    "attribution": "出典：「被災マンション再生等のための制度解説」（国土交通省）（https://www.mlit.go.jp/jutakukentiku/house/content/001994102.pdf）を加工して作成",
    "snapshot": "snapshots/mlit-hisai-mansion-seido.txt",
-   "note": "Document date: March 2026 (令和８年３月). Sections 2.3 and 8.1 only. Table 2-3 (damage levels) is written as one line per level; the cells are unchanged. Headings extended with words from the section: 罹災証明の申請 被害調査と申請期限（マンション）; 罹災証明の申請 マンションの場合. Heading made from the words of its sentence: 修理や片付けの前に必要なこと 損害箇所の撮影 (a sentence from the section on 罹災証明の申請)."
+   "note": "Document date: March 2026 (令和８年３月). Sections 2.3 and 8.1 only. Table 2-3 (damage levels) is written as one line per level; the cells are unchanged. Headings extended with words from the section: 罹災証明の申請 被害調査と申請期限（マンション）; 罹災証明の申請 マンションの場合. Heading made from the words of its sentence: 修理や片付けの前に必要なこと (a sentence from the section on 罹災証明の申請)."
   },
   {
    "id": "nta-kurashi-saigai",
@@ -120,7 +120,7 @@
   "Second survey (再調査): only one short official sentence under a clear licence; how to ask, and by when, differs by city.",
   "Not covered: amounts of 応急修理 (new every year), the table of 被災者生活再建支援金 amounts, 義援金, help for businesses and farms, schools, work and unemployment, health.",
   "Most deadlines for applications, e.g. for 被災者生活再建支援金: the sources we may use give them only for one disaster.",
-  "公費解体 (demolition at public expense) and the conditions and rent limits of 賃貸型応急住宅: the sources we may use describe them only as offered after one earthquake."
+  "公費解体 (demolition at public expense) and the detailed conditions and rent limits of 賃貸型応急住宅: the sources we may use describe them only as offered after one earthquake."
  ],
  "synonyms": {
   "り災証明": [
@@ -168,6 +168,20 @@
    "写真",
    "損害箇所",
    "片付けの前"
+  ],
+  "片づける前": [
+   "撮影",
+   "写真",
+   "損害箇所",
+   "片付けの前"
+  ],
+  "アパート": [
+   "賃貸住宅",
+   "借主"
+  ],
+  "借家": [
+   "賃貸住宅",
+   "借主"
   ]
  },
  "notice": {
