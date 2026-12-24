@@ -536,8 +536,9 @@ Amounts and rules change, so check the sources again before each new version.
 
 PDL 1.0, as above; every site's own terms page was read on 2026-12-25.
 Whole sentences as published, chosen sections (加工). The English text is
-Lychnion's translation; no person has reviewed it yet. The passages explain
-what warnings mean; they are not a warning or a forecast.
+Lychnion's translation; no person has reviewed it yet, except the three
+safety lines. The passages explain what warnings mean; they are not a
+warning or a forecast.
 
 - 出典：気象庁ホームページ「大雪に関する情報について」「気象警報・注意報の種類」、
   稚内地方気象台「防災メモ 2021年1月」
