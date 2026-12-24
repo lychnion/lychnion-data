@@ -1,6 +1,7 @@
 """tool/safety_lines.py: a package builds only when a person has reviewed
 every English safety line as it is now (lychnion/lychnion-data#51)."""
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -96,7 +97,7 @@ class Build(unittest.TestCase):
              "sources": [{"id": "s", "title": "s", "url": "https://example.com/", "snapshot": "s.txt"}]}
         (self.dir / "t.json").write_text(json.dumps(m), encoding="utf-8")
         return subprocess.run([sys.executable, "-I", str(self.dir / "tool" / "build_package.py"),
-                               str(self.dir / "t.json"), *flags], capture_output=True, text=True)
+                               *flags, str(self.dir / "t.json")], capture_output=True, text=True)
 
     def read(self, sql):
         db = sqlite3.connect(self.out)
@@ -133,8 +134,55 @@ class Build(unittest.TestCase):
             self.assertIn("build it again", r.stderr)
             self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "1")
 
+    def release(self, version="1"):
+        """A signed record of the built package, as after a release."""
+        p = self.dir / "records" / "t" / f"{version}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"version": version, "files": [
+            {"name": "t.sqlite", "sha256": hashlib.sha256(self.out.read_bytes()).hexdigest()}]}), encoding="utf-8")
+
+    def everything(self):
+        db = sqlite3.connect(self.out)
+        try:
+            return [db.execute(f"SELECT * FROM {t} ORDER BY 1").fetchall()
+                    for t in ("sources", "passages", "passages_fts_data", "alerts", "meta")]
+        finally:
+            db.close()
+
+    def test_safety_lines_option_needs_the_released_package(self):
+        en = "Leave the coast."
+        new = alert(text_en=en, text_en_reviewed={"date": "2026-12-24", "for": sl.line_hash(JA, en)})
+        r = self.build(new, version="2", flags=["--safety-lines"])
+        self.assertIn("no such package", r.stderr)
+        self.assertFalse(self.out.exists())
+        self.assertEqual(self.build(reviewed()).returncode, 0)
+        r = self.build(new, version="2", flags=["--safety-lines"])
+        self.assertIn("no signed record", r.stderr)
+        self.release("2026.9.1")
+        released = self.out.read_bytes()
+        (self.dir / "records" / "t" / "2026.10.0.json").write_text(json.dumps(
+            {"version": "2026.10.0", "files": [{"name": "t.sqlite", "sha256": "0" * 64}]}), encoding="utf-8")
+        r = self.build(new, version="2", flags=["--safety-lines"])
+        self.assertIn("not the released 2026.10.0", r.stderr)
+        self.assertEqual(self.out.read_bytes(), released)
+
+    def test_only_a_real_build_changes_when_a_line_shows(self):
+        self.assertEqual(self.build(reviewed()).returncode, 0)
+        self.release()
+        released = self.out.read_bytes()
+        no_english = alert()
+        del no_english["text_en"]
+        for a in (reviewed(all=[["地震"]]), reviewed(all_en=[["wave"]]), no_english):
+            for flag in ("--safety-lines", "--meta-only"):
+                r = self.build(a, version="2", flags=[flag])
+                self.assertIn("build it again", r.stderr)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertEqual(self.out.read_bytes(), released)
+
     def test_safety_lines_option_replaces_only_reviewed_english(self):
         self.assertEqual(self.build(reviewed()).returncode, 0)
+        self.release()
+        before = self.everything()
         en = "Leave the coast."
         mark = {"date": "2026-12-24", "for": sl.line_hash(JA, en)}
         r = self.build(alert(text_en=en), version="2", flags=["--safety-lines"])
@@ -150,8 +198,12 @@ class Build(unittest.TestCase):
             self.assertNotEqual(r.returncode, 0)
             self.assertEqual(self.read("SELECT text_en FROM alerts"), EN)
             self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "1")
+        r = self.build(more, version="2", flags=["--safety-lines", "--max-chars", "9"])
+        self.assertIn("takes only the manifest", r.stderr)
+        self.assertEqual(self.everything(), before)
         r = self.build(more, version="2", flags=["--safety-lines"])
         self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.everything()[:3], before[:3])
         self.assertEqual(self.read("SELECT text_en FROM alerts"), en)
         self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "2")
 
