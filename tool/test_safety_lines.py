@@ -90,7 +90,8 @@ class SnowTriggers(unittest.TestCase):
 
     def shown(self, question):
         def match(groups):
-            return bool(groups) and all(any(w in question or w in question.lower() for w in g) for g in groups)
+            return bool(groups) and all(
+                any(w.strip() and (w in question or w in question.lower()) for w in g) for g in groups)
         return [a["id"] for a in self.alerts if match(a["all"]) or match(a["all_en"])]
 
     def test_the_package_has_these_lines(self):

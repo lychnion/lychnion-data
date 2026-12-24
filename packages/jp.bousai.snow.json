@@ -39,7 +39,7 @@
       "licence_url": "https://www.hrr.mlit.go.jp/hokugi/policy/",
       "attribution": "出典：国土交通省 北陸雪害対策技術センター（北陸地方整備局 北陸技術事務所）「雪みちで困ったら（おしえて！雪ナビ）」（https://www.hrr.mlit.go.jp/hokugi/yukinavi/support/index.html）を加工してLychnionが作成",
       "snapshot": "snapshots/yukinavi-support.txt",
-      "note": "National site 国土交通省 冬の道路情報, kept by 北陸技術事務所; the page is under the address its terms cover. Page read on 2026-12-25. Left out: starting a car with booster cables, and the line on taking turns to sleep at night (intl.firstaid.basics says nobody should sleep in a car with the engine running). The lines on exhaust gas are at the top of the passage on waiting for rescue and repeated in the ones on staying with the car and on getting it out. Headings written by us from the headings of the page."
+      "note": "National site 国土交通省 冬の道路情報, kept by 北陸技術事務所; the page is under the address its terms cover. Page read on 2026-12-25. Left out: starting a car with booster cables, and the line on taking turns to sleep at night (intl.firstaid.basics says nobody should sleep in a car with the engine running). The lines on exhaust gas are at the top of the passage on waiting for rescue and repeated in the ones on staying with the car and on getting it out. The passage on waiting for rescue is first: the app takes the first passage with the sentence of a safety line. Headings written by us from the headings of the page."
     },
     {
       "id": "fdma-ugoki-2022-12",
