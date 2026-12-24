@@ -14,6 +14,11 @@ and "reviewed". The checks:
   reading full-width digits, Japanese era years (令和8年 = Reiwa 8 = 2026),
   month names and small English number words; and the same unit where both
   sides give one (minutes, °C, cm, litres, ...). Fails the build.
+- **meaning of numbers** (error or warning, also as "numbers"): 12 or over /
+  under 12, every 4 hours / for 4 hours, per dose / per day, 8 spoons of
+  sugar / of salt, 10–15 / 15–10. A clear contradiction is an error. A word
+  that is only missing on one side ("up to", "each time") is mostly a
+  warning, because it is often said in another way.
 - **words** (warning): degree, negation and urgency words that appear on
   one side only, from the reviewed word list
   packages/translations/terms.<a>-<b>.json ("not too tight" without
@@ -25,7 +30,7 @@ and "reviewed". The checks:
 A flag that a person has checked and found fine gets an exception in the
 entry, with a reason: "accept": [{"check": "numbers", "item": "2026",
 "for": "<hash of the translation text>", "reason": "..."}]. "item" is what
-the flag names (a number, or a word group id); "for" ties the exception to
+the flag names (a number, "limit 12", or a word group id); "for" ties the exception to
 the translation as it was checked (the error message gives it), so an edit
 brings the flag back. Headings take the same list in "accept_headings":
 {"<original heading>": [...]}. Exceptions that no longer match a flag or a
@@ -35,6 +40,7 @@ The report per file goes to build/translation-checks/<id>.<lang>.md: every
 flagged passage with its original and translation. Exit status 1 when an
 error is left.
 """
+import functools
 import hashlib
 import json
 import re
@@ -67,7 +73,11 @@ ONES = "one|two|three|four|five|six|seven|eight|nine"
 KANJI = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 # What follows a number, by language: canonical unit names.
 UNITS = {
-    "en": [(r"°\s?c\b|degrees? (?:celsius|c\b)|℃", "°C"), (r"°\s?f\b|degrees? (?:fahrenheit|f\b)", "°F"),
+    "en": [(r"sqkm\b|(?:sq\.?|square)[ -](?:km|kilomet(?:er|re)s?)\b", "km2"),
+           (r"sqcm\b|(?:sq\.?|square)[ -](?:cm|centimet(?:er|re)s?)\b", "cm2"),
+           (r"sqm\b|(?:sq\.?|square)[ -](?:m|met(?:er|re)s?)\b", "m2"),
+           (r"cucm\b|cubic (?:cm|centimet(?:er|re)s?)\b", "cm3"), (r"cum\b|cubic (?:m|met(?:er|re)s?)\b", "m3"),
+           (r"°\s?c\b|degrees? (?:celsius|c\b)|℃", "°C"), (r"°\s?f\b|degrees? (?:fahrenheit|f\b)", "°F"),
            (r"°|degrees?\b", "deg"), (r"mcg\b|µg\b|μg\b|ug\b|micrograms?\b", "mcg"), (r"mmhg\b", "mmHg"),
            (r"iu\b|international units?\b|units?\b", "IU"), (r"cc\b", "ml"), (r"(?:tablet|pill)s?\b", "tablet"), (r"capsules?\b", "capsule"),
            (r"drops?\b", "drop"), (r"gm\b", "g"), (r"tsp\b|teaspoons?\b", "tsp"),
@@ -77,7 +87,7 @@ UNITS = {
            (r"(?:chest )?compressions?\b", "compression"), (r"(?:rescue )?breaths?\b", "breath"),
            (r"(?:sprays?|puffs?|inhalations?|pushes)\b", "spray"),
            (r"min(?:ute)?s?\b", "min"), (r"h(?:ou)?rs?\b|hours?\b|h\b", "h"), (r"sec(?:ond)?s?\b", "s"),
-           (r"days?\b", "day"), (r"weeks?\b", "week"), (r"months?\b", "month"), (r"years?\b", "year"),
+           (r"days?\b", "day"), (r"weeks?\b", "week"), (r"monthname\b", "monthname"), (r"months?\b", "month"), (r"years?\b", "year"),
            (r"cm\b|centimet(?:er|re)s?\b", "cm"), (r"mm\b|millimet(?:er|re)s?\b", "mm"),
            (r"km\b|kilomet(?:er|re)s?\b", "km"), (r"m\b|met(?:er|re)s?\b", "m"),
            (r"kg\b|kilograms?\b", "kg"), (r"mg\b|milligrams?\b", "mg"), (r"g\b|grams?\b", "g"),
@@ -85,7 +95,10 @@ UNITS = {
            (r"%|percent\b|per cent\b", "%"), (r"people\b|persons?\b", "person"),
            (r"times\b", "times")],
     # 度 alone is Celsius in Japanese (or an angle, which English writes as degrees)
-    "ja": [(r"dayish", "dayish"), (r"℃|°C", "°C"), (r"°F", "°F"), (r"°|度(?!目|に分け|(?:(?:と|および|または|もしくは|か|、|~|〜|-)\d+度)?の?(?:熱傷|火傷|やけど))", "°C"), (r"tsp", "tsp"), (r"tbsp", "tbsp"),
+    "ja": [(r"sqkm|平方(?:km|キロ(?:メートル)?)", "km2"), (r"sqcm|平方(?:cm|センチ(?:メートル)?)", "cm2"),
+           (r"sqm|平方(?:m(?![a-z])|メートル)|平米", "m2"), (r"cucm|立方(?:cm|センチ(?:メートル)?)", "cm3"),
+           (r"cum|立方(?:m(?![a-z])|メートル)|立米", "m3"),
+           (r"dayish", "dayish"), (r"℃|°C", "°C"), (r"°F", "°F"), (r"°|度(?!目|に分け|(?:(?:と|および|または|もしくは|か|、|~|〜|-)\d+度)?の?(?:熱傷|火傷|やけど))", "°C"), (r"tsp", "tsp"), (r"tbsp", "tbsp"),
            (r"カップ|cup", "cup"), (r"mcg|µg|μg|ug|マイクログラム", "mcg"),
            (r"mmHg", "mmHg"), (r"IU|単位", "IU"), (r"cc", "ml"), (r"錠", "tablet"), (r"カプセル", "capsule"), (r"compression", "compression"), (r"breath", "breath"), (r"spray", "spray"),
            (r"噴霧|吸入|プッシュ|パフ", "spray"), (r"さじ", "spoon"),
@@ -102,10 +115,13 @@ UNITS = {
 # temperatures): "5 mg" and 「5」 is not the same instruction.
 CRITICAL = {"°C", "°F", "deg", "mcg", "mg", "g", "kg", "ml", "l", "%", "IU", "tablet", "drop", "mmHg",
             "tsp", "tbsp", "cup", "compression", "breath", "spray", "spoon", "capsule",
-            "part", "part-bleach", "part-water", "part-salt", "part-sugar"}
+            "part", "part-bleach", "part-water", "part-salt", "part-sugar",
+            "m2", "m3", "cm2", "cm3", "km2"}
 TEMPERATURE = {"°C", "°F", "deg"}  # deg: English "degrees" without a scale
 # Times that must not get lost next to a number ("Wait 5 minutes" / 「5待つ」).
 SHORT_TIMES = {"min", "h", "s"}
+TIMES = SHORT_TIMES | {"day", "week", "month", "year"}
+LENGTHS = {"mm", "cm", "m", "km"}
 # A rate after a unit: 0.1 mg/kg, 5 mg/kg/dose. Rates per time are read as
 # numbers instead (per minute = 1 minute, /日 = 1日), so both languages agree.
 RATE = {"en": r"\s*(?:/|per\s+)\s*(kg|kilograms?|dose|ml|millilit(?:er|re)s?|dl|l|lit(?:er|re)s?|m2|m|cm)\b",
@@ -114,6 +130,14 @@ RATE_NAMES = {"kilogram": "kg", "kilograms": "kg", "回": "dose", "milliliter": 
               "millilitre": "ml", "millilitres": "ml", "liter": "l", "liters": "l", "litre": "l", "litres": "l"}
 # Minus sign from words (マイナス, 氷点下, minus): always a sign.
 MINUS = "−"
+# Left by _normalize where a text says "each time", "per dose", 毎回 (EACH) or
+# 「1回」 before a dose (ONE_DOSE): not a number, but check_each compares them.
+EACH, ONE_DOSE = "\ue000", "\ue001"
+# The "once" of "once every 4 hours" and 4時間に1回: "every 4 hours" and "one dose
+# every 4 hours" say the same, so this 1 may be missing on the other side.
+ONCE = "\ue002"
+# Emergency and service numbers, for lists written "119,110,118".
+SERVICE_NUMBERS = "110|112|118|119|171|188|189|911|999"
 JA_COUNTERS = ("つ|回|分|時間|日|人|度|週間|か月|ヶ月|カ月|年|歳|倍|枚|本|個|件|段階|か所|箇所|錠|粒|滴|包|袋|杯"
                "|グラム|ミリ|キロ|リットル|メートル|センチ")
 
@@ -122,20 +146,30 @@ def _canon(n):
     return str(int(float(n))) if float(n).is_integer() else str(float(n))
 
 
+@functools.lru_cache(maxsize=16)  # several checks read the same two texts
 def _normalize(text, lang):
     # NFKC makes º an "o", and m² or CO₂ a number
     # (mg/m² keeps its area: m2; ㎡ is m²)
     text = text.replace("º", "°").replace("㎡", "m²").replace("㎥", "m³")
-    t = unicodedata.normalize("NFKC", re.sub(r"(?<!/m)[²³₂₃]", "", text))
+    # 10 m² = 10 sqm, so that it is not 10 m
+    text = re.sub(r"(?<!/)(?<!per )(?<![A-Za-z])([kc]?m)([²³])(?![A-Za-z])", _area, text)
+    t = unicodedata.normalize("NFKC", re.sub(r"(?<!/m)(?<!per m)[²³₂₃]", "", text))
     t = re.sub(r"\d{40,}", lambda m: m[0][:40], t)  # no real number is this long; keeps the regexes fast
+    # 119,110,118 is a list of phone numbers, not 119 million
+    t = re.sub(rf"(?<![\d.,])(?:{SERVICE_NUMBERS})(?:,(?:{SERVICE_NUMBERS})){{2,}}(?![\d,]|\.\d|\s?(?:people|persons|units|cases|人|件|名|円|yen))",
+               lambda m: m[0].replace(",", ", "), t)
     t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", t)  # 3,122
     # Fractions are one value: 1/2 = 0.5, 1 1/2 = 1と1/2 = 1.5 (not mg/kg: digits only)
     t = re.sub(r"(?<![\d./])(?:(\d+)(?:\s+and\s+|\s|と))?(\d+)/(\d+)(?![\d/])",
                lambda m: _canon((int(m[1]) if m[1] else 0) + int(m[2]) / int(m[3])) if int(m[3]) else m[0], t)
-    t = re.sub(r"(?<=\d)(\s?m)[23](?!\d)", r"\1", t)  # 3 m2 = 3㎡
+    t = re.sub(r"(?<=\d)\s?([kc]?m)([23])(?!\d)", _area, t)  # 3 m2 = 3㎡
     t = re.sub(r"\bCO2\b", "CO", t)
     # Dashes as minus or range: –5 °C, 3–5. (Joining dashes are told apart in numbers().)
     t = re.sub(r"[‐‑‒–—]|(?<![ァ-ヶー])ー(?=\d)", "-", t)
+    # The minus sign U+2212 as a range: 5−10 °C, 5 − 10 °C, 5℃−10℃ (told apart from
+    # a sign in numbers()). Only after a number: "5 °C −10 °C", 「5〜−10℃」 and
+    # 「保存温度−18度」 keep the sign
+    t = re.sub(r"(\d(?:\s?(?:%|度|°\s?[CF]))?)(?:−| − )(?=\d)", r"\1-", t)
     # Figure references, which translations may leave out.
     t = re.sub(r"\((?:see )?(?:figure|table) [\d-]+(?: on page \d+)?\.?\)|[(]図\s?[\d-]+[)]", " ", t, flags=re.I)
     if lang == "en":
@@ -164,9 +198,14 @@ def _normalize(text, lang):
                    r"(\d+(?:\.\d+)?)\s?(?::|to)\s?(\d+(?:\.\d+)?)",
                    lambda m: f"{m[1]} and {m[2]}{m[3]} {m[4]} parts {m[1].lower()} {m[5]} parts {m[2].lower()}",
                    t, flags=re.I)
-        t = re.sub(r"\bbetween (\d+(?:\.\d+)?) and (?=\d)", r"between \1 to ", t, flags=re.I)  # = 36〜37
+        t = re.sub(r"\bbetween ([-−]?\d+(?:\.\d+)?) and (?=\d)", r"between \1 to ", t, flags=re.I)  # = 36〜37
         t = re.sub(r"(?<![\d.])(\d+) and a half\b", lambda m: f"{m[1]}.5", t, flags=re.I)
         t = re.sub(r"\btwice\b", "2 times", t, flags=re.I)
+        t = _hundreds(t)
+        # once every 4 hours = every 4 hours (= 4時間に1回, 4時間ごと)
+        t = re.sub(r"\b(?:once|(?<![\d.] )(?<![\d.])(?:1|one) time) (?:every|in|per) "
+                   rf"(?=(?:(?!1\b)\d+(?:\.\d+)?|{'|'.join(WORDS)})(?: ?(?:to|or|-) ?\w+)?[ -](?:minute|hour|day|week|month|year)s?\b)",
+                   f"{ONCE} every ", t, flags=re.I)
         # compress 30 times = 30 compressions; breathe 2 times = 2 breaths
         t = re.sub(r"\b((?:compress|press|push)\w*\b[^.;:\d]{0,30}?)(\d+) times\b", r"\1\2 compressions", t, flags=re.I)
         t = re.sub(r"\b((?:breathe|blow|ventilate)\w*\b[^.;:\d]{0,30}?)(\d+) times\b", r"\1\2 breaths", t, flags=re.I)
@@ -192,7 +231,7 @@ def _normalize(text, lang):
                    r"(?! (?:life|lives|living|use|routine|activities))",
                    lambda m: f" 1 per-{_per(FREQ[m[1].lower()])} ", t, flags=re.I)
         # "at a time", "each time" = 1回, 毎回: no number on either side
-        t = re.sub(r"\b(?:at a|per|each|every) (?:time|dose)\b", " ", t, flags=re.I)
+        t = re.sub(r"\b(?:at a|per|each|every) (?:time|dose)\b", f" {EACH} ", t, flags=re.I)
         # ("every year" stays a plain phrase, like 例年 and 毎年: main read it so)
         t = re.sub(r"\b(?:every|each) (night|morning|evening)\b",
                    lambda m: f" 1 per-{_per(m[1])} ", t, flags=re.I)
@@ -232,6 +271,11 @@ def _normalize(text, lang):
         # 二つ, 五分, 二十分, 四輪 (not 十分 "enough", not 二度と "never again")
         t = re.sub(r"(?<![一-鿿])([二三四五六七八九]?十[一二三四五六七八九]?|[二三四五六七八九])(?=" + JA_COUNTERS + "|輪)",
                    _kanji, t)
+        # 五十mg, 百mg, 百五十mL, 二百回 (not 百分率, 千年, 百貨店)
+        t = re.sub(r"(?<![一-鿿\d])([一二三四五六七八九十百千]{1,8})(?=\s?(?:mcg|[μµ]g|ug|mg|kg|g|ml|cc|l|cm|mm|IU|%|℃|°C)(?![a-z])"
+                   r"|(?:マイクログラム|ミリグラム|グラム|キログラム|ミリリットル|リットル|単位|パーセント))"
+                   r"|(?<![一-鿿\d])([一二三四五六七八九十]{0,3}百[一二三四五六七八九十]{0,3})(?=錠|滴|回|秒|時間)",
+                   lambda m: _kanji_value(m[1] or m[2]), t, flags=re.I)
         t = re.sub(r"三が日", "3日間", t)
         # 大さじ2 = 2 tbsp; /日 = 1日; 毎日5mg = 1日5mg
         # 大さじ1杯半, 2錠半, 1時間半 = 1.5
@@ -247,7 +291,10 @@ def _normalize(text, lang):
         t = re.sub(r"隔日|(?<![\d.])1日おき", " 2 per-day ", t)
         t = re.sub(r"隔週|(?<![\d.])1週間?おき", " 2 per-week ", t)
         t = re.sub(r"一(?=日\s?\d|回\s?\d)|(?<=日)一(?=回)", "1", t)
-        t = re.sub(r"(?<![\d.])1日(?=量|の(?:上限|量|摂取量|最大|最高))", " 1 per-day ", t)
+        # 4時間に1回, 4時間ごとに1回 = 4時間ごと (1日1回 and 10月3日に1回 stay)
+        t = re.sub(r"(?<![\d.月])(?!1(?![\d.]))(\d+(?:\.\d+)?\s?(?:時間|分|日|週間?|[かカヶケ]月|年))(?:ごと)?に[1一][回度](?![分目~〜-])",
+                   rf"\1ごと{ONCE}", t)
+        t = re.sub(r"(?<![\d.])1日(?=量|最大|合計|上限|総量|の(?:上限|量|摂取量|最大|最高))", " 1 per-day ", t)
         # In a sentence about burns, N度 is a grade (1度、2度、3度の熱傷; 2度以上のやけど)
         t = "".join(re.sub(r"(\d+)\s?度", r"\1級", part) if re.search(r"熱傷|火傷|やけど", part) else part
                     for part in re.split(r"([。\n])", t))
@@ -295,9 +342,9 @@ def _normalize(text, lang):
         # 週3回, 月に1回 = per week 3 times; 1回2錠 = 2 tablets per time
         t = re.sub(r"(?<![\d.毎一-鿿かカヶケ])(週|月|年)に?(?=\d+(?:\.\d+)?\s?(?:[~〜-]\s?\d+(?:\.\d+)?\s?)?(?:回|日))", lambda m: f" 1 per-{_per(m[1])} ", t)
         # (only before a dose: 1日1回5mg keeps its "once")
-        t = re.sub(r"(?<![\d.第一日週月にでと])(?<!per-week )(?<!per-month )(?<!per-year )1回(?:に|あたり|につき)?"
-                   r"(?=\d+(?:\.\d+)?\s?(?:錠|カプセル|滴|包|粒|mg|g|ml|cc|μg|mcg|ug|IU|単位|杯|tsp|tbsp|吸入|噴霧|パフ|プッシュ))|毎回", " ", t,
-                   flags=re.I)
+        t = re.sub(r"(?<![\d.第一日週月にでと])(?<!per-week )(?<!per-month )(?<!per-year )1回(に|あたり|につき)?"
+                   r"(?=\d+(?:\.\d+)?\s?(?:錠|カプセル|滴|包|粒|mg|g|ml|cc|μg|mcg|ug|IU|単位|杯|tsp|tbsp|吸入|噴霧|パフ|プッシュ))|毎回",
+                   lambda m: f" {EACH if m[1] or m[0] == '毎回' else ONE_DOSE} ", t, flags=re.I)
         t = re.sub(r"(?<![\d.月])1\s?(日|分間?|時間|週間?|人|[かカヶケ]月|年)\s?(?:あたり|当たり|につき|ごと|に(?!は)|(?=1\s?日\s?\d)|(?=\d+(?:\.\d+)?\s?(?![\d.]|秒|分|時間|日|週|か月|ヶ月|カ月|年)))",
                    lambda m: f" 1 per-{_per(m[1])} ", t)
         # 時速200km = 200 km/h = 200 km 1時間
@@ -334,6 +381,10 @@ def _per(word):
     return PER.get(word.lower(), word.lower())
 
 
+def _area(m):
+    return f" {'sq' if m[2] in '2²' else 'cu'}{m[1]}"
+
+
 def _era(m):
     year = ERAS[m[1].lower()] + int(m[2])
     return f" {year} " + (f"{m[3]} " if m[3] and int(m[3]) != year else "")
@@ -350,7 +401,7 @@ def _month(m):
                           wider))
     if not dated:
         return m[0]
-    return f" {MONTHS.index(m[1].lower()) + 1} month " + (f"{m[2]} day " if m[2] else "")
+    return f" {MONTHS.index(m[1].lower()) + 1} monthname " + (f"{m[2]} day " if m[2] else "")
 
 
 def _kanji(m):
@@ -363,9 +414,31 @@ def _kanji(m):
     return str(KANJI[k])
 
 
+def _kanji_value(k):
+    """百五十 = 150; text that is no number (十五十) stays as it is."""
+    m = re.fullmatch(r"(?:([二三四五六七八九]?)(千))?(?:([二三四五六七八九]?)(百))?(?:([二三四五六七八九]?)(十))?([一二三四五六七八九]?)", k)
+    if not m:
+        return k
+    return str(sum(KANJI.get(m[d], 1) * size for d, u, size in ((1, 2, 1000), (3, 4, 100), (5, 6, 10)) if m[u])
+               + KANJI.get(m[7], 0))
+
+
+def _hundreds(t):
+    """two hundred = 200, one hundred and twenty-five = 125, three thousand = 3000."""
+    small = rf"(?:(?:{TENS})(?:[- ](?:{ONES}))?|{'|'.join(w for w in [*WORDS, 'one'] if w != 'hundred')})"
+
+    def value(words):
+        return sum(ONE_TO_NINE.get(w) or WORDS[w] for w in re.split(r"[- ]", words.lower())) if words else 0
+    # "one hundred 20-mg tablets" has digits and stays two numbers
+    t = re.sub(rf"\b({ONES}) hundred\b(?:(?: and)? ({small})\b(?![- ](?:hundred|thousand)))?",
+               lambda m: str(value(m[1]) * 100 + value(m[2])), t, flags=re.I)
+    return re.sub(rf"(?<![\d.])(\d{{1,3}}|\b{small}) thousand\b(?! and| \d)",
+                  lambda m: str((int(m[1]) if m[1].isdigit() else value(m[1])) * 1000), t, flags=re.I)
+
+
 def numbers(text, lang):
     """Counter of numbers, and for each number the units found after it."""
-    t = _normalize(text, lang)
+    t = _plain(text, lang)
     found, units, order = Counter(), {}, []
     # A ratio or a clock time is one value: 1:10 is not 10:1.
     # Not when a unit follows: 「手順1：5分」 is a label and 5 minutes;
@@ -388,6 +461,8 @@ def numbers(text, lang):
         joined = (before.isascii() and before.isalnum()) or (before in "日分時間秒週年月人回歳%℃度個錠"
                                                              and (before in after or (before in times
                                                                                       and after[:1] in times)))
+        if before == "度" and not re.match(r"\d", t[max(0, m.start() - 2):]):
+            joined = False  # 保存温度-18度: 度 ends a word here
         sign = "-" if m[1] == MINUS or (m[1] == "-" and not joined) else ""
         n = sign + _canon(m[2])
         found[n] += 1
@@ -424,6 +499,15 @@ def numbers(text, lang):
 def check_numbers(src, src_lang, dst, dst_lang):
     a, au, _ = numbers(src, src_lang)
     b, bu, _ = numbers(dst, dst_lang)
+    for x, xu, text, lang, y, other, other_lang in ((a, au, src, src_lang, b, dst, dst_lang),
+                                                    (b, bu, dst, dst_lang, a, src, src_lang)):
+        once = _normalize(text, lang).count(ONCE)
+        t = _plain(other, other_lang) if once else ""
+        if once and intervals(_plain(text, lang), lang) <= intervals(t, other_lang) | intervals(t, other_lang, _GAP):
+            once = min(once, y["1"] - x["1"])  # counts only when the other side has this 1, too
+        if once > 0:
+            x["1"] += once
+            xu.setdefault("1", Counter())["times"] += once
     # キロ alone is kg or km, 1日30分 a day or per day: take what the other side uses
     for x, y in ((au, bu), (bu, au)):
         for n, units in x.items():
@@ -453,7 +537,7 @@ def check_numbers(src, src_lang, dst, dst_lang):
                     units[count] += take
             if not units["times"]:
                 units.pop("times", None)
-    flags = []
+    flags = check_meaning(src, src_lang, dst, dst_lang, au, bu)["error"]
     for n in sorted(set(a) | set(b), key=lambda x: (float(x.split(":")[0]), x)):
         if a[n] > b[n]:
             flags.append((n, f"{n} in the original{_times(a[n] - b[n])}, missing in the translation"))
@@ -477,6 +561,382 @@ def check_order(src, src_lang, dst, dst_lang):
         return [("order", f"numbers with units in another order: {', '.join(x)} in the original, "
                           f"{', '.join(y)} in the translation")]
     return []
+
+
+# ---- what a number means ---------------------------------------------------
+# The same number with the same unit can still say something else: 12 or over
+# / under 12, every 4 hours / for 4 hours, 8 spoons of sugar / of salt. These
+# checks read the words around a number. An error needs a clear contradiction,
+# or a meaning that is clearly missing. When the other side has any word that
+# could carry the meaning, in a phrase these patterns do not know, it is a
+# warning: there are many correct ways to say "every 6 hours".
+
+NUM = r"(?<![\d.])(\d+(?:\.\d+)?)"
+DOSE = {"en": r"(?:mcg|µg|μg|ug|mg|g|ml|cc|l|iu|units?|tablets?|pills?|capsules?|drops?|tsp|tbsp|teaspoons?|tablespoons?"
+              r"|spoonfuls?|puffs?|sprays?|(?:milli|micro)?grams?|(?:milli)?lit(?:er|re)s?)\b",
+        "ja": r"(?:mcg|µg|μg|ug|mg|g|ml|cc|l|IU|tsp|tbsp|spray)(?![a-z])"
+              r"|(?:錠|カプセル|滴|包|粒|単位|吸入|噴霧|パフ|プッシュ|(?:マイクロ|ミリ)?グラム|(?:ミリ)?リットル)"}
+
+
+def _plain(text, lang):
+    return re.sub(f"[{EACH}{ONE_DOSE}{ONCE}]", " ", _normalize(text, lang))
+
+
+@functools.lru_cache(maxsize=16)
+def _places(t):
+    """{number: its matches in the text}."""
+    found = {}
+    for m in re.finditer(NUM, t):
+        found.setdefault(_canon(m[1]), []).append(m)
+    return found
+
+
+def _near(t, m, width=60):
+    """The text around a number, up to the ends of its sentence."""
+    before = re.split(r"[。!?;\n]|\.\s", t[max(0, m.start() - width):m.start()])[-1]
+    return before + re.split(r"[。!?;\n]|\.(?:\s|$)", t[m.start():m.end() + width])[0]
+
+
+def _clauses(t, lang):
+    return re.split(r"(?<=[.!?])\s+|;|\n(?=\s*[•*-])" if lang == "en" else r"[。!?]|\n(?=\s*[・•])", t)
+
+
+# Limits: +1 is "this or more", -1 is "this or less".
+_EN_MORE = r"at least|(?:more|greater|older|higher|longer|larger) than|over|above|exceed(?:s|ed|ing)?|minimum(?: of)?"
+_EN_LESS = (r"at most|up to|(?:less|fewer|younger|lower|shorter|smaller) than|under|below|within|maximum(?: of)?")
+_EN_BEFORE = re.compile(rf"\b((?:no|not|never|cannot)\s+(?:be\s+)?)?(?:({_EN_MORE})|{_EN_LESS})[\s-]+"
+                        r"(?:(?:about|around|approximately|roughly|the|an?|ages?|aged|of|magnitude|level|class)\s+){0,4}"
+                        + NUM + r"(\s+(?:to\s+\d+\s+)?(?:second|minute|hour|day|week|month)s?\b)?", re.I)
+_EN_AFTER = re.compile(NUM + r"[^.,;:!?\d()]{0,25}?(?:\([^()]{0,30}\)\s*)?\b(?:or\s+(?:(more|older|over|above|higher|longer|greater)"
+                             r"|less|fewer|younger|under|below|lower|shorter)|and\s+(?:(older|over|above|up)|younger|under|below))\b"
+                             r"(?!\s+(?:the|an?|your|their|his|her|its?)\b)", re.I)
+_JA_AFTER = re.compile(NUM + r"\s?[^\d、。,!?()\s]{0,8}?(?:\([^()]{0,30}\))?\s?"
+                             r"(?:((?:を?(?:超|越)え|を上回)(?:ない|ず|らない|ては(?:いけ|なら)(?:ない|ません)|てはだめ))"
+                             r"|(以上|を?超|を越え|を上回|よりも?(?:多|高|大き|長|年上))"
+                             r"|以下|未満|以内|まで|に満たない|を下回|よりも?(?:少|低|小さ|短|若|年下))")
+_JA_BEFORE = re.compile(r"(?:(少なくとも|最低|最小|最短|下限)|最大|最高|最長|多くとも|上限)(?:でも|限|で|は|が)?\s*(?:約|およそ)?\s*"
+                        r"(?:1 per-\w+\s+)?" + NUM)
+_NOT = {"en": re.compile(r"\b(?:not|no|never|cannot|avoid|without)\b|n['’]t\b", re.I),
+        "ja": re.compile(r"(?<!少)(?<!危)(?<!まっ)な(?:い|く|けれ)|ません|禁止|禁忌|避け|控え|(?:[せさらかめべけえばた]|わ(?!ずか))(?<!絶え)(?<!たえ)ず(?!ら)")}
+
+
+_NOT_NEAR = {"en": re.compile(r"(?:\b(?:not|never|cannot)\b|n['’]t\b)[^.,;:]{0,40}$", re.I),
+             "ja": re.compile(r"^[^、,]{0,25}?(?:" + _NOT["ja"].pattern + ")")}
+_EXCEPT = {"en": re.compile(r"\b(?:unless|except|other than|(?:no one|nobody|anyone|anybody) but)\b", re.I),
+           "ja": re.compile(r"以外|を除|なければ(?!な[らりい])|でない限り|でないかぎり|でないと"
+                           r"|(?<!も)しか(?!し(?!ない|ません)|も(?!ら))[^。]{0,30}?(?:ない|ません)")}
+
+
+# "not until you are 12": an exception only in a negated sentence
+_UNTIL = {"en": re.compile(r"\buntil\b", re.I), "ja": re.compile(r"[るつ]まで")}
+
+
+def limits(t, lang):
+    """{number: Counter of (direction, sentence is negated, sentence has an
+    exception)}, the numbers with a plain word of limit (not まで, which is
+    also "until"), and those with the negation right at the limit ("do not
+    take more than 4", 「4錠以上服用しない」)."""
+    found, clear, near = {}, set(), set()
+    for clause in _clauses(t, lang):
+        negated = {}
+        hits = set()  # (position, number, direction): 最低2回以上 is one limit
+        if lang == "en":
+            for m in _EN_BEFORE.finditer(clause):
+                if (m[2] or "").lower() == "over" and m[4]:
+                    continue  # "over 3 days" is also "during 3 days"
+                up = bool(m[2]) != bool(m[1])  # no more than = up to
+                hits.add((m.start(3), m[3], 1 if up else -1))
+                if m[1]:
+                    negated[m.start(3)] = m.span(1)
+            for m in _EN_AFTER.finditer(clause):
+                hits.add((m.start(1), m[1], 1 if m[2] or m[3] else -1))
+        else:
+            for m in _JA_AFTER.finditer(clause):
+                hits.add((m.start(1), m[1], 1 if m[3] else -1))
+                if m[2]:
+                    negated[m.start(1)] = m.span(2)
+                if not m[0].endswith("まで") or re.match(r"\s?(?:" + DOSE["ja"] + ")", clause[m.end(1):m.end()]):
+                    clear.add(_canon(m[1]))
+            for m in _JA_BEFORE.finditer(clause):
+                hits.add((m.start(2), m[2], 1 if m[1] else -1))
+                clear.add(_canon(m[2]))
+        nots = [m.span() for m in _NOT[lang].finditer(clause)]
+        excepted = bool(_EXCEPT[lang].search(clause) or nots and _UNTIL[lang].search(clause))
+        for pos, n, way in hits:
+            n = _canon(n)
+            if lang == "en":
+                clear.add(n)
+            around = clause[max(0, pos - 60):pos] if lang == "en" else clause[pos:pos + 45]
+            if _NOT_NEAR[lang].search(around):
+                near.add(n)
+            # the "no" of "no more than" is already in the direction
+            a, b = negated.get(pos, (0, 0))
+            found.setdefault(n, Counter())[way, any(not (a <= i and j <= b) for i, j in nots), excepted] += 1
+    return found, clear, near
+
+
+# "above 104°F or 40°C", "3 to 5 days or more": the limit stands at one of two numbers
+_PAIR = (r"[^\d.;。、]{0,14}(?:\bor\b|または|もしくは|[(~〜-]|\bto\b|から)\s?(?:(?:under|below|less than|up to)\s)?")
+
+
+def _in_pair(t, m):
+    return re.match(_PAIR + r"\d", t[m.end():m.end() + 35]) or re.search(r"\d" + _PAIR + "$", t[max(0, m.start() - 35):m.start()])
+
+
+def _turned(way, negated, excepted):
+    return way if negated == excepted else -way
+
+
+def check_limits(ta, la, tb, lb, au, bu):
+    """12 or over / under 12 is an error; a limit on one side only
+    ("up to 4 tablets" / 「4錠」) a warning. A negation or an exception turns a
+    limit round: "not more than 4" can be 「4まで」, "not unless you are 12 or
+    older" 「12歳未満は…ない」. So a different direction is an error only when
+    both sentences have the same of these; otherwise it is always a warning,
+    never silent. The same direction is a warning when only one side is
+    turned round ("not more than 4" / 「4以上」)."""
+    x, xclear, xnear = limits(ta, la)
+    y, yclear, ynear = limits(tb, lb)
+    names = {1: "or more", -1: "or less"}
+    errors, warnings = [], []
+    for n in sorted(set(x) | set(y), key=float):
+        a, b = x.get(n, Counter()), y.get(n, Counter())
+        # "not for at least 2 hours" can be "not within 2 hours" or "wait 2 hours or more"
+        timed = (set(au.get(n, ())) | set(bu.get(n, ()))) & TIMES
+        against = [(way, no) for way, no, out in a - b if (b - a)[-way, no, out]]
+        if against:
+            way, no = against[0]
+            (warnings if no and timed else errors).append(
+                (f"limit {n}", f"{n} {names[way]} in the original, {n} {names[-way]} in the translation"))
+        elif any((b - a)[-way, no, out] for way, *_ in a - b for no in (True, False) for out in (True, False)):
+            warnings.append((f"limit {n}", f"{n} \"or more\" on one side, \"or less\" on the other, with a negation or an "
+                                           "exception: check that they mean the same"))
+        elif sum(a.values()) == sum(b.values()) == 1 and _turned(*next(iter(a))) != _turned(*next(iter(b))) \
+                and n in xnear | ynear and not timed:
+            warnings.append((f"limit {n}", f"the limit {n} is negated or has an exception on one side only"))
+        elif bool(a) != bool(b) and n in (xclear if a else yclear):
+            here, there = _places(ta).get(n, []), _places(tb).get(n, [])
+            if len(here) == len(there) == 1 and not _in_pair(ta, here[0]) and not _in_pair(tb, there[0]):
+                warnings.append((f"limit {n}", f"{n} is a limit (\"or more\", \"up to\") only in the "
+                                               f"{'original' if a else 'translation'}"))
+    return errors, warnings
+
+
+def ranges(t, lang):
+    link = r"(?:\s?to\s|\s?[-~〜]\s?)" if lang == "en" else r"(?:\s?[-~〜]\s?|から\s?)"
+    return [(_canon(m[1]), _canon(m[2])) for m in re.finditer(
+        NUM + r"\s?(?:[^\d\s.,;:、。()-]{1,10})?" + link + r"(\d+(?:\.\d+)?)", t)]
+
+
+def check_ranges(ta, la, tb, lb):
+    """10–15 / 15〜10. The same order on both sides is fine ("from 15 to 10")."""
+    x, y = ranges(ta, la), ranges(tb, lb)
+    return [(f"range {a}-{b}", f"range {a} to {b} in the original, {b} to {a} in the translation")
+            for a, b in sorted(set(x), key=lambda r: (float(r[0]), float(r[1])))
+            if a != b and (a, b) not in y and (b, a) in y and (b, a) not in x]
+
+
+_EN_TIME = r"(second|minute|hour|day|week|month|year)s?\b"
+_JA_TIME = r"(秒|分|時間|日|週|[かカヶケ]月|年)間?"
+_SPAN = r"(?:\s?(?:to|or|-)\s?(\d+(?:\.\d+)?))?"
+_JA_SPAN = rf"(?:\s?(?:{_JA_TIME.replace('(', '(?:', 1)})?\s?(?:[~〜-]|から)\s?(\d+(?:\.\d+)?))?"
+_JA_EVERY = rf"(?<!月){NUM}{_JA_SPAN}\s?{_JA_TIME}(?:くらい|ぐらい|程度|ほど)?"
+_EVERY = {"en": (re.compile(rf"\bevery {NUM}{_SPAN}\s+{_EN_TIME}", re.I),
+                 re.compile(rf"{NUM}{_SPAN}[\s-]+{_EN_TIME}\s+intervals?\b", re.I),
+                 re.compile(rf"\bintervals? (?:of|(?:between [a-z ]{{1,20}})?is) {NUM}{_SPAN}\s+{_EN_TIME}", re.I)),
+          "ja": (re.compile(_JA_EVERY + r"(?:の?間隔|(?:が?経つ|が?たつ)?ごと|毎|おき|刻み|に\d+[回度])"),
+                 re.compile(rf"間隔[はをが]?(?:約|およそ)?{NUM}{_JA_SPAN}\s?{_JA_TIME}(?!以上)"))}
+# A gap to keep ("wait at least 4 hours before the next dose", 4時間以上あける) can
+# stand for "every 4 hours", but also for "do not eat for 4 hours".
+_GAP = {"en": (re.compile(rf"{NUM}{_SPAN}\s+{_EN_TIME}\s+(?:or more |or longer )?(?:apart|between|before (?:the next|another|taking|giving))\b", re.I),
+               re.compile(rf"\bintervals? (?:of|(?:between [a-z ]{{1,20}})?is) (?:at least|about) {NUM}{_SPAN}\s+{_EN_TIME}", re.I)),
+        "ja": (re.compile(_JA_EVERY + r"(?:以上)?(?:の?間隔|(?:の間|ずつ)?を?(?:[あ空開]け(?!ず|な)|おい|置い)|が?(?:たっ|経っ|経過)"
+                          r"|に(?:つき)?\s?\d)"),  # 6時間に1錠: also "2 litres over 6 hours"
+               re.compile(rf"間隔[はをが]?(?:約|およそ)?{NUM}{_JA_SPAN}\s?{_JA_TIME}以上"))}
+# Any other word that may say "every" near the number: 2分を目安に交代する
+_MAYBE_EVERY = {"en": re.compile(r"\b(?:every|each|intervals?|apart|between|again|repeat(?:ed)?|next|once|after|later|spaced?|gaps?|hourly)\b", re.I),
+                "ja": re.compile(r"間隔|[あ空開]け(?!ず|な)|(?:間|分|日|月|週|年)を?(?:おい|置い)|おき|ごと|毎|たっ|たつ|経|目安|再び|再度|もう[1一]|次の|次[はをに]|繰り返"
+                                 r"|[間分日月週年]で(?:交換|取り替え|取りかえ|買い替え|更新)")}
+
+
+def intervals(t, lang, patterns=_EVERY):
+    return {(_canon(n), PER.get(m[3], m[3]) if lang == "ja" else _per(m[3].lower()))
+            for rx in patterns[lang] for m in rx.finditer(t) for n in m.group(1, 2) if n}
+
+
+# "wait 4 hours", "do not eat for 4 hours" are gaps, too
+_WAIT = {"en": re.compile(r"\b(?:wait|leave|allow|keep|until|passed)\b|" + _NOT["en"].pattern, re.I),
+         "ja": re.compile(r"待|まで|以内|" + _NOT["ja"].pattern)}
+
+
+def check_intervals(ta, la, tb, lb, au, bu):
+    """every 6 hours / 「6時間」: how often became how long."""
+    errors, warnings = [], []
+    x, y = intervals(ta, la), intervals(tb, lb)
+    gx, gy = intervals(ta, la, _GAP), intervals(tb, lb, _GAP)
+    lost = (x - y - gy) | (y - x - gx)
+    for n, unit in sorted(lost, key=lambda i: (float(i[0]), i[1])):
+        kept = (n, unit) in x
+        t, lang, units = (tb, lb, bu) if kept else (ta, la, au)
+        if units.get(n, Counter())[unit]:
+            here, there = ("original", "translation") if kept else ("translation", "original")
+            around = (_near(t, m) for m in _places(t).get(n, []))
+            unclear = any(_MAYBE_EVERY[lang].search(a) and not re.search(r"[あ空開]け(?:ず|な)", a) for a in around)
+            (warnings if unclear else errors).append(
+                (f"every {n}", f"every {n} {unit} in the {here}, only {n} {unit} in the {there}"))
+    # 「6時間あけて服用する」 / "take it for 6 hours"
+    for (n, unit), t, lang, units in [(g, tb, lb, bu) for g in sorted(gx - gy - y - x)] + [(g, ta, la, au) for g in sorted(gy - gx - x - y)]:
+        around = [_near(t, m) for m in _places(t).get(n, [])]
+        if units.get(n, Counter())[unit] and not any(_MAYBE_EVERY[lang].search(a) or _WAIT[lang].search(a) for a in around):
+            warnings.append((f"every {n}", f"{n} {unit} is a gap to keep on one side, only {n} {unit} on the other"))
+    return errors, warnings
+
+
+_SUBSTANCES = {"en": {"salt": "salt", "sugar": "sugar", "bleach": "bleach", "water": "water", "baking soda": "baking soda"},
+               "ja": {"塩": "salt", "食塩": "salt", "砂糖": "sugar", "漂白剤": "bleach", "塩素系漂白剤": "bleach", "水": "water",
+                      "重曹": "baking soda"}}
+_MEASURE = {"en": r"(tsp|tbsp|teaspoons?|tablespoons?|cups?|glass(?:es)?|spoons?|spoonfuls?|m?l|m?g|(?:milli)?lit(?:er|re)s?|(?:milli)?grams?)\b",
+            "ja": r"(tsp|tbsp|杯|カップ|さじ|m?[lL]|m?g|(?:ミリ)?リットル|(?:ミリ)?グラム)"}
+_AMOUNTS = {
+    "en": (re.compile(NUM + r"\s?(?:(?:level|heaping|heaped|full|rounded)\s)?" + _MEASURE["en"]
+                      + r"(?:\s+of)?(?:\s+(?!and\b|or\b|with\b|in\b|per\b|to\b|for\b)[a-z-]+){0,2}?\s+(salt|sugar|bleach|water|baking soda)\b(?!-|\s+(?:water|solution|mix))", re.I),
+           re.compile(r"\b(salt|sugar|bleach|water|baking soda)\s?[:(=]\s?" + NUM + r"\s?" + _MEASURE["en"], re.I)),
+    "ja": (re.compile(NUM + r"\s?" + _MEASURE["ja"] + r"杯?(?:分)?の(塩素系漂白剤|漂白剤|食?塩(?![素分])|砂糖|水(?![分道位])|重曹)"
+                      # 塩水, 漂白剤液, 砂糖を溶かした水: an amount of the mixture
+                      r"(?!水|溶?液|の溶液|[をがので](?:溶かし|薄め|うすめ|希釈|溶け|とかし|入れ|入っ|混ぜ|加え|含)[^、。\d]{0,4}?(?:水|液|湯))"),
+           re.compile(r"(塩素系漂白剤|漂白剤|食?塩|砂糖|(?<![一-鿿])水|重曹)(?:を|は|が|に|、)?\s?[:(=]?\s?(?:スプーン|コップ|カップ)?\s?"
+                      + NUM + r"\s?" + _MEASURE["ja"]))}
+
+
+def amounts(t, lang):
+    """{(number, unit): the substances it measures}."""
+    found = {}
+    before, after = _AMOUNTS[lang]
+    hits = [(m[1], m[2], m[3]) for m in before.finditer(t)] + [(m[2], m[3], m[1]) for m in after.finditer(t)]
+    for n, unit, what in hits:
+        name = next((u for p, u in UNITS[lang] if re.match(p, unit, re.I)), unit)
+        found.setdefault((_canon(n), name), set()).add(_SUBSTANCES[lang][what.lower()])
+    return found
+
+
+def check_amounts(ta, la, tb, lb):
+    """1 tsp salt and 8 tsp sugar / 「塩小さじ8、砂糖小さじ1」."""
+    x, y = amounts(ta, la), amounts(tb, lb)
+    differ = [(k, x[k], y[k]) for k in sorted(set(x) & set(y), key=lambda k: (float(k[0]), k[1]))
+              if x[k] - y[k] and y[k] - x[k]]
+    # "1 litre of water with bleach" / 「1Lの薄めた漂白剤」: water against what is in
+    # it can be the same mixture, unless another amount went the other way
+    mixed = re.search(r"dilut|dissolv|solution|溶|薄め|うすめ|希釈", ta + tb, re.I)
+    errors, warnings = [], []
+    for (n, unit), a, b in differ:
+        swapped = any(b & c and a & d for _, c, d in differ)
+        unclear = mixed and "water" in a | b and not swapped
+        (warnings if unclear else errors).append(
+            (f"{n} {unit}", f"{n} {unit} of {'/'.join(sorted(a))} in the original, "
+                            f"of {'/'.join(sorted(b))} in the translation"))
+    return errors, warnings
+
+
+# Other ways to say "each time", so that they do not count as lost.
+_EACH_WORDS = {"en": re.compile(r"\b(?:once|single|one dose|1 dose|at once|always|whenever|(?:one|1|a) (?:go|sitting|time))\b|/\s?dose\b"
+                                r"|\bper (?:application|use|treatment|administration|serving|feed|feeding|intake|injection|session|occasion)\b"
+                                r"|\b(?:each|every)\s+(?!\d|child|person|adult|patient|other)[a-z]", re.I),
+               "ja": re.compile(r"たび|都度|(?<=[るの])度に|ずつ|[一1]度に|[一1]回|/\s?(?:回|dose)|いつも|必ず|同時に|まとめて|(?<=[るた用])ごとに")}
+
+
+# Words that may say it in a phrase not known here
+_MAYBE_EACH = re.compile(r"\b(?:each|every|per|times?|doses?|after|before|when|needed)\b|毎|[^\d]回|[一二両再]度|ごと|時に|とき|食後|食前", re.I)
+
+
+def doses(t, lang):
+    """The doses said to be per day and per single dose: two sets of (number, unit)."""
+    day, single = set(), set()
+    n_unit = NUM + rf"\s?({DOSE[lang]})"
+    mark = f"[{EACH}{ONE_DOSE}]"
+    gap = r"[^.;,、。\d" + EACH + ONE_DOSE + "]"
+    for rx, to in ((rf"{n_unit}{gap}{{0,20}}?\s1 per-day(?!\s*\d)", day), (rf"\b1 per-day\s+(?:{gap}{{0,20}}?\s?)?{n_unit}", day),
+                   (rf"{n_unit}{gap}{{0,20}}?{mark}", single), (rf"{mark}[,、]?{gap}{{0,20}}?{n_unit}", single)):
+        for m in re.finditer(rx, t, re.I):
+            unit = next((u for p, u in UNITS[lang] if re.match(p, m[2], re.I)), m[2])
+            to.add((_canon(m[1]), unit))
+    return day, single
+
+
+def check_each(ta, la, tb, lb):
+    """"5 mg per dose" / 「5mg」, and a dose per day that became one per dose."""
+    errors, warnings = [], []
+    (day_a, one_a), (day_b, one_b) = doses(ta, la), doses(tb, lb)
+    for n, unit in sorted((day_a - one_a) & (one_b - day_b) | (one_a - day_a) & (day_b - one_b)):
+        a, b = ("per day", "per dose") if (n, unit) in day_a else ("per dose", "per day")
+        errors.append((f"dose {n}", f"{n} {unit} {a} in the original, {b} in the translation"))
+    if day_a and day_b and not day_a & day_b:
+        x, y = (", ".join(f"{n} {unit}" for n, unit in sorted(d)) for d in (day_a, day_b))
+        warnings.append(("per day", f"{x} per day in the original, {y} per day in the translation"))
+    for t, lang, one, o, o_lang, here in ((ta, la, one_a, tb, lb, "original"), (tb, lb, one_b, ta, la, "translation")):
+        if EACH not in t and ONE_DOSE not in t or EACH in o or ONE_DOSE in o or _EACH_WORDS[o_lang].search(o):
+            continue
+        msg = f"\"each time\" or \"per dose\" (毎回, 1回) in the {here} only"
+        # "2 tablets, 3 times a day" says it without the word
+        often = re.search(r"\d\s?(?:times\b|回)", o) or intervals(o, o_lang)
+        if one and often or EACH not in t and re.search(r"\bdoses?\b", o, re.I):
+            continue
+        clear = one and EACH in t and "per-" not in o and not _MAYBE_EACH.search(o)
+        (errors if clear else warnings).append(("each time", msg))
+    return errors, warnings
+
+
+# A number with nothing that counts after it. Japanese: end, punctuation or
+# hiragana (clear), or a kanji that is no counter (「3休む」).
+_BARE = {"en": (r"\s*(?:$|[.;!?)](?!\d)|,(?!\s?\d)|\s(?:and|or|then|before|after|in|on|at|the|until|if|when|while)\b(?!\s\d))", None),
+         "ja": (r"\s?(?:$|[。!?」)]|、(?!\s?\d)|(?!つ|か[月所国]|こ(?![ぁ-ん])|から\s?\d|または|もしくは|か\d|と\d|や\d)[ぁ-ん])",
+                r"\s?[一-鿿](?<![秒分時日週月年歳才人名回度個本枚件段階番号種類代周連泊割倍点箇条項章節軒棟頭匹羽台冊通級合袋包粒錠滴杯切"
+                r"機区丁目市町村校社組班列両車室部食晩夜桁字次等位品皿束着足膳畳坪里尺寸円万億千百十弱強輪県府都道団体系列世])")}
+
+
+# "day 3" = 3日目, "grade 6" = 6年生: the word stands before the number
+_LABEL = re.compile(r"\b(day|week|month|year|grade|class|level|phase|stage)s?\s+(?:\d+\s?(?:to|and|or|-)\s?)?$", re.I)
+_UNIT_WORDS = {"day": r"\bday|日", "week": r"\bweek|週", "month": r"\bmonth|月", "year": r"\byear|\bage|年|歳|才",
+               "mm": r"mm|\bmillimet|ミリ", "cm": r"cm|\bcentimet|センチ", "m": r"\bm\b|\bmet(?:er|re)|(?<=\d)m(?![a-z])|メートル",
+               "km": r"km|\bkilomet|キロ"}
+
+
+def check_bare(au, tb, lb, bu, here):
+    """3 days / 「3」: a time or a length without its unit. au: the units of
+    one side; tb and bu: the text and the units of the other. A warning when
+    the unit is said elsewhere in the sentence ("for 3 days, ideally 7")."""
+    errors, warnings = [], []
+    dates = r"\d monthname\b[^.]{0,25}$"
+    for n, units in sorted(au.items(), key=lambda i: float(i[0])):
+        lost = {u for u in units if u in TIMES - SHORT_TIMES or u in LENGTHS}
+        if not lost or bu.get(n) or abs(float(n)) >= 1000:
+            continue
+        for m in _places(tb).get(n.lstrip("-"), []):
+            before = tb[max(0, m.start() - 35):m.start()]
+            label = _LABEL.search(before) if lb == "en" else None
+            if lb == "en" and re.search(dates, before) or label and (label[1].lower() in lost or label[1].lower() not in TIMES):
+                continue
+            rest = tb[m.end():m.end() + 12]
+            clear, maybe = _BARE[lb]
+            level = errors if re.match(clear, rest) else warnings if maybe and re.match(maybe, rest) else None
+            if level is errors and (label or any(re.search(_UNIT_WORDS[u], _near(tb, m), re.I) for u in lost)):
+                level = warnings
+            if level is not None:
+                level.append((f"unit {n}", f"{n} {'/'.join(sorted(lost))} in the {here}, {n} without a unit on the other side"))
+                break
+    return errors, warnings
+
+
+def check_meaning(src, src_lang, dst, dst_lang, au=None, bu=None):
+    """The checks above, as {"error": [(item, message)], "warning": [...]}."""
+    if au is None:
+        au, bu = numbers(src, src_lang)[1], numbers(dst, dst_lang)[1]
+    ta, tb = _normalize(src, src_lang), _normalize(dst, dst_lang)
+    pa, pb = _plain(src, src_lang), _plain(dst, dst_lang)
+    found = [check_each(ta, src_lang, tb, dst_lang), check_limits(pa, src_lang, pb, dst_lang, au, bu),
+             (check_ranges(pa, src_lang, pb, dst_lang), []), check_intervals(pa, src_lang, pb, dst_lang, au, bu),
+             check_amounts(pa, src_lang, pb, dst_lang), check_bare(au, pb, dst_lang, bu, "original"),
+             check_bare(bu, pa, src_lang, au, "translation")]
+    return {"error": [f for errors, _ in found for f in errors], "warning": [f for _, warnings in found for f in warnings]}
 
 
 def _base(unit):
@@ -505,6 +965,10 @@ def _units_differ(x, y):
     # Frequencies must match kind for kind: per day is not per week, and
     # a frequency on one side only fails ("1 mL monthly" / 「1mLを1個」)
     if any(x[u] != y[u] for u in set(x) | set(y) if u.startswith("per-")):
+        return True
+    # 5 minutes twice / 「5分、5時間」: one of them changed its unit
+    measures = TIMES | LENGTHS
+    if any(x[u] > y[u] for u in measures) and any(y[u] > x[u] for u in measures):
         return True
     bx = {_base(u) for u in x} - CRITICAL
     by = {_base(u) for u in y} - CRITICAL
@@ -601,7 +1065,8 @@ def check_entry(key, e, src_lang, dst_lang, terms):
         flags.append(("integrity", "text", "translation is empty", "error"))
     flags += [("numbers", n, msg, "error") for n, msg in check_numbers(src, src_lang, text, dst_lang)]
     flags += [("words", g, msg, "warning") for g, msg in check_words(src, src_lang, text, dst_lang, terms)]
-    flags += [("numbers", g, msg, "warning") for g, msg in check_order(src, src_lang, text, dst_lang)]
+    flags += [("numbers", g, msg, "warning") for g, msg in check_order(src, src_lang, text, dst_lang)
+              + check_meaning(src, src_lang, text, dst_lang)["warning"]]
     return apply_accept(flags, accept, text)
 
 
@@ -641,6 +1106,7 @@ def check_heading(orig, tr, accept, src_lang, dst_lang):
         return [("integrity", "accept", "\"accept_headings\" entries must be lists of {check, item, for, reason}",
                  "error")], []
     flags = [("numbers", n, msg, "error") for n, msg in check_numbers(orig, src_lang, tr, dst_lang)]
+    flags += [("numbers", n, msg, "warning") for n, msg in check_meaning(orig, src_lang, tr, dst_lang)["warning"]]
     return apply_accept(flags, accept, tr)
 
 
@@ -671,7 +1137,7 @@ def check_file(path, report_dir=REPORTS, quiet=False):
         if orig not in data.get("headings", {}):
             heading_flags.append((orig, "", [], ["heading no longer in the file; remove its exceptions"]))
     errors = sum(1 for _, _, f, _ in results + heading_flags for x in f if x[3] == "error")
-    warnings = sum(1 for _, _, f, _ in results for x in f if x[3] == "warning")
+    warnings = sum(1 for _, _, f, _ in results + heading_flags for x in f if x[3] == "warning")
     reviewed = sum(1 for e in data["passages"].values() if isinstance(e, dict) and e.get("reviewed"))
     report = _report(path, pid, src_lang, dst_lang, data, results, heading_flags, errors, warnings, reviewed)
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -718,7 +1184,7 @@ def _report(path, pid, a, b, data, results, heading_flags, errors, warnings, rev
     lines = [f"# Translation check: {pid} ({a} → {b})", "",
              f"File: `{_rel(path)}`. {n} passages, {reviewed} reviewed by a person. "
              f"Flagged: {errors} errors (numbers, integrity: fail the build), "
-             f"{warnings} warnings (degree and negation words: for the reviewer).", "",
+             f"{warnings} warnings (degree and negation words, limits: for the reviewer).", "",
              "Machine checks only point at places to look; a passage without a flag is not checked "
              "by them. Every passage still needs the review by a person.", ""]
     if heading_flags:
