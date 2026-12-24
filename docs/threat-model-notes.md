@@ -85,8 +85,9 @@ proven. Severity is a first guess for the maintainer. The property is the
    `english-safety-lines-reviewed`, ruling Q22; filed as #51). Fixed: each
    `text_en` needs the mark of the person who reviewed it, tied to both
    texts, or the build, CI and `sign` fail (`tool/safety_lines.py`). The
-   packages signed before this (up to 2026.11.10) carry unmarked lines
-   until the next release. Other
+   packages signed before this (up to 2026.11.10) were made without the
+   check; the hiking guide's lines in 2026.11.10 are the ones reviewed
+   since, the disaster guide's are replaced in 2026.12.1. Other
    translated passages still ship with only the count shown, as ruled.
 
 `built-files-data-only` has no known break.

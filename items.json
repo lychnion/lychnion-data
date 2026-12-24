@@ -100,7 +100,7 @@
     {
       "id": "jp.bousai.core",
       "kind": "package",
-      "version": "2026.11.10",
+      "version": "2026.12.1",
       "title": {
         "ja": "防災（基本）",
         "en": "Disaster preparedness (basics)"
@@ -113,7 +113,8 @@
       "files": [
         {
           "name": "jp.bousai.core.sqlite",
-          "path": "build/packages/jp.bousai.core.sqlite"
+          "path": "build/packages/jp.bousai.core.sqlite",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.1/jp.bousai.core.sqlite"
         }
       ]
     },
@@ -197,7 +198,8 @@
       "files": [
         {
           "name": "jp.outdoor.hiking.sqlite",
-          "path": "build/packages/jp.outdoor.hiking.sqlite"
+          "path": "build/packages/jp.outdoor.hiking.sqlite",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.11.10/jp.outdoor.hiking.sqlite"
         }
       ]
     },
@@ -217,7 +219,8 @@
       "files": [
         {
           "name": "intl.firstaid.basics.sqlite",
-          "path": "build/packages/intl.firstaid.basics.sqlite"
+          "path": "build/packages/intl.firstaid.basics.sqlite",
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.11.10/intl.firstaid.basics.sqlite"
         }
       ]
     },

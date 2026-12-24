@@ -2,7 +2,7 @@
 """Builds a knowledge package (one SQLite file) from a JSON manifest.
 
     python3 -I tool/build_package.py packages/jp.bousai.core.json [--max-chars N]
-        [--export-untranslated FILE] [--meta-only]
+        [--export-untranslated FILE] [--meta-only] [--safety-lines]
 
 Downloads each source once into build/package-cache/ (or reads a saved text
 snapshot, for sites that refuse scripted downloads), extracts the text
@@ -326,8 +326,47 @@ def main(manifest_path, max_chars=MAX_CHARS):
     print(f"wrote {out.relative_to(ROOT)}: {len(rows)} passages, {out.stat().st_size // 1024} KB")
 
 
+def _not_released(package, pid):
+    """Why [package] is not the file of the item's newest signed record, or
+    None. An older or edited local build must not get a new version."""
+    records = [json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "records" / pid).glob("*.json")]
+    if not records:
+        return f"records/{pid}: no signed record to compare the package with"
+    newest = max(records, key=lambda r: [int(n) for n in r["version"].split(".")])
+    want = next((f["sha256"] for f in newest["files"] if f["name"] == package.name), None)
+    if hashlib.sha256(package.read_bytes()).hexdigest() != want:
+        return (f"{package.relative_to(ROOT)} is not the released {newest['version']} "
+                "(records/): copy the released file there first")
+    return None
+
+
+def _other_alert_changes(db, manifest):
+    """Changes of the safety lines that only a real build puts into the
+    package: when a line shows, its source, or an English text added or
+    removed."""
+    out = []
+    built = {r[0]: r[1:] for r in db.execute(
+        "SELECT id, source_id, match_all, match_all_en, text_en IS NULL FROM alerts")}
+    for a in manifest.get("alerts", []):
+        want = (a["source"], json.dumps(a["all"], ensure_ascii=False),
+                json.dumps(a.get("all_en", []), ensure_ascii=False), int(a.get("text_en") is None))
+        if a["id"] in built and built[a["id"]] != want:
+            out.append(f"alert {a['id']}: its source, its words (\"all\", \"all_en\") or whether it has an "
+                       "English text changed; build it again")
+    return out
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
+    new_lines = "--safety-lines" in args
+    if new_lines:
+        # --meta-only, and the manifest's reviewed English safety lines too,
+        # when only their wording changed: no new download, so passages and
+        # vectors stay. The rest of the lines must be the same as in the
+        # package, and the package must be the released one.
+        if len(args) != 2 or args[0] != "--safety-lines":
+            sys.exit("--safety-lines takes only the manifest: build_package.py --safety-lines packages/<id>.json")
+        args[0] = "--meta-only"
     chars = MAX_CHARS
     if "--max-chars" in args:
         i = args.index("--max-chars")
@@ -342,7 +381,18 @@ if __name__ == "__main__":
         lines = _safety_lines()
         if unreviewed := lines.problems(m):
             sys.exit("\n".join(unreviewed))
-        db = sqlite3.connect(OUT / f"{m['id']}.sqlite")
+        package = OUT / f"{m['id']}.sqlite"
+        if not package.exists():
+            sys.exit(f"{package.relative_to(ROOT)}: no such package; build it, or copy the released file there")
+        if new_lines and (why := _not_released(package, m["id"])):
+            sys.exit(why)
+        db = sqlite3.connect(package)
+        if other := _other_alert_changes(db, m):
+            sys.exit("\n".join(other))
+        if new_lines:
+            # Not kept when a check below fails: committed at the end.
+            db.executemany("UPDATE alerts SET text_en = ? WHERE id = ? AND text = ?",
+                           [(a.get("text_en"), a["id"], a["text"]) for a in m.get("alerts", [])])
         if other := lines.built_problems(db, m):
             sys.exit("\n".join(other))
         for k, v in (("notice", json.dumps(m.get("notice", {}), ensure_ascii=False)),

@@ -226,7 +226,9 @@ Trust transitions:
 1. **Outside bytes to built file.** A build fetches each source once from
    the address in its manifest (all https; redirects are followed as the
    Python library follows them) into `build/`, extracts text or data, and writes a local file
-   *(documented, tool/build_package.py docstring)*. Nothing signs or pins
+   *(documented, tool/build_package.py docstring)*. When only reviewed
+   English safety lines changed, `--safety-lines` starts from the released
+   file instead, checked against its signed record. Nothing signs or pins
    the sources *(maintainer, 2026-12)*.
 2. **Built file to signed record.** `sign` hashes each local file and
    signs a record with a key Lychnion trusts that holds the item's scope
