@@ -4,6 +4,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -131,6 +132,67 @@ class Build(unittest.TestCase):
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("build it again", r.stderr)
             self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "1")
+
+    def test_export_of_untranslated_passages_needs_no_review(self):
+        r = self.build(alert(), flags=["--export-untranslated", str(self.dir / "out.json")])
+        self.assertNotIn("not reviewed", r.stderr)
+
+
+@unittest.skipUnless(shutil.which("dart"), "needs Dart")
+class Sign(unittest.TestCase):
+    """`records.dart sign` looks into the built file: one built before the
+    review rule, or from another manifest, is not signed."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.dir = Path(tmp.name)
+        r = cls.dart("keygen")
+        cls.pub = r.stderr.strip().removeprefix("public key: ")
+        (cls.dir / "key").write_text(r.stdout, encoding="utf-8")
+        (cls.dir / "packages").mkdir()
+
+    @staticmethod
+    def dart(*args):
+        return subprocess.run(["dart", "run", "tool/records.dart", *args], cwd=TOOL.parent,
+                              capture_output=True, text=True)
+
+    def sign(self, name, text_en, manifest):
+        package = self.dir / f"{name}.sqlite"
+        db = sqlite3.connect(package)
+        db.executescript("CREATE TABLE meta(key TEXT, value TEXT); INSERT INTO meta VALUES('version', '1');"
+                         "CREATE TABLE alerts(id TEXT, text TEXT, text_en TEXT)")
+        db.execute("INSERT INTO alerts VALUES('a', ?, ?)", (JA, text_en))
+        db.commit()
+        db.close()
+        if manifest is not None:
+            (self.dir / "packages" / f"{name}.json").write_text(json.dumps({"alerts": [manifest]}), encoding="utf-8")
+        items = self.dir / "items.json"
+        items.write_text(json.dumps({"publisher": "lychnion", "items": [
+            {"id": name, "kind": "package", "version": "1", "title": {"ja": "t"}, "licence": "t",
+             "files": [{"name": package.name, "path": str(package)}]}]}), encoding="utf-8")
+        r = self.dart("sign", "--key", str(self.dir / "key"), "--public-key", self.pub,
+                      "--items", str(items), "--records", str(self.dir / "records"), name)
+        self.assertEqual((self.dir / "records" / name / "1.json").exists(), r.returncode == 0)
+        return r
+
+    def test_only_reviewed_lines_are_signed(self):
+        r = self.sign("reviewed", EN, reviewed())
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = self.sign("unreviewed", EN, alert())
+        self.assertIn("not reviewed", r.stdout + r.stderr)
+        self.assertNotEqual(r.returncode, 0)
+        r = self.sign("stale", "An older text.", reviewed())
+        self.assertIn("build it again", r.stdout + r.stderr)
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_without_a_manifest_only_japanese_lines_are_signed(self):
+        r = self.sign("other-en", EN, None)
+        self.assertIn("without a review", r.stdout + r.stderr)
+        self.assertNotEqual(r.returncode, 0)
+        r = self.sign("other-ja", None, None)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
 if __name__ == "__main__":

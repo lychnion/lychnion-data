@@ -2,9 +2,12 @@
 """Checks that a person has reviewed every English safety line.
 
     python3 -I tool/safety_lines.py [packages/<id>.json ...]
+    python3 -I tool/safety_lines.py --built PACKAGE.sqlite packages/<id>.json
 
 Without files it checks every package manifest. The build runs it too
-(tool/build_package.py, also with --meta-only), and so does CI.
+(tool/build_package.py, also with --meta-only), and so does CI. --built
+checks a built package against its manifest; tool/records.dart sign runs
+it, since a file built earlier may hold an unreviewed line.
 
 The app shows a safety line ("alert") above the AI answer. Its English text
 ("text_en") is Lychnion's own translation, so a package may ship only when a
@@ -21,6 +24,7 @@ import datetime
 import hashlib
 import json
 import re
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -74,7 +78,28 @@ def built_problems(db, manifest):
             for i in sorted(now.keys() | built.keys()) if now.get(i) != built.get(i)]
 
 
+def check_built(package, manifest_path):
+    """Messages for a built package that must not be signed. A package
+    without a manifest here passes only without English safety lines."""
+    # mode=ro: a wrong path must fail, not make an empty file.
+    db = sqlite3.connect(f"{Path(package).resolve().as_uri()}?mode=ro", uri=True)
+    try:
+        if Path(manifest_path).exists():
+            manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+            return problems(manifest) + built_problems(db, manifest)
+        return [f"alert {i}: English safety line without a review: no manifest {manifest_path}"
+                for (i,) in db.execute("SELECT id FROM alerts WHERE text_en IS NOT NULL")]
+    finally:
+        db.close()
+
+
 def main(paths):
+    if paths[:1] == ["--built"]:
+        if len(paths) != 3:
+            sys.exit(__doc__)
+        found = check_built(*paths[1:])
+        print("\n".join(found) or "every English safety line reviewed")
+        return 1 if found else 0
     failed = checked = 0
     for p in paths or sorted(ROOT.glob("packages/*.json")):
         manifest = json.loads(Path(p).read_text(encoding="utf-8"))

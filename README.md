@@ -386,7 +386,8 @@ ship. That person then sets the mark, never a tool:
 `"text_en_reviewed": {"date": "2026-12-24", "for": "<hash>"}`. `"for"` is
 the hash of both texts as reviewed (the error message gives it), so an
 edit to either one needs a new review. The build, also with `--meta-only`,
-and CI fail while a mark is missing or out of date.
+and CI fail while a mark is missing or out of date, and `records.dart
+sign` refuses a built package whose lines are not the reviewed ones.
 `tool/safety_lines.py` checks all manifests.
 
 ```sh

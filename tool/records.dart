@@ -518,7 +518,8 @@ Future<void> _sign(_Args args) async {
   final keyFrom = args.req('--key');
   final given = _trust(args);
   final keyFiles = args.all('--keys');
-  final items = _readJson(args.req('--items'));
+  final itemsFile = args.req('--items');
+  final items = _readJson(itemsFile);
   final dir = Directory(args.req('--records'));
   // Contours after their maps: a map signed in the same call is the one
   // their area is checked against.
@@ -590,6 +591,7 @@ Future<void> _sign(_Args args) async {
         );
       }
     }
+    if (kind == 'package') await _checkSafetyLines(itemsFile, item.cast());
     final r = await PackageRecord.sign(unsigned, pair);
     final out = File('${dir.path}/$id/$version.json');
     await out.parent.create(recursive: true);
@@ -2311,4 +2313,41 @@ Future<void> _backup(_Args args) async {
     '`public --key $out`, then do the same with the copy on the second '
     'stick.',
   );
+}
+
+/// Stops unless a person has reviewed every English safety line in the
+/// built package (tool/safety_lines.py, #51). The build checks this too,
+/// but the file here may be from an older build. The marks are read from
+/// the manifest next to the items file (`packages/<id>.json`).
+Future<void> _checkSafetyLines(
+  String itemsFile,
+  Map<String, Object?> item,
+) async {
+  final id = item['id']! as String;
+  final tool = File.fromUri(Platform.script).parent.path;
+  final manifest = '${File(itemsFile).absolute.parent.path}/packages/$id.json';
+  for (final f in (item['files']! as List).cast<Map>()) {
+    final path = f['path'] as String?;
+    // One hosted elsewhere cannot be looked into.
+    if (path == null) {
+      _fail('$id: a package needs a local file, to check its safety lines');
+    }
+    // The app reads a package only from its .sqlite.
+    if (!path.endsWith('.sqlite')) continue;
+    final ProcessResult r;
+    try {
+      r = await Process.run('python3', [
+        '-I',
+        '$tool/safety_lines.py',
+        '--built',
+        path,
+        manifest,
+      ]);
+    } on ProcessException catch (e) {
+      _fail('$id: cannot check the safety lines: python3: ${e.message}');
+    }
+    if (r.exitCode != 0) {
+      _fail('$id: not signed\n${r.stdout}${r.stderr}'.trimRight());
+    }
+  }
 }
