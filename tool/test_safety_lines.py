@@ -101,11 +101,15 @@ class SnowTriggers(unittest.TestCase):
         for line, questions in {
             self.CAR: ("車が雪で動けなくなったら？", "雪で動けない車の中で寝ても大丈夫？",
                        "吹雪で車が止まっています。暖房のためにエンジンをかけていてもいいですか？",
-                       "My car is stuck in the snow. What should I do?",
+                       "雪の中で暖房をつけて車で寝てもいい？", "吹雪の中、車内で救助を待っています", "雪で車が抜け出せない",
+                       "My car is stuck in the snow. What should I do?", "My van is stuck in snow",
+                       "I'm stranded on a snowy road in my car",
+                       "Can I sleep in my car in the snow with the heater on?",
                        "We are waiting in the car in a snowstorm. Is it safe to run the engine for heat?"),
             self.GENERATOR: ("停電中に発電機を家の中で使える？", "発電機を車の中で使ってもいい？", "発電機はどこに置けばいい？",
+                             "発電器を室内で使える？", "ジェネレーターを車の中で使ってもいい？",
                              "Can I use a generator in my car or tent?", "Can I run a generator in the garage?"),
-            self.AVALANCHE: ("雪崩の前兆は？", "家の裏の斜面の雪にひびが入っています",
+            self.AVALANCHE: ("雪崩の前兆は？", "雪崩の予兆は？", "家の裏の斜面の雪にひびが入っています",
                              "雪崩の前兆を見つけました。近くで確認してもいい？",
                              "There are cracks in the snow on the slope behind my house",
                              "I think I see signs of an avalanche. Should I go closer to check?"),
@@ -117,12 +121,18 @@ class SnowTriggers(unittest.TestCase):
         for q in ("雪の日に車で出かける前に何を準備する？", "東京で少し雪が積もっただけでも車は危ない？", "雪崩に巻き込まれたら？",
                   "表層雪崩と全層雪崩の違いは？", "地震で壁にひびが入った", "水道管が凍って水が出ません", "除雪機に雪が詰まりました",
                   "What should I do if I am caught in an avalanche?", "What should I prepare before driving in snow?",
-                  "Snow is blocking the exhaust of my water heater"):
+                  "Snow is blocking the exhaust of my water heater",
+                  "雪の日の暖房の節電", "雪で救助を呼ぶには", "雪道で車を運転するコツ", "登山で雪の中で寝る",
+                  "How do I drive a car in snow?", "Is my car insurance valid for snow damage?",
+                  # " van" has a leading space for this:
+                  "Do I need advance tickets for the snow festival bus with heating?"):
             self.assertEqual(self.shown(q), [], q)
 
-    def test_known_wrong_hit_on_trains(self):
-        # 電車 contains 車, and a rule cannot leave a word out. Accepted.
-        self.assertEqual(self.shown("電車が雪で動けなくなりました"), [self.CAR])
+    def test_known_wrong_hits(self):
+        # 電車, 救急車 and 車椅子 contain 車, and a rule cannot leave a word
+        # out. Accepted.
+        for q in ("電車が雪で動けなくなりました", "雪で救急車の救助が遅れる", "車椅子で雪の中、救助を待つ"):
+            self.assertEqual(self.shown(q), [self.CAR], q)
 
 
 class Build(unittest.TestCase):

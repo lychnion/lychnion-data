@@ -178,7 +178,14 @@
           "止まっ",
           "車中泊",
           "エンジン",
-          "マフラー"
+          "マフラー",
+          "抜け出せ",
+          "暖房",
+          "ヒーター",
+          "アイドリング",
+          "寝",
+          "眠",
+          "救助"
         ]
       ],
       "source": "yukinavi-support",
@@ -190,7 +197,13 @@
           "car.",
           "car?",
           "vehicle",
-          "truck"
+          "truck",
+          "cars",
+          " van",
+          "my car",
+          "the car",
+          "a car",
+          " suv"
         ],
         [
           "snow",
@@ -203,7 +216,12 @@
           "buried",
           "stopped",
           "engine",
-          "exhaust"
+          "exhaust",
+          "heater",
+          "heating",
+          "sleep",
+          "idling",
+          "rescue"
         ]
       ],
       "text_en": "If the exhaust outlet is buried in snow, exhaust gas may flow back into the car and cause carbon monoxide poisoning. Clear the snow regularly around the exhaust pipe, so that this area does not get buried. Also open a window a little to let in air.",
@@ -217,7 +235,10 @@
       "id": "generator-never-indoors",
       "all": [
         [
-          "発電機"
+          "発電機",
+          "発電器",
+          "ジェネレーター",
+          "ジェネレータ"
         ]
       ],
       "source": "caa-caution-078",
@@ -262,7 +283,11 @@
           "クラック",
           "雪庇",
           "雪しわ",
-          "スノーボール"
+          "スノーボール",
+          "予兆",
+          "前ぶれ",
+          "シワ",
+          "ヒビ"
         ]
       ],
       "source": "gov-online-nadare",
