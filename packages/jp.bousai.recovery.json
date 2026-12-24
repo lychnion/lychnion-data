@@ -28,7 +28,7 @@
    "licence_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
    "attribution": "出典：「令和８年８月千葉豪雨及び令和8年台風第25号により被災された方への生活支援 窓口案内（ガイドブック）」（総務省）（https://www.soumu.go.jp/main_content/001087238.pdf）を加工して作成",
    "snapshot": "snapshots/soumu-chiba-shien-guidebook.txt",
-   "note": "Document date: 2026-12-23 (50th edition); the file at this address is replaced often. Made for one disaster in Chiba: only its general explanations are used. Contact lists, deadlines, places and repair limits left out. Some headings were extended with words from their own section, so that search tells the parts apart: 罹災証明書の再申請 判定に納得がいかず再調査を希望される場合; 住宅の応急修理 対象者."
+   "note": "Document date: 2026-12-23 (50th edition); the file at this address is replaced often. Made for one disaster in Chiba: only its general explanations are used. Contact lists, deadlines, places and repair limits left out. Some headings were extended with words from their own section, so that search tells the parts apart: 罹災証明書の再申請 判定に納得がいかず再調査を希望される場合; 住宅の応急修理 対象者. 災害弔慰金: the first sentence (「市内で住宅が５世帯以上滅失した災害等」) left out, because it speaks of one city."
   },
   {
    "id": "soumu-kumamoto-shien",

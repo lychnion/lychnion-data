@@ -207,11 +207,6 @@
    "text": "A disaster damage certificate (罹災証明書) certifies how badly a home was damaged by a disaster. You need it when you receive support money or disaster relief money (義援金), ask for a reduction of or exemption from taxes and other charges, apply to move into temporary housing (仮設住宅), and so on.",
    "reviewed": false
   },
-  "8184c6bd8cbf0e2d": {
-   "source": "「災害弔慰金の支給等に関する法律」に基づき、市内で住宅が５世帯以上滅失した災害等によって亡くなった方の遺族に対し、災害弔慰金が支給されます。\n支給の範囲・順位は、死亡した方の（１）配偶者、（2）子、（3）父母、（4）孫、（5）祖父母。\n※ 上記のいずれもが存在しない場合は、兄弟姉妹が受給することはできるが、死亡した者の死亡当時その者と同居し、又は生計を同じくしていた者に限られます。",
-   "text": "Under the Act on Provision of Disaster Condolence Grant (災害弔慰金の支給等に関する法律), disaster condolence money (災害弔慰金) is paid to the families of people who died in disasters such as one in which 5 or more households in the city lost their homes.\nThe people who can receive it, in this order, are the deceased person's (1) spouse, (2) children, (3) parents, (4) grandchildren, (5) grandparents.\nNote: If there is none of these, brothers and sisters can receive it, but this is limited to those who lived with the deceased person or shared a household budget with them at the time of death.",
-   "reviewed": false
-  },
   "8500930cc39e92e3": {
    "source": "住宅の損傷について不安をあおったり、契約を急がせる業者もいますが、住宅の修理などの工事をする際は、業者の説明をよく聞き、他の複数の業者から見積りを取ったり、周囲に相談したりして慎重に検討して判断しましょう。\n工事と保険金の請求をセットで契約させ、高額な手数料や解約料を請求される事例があります。保険会社に火災保険の保険金を請求するときは、必ず消費者自身が事実に基づいて行いましょう。\n訪問勧誘や電話勧誘などで契約した場合は、契約書面を受け取った日から8日間は、「クーリング・オフ制度」によって契約を取り消すことができます。",
    "text": "Some businesses make you anxious about damage to your home or rush you into a contract. When you have repairs or other work done on your home, listen carefully to the builder's explanation, get estimates from several other builders, talk to people around you, and think it over carefully before you decide.\nThere are cases where people were made to sign a contract for the work and the insurance claim together and were then charged high fees or cancellation charges. When you claim fire insurance money from the insurance company, always do it yourself, based on the facts.\nIf you signed a contract because of a visit or a phone call from a seller, you can cancel it under the \"cooling-off system\" (クーリング・オフ制度) for 8 days from the day you received the contract document.",
@@ -310,6 +305,11 @@
   "cb4508edfe9dafe1": {
    "source": "お住まいの市区町村に災害救助法が適用された場合、住家の全部又は一部に土石や竹木等の障害物が運び込まれ、日常生活に支障をきたすような場合、これらの土石や竹木等の除去に対する支援が受けられます。\n自力では当該障害物を除去できない方が対象です。\nなお、この支援は、都道府県又は市区町村が修理業者に修理作業を委託し、その費用を支払うもので、被災者に費用が支給されるものではありません。\n詳しくはお住まいの市区町村に確認してください。",
    "text": "If the Disaster Relief Act (災害救助法) is applied to your city, ward, town or village, and earth, stones, wood, bamboo or other obstacles were carried into all or part of your home and make daily life difficult, you can receive support to have them removed.\nIt is for people who cannot remove the obstacles by themselves.\nPlease note that in this support the prefecture or the city, ward, town or village orders the work from a builder and pays the cost. The money is not paid to the disaster victim.\nFor details, please check with your city, ward, town or village.",
+   "reviewed": false
+  },
+  "cd8a3a700cf6e473": {
+   "source": "支給の範囲・順位は、死亡した方の（１）配偶者、（2）子、（3）父母、（4）孫、（5）祖父母。\n※ 上記のいずれもが存在しない場合は、兄弟姉妹が受給することはできるが、死亡した者の死亡当時その者と同居し、又は生計を同じくしていた者に限られます。",
+   "text": "The people who can receive it, in this order, are the deceased person's (1) spouse, (2) children, (3) parents, (4) grandchildren, (5) grandparents.\nNote: If there is none of these, brothers and sisters can receive it, but this is limited to those who lived with the deceased person or shared a household budget with them at the time of death.",
    "reviewed": false
   },
   "d0e5ae49e1299520": {
