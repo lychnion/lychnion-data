@@ -64,7 +64,8 @@ build/                                  built files (not in git; published as re
 
 Each release contains the files that are new in it, and a `catalog.json`
 with the newest record of every item. Files that did not change stay in
-older releases; the catalog points to them. The newest catalog is always
+older releases; the catalog points to them, so every file in `items.json`
+names its address (`url`). The newest catalog is always
 at
 `https://github.com/lychnion/lychnion-data/releases/latest/download/catalog.json`,
 so the app finds updates without an app update.
@@ -79,6 +80,10 @@ On macOS, `.doc` and PDF sources use `textutil` and Swift.
 # a knowledge package → build/packages/<id>.sqlite
 python3 -I tool/build_package.py packages/jp.bousai.core.json
 python3 -I tool/add_translations.py build/packages/jp.bousai.core.sqlite en
+# only the wording of reviewed English safety lines changed: put them and the
+# new version into the released file (no download; passages and vectors stay),
+# then add_translations.py if stored translations changed too
+python3 -I tool/build_package.py --safety-lines packages/jp.bousai.core.json
 # optional: vectors made once by the app (phones then skip indexing)
 python3 -I tool/add_vectors.py build/packages/jp.bousai.core.sqlite <cache>.vectors.json embeddinggemma-2-Q8_0.gguf
 # and of the English texts, so English questions are compared with English text

@@ -133,6 +133,28 @@ class Build(unittest.TestCase):
             self.assertIn("build it again", r.stderr)
             self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "1")
 
+    def test_safety_lines_option_replaces_only_reviewed_english(self):
+        self.assertEqual(self.build(reviewed()).returncode, 0)
+        en = "Leave the coast."
+        mark = {"date": "2026-12-24", "for": sl.line_hash(JA, en)}
+        r = self.build(alert(text_en=en), version="2", flags=["--safety-lines"])
+        self.assertIn("not reviewed", r.stderr)
+        # Another Japanese line, or one more: a real build is needed, and
+        # nothing of the change stays.
+        ja = JA + JA
+        other = alert(text=ja, text_en=en, text_en_reviewed={"date": "2026-12-24", "for": sl.line_hash(ja, en)})
+        more = alert(text_en=en, text_en_reviewed=mark)
+        for alerts in ([other], [more, {**more, "id": "b"}]):
+            r = self.build(*alerts, version="2", flags=["--safety-lines"])
+            self.assertIn("build it again", r.stderr)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertEqual(self.read("SELECT text_en FROM alerts"), EN)
+            self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "1")
+        r = self.build(more, version="2", flags=["--safety-lines"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.read("SELECT text_en FROM alerts"), en)
+        self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "2")
+
     def test_export_option_does_not_skip_the_review(self):
         # Without "translate_to" the option is ignored and a package is built.
         r = self.build(alert(), flags=["--export-untranslated", str(self.dir / "out.json")])

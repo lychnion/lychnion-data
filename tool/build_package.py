@@ -2,7 +2,7 @@
 """Builds a knowledge package (one SQLite file) from a JSON manifest.
 
     python3 -I tool/build_package.py packages/jp.bousai.core.json [--max-chars N]
-        [--export-untranslated FILE] [--meta-only]
+        [--export-untranslated FILE] [--meta-only] [--safety-lines]
 
 Downloads each source once into build/package-cache/ (or reads a saved text
 snapshot, for sites that refuse scripted downloads), extracts the text
@@ -333,6 +333,14 @@ if __name__ == "__main__":
         i = args.index("--max-chars")
         chars = int(args[i + 1])
         del args[i:i + 2]
+    new_lines = "--safety-lines" in args
+    if new_lines:
+        # --meta-only, and the manifest's reviewed English safety lines too,
+        # when only their wording changed: no new download, so passages and
+        # vectors stay. The Japanese lines must be the same as in the package.
+        args.remove("--safety-lines")
+        if "--meta-only" not in args:
+            args.append("--meta-only")
     if "--meta-only" in args:
         # Update the notice, title, note, area and version of a built package without
         # rebuilding it (keeps its passages and vectors).
@@ -343,6 +351,10 @@ if __name__ == "__main__":
         if unreviewed := lines.problems(m):
             sys.exit("\n".join(unreviewed))
         db = sqlite3.connect(OUT / f"{m['id']}.sqlite")
+        if new_lines:
+            # Not kept when a check below fails: committed at the end.
+            db.executemany("UPDATE alerts SET text_en = ? WHERE id = ? AND text = ?",
+                           [(a.get("text_en"), a["id"], a["text"]) for a in m.get("alerts", [])])
         if other := lines.built_problems(db, m):
             sys.exit("\n".join(other))
         for k, v in (("notice", json.dumps(m.get("notice", {}), ensure_ascii=False)),
