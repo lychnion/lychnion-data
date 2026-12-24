@@ -11,7 +11,8 @@ into short passages and writes build/packages/<id>.sqlite.
 
 Per source, optional: skip_headings, skip_heading_prefixes,
 drop_lines_containing, end_marker (drop the menu or footer after the
-content), min_japanese_ratio (drop tables of numbers). Per manifest:
+content), min_japanese_ratio (drop tables of numbers), own_passages (a line
+that also gets a passage of its own, so search finds it). Per manifest:
 skip_headings_all, drop_lines_containing, drop_lines (exact lines),
 drop_lines_matching (regular expressions for whole lines, e.g. page
 numbers), region (ISO 3166 for all sources).
@@ -148,6 +149,22 @@ def passages(lines, max_chars=MAX_CHARS):
     return [(h, t) for h, t in out if len(t) >= 25]
 
 
+def with_own_passages(ps, wanted, source_id):
+    """[ps] plus a passage of its own for each wanted line, right after the
+    passage it is in (which stays as it is). A fact inside a long list is hard
+    to find: search compares a question with the whole passage. The line must
+    be there word for word, under that heading and only once, so an update of
+    the page stops the build instead of leaving old advice in the package."""
+    out = list(ps)
+    for w in wanted:
+        heading, line = w["heading"], w["line"]
+        at = [i for i, (h, t) in enumerate(out) if h == heading and line in t.split("\n") and t != line]
+        if len(at) != 1:
+            sys.exit(f"{source_id}: own_passages: expected once under \"{heading}\", found {len(at)} times: {line}")
+        out.insert(at[0] + 1, (heading, line))
+    return out
+
+
 def passage_key(text):
     """Stable key of an original passage, for its stored translation."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
@@ -229,6 +246,7 @@ def main(manifest_path, max_chars=MAX_CHARS):
               and _japanese_ratio(t) >= min_ja]
         if not ps:
             sys.exit(f"no text extracted from {src['id']}")
+        ps = with_own_passages(ps, src.get("own_passages", []), src["id"])
         rows += [(src["id"], h, t) for h, t in ps]
         print(f"{src['id']}: {len(ps)} passages")
 
