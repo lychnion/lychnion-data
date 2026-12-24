@@ -17,7 +17,7 @@
    "licence_url": "https://www.gov-online.go.jp/tos/",
    "attribution": "出典：政府広報オンライン「住まいが被害を受けたとき　最初にすること」（https://www.gov-online.go.jp/article/202003/entry-9034.html）を加工して作成",
    "snapshot": "snapshots/gov-online-entry-9034.txt",
-   "note": "Page date: 2025-09-08. Text saved from the browser on 2026-12-24 (the site refuses scripted downloads). Left out: power, gas (the steps come from an industry body), water and toilets; the limits for 応急修理 (73万9千円, 35万8千円) and 障害物の除去 (14万3千9百円), because the limits are set anew every year and the 2026 ones are higher; the sentences on who can get 応急修理 (without the outdated amounts they would leave out 準半壊; the 総務省 guide has the conditions)."
+   "note": "Page date: 2025-09-08. Text saved from the browser on 2026-12-24 (the site refuses scripted downloads). Left out: power, gas (the steps come from an industry body), water and toilets; the limits for 応急修理 (73万9千円, 35万8千円) and 障害物の除去 (14万3千9百円), because the limits are set anew every year and the 2026 ones are higher; the section on 応急修理 (its conditions sit in the same sentences as the outdated amounts; the 総務省 guides cover it); the warning about fraud by people who pose as repair workers."
   },
   {
    "id": "soumu-chiba-shien",
@@ -39,7 +39,7 @@
    "licence_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
    "attribution": "出典：「令和8年熊本地震により被災された皆様への生活支援 窓口案内（熊本県版ガイドブック）」（総務省）（https://www.soumu.go.jp/main_content/001084949.pdf）を加工して作成",
    "snapshot": "snapshots/soumu-kumamoto-shien-guidebook.txt",
-   "note": "Document date: 2026-12-01 (20th edition); the file at this address is replaced often. Made for one earthquake: only general explanations, and the rented temporary housing as offered there. Contact lists, deadlines, places, repair limits and the page of photos from 内閣府 left out. Headings joined from the title and the subtitle: 罹災（りさい）証明書の発行 被害状況調査; 被災者生活再建支援金の支給 支援金の申請等."
+   "note": "Document date: 2026-12-01 (20th edition); the file at this address is replaced often. Made for one earthquake: general explanations, and two schemes as offered there (公費解体, rented temporary housing). Contact lists, deadlines, places, repair limits, rent limits and the page of photos from 内閣府 left out. Headings joined from the title and the subtitle: 罹災（りさい）証明書の発行 被害状況調査; 被災者生活再建支援金の支給 支援金の申請等. Heading added: 住宅の緊急の修理制度 対象者 (its lines stand after the one on paying the builder first). Headings that name the disaster, added by Lychnion: 家屋等の公費解体制度 令和８年熊本地震の場合; 賃貸型応急住宅の供与 令和８年熊本地震の場合 / 令和８年熊本地震の対象者."
   },
   {
    "id": "mlit-hisai-seido",
@@ -50,7 +50,7 @@
    "licence_url": "https://www.mlit.go.jp/link.html",
    "attribution": "出典：「被災マンション再生等のための制度解説」（国土交通省）（https://www.mlit.go.jp/jutakukentiku/house/content/001994102.pdf）を加工して作成",
    "snapshot": "snapshots/mlit-hisai-mansion-seido.txt",
-   "note": "Document date: March 2026 (令和８年３月). Sections 2.3 and 8.1 only. Table 2-3 (damage levels) is written as one line per level; the cells are unchanged. Headings extended with words from the section: 罹災証明の申請 マンションの場合; 罹災証明の申請 損害箇所の撮影."
+   "note": "Document date: March 2026 (令和８年３月). Sections 2.3 and 8.1 only. Table 2-3 (damage levels) is written as one line per level; the cells are unchanged. Headings extended with words from the section: 罹災証明の申請 被害調査と申請期限（マンション）; 罹災証明の申請 マンションの場合; 罹災証明の申請 損害箇所の撮影."
   },
   {
    "id": "nta-kurashi-saigai",
@@ -61,7 +61,7 @@
    "licence_url": "https://www.nta.go.jp/chuijiko/copy.htm",
    "attribution": "出典：「暮らしの税情報」（国税庁）（https://www.nta.go.jp/publication/pamph/koho/kurashi/html/04_4.htm）を加工して作成",
    "snapshot": "snapshots/nta-kurashi-saigai-r8.txt",
-   "note": "Edition: 令和８年度版 (2026). Saved on 2026-12-24 (the page is Shift_JIS, which the build does not read). The tables on 予定納税, 源泉徴収 and the comparison of the two methods left out."
+   "note": "Edition: 令和８年度版 (2026). Saved on 2026-12-24 (the page is Shift_JIS, which the build does not read). The tables on 予定納税, 源泉徴収 and the comparison of the two methods left out, and of the three ways to a longer deadline only 個別指定 is kept. The note on 納税の猶予 stands after both tables, not after the first."
   },
   {
    "id": "nta-8004",
@@ -70,7 +70,7 @@
    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/saigai/8004.htm",
    "licence": "PDL1.0",
    "licence_url": "https://www.nta.go.jp/chuijiko/copy.htm",
-   "attribution": "出典：国税庁ホームページ（https://www.nta.go.jp/taxes/shiraberu/taxanswer/saigai/8004.htm）",
+   "attribution": "出典：国税庁ホームページ（https://www.nta.go.jp/taxes/shiraberu/taxanswer/saigai/8004.htm）を加工して作成",
    "end_marker": "根拠法令等",
    "skip_headings": [
     ""
@@ -106,7 +106,7 @@
    "url": "https://www.caa.go.jp/disaster/caution_001/index.html",
    "licence": "PDL1.0",
    "licence_url": "https://www.caa.go.jp/terms_of_use/",
-   "attribution": "出典：消費者庁ウェブサイト（https://www.caa.go.jp/disaster/caution_001/index.html）",
+   "attribution": "出典：消費者庁ウェブサイト（https://www.caa.go.jp/disaster/caution_001/index.html）を加工して作成",
    "end_marker": "不当な寄附勧誘はNO!",
    "skip_headings": [
     ""
@@ -118,7 +118,8 @@
  "gaps": [
   "防災庁 (bousai.go.jp) pages on 罹災証明, 被害認定, 被災者生活再建支援 and 災害救助法 are the best sources, but the site has no licence since 2026-11-02 (issue #17). Not used.",
   "Second survey (再調査): only one short official sentence under a clear licence; how to ask, and by when, differs by city.",
-  "Not covered: amounts of 応急修理 (new every year), the table of 被災者生活再建支援金 amounts, 義援金, help for businesses and farms, schools, work and unemployment, health."
+  "Not covered: amounts of 応急修理 (new every year), the table of 被災者生活再建支援金 amounts, 義援金, help for businesses and farms, schools, work and unemployment, health.",
+  "Deadlines for applications, e.g. for 被災者生活再建支援金: the sources we may use give them only for one disaster."
  ],
  "synonyms": {
   "り災証明": [
