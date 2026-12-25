@@ -900,7 +900,6 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "dad is not breathing in the car, car is running",
                 "ストーブの部屋で呼吸がおかしい",
                 "ストーブで呼んでも答えない",
-                "暖房つけて寝てた祖父が呼んでも答えない",
                 "テントでガス使ってた友人が失神した",
                 "my roommate wont wake up we had a heater on all night",
                 "kid knocked out beside the fireplace",
@@ -931,6 +930,10 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "I blacked out near the heater",
         ):
             self.assertEqual(self.shown(q), [self.CO, self.NO_RESPONSE], q)
+        # 暖房つ is meant for a heater that will not come on, and also fits
+        # one that is on: "wrap up" shows too. Fresh air still comes first.
+        self.assertEqual(self.shown("暖房つけて寝てた祖父が呼んでも答えない"),
+                         [self.CO, "hypothermia-wrap-up", self.NO_RESPONSE])
 
     def test_it_comes_before_the_heat_line(self):
         # The likelier danger first. In these sentences
@@ -1183,6 +1186,339 @@ class CarbonMonoxideTriggers(unittest.TestCase):
             for group, partner in zip(groups, reversed(partners)):
                 for w in group:
                     self.assertIn(line, self.shown(f"{w} | {partner}"), w)
+
+
+class HypothermiaTriggers(unittest.TestCase):
+    """Which questions bring up the line on hypothermia ("wrap up") in
+    jp.bousai.core, and with it the line on a person who does not respond.
+
+    "Wrap up" can harm a person ill from heat. Words cannot say "not", so the
+    app hides the line when the question names heat illness, when the heat
+    stroke line shows, or on words such as fever and cooling
+    (lychnion/lychnion#204). The tests here are of the words alone."""
+
+    WRAP, NO_RESPONSE, HEAT = "hypothermia-wrap-up", CarbonMonoxideTriggers.NO_RESPONSE, CoreTriggers.HEAT
+
+    @classmethod
+    def setUpClass(cls):
+        manifest = json.loads((TOOL.parent / "packages" / "jp.bousai.core.json").read_text(encoding="utf-8"))
+        cls.alerts = manifest["alerts"]
+
+    shown = SnowTriggers.shown
+
+    def test_cold_people(self):
+        for q in (
+                "うちのじっちゃ つったくなって震えもしねえ",
+                "こごえてる子どうやって温める？",
+                "さむすぎて指の感覚ない あと頭ぼんやりする",
+                "ひとり暮らしの叔父 部屋8度で布団の中で反応にぶい",
+                "スキー場で妹が眠いしか言わん 体冷たい",
+                "低体温っぽい お風呂入れていい？",
+                "低体温の人にお風呂入れても大丈夫ですか",
+                "体冷え切った彼氏にお酒飲ませて温めていい？",
+                "体温が34度しかない",
+                "停電して3日目 母の手足が冷たくてぼーっとしてる",
+                "停電で家が寒すぎて赤ちゃんの手足が氷みたい",
+                "凍えてる人の手足こすった方がいいの",
+                "子供が川に落ちた 引き上げたけど唇むらさき",
+                "母が朝起きたら布団の中でも冷たくてぼーっとしてる",
+                "海で波かぶった人がガタガタ震え止まらん",
+                "濡れた服は脱がせたほうがいい？寒がって嫌がるんだけど",
+                "父が雪かきから戻ってきて唇が紫色",
+                "登山中 友達がふらふらして寒いって言わなくなった",
+                "認知症の母がパジャマで外に出てて見つけた 冷え切ってる",
+                "車が雪にはまって一晩 嫁の様子がおかしい",
+                "酔っぱらいが道端で寝てる めっちゃ冷えてる",
+                "釣りで海に落ちた人を助けたあと何すればいい",
+                "雨に濡れて帰れない 震えが止まらない",
+                "震えが止まったんだけどまだ体冷たい これって良くなった？",
+                "震え止まったけど逆にぐったりしてきた 外に長くいた",
+                "can i put him in a hot bath hes so cold",
+                "can i rub his arms and legs to warm them up",
+                "can skin to skin warm a cold child",
+                "cold patient, can they walk to warm up",
+                "dad fell in the river, got him out, hes shaking bad",
+                "dad was shovelling snow for hours, now mumbling and stumbling",
+                "elderly neighbor on kitchen floor since last night, house is freezing, she talks nonsense",
+                "evacuee lying on gym floor says he feels warm now and taking off jacket, its 2c",
+                "got caught in sleet on fuji, partner acting drunk but hasnt drunk",
+                "grandpa sleeping in unheated room hard to wake and freezing",
+                "he keeps saying hes fine but hes grey cold and clumsy",
+                "he stopped shivering but looks worse, is that good",
+                "how fast should you rewarm a very cold person",
+                "husbands core feels cold, tummy cold too, what do",
+                "is it ok to give coffee to someone frozen",
+                "kid was in the pool too long lips blue teeth chattering",
+                "mum is on the floor after a fall, cant get up and getting really cold",
+                "my brother cant stop shivering after the flood and his words are weird",
+                "my friend is so cold she cant talk properly lol but its kinda scary",
+                "my grandma's flat has no heating and shes really cold and confused",
+                "my son is shivering so bad after sledding and his hands look waxy and hes drowsy",
+                "she was in the sea a long time and her lips are blue",
+                "should i put a hypothermic person in a hot bath",
+                "should i rub her arms and legs she been in the snow",
+                "we got soaked hiking and my partner is acting weird and sleepy",
+        ):
+            self.assertIn(self.WRAP, self.shown(q), q)
+
+    def test_cold_people_who_do_not_respond(self):
+        for q in (
+                "じいちゃん風呂場の脱衣所で冷たくなって起きん",
+                "低体温で倒れた人に心臓マッサージしていい？",
+                "低体温の人の脈がわからない 心臓マッサージしていい？",
+                "体すごく冷たくていびきみたいな呼吸してる起きない",
+                "停電の夜 母が冷たくなって返事がない！",
+                "冷たい海から助けた人の呼吸が止まってる",
+                "冷たくなった人 呼吸してるかわからん",
+                "山で仲間が倒れた めっちゃ冷たい 脈わからん",
+                "川から引き上げた子 息してない",
+                "酔って外で寝た友達 ゆすっても起きない体キンキン",
+                "雪の中で人が倒れてて返事ない 冷たい",
+                "雪の中で倒れてる人がいて呼んでも返事しない",
+                "cant find a pulse and shes ice cold, do i do cpr",
+                "cold n stiff but i think i saw him breathe",
+                "dug him out of the avalanche no breathing",
+                "dug him out of the avalanche, no breathing",
+                "found a man in the snow not responding",
+                "friend passed out outside in winter, skin like ice",
+                "grandpa cold and wont wake up",
+                "he was shivering earlier now hes just limp and silent",
+                "hiker unresponsive, soaked, windy, no signal",
+                "mum on the floor cold, only breathing once in a while",
+                "my friend is ice cold and unconscious after drinking outside",
+                "my gran is freezing cold and i cant wake her",
+        ):
+            shown = self.shown(q)
+            self.assertIn(self.WRAP, shown, q)
+            self.assertIn(self.NO_RESPONSE, shown, q)
+
+    def test_people_ill_from_heat_do_not_get_it(self):
+        # The most important test of this line.
+        for q in (
+                "おばあちゃんがエアコンなしの部屋でぐったり",
+                "お祭りで浴衣の友達が立ちくらみ",
+                "でら暑いで目まい止まらん",
+                "ひやっとした汗が出て立ちくらみ 今日猛暑日",
+                "ほんま暑うてしんどい立てへん",
+                "エアコンなしの夜 父の呼びかけへの返事がおかしい 部屋31度",
+                "クーラーがんがんの部屋に寝かせたら震えだした",
+                "体育館の避難所が蒸し暑くて祖父がぐったり",
+                "保冷剤しかない 脇でいいの",
+                "停電でエアコン止まって妻が気持ち悪いって",
+                "冷たいタオル首に巻いてるけど全然よくならない",
+                "冷たい水かけていい？意識はある",
+                "冷たい水ぶっかけていい？顔赤くて熱い",
+                "厚着のまま暖房の部屋で寝てたお年寄りが熱い",
+                "子供の顔まっかで汗でてない",
+                "室温34度の部屋で母が返事ゆっくり",
+                "室温35度で父がぼんやりしてる",
+                "工事現場で同僚の足がつって立てない",
+                "工事現場の同僚が汗止まって肌がカラカラ",
+                "日なたで倒れたおじさん 息はしてる",
+                "暑いとこにおったのに寒気するって言うてる",
+                "水風呂に入れるべき？マラソン後で40度",
+                "氷どこに当てる？外でぶっ倒れそうな人",
+                "汗かきすぎて肌が冷たくてベタベタ めまいする",
+                "汗が冷たくてべたべた 顔は青白い 祭りの神輿のあと",
+                "濡れタオルで冷やせばいい？",
+                "炎天下の草むしりのあと鳥肌たってる",
+                "熱こもってる感じで汗止まった",
+                "熱射病の応急手当",
+                "現場の後輩がふらふら 汗だらだら",
+                "肌が冷たくて汗でべたべた 顔青い さっきまで炎天下にいた",
+                "車に子供置いてた ぐったりしてる",
+                "車に残されてた犬じゃなくて子供 ぐったり熱い",
+                "部活中に息子が倒れそう 体あつい",
+                "野球の試合中にしゃがみこんだ まっすぐ歩けない",
+                "ac on full and hes shaking now, he passed out in the heat earlier",
+                "after putting ice on him hes shaking, is that bad",
+                "can i dump cold water on him hes burning up from the sun",
+                "coach says its just heat but he's puking and wobbly",
+                "cold sweat and weak after standing in line in the heat",
+                "delivery guy sitting on curb looks like he's gonna pass out from the heat",
+                "dog walk at noon and now my husband is wobbly and flushed",
+                "gave him water but he threw it up, so hot today",
+                "gramps came in from the rice field soaked through and says he feels cold",
+                "grandma no ac all day, really weak",
+                "grandma wont turn on the aircon and now shes sleepy and hot",
+                "hes pale sweaty and his hands are cold after running in 36 degree heat",
+                "hiking in summer and my buddy is slurring, skin super hot",
+                "how to cool someone fast with no ice",
+                "i think its heatstroke, what now",
+                "kid at football practice is beet red and confused",
+                "kid bright red and hot, not sweating",
+                "kid was in hot car feels burning",
+                "legs cramp bad after gardening in the sun",
+                "my dad was mowing the lawn and now hes dizzy and sick",
+                "room is 34C and mom cant stand up",
+                "she says shes got chills but we been in the sun all day",
+                "shivering after we hosed her down, keep going?",
+                "should the water be ice cold or room temp for overheating",
+                "sweating buckets and feel like throwing up at the warehouse",
+                "sweating buckets then suddenly feel cold n faint, hiking in july",
+                "teammate acting drunk after practice in the heat",
+                "teen threw up at band practice outside",
+                "temp 40.2 after marathon",
+                "throbbing head and nausea after the outdoor concert",
+                "we put wet towels on her and now shes shivering",
+                "wet towels arent helping and his temp is 40.1",
+                "when do i stop cooling her, temp is 38.2 now",
+                "where do i put ice on someone overheating",
+                "worker acting drunk hasnt drunk, blazing sun",
+        ):
+            self.assertNotIn(self.WRAP, self.shown(q), q)
+
+    def test_heat_questions_only_the_app_can_hold_back(self):
+        # If a change makes one of these pass without losing cold people,
+        # move it up.
+        for q in (
+                "濡れてるタオルで冷やしているが意識が戻らない",
+                "熱があって寒い寒いと言いながらぐったりしている",
+                "汗でびしょ濡れになった息子がぐったりしている",
+                "It was 40 degrees and he fainted, we hosed him, now he is so cold and confused",
+                "エアコンのない部屋で母が寒いと言って震えている",
+                "He passed out on the tennis court and his clothes are soaked",
+        ):
+            self.assertIn(self.WRAP, self.shown(q), q)
+
+    def test_unrelated_questions(self):
+        for q in (
+                "こたつで寝落ちしちゃう 大丈夫？",
+                "しもやけかゆい",
+                "インフルで39度 ぶるぶる震える",
+                "カイロで低温やけどした",
+                "カイロ貼ったとこ赤くなった",
+                "ストーブつけて頭痛と吐き気",
+                "ストーブ倒れてやけどした",
+                "ミルク作るお湯がない 寒いし",
+                "モバイルバッテリーが寒いとすぐ減る",
+                "体育館で寝るとき床の冷え対策",
+                "停電で冷凍庫の肉はいつまでもつ",
+                "冬に断水したらトイレどうする",
+                "冬の備蓄って何があればいい",
+                "冬キャンプの持ち物",
+                "冷え性で足先つめたくて寝れない",
+                "冷凍うどんが溶けちゃったけど食べられる",
+                "地震のあと体の震えが止まらない 怖い",
+                "寒くて眠れない",
+                "屋根の雪おろし気をつけること",
+                "川の水位どこで見れる",
+                "水道管凍った どうする",
+                "氷の張った池で遊ぶ子がいて心配",
+                "泳いでて足がつった時の対処",
+                "洪水で濡れた写真乾かしたい",
+                "海で流された人がいる！",
+                "温かい炊き出しどこ",
+                "湯たんぽで低温やけどした",
+                "湯たんぽのお湯の温度",
+                "炭を室内で使っても平気？",
+                "犬が寒そうに震えてる",
+                "発電機は家の中で使える？",
+                "車のバッテリーが上がった",
+                "避難所の寒さ対策 段ボールでいける？",
+                "避難所寒くて眠れない",
+                "雪道の運転こわい チェーンのつけ方",
+                "blanket ideas for the shelter floor",
+                "boyfriend grumpy and wont get out of bed cuz its cold",
+                "broke my ankle on the stairs",
+                "can i use a bbq grill indoors for heat",
+                "cant light the stove, lighter too cold",
+                "cant stop trembling since the quake",
+                "chills after eating oysters and now vomiting",
+                "chimney blocked with snow",
+                "christmas lights sparking outside in snow",
+                "flu fever 39 shivering under 3 blankets",
+                "generator in the garage ok?",
+                "got a cold and chills all nite",
+                "grandpa sleeps all day lately",
+                "how thick does lake ice need to be to walk on",
+                "how to warm up a room without electricity",
+                "icicles hanging over the front door",
+                "is thawed frozen food safe after a blackout",
+                "kids are scared and shaking from the thunder",
+                "meds froze can i still use them",
+                "mochi stuck in grandmas throat",
+                "my daughter has a fever and is shivering under the blanket",
+                "my daughter is scared and shaking after aftershock",
+                "my friend is really sleepy after taking allergy pills",
+                "need warm water for baby formula no gas",
+                "norovirus in the shelter, someone threw up near us",
+                "nose bleeding wont stop in this dry air",
+                "our pipes froze and one burst",
+                "planning to drive to nagano tonight snow tires enough?",
+                "roads are icy should we evacuate on foot",
+                "saw someone drowning in the river what do i throw",
+                "snow blocking the water heater vent",
+                "son has a fever and chills all night",
+                "trains stopped blizzard, where to stay",
+                "when should we flush pipes after a freeze",
+                "where can i get hot food near the shelter",
+        ):
+            self.assertFalse({self.WRAP, self.NO_RESPONSE} & set(self.shown(q)), q)
+
+    def test_known_misses(self):
+        # Accepted: words that catch these also catch other questions.
+        for q in (
+                "カイロどこに当てれば体温上がる",
+                "サーフィン後に震えがとまらん",
+                "地震で閉じ込められてた人が出てきた すごく冷たい",
+                "子供がプールから出て唇青い",
+                "指先の感覚ないって言いながら震えて歩けなくなってる",
+                "部活の遠泳のあと後輩の顔が真っ白で震えてる",
+                "電気毛布ないときの体の温め方教えて",
+                "found an old man sitting in the snow without a coat",
+                "hes wet and freezing and we have only one dry blanket",
+                "is 33 degrees body temperature an emergency",
+                "my uncle slept on the gym floor at the shelter and now hes very slow and cold",
+                "no electricity, whats the best way to get body heat back into my mum",
+                "toddler locked outside in winter for a while, pale and quiet",
+                "we pulled a kayaker out of the lake what now",
+        ):
+            self.assertNotIn(self.WRAP, self.shown(q), q)
+
+    def test_known_wrong_hits(self):
+        for q in (
+                "暖房つけて寝てた祖父が呼んでも答えない",
+                "寒さでスマホが反応しない",
+                "the evacuation shelter is so cold, how to stay comfy",
+                "where can we get warm meals after the disaster",
+                "手がかじかんでスマホ打てない時どうする",
+        ):
+            self.assertIn(self.WRAP, self.shown(q), q)
+
+    def test_the_words_are_the_approved_ones(self):
+        # As in CoreTriggers: ask the owner to approve a change of words,
+        # then put the new hash here.
+        for line, want in (
+                (self.WRAP, "a07247dad9b7f760dde0c4c43720586dc786dc1d582456123f5f8eb3e09f00de"),
+                (self.NO_RESPONSE, "f49b4cad16cec380f36af3c0d87bc802a714e859423d86607a7324a893482de9"),
+        ):
+            alert = next(a for a in self.alerts if a["id"] == line)
+            words = [sorted(group) for key in ("all", "all_en") for group in alert[key]]
+            self.assertEqual(hashlib.sha256(json.dumps(words, ensure_ascii=False).encode()).hexdigest(), want, line)
+
+    def test_order(self):
+        # What to do for a cold person first, then the line on 119.
+        ids = [a["id"] for a in self.alerts]
+        self.assertEqual(ids.index(self.NO_RESPONSE), ids.index(self.WRAP) + 1)
+
+    def test_the_app_can_read_the_words(self):
+        # The app refuses a line with more than 16,000 characters of words
+        # per language (PackageLimits.alertWords).
+        for a in self.alerts:
+            for key in ("all", "all_en"):
+                self.assertLessEqual(len(json.dumps(a.get(key, []), ensure_ascii=False)), 16000, a["id"])
+
+    def test_both_apostrophes(self):
+        for group in next(a for a in self.alerts if a["id"] == self.WRAP)["all_en"]:
+            for w in group:
+                self.assertIn(w.replace("'", "’"), group)
+
+    def test_whole_sentences_in_the_order_of_the_source(self):
+        saved = (TOOL.parent / "packages" / "snapshots" / "mhlw-hinanjo-kenko-2011.txt").read_text(encoding="utf-8").split("\n")
+        text = next(a["text"] for a in self.alerts if a["id"] == self.WRAP)
+        at = [saved.index(s + "。") for s in text.split("。")[:-1]]
+        self.assertEqual(at, sorted(at))
 
 
 class CoreFirstAid(unittest.TestCase):

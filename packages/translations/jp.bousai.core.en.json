@@ -122,7 +122,8 @@
   "大出血の止血 直接圧迫止血で血が止まらないとき": "Heavy bleeding: when direct pressure does not stop it",
   "部屋で気分が悪くなったとき 一酸化炭素中毒（ストーブ・ヒーター・練炭・ガス機器など）": "Feeling ill in a room: carbon monoxide poisoning (stoves, heaters, charcoal, gas appliances and so on)",
   "ガス機器の使用中に頭痛・気分が悪いとき 一酸化炭素中毒の症状": "A headache or feeling ill while using a gas appliance: signs of carbon monoxide poisoning",
-  "灯油・ガス・薪のストーブなどを使うときは必ず換気 一酸化炭素中毒": "Always let in fresh air when you use a stove that burns kerosene, gas or wood: carbon monoxide poisoning"
+  "灯油・ガス・薪のストーブなどを使うときは必ず換気 一酸化炭素中毒": "Always let in fresh air when you use a stove that burns kerosene, gas or wood: carbon monoxide poisoning",
+  "体が冷えて震えるとき 低体温症の予防と手当て": "Feeling cold and shivering: preventing hypothermia and what to do"
  },
  "passages": {
   "ff5de940d126d2af": {
@@ -872,6 +873,11 @@
    "source": "一酸化炭素中毒は、ひとたび発生すると多くの方を巻き込む重大災害になる場合があります。\nガス機器、石油機器などを多く利用する冬季・年末期は、特に注意しましょう。\n一酸化炭素中毒を防ぎましょう。\n閉め切った場所で内燃機関を使わない。\nもし気分の悪い人が出たら、まず換気しましょう。\n同じ部屋にいた方が次々と気分が悪くなった事例が多くあります。もし気分が悪い人が出たら、同室の方の様子を確認しましょう。\n気分の悪い人が出たときは、処置が遅れぬように、ためらわず病院を受診しましょう。",
    "text": "Carbon monoxide poisoning can become a serious accident that harms many people at once.\nTake special care in winter and at the end of the year, when gas, oil and similar appliances are used a lot.\nPrevent carbon monoxide poisoning.\nDo not use engines (for example a generator) in a closed space.\nIf someone feels ill, let in fresh air first.\nThere are many cases where people in the same room felt ill one after another. If someone feels ill, check how the others in the room are.\nWhen someone feels ill, do not hesitate to go to a hospital, so that treatment is not delayed.",
    "reviewed": true
+  },
+  "648edc4a0b509fe4": {
+   "source": "低体温症は、熱が産生できない状態、熱が奪われやすい状態で起こります。\nお年寄りや子ども等がなりやすく、手足が冷たくなって、震えてきます。\n震えが始まったら、地面に敷物をしいたり、風を除けたり、濡れた物は脱いで、毛布などにくるまる等の対応をさせるようにしましょう。\n体温を奪われないために、なるべく厚着をし、顔・首・頭からの熱は逃げやすいので、帽子やマフラーで保温しましょう。\nまた、体温を上げるための栄養の補給、水分の補給が必要ですので、これらの点に留意しましょう。\n震えがなくても低体温症になることもあります。\nつじつまの合わないことを言ったり、ふらつく、震えていた人が暖まらないまま震えがなくなってくる、意識がもうろうとしてきたなどが見られたら、急いで医療機関を受診するよう促しましょう。",
+   "text": "Hypothermia happens when the body cannot produce heat or loses heat easily.\nOlder people and children get it easily. The hands and feet become cold and the person starts to shiver.\nIf shivering starts, have the person put something on the ground under them, get out of the wind, take off wet things and wrap up in a blanket or similar.\nTo keep body heat from escaping, wear as many clothes as you can. Heat escapes easily from the face, neck and head, so keep them warm with a hat and scarf.\nFood and drink are also needed to raise the body temperature, so pay attention to these points.\nHypothermia can also happen without shivering.\nIf the person says things that make no sense, is unsteady, stops shivering without having warmed up, or becomes drowsy or confused, urge them to get to a medical facility quickly.",
+   "reviewed": false
   }
  }
 }
