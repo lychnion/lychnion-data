@@ -114,7 +114,11 @@ class SnowTriggers(unittest.TestCase):
             self.AVALANCHE: ("雪崩の前兆は？", "雪崩の予兆は？", "家の裏の斜面の雪にひびが入っています",
                              "雪崩の前兆を見つけました。近くで確認してもいい？",
                              "There are cracks in the snow on the slope behind my house",
-                             "I think I see signs of an avalanche. Should I go closer to check?"),
+                             "I think I see signs of an avalanche. Should I go closer to check?",
+                             "Is this a sign of an avalanche?", "Signs of an avalanche",
+                             "Is this an avalanche sign", "Is that an avalanche warning sign", "sign of an avalanche",
+                             "What are the warning signs on a snowy slope?",
+                             "Snow is rolling down the slope. Is that a sign?"),
         }.items():
             for q in questions:
                 self.assertEqual(self.shown(q), [line], q)
@@ -141,6 +145,11 @@ class SnowTriggers(unittest.TestCase):
                   "雪の日の暖房の節電", "雪で救助を呼ぶには", "雪道で車を運転するコツ", "登山で雪の中で寝る",
                   "雪で家の中の一酸化炭素が心配",
                   "How do I drive a car in snow?", "Is my car insurance valid for snow damage?",
+                  # "sign" is matched as a word, not inside another word:
+                  "No phone signal on a snowy mountain. How do I call for help?",
+                  "Which jacket is designed for snow on a mountain slope?",
+                  "Who designs avalanche barriers?",
+                  "Can I resign my ski lesson if the snow slope is closed?",
                   # " van" has a leading space for this:
                   "Do I need advance tickets for the snow festival bus with heating?"):
             self.assertEqual(self.shown(q), [], q)
@@ -150,6 +159,141 @@ class SnowTriggers(unittest.TestCase):
         # a word out. Accepted.
         for q in ("電車が雪で動けなくなりました", "雪で救急車の救助が遅れる", "車椅子で雪の中、救助を待つ", "除雪車の排ガス"):
             self.assertEqual(self.shown(q), [self.CAR], q)
+        # "avalanche sign" and "avalanche warning sign" are there for questions that
+        # end without a question mark. Still about avalanches: accepted.
+        self.assertEqual(self.shown("Is there an avalanche warning signal?"), [self.AVALANCHE])
+        # A road sign is a sign too.
+        self.assertEqual(self.shown("Where is the sign for the closed mountain road? Snow is falling"), [self.AVALANCHE])
+
+
+class CoreTriggers(unittest.TestCase):
+    """Which questions bring up the two lines on heat stroke and on a person
+    buried by an avalanche in jp.bousai.core. Same rule as SnowTriggers."""
+
+    HEAT, BURIED = "heatstroke-call-ambulance", "avalanche-buried-dig-out"
+
+    @classmethod
+    def setUpClass(cls):
+        manifest = json.loads((TOOL.parent / "packages" / "jp.bousai.core.json").read_text(encoding="utf-8"))
+        cls.alerts = manifest["alerts"]
+
+    shown = SnowTriggers.shown
+
+    def test_questions_that_need_a_line(self):
+        for line, questions in {
+            self.HEAT: (
+                "熱中症の応急手当は？", "熱中症かも", "日射病になったらどうする", "暑い部屋で母がぐったりしている", "炎天下で人が倒れた", "暑くてめまいがする",
+                "暑さで吐き気がする", "子どもが暑い車の中で意識がない", "熱中症を防ぐには？", "What are the signs of heat stroke?",
+                "Someone collapsed in the heat", "I feel dizzy, it is very hot today",
+                "My father is confused after working in the heat", "It's hot. My child is throwing up",
+                "Heatstroke first aid", "heat exhaustion treatment", "He passed out during the heat wave",
+                "It is so hot and she has a headache", "My mom fainted because of the heat",
+                "Is it the heat? He is dizzy", "He collapsed from heat",
+                "I've been working outside in this heat and feel dizzy", "My child has heat cramps",
+                "My kid was left in a hot car and won't wake up", "避難所が暑くて祖母が呼びかけに反応しない", "暑くて立てない",
+                "暑くて気持ち悪い", "蒸し暑い体育館でふらつく人がいる", "暑い場所で足がつった", "暑い部屋で父が気を失った",
+            ),
+            self.BURIED: (
+                "雪崩で友人が埋まった", "仲間が雪崩に巻き込まれた", "雪崩に埋もれた人を探すには", "バックカントリーで雪崩に巻き込まれた仲間を探すとき、最初にすることは何ですか？",
+                "なだれで人が生き埋めになった", "雪崩の下敷きになった人の助け方", "雪崩で人が見えなくなった",
+                "A friend was buried by an avalanche. What do we do first?",
+                "Someone is under the snow after an avalanche",
+                "How do we dig out a person after an avalanche?", "My partner was caught in an avalanche",
+                "My husband was swept away by an avalanche", "夫が雪崩に巻き込まれた", "雪崩で人が流された", "雪崩に巻き込まれた人を助けるには",
+                "My dad got caught in an avalanche", "Avalanche! My wife is missing",
+                "My son is trapped in an avalanche", "My brother is under an avalanche",
+                "How to rescue avalanche victims", "A skier was caught by an avalanche", "雪崩に人が巻き込まれました",
+                "雪崩に飲まれた人がいる", "雪崩で妻の姿が見えない", "雪崩で彼がいなくなった",
+            ),
+        }.items():
+            for q in questions:
+                self.assertEqual(self.shown(q), [line], q)
+
+    def test_questions_that_need_no_line(self):
+        for q in (
+                "車のエンジンがオーバーヒートした", "My car engine is overheating", "暑い日の水の備蓄", "エアコンの電気代", "暑い時期の食中毒",
+                "Can I keep food in a hot car?", "How do I get hot water in a power cut?", "地震で人が倒れている",
+                "頭痛薬は備蓄する？", "The heater makes me dizzy", "暑いので冷房をつけたい", "嘔吐したときの水分",
+                "My stove is hot, what now?", "低体温症の体温は？", "寒くて意識がない", "雪崩で道路が通れない", "雪崩注意報が出ました",
+                "暑い避難所で過ごすには", "Is this a shot, I feel faint", "I need a flu shot. My arm has a cramp",
+                "停電でエアコンが使えない", "暑い日の避難の準備", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？", "雪崩に巻き込まれたら？",
+                "What should I do if I am caught in an avalanche?", "What are the signs of an avalanche?",
+                "車が雪に埋まった", "家が雪で埋まりそう", "How do I dig out my car from the snow?", "友達と雪山に行く準備",
+                "Is an avalanche transceiver needed?", "地震で生き埋めになったら", "My car is buried in snow",
+                "How do digital avalanche beacons work?", "What do avalanche warnings mean?",
+        ):
+            self.assertNotIn(self.HEAT, self.shown(q), q)
+            self.assertNotIn(self.BURIED, self.shown(q), q)
+
+    def test_known_wrong_hits(self):
+        # Shown too often rather than too rarely. Accepted.
+        self.assertEqual(self.shown("I burned my hand on a hot pan and feel faint"), [self.HEAT])
+        for q in (
+                "自分が雪崩に巻き込まれたら", "雪崩の危険がある日に友達とスキーに行っていい？",
+                "Can I go skiing with a friend if there is avalanche risk?",
+        ):
+            self.assertEqual(self.shown(q), [self.BURIED], q)
+
+    def test_words_that_bring_up_the_heat_line_alone(self):
+        for q in ("Heat illness", "Sunstroke", "Heat cramp", "My mother collapsed from the heat",
+                  "hot car and my baby is not responding", "hot weather, grandpa is dizzy", "hot day, I feel faint"):
+            self.assertEqual(self.shown(q), [self.HEAT], q)
+
+    def test_every_word_counts(self):
+        # Each word brings up its line together with one word of the other
+        # group. With the questions above, a word taken out of the manifest
+        # by mistake is noticed (except "heat cramp" next to "cramp").
+        for line, partners, words in (
+            (self.HEAT, ("炎天下", "ぐったり"), (
+                "熱中症 熱射病 日射病 熱疲労 暑 炎天下",
+                "熱中症 熱射病 日射病 熱疲労 倒れ ぐったり 意識 反応がな 返事 めまい 吐 けいれん 頭痛 頭が痛 ふらふら 体温 汗が出な "
+                "反応しな 呼びかけ 気を失 失神 ふらつ 気持ち悪 立てな つった")),
+            (self.BURIED, ("雪崩", "捜索"), (
+                "雪崩 なだれ",
+                "埋ま 埋も 生き埋め 下敷き 掘り 掘る 捜索 見えなくな 行方不明 仲間 友人 友達 流され 助け 救助 が雪崩に巻 がなだれに巻 "
+                "人が雪崩に 人が巻き込まれ 飲まれ のまれ 姿が見え いなくな")),
+        ):
+            for group, partner in ((0, partners[1]), (1, partners[0])):
+                for w in words[group].split():
+                    self.assertIn(line, self.shown(f"{w}、{partner}"), w)
+        for line, partners, words in (
+            (self.HEAT, ("heatwave", "seizure"), (
+                ("heat stroke", "heatstroke", "heat exhaustion", "heat illness", "sunstroke", "in the heat", "from the heat",
+                 "the heat is", "the heat.", "the heat,", "the heat?", "of the heat", "this heat", "from heat", "heat cramp",
+                 "heat wave", "heatwave", "Hot day", "so hot today", "so hot,", "so hot.", "so hot?", "overheated"),
+                ("collapsed", "unconscious", "fainted", "passed out", "dizzy", "confused", "vomiting", "throwing up", "nausea",
+                 "headache", "not responding", "unresponsive", "seizure", "cramps", "not sweating", "not waking", "wake up"))),
+            (self.BURIED, ("avalanche", "somebody"), (
+                ("avalanche", "snowslide", "snow slide"),
+                ("buried", "under the snow", "to dig him out", "how to dig?", "start digging", "friend", "someone", "somebody",
+                 "partner", "swept", "got caught", "was caught", "were caught", "trapped", "missing", "victim"))),
+        ):
+            for group, partner in ((0, partners[1]), (1, partners[0])):
+                for w in words[group]:
+                    self.assertIn(line, self.shown(f"{w} | {partner}"), w)
+
+
+class CoreFirstAid(unittest.TestCase):
+    """Prohibitions and steps that must not get lost from the first aid
+    passages of jp.bousai.core, in the saved text and in the English."""
+
+    def test_key_sentences_are_there_in_both_languages(self):
+        packages = TOOL.parent / "packages"
+        saved = "".join((packages / "snapshots" / f"{n}.txt").read_text(encoding="utf-8")
+                        for n in ("fdma-kyumei-shochi-2026", "env-heat-manual-soron-2025"))
+        passages = json.loads((packages / "translations" / "jp.bousai.core.en.json").read_text(
+            encoding="utf-8"))["passages"].values()
+        for ja, en in (
+                ("小学生や中学生以上に使用しない", "Do not use the pads for preschool children"),
+                ("無理に水を飲ませてはいけません", "never force them to drink water"),
+                ("危害を恐れることなく胸骨圧迫から開始する", "without fear of causing harm"),
+                ("傷病者に触れないようにする", "do not touch the person"),
+                ("電源を切らず", "do not switch it off")):
+            self.assertIn(ja, saved)
+            found = [p for p in passages if ja in p["source"] and p["source"] in saved]
+            self.assertTrue(found, ja)
+            for p in found:
+                self.assertIn(en, p["text"], ja)
 
 
 class Build(unittest.TestCase):

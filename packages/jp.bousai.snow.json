@@ -2,7 +2,7 @@
   "id": "jp.bousai.snow",
   "title": "大雪・雪崩",
   "language": "ja",
-  "version": "2026.12.3",
+  "version": "2026.12.4",
   "area": [
     "JP"
   ],
@@ -308,7 +308,19 @@
           "mountain"
         ],
         [
-          "sign",
+          " sign ",
+          " sign?",
+          " sign.",
+          " sign,",
+          " signs",
+          "Sign of",
+          "Signs of",
+          "signs of an avalanche",
+          "signs of avalanche",
+          "sign of an avalanche",
+          "sign of avalanche",
+          "avalanche sign",
+          "avalanche warning sign",
           "crack",
           "cornice",
           "wrinkle",
