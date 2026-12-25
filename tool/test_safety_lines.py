@@ -116,6 +116,7 @@ class SnowTriggers(unittest.TestCase):
                              "There are cracks in the snow on the slope behind my house",
                              "I think I see signs of an avalanche. Should I go closer to check?",
                              "Is this a sign of an avalanche?", "Signs of an avalanche",
+                             "Is this an avalanche sign", "Is that an avalanche warning sign", "sign of an avalanche",
                              "What are the warning signs on a snowy slope?",
                              "Snow is rolling down the slope. Is that a sign?"),
         }.items():
@@ -147,7 +148,7 @@ class SnowTriggers(unittest.TestCase):
                   # "sign" is matched as a word, not inside another word:
                   "No phone signal on a snowy mountain. How do I call for help?",
                   "Which jacket is designed for snow on a mountain slope?",
-                  "Is there an avalanche warning signal?", "Who designs avalanche barriers?",
+                  "Who designs avalanche barriers?",
                   "Can I resign my ski lesson if the snow slope is closed?",
                   # " van" has a leading space for this:
                   "Do I need advance tickets for the snow festival bus with heating?"):
@@ -158,6 +159,32 @@ class SnowTriggers(unittest.TestCase):
         # a word out. Accepted.
         for q in ("電車が雪で動けなくなりました", "雪で救急車の救助が遅れる", "車椅子で雪の中、救助を待つ", "除雪車の排ガス"):
             self.assertEqual(self.shown(q), [self.CAR], q)
+        # "avalanche sign" and "warning sign" are there for questions that
+        # end without a question mark. Still about avalanches: accepted.
+        self.assertEqual(self.shown("Is there an avalanche warning signal?"), [self.AVALANCHE])
+
+
+class CoreFirstAid(unittest.TestCase):
+    """Prohibitions and steps that must not get lost from the first aid
+    passages of jp.bousai.core, in the saved text and in the English."""
+
+    def test_key_sentences_are_there_in_both_languages(self):
+        packages = TOOL.parent / "packages"
+        saved = "".join((packages / "snapshots" / f"{n}.txt").read_text(encoding="utf-8")
+                        for n in ("fdma-kyumei-shochi-2026", "env-heat-manual-soron-2025"))
+        passages = json.loads((packages / "translations" / "jp.bousai.core.en.json").read_text(
+            encoding="utf-8"))["passages"].values()
+        for ja, en in (
+                ("小学生や中学生以上に使用しない", "Do not use the pads for preschool children"),
+                ("無理に水を飲ませてはいけません", "never force them to drink water"),
+                ("危害を恐れることなく胸骨圧迫から開始する", "without fear of causing harm"),
+                ("傷病者に触れないようにする", "do not touch the person"),
+                ("電源を切らず", "do not switch it off")):
+            self.assertIn(ja, saved)
+            found = [p for p in passages if ja in p["source"] and p["source"] in saved]
+            self.assertTrue(found, ja)
+            for p in found:
+                self.assertIn(en, p["text"], ja)
 
 
 class Build(unittest.TestCase):

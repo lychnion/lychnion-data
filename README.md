@@ -500,12 +500,12 @@ The text was split into passages; some pages were edited (加工).
 - 出典：環境省熱中症予防情報サイト「熱中症環境保健マニュアル」総論（2025年7月版）、
   高齢者と災害時の章（2022年版）、停電時の熱中症対策のリーフレット を加工して作成
 - 出典：総務省消防庁「救急蘇生法」に関する通知の別紙（2026年10月23日）、
-  応急手当WEB講習「止血」 を加工して作成
+  応急手当WEB講習「直接圧迫止血法」 を加工して作成
 
 The terms pages of 環境省 (heat illness site) and 消防庁 were read on
 2026-12-25. The exact page addresses are in the package and shown in the
 app. What was left out of each page, and its date, is in the manifest's
-notes. The first aid passages follow the Japanese guideline of 2025 (JRC
+notes. The CPR and AED passages follow the Japanese guideline of 2025 (JRC
 蘇生ガイドライン2025); check them again when a new one comes out.
 
 The English text is Lychnion's translation, not an official one. No person

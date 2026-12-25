@@ -127,7 +127,7 @@
       "licence_url": "https://www.wbgt.env.go.jp/tos.php",
       "attribution": "出典：環境省「熱中症環境保健マニュアル ～総論～（2025年7月版）」（https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_ov_full_high.pdf）を加工してLychnionが作成",
       "snapshot": "snapshots/env-heat-manual-soron-2025.txt",
-      "note": "Edition July 2025, read on 2026-12-25: the revised general part of the manual; the detailed parts (各論) are still being revised. Text of sections 2-2, 2-5, 3-1, 4-1 and 4-2. The flowchart of figure 5 is written as one line per answer (question, はい or いいえ, step); its words are unchanged. The words of the figure on who is at risk are in the heading. The list of symptoms is box 1 of the flowchart, with 熱中症を疑う症状 in front. The sentence on calling an ambulance is in the passages on first aid and on symptoms. Left out: numbers, the heat index and alerts (they need the network), the note on hosing down people who fell ill at sports or work, the pictures. Headings written by us. One slip of the source (上がりやすいのなど) is kept as published."
+      "note": "Edition July 2025, read on 2026-12-25: the revised general part of the manual; the detailed parts (各論) are still being revised. Text of sections 2-2, 2-5, 3-1, 4-1 and 4-2. The flowchart of figure 5 is written as one line per answer (question, はい or いいえ, step); its words are unchanged. The words of the figure on who is at risk are in the heading. The list of symptoms is box 1 of the flowchart, with 熱中症を疑う症状 in front. The sentence on calling an ambulance is in the passages on first aid and on symptoms. Left out: numbers, the heat index and alerts (they need the network), the note on hosing down people who fell ill at sports or work, the pictures. Headings written by us. The self first aid passage leaves out the sentence that leads to the three steps and the words（１）～（３）を行い、. One slip of the source (上がりやすいのなど) is kept as published."
     },
     {
       "id": "env-heat-2022-korei",
@@ -149,7 +149,7 @@
       "licence_url": "https://www.wbgt.env.go.jp/tos.php",
       "attribution": "出典：環境省「熱中症環境保健マニュアル 2022 自然災害時の注意事項」（https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_3-6.pdf）を加工してLychnionが作成",
       "snapshot": "snapshots/env-heat-manual-2022-saigai.txt",
-      "note": "Edition 2022, chapter III-6, read on 2026-12-25; no newer edition of this chapter yet. Left out: everything on COVID-19 and masks (outdated), the advice to get generators for shelters (it has no warning about carbon monoxide), rest times by heat index, insulation of cars. Headings written by us."
+      "note": "Edition 2022, chapter III-6, read on 2026-12-25; no newer edition of this chapter yet. Left out: everything on COVID-19 and masks (outdated), the advice to get generators for shelters (it has no warning about carbon monoxide), rest times by heat index, insulation of cars, opening windows and insects, the timekeeper for work. Headings written by us."
     },
     {
       "id": "env-heat-teiden",
@@ -171,7 +171,7 @@
       "licence_url": "https://www.fdma.go.jp/about/others/post3.html",
       "attribution": "出典：総務省消防庁「主に市民が行う一次救命処置（令和8年10月23日 消防救第385号 別紙）」（https://www.fdma.go.jp/laws/tutatsu/items/20261023_kyuuki_01.pdf）を加工してLychnionが作成",
       "snapshot": "snapshots/fdma-kyumei-shochi-2026.txt",
-      "note": "Notice of 2026-10-23, read on 2026-12-25: the table 消防庁 made from JRC蘇生ガイドライン2025 and 救急蘇生法の指針2025（市民用）. The table is written as one line per cell, with the row or the age group in front where cells differ; the words are unchanged (numbers in half width). Left out: choking, the remarks on the old two-finger method for babies and on bras, the algorithm at the end (quoted from the JRC guideline, not a text of 消防庁). Headings written by us; they add 心臓マッサージ, the everyday word."
+      "note": "Notice of 2026-10-23, read on 2026-12-25: the table 消防庁 made from JRC蘇生ガイドライン2025 and 救急蘇生法の指針2025（市民用）. The table is written as one line per cell, with the row or the age group in front where cells differ; the words are unchanged (numbers in half width). Left out: choking, the remarks on the old two-finger method for babies and on bras (the pads go on bare skin; the bra need not come off), the algorithm at the end (quoted from the JRC guideline, not a text of 消防庁). Headings written by us; they add 心臓マッサージ, the everyday word."
     },
     {
       "id": "fdma-oukyu-shiketsu",
