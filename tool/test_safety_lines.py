@@ -77,6 +77,23 @@ class Marks(unittest.TestCase):
                     self.assertEqual(sl.main([p]), status)
 
 
+class Quotes(unittest.TestCase):
+    """The build checks this too, but it needs reviewed lines first."""
+
+    def test_every_sentence_is_in_the_saved_text_of_its_source(self):
+        packages = TOOL.parent / "packages"
+        for path in sorted(packages.glob("*.json")):
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            sources = {s["id"]: s for s in manifest.get("sources", [])}
+            for a in manifest.get("alerts", []):
+                self.assertIn(a["source"], sources, a["id"])
+                if "snapshot" not in sources[a["source"]]:
+                    continue
+                saved = "".join((packages / sources[a["source"]]["snapshot"]).read_text(encoding="utf-8").split())
+                for sentence in a["text"].split("。"):
+                    self.assertIn("".join(sentence.split()), saved, a["id"])
+
+
 class SnowTriggers(unittest.TestCase):
     """Which questions bring up the safety lines of jp.bousai.snow. The rule
     is the app's: one word from every group, anywhere in the question."""
