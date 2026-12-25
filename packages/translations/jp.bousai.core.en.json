@@ -98,7 +98,28 @@
   "（3）登山計画書の作成、提出": "(3) Make and submit a climbing plan (登山計画書)",
   "（5）冷静な状況判断と慎重な行動を": "(5) Judge the situation calmly and act carefully",
   "（6）下山のときこそ細心の注意を！": "(6) Take the greatest care when coming down!",
-  "１時間ごとの「積雪の深さ」と「降雪量」の予報": "Hourly forecasts of \"snow depth\" and \"snowfall\""
+  "１時間ごとの「積雪の深さ」と「降雪量」の予報": "Hourly forecasts of \"snow depth\" and \"snowfall\"",
+  "熱中症かもしれない人が、会話できない・呼びかけに反応がないとき すぐに救急車を呼ぶ": "Someone may have heat stroke and cannot talk or does not respond: call an ambulance at once",
+  "熱中症の応急処置 まわりの人に熱中症を疑う症状があるとき": "First aid for heat illness when someone near you has symptoms",
+  "熱中症の症状・サイン": "Symptoms and signs of heat illness (heat stroke)",
+  "自分が熱中症になったときの応急処置": "First aid when you have heat illness yourself",
+  "熱中症になりやすい人 高齢者・子ども・肥満の人・持病のある人・障がいのある人": "People at higher risk of heat illness: older people, children, people with obesity, a chronic illness or a disability",
+  "熱中症の予防 家の中でも涼しく、水分と塩分をこまめに": "Preventing heat illness: keep cool indoors too, and take water and salt often",
+  "高齢者の熱中症を防ぐ 部屋の温度・冷房・水分に周りの人が気を配る": "Protecting older people from heat illness: people around them watch the room temperature, cooling and drinking",
+  "避難所・避難生活での熱中症 避難している人の対策": "Heat illness in shelters and during evacuation: what evacuees can do",
+  "避難所の運営 熱中症を防ぐために管理者・支援者がすること": "Running a shelter: what managers and helpers do to prevent heat illness",
+  "暑い時期の車中泊・車中避難 熱中症の危険": "Staying or sleeping in a car in hot weather: danger of heat illness",
+  "災害の後片付け・復旧作業での熱中症": "Heat illness during clean-up and repair work after a disaster",
+  "停電や故障でエアコンが使えないときの熱中症対策": "Preventing heat illness when a power cut or a fault stops the air conditioner",
+  "夏の停電と断水への備え 熱中症を防ぐために": "Preparing for a summer power cut and water outage, to prevent heat illness",
+  "人が倒れていたら 反応の確認・119番通報・AEDの手配": "Someone has collapsed: check for a response, call 119, send for an AED",
+  "呼吸の確認と心停止の判断 迷ったら胸骨圧迫（心臓マッサージ）を始める": "Checking breathing and judging cardiac arrest: when in doubt, start chest compressions",
+  "胸骨圧迫（心臓マッサージ）のやり方 成人の心肺蘇生": "How to do chest compressions (CPR) on an adult",
+  "子ども（小児）と赤ちゃん（乳児）の胸骨圧迫（心臓マッサージ）": "Chest compressions (CPR) for children and babies",
+  "人工呼吸 できないときは胸骨圧迫だけを続ける": "Rescue breaths: if you cannot give them, continue chest compressions only",
+  "AEDの使い方 電極パッドの貼り方": "Using an AED: how to attach the pads",
+  "AEDの電気ショックと、その後の胸骨圧迫": "AED shock, and chest compressions after it",
+  "大出血の止血 直接圧迫止血で血が止まらないとき": "Heavy bleeding: when direct pressure does not stop it"
  },
  "passages": {
   "ff5de940d126d2af": {
@@ -727,6 +748,111 @@
   "2769501282ec4be5": {
    "source": "巨大な津波が襲い、木造家屋が全壊・流失し、人は津波による流れに巻き込まれます。沿岸部や川沿いにいる人は、ただちに高台や避難ビルなど安全な場所へ避難してください。\n震源が陸地に近いと津波警報・注意報が津波の襲来に間に合わないことがあります。強い揺れや弱くても長い揺れを感じたときは、すぐに避難を開始しましょう。\n津波は沿岸の地形等の影響により、局所的に予想より高くなる場合があります。\n津波は長い時間繰り返し襲ってきます。津波警報・注意報が解除されるまでは、避難を続けましょう。\n標高の低いところでは津波が襲い、浸水被害が発生します。人は津波による流れに巻き込まれます。沿岸部や川沿いにいる人は、ただちに高台や避難ビルなど安全な場所へ避難してください。\n海の中では人は速い流れに巻き込まれ、また、養殖いかだが流失し小型船舶が転覆します。海の中にいる人はただちに海から上がって、海岸から離れてください。",
    "text": "A huge tsunami strikes; wooden houses are completely destroyed or washed away, and people are swept away by the tsunami's current. People on the coast or along rivers, evacuate immediately to a safe place such as high ground or an evacuation building.\nIf the epicentre is close to land, the tsunami warning (津波警報) or tsunami advisory (津波注意報) may not come in time before the tsunami arrives. If you feel strong shaking, or weak but long shaking, start evacuating immediately.\nBecause of the shape of the coast and other factors, a tsunami may be locally higher than expected.\nTsunamis strike repeatedly over a long time. Keep evacuating until the tsunami warning or advisory is lifted.\nIn low-lying areas, the tsunami strikes and flooding damage occurs. People are swept away by the tsunami's current. People on the coast or along rivers, evacuate immediately to a safe place such as high ground or an evacuation building.\nIn the sea, people are swept away by fast currents; aquaculture rafts are washed away and small boats capsize. People in the sea, get out of the water immediately and move away from the coast.",
+   "reviewed": false
+  },
+  "5c0050024136e802": {
+   "source": "熱中症は、対応が遅れると死に至る可能性があります。\n特に、会話ができない、呼びかけに反応がない場合は、とても危険な状態です。ためらわず、すぐに救急車を呼んでください。\n救急車が到着するまでの間にも、体を冷やすなどの応急処置を始めましょう。\n呼びかけへの反応が悪い場合には無理に水を飲ませてはいけません\n涼しい場所へ避難し、服をゆるめ体を冷やす\n手足や首、脇の下、大腿の付け根等を冷やしましょう\n本人が倒れたときの状況を知っている人が付き添って、発症時の状態を伝えましょう",
+   "text": "If treatment for heat illness is delayed, the person may die.\nNot being able to hold a conversation, or not responding when spoken to, means the person is in great danger. Do not hesitate: call an ambulance at once.\nStart first aid, such as cooling the body, while you wait for the ambulance.\nIf the person responds poorly when spoken to, never force them to drink water.\nMove the person to a cool place, loosen their clothes and cool the body.\nCool the arms and legs, the neck, the armpits and the groin.\nSomeone who knows what happened when the person collapsed should go with them and explain how it started.",
+   "reviewed": false
+  },
+  "a7f2e307543b0df1": {
+   "source": "呼びかけに応えますか？ いいえ：救急車を呼ぶ\n呼びかけに応えますか？ はい：涼しい場所へ避難し、服をゆるめ体を冷やす\n水分を自力で摂取できますか？ いいえ：すみやかに医療機関へ\n水分を自力で摂取できますか？ はい：水分・塩分を補給する\n大量に汗をかいている場合は、塩分の入った飲料水や経口補水液がよいでしょう\n症状がよくなりましたか？ いいえ：すみやかに医療機関へ\n症状がよくなりましたか？ はい：そのまま安静にして十分に休息をとり、回復したら帰宅しましょう",
+   "text": "Does the person respond when spoken to? No: call an ambulance.\nDoes the person respond when spoken to? Yes: move them to a cool place, loosen their clothes and cool the body.\nCan the person drink without help? No: get them to a hospital or doctor quickly.\nCan the person drink without help? Yes: give them water and salt.\nIf the person is sweating heavily, a drink that contains salt or an oral rehydration solution is a good choice.\nHave the symptoms improved? No: get them to a hospital or doctor quickly.\nHave the symptoms improved? Yes: let them stay at rest and rest well, and go home once they have recovered.",
+   "reviewed": false
+  },
+  "375985f7fa026960": {
+   "source": "熱中症の主な症状には、めまい、手足がつる（こむら返り）、頭痛、倦怠感、意識障害等があります。暑い環境にいるとき、または暑い環境にいた後に体調が悪くなった場合、熱中症はその原因となっている可能性があります。\n熱中症を疑う症状：めまい・失神・筋肉痛・筋肉のこむら返り・大量の発汗・頭痛・不快感・吐き気・嘔吐・倦怠感・虚脱感・意識障害・けいれん・手足の運動障害・高体温\n特に、会話ができない、呼びかけに反応がない場合は、とても危険な状態です。ためらわず、すぐに救急車を呼んでください。",
+   "text": "The main symptoms of heat illness include dizziness, cramps in the arms or legs, headache, fatigue and impaired consciousness. If you feel unwell while you are in a hot place, or after you were in one, heat illness may be the cause.\nSymptoms that suggest heat illness: dizziness, fainting, muscle pain, muscle cramps, heavy sweating, headache, discomfort, nausea, vomiting, fatigue, weakness, impaired consciousness, convulsions, trouble moving the arms or legs, high body temperature.\nNot being able to hold a conversation, or not responding when spoken to, means the person is in great danger. Do not hesitate: call an ambulance at once.",
+   "reviewed": false
+  },
+  "0b1f95acf6971068": {
+   "source": "暑い環境にいた後に体調不良（めまい、こむら返り、頭痛、吐き気、倦怠感など）になった場合は全て熱中症の可能性があります。\nすぐに涼しい場所へ移動しましょう。\n水、冷えたタオル、氷などを使用し、体をよく冷やしましょう。体を冷やす場合は、手足や首、脇の下、大腿の付け根等を冷やしましょう。\nまた、衣服を緩め、風通しを良くすることで、体を冷やすことも有効です。\n冷たい飲み物で、速やかに水分補給を行いましょう。また、塩分タブレットや塩分を含む飲料水などを用いて塩分も補給しましょう。\n吐き気等があり、自分で水分をとれない場合や、症状が改善しないときは、すぐに医療機関を受診してください。",
+   "text": "If you feel unwell after being in a hot place (dizziness, muscle cramps, headache, nausea, fatigue and so on), it may always be heat illness.\nMove to a cool place at once.\nCool your body well with water, a cold towel, ice or similar. Cool the arms and legs, the neck, the armpits, the groin and so on.\nLoosening your clothes to let air through also helps to cool the body.\nDrink something cold quickly to replace water. Replace salt too, for example with salt tablets or a drink that contains salt.\nIf you cannot drink by yourself because of nausea or a similar problem, or if the symptoms do not improve, see a doctor at once.",
+   "reviewed": false
+  },
+  "d935e7ed6c129813": {
+   "source": "これまでに述べたように、日本の夏を過ごす全ての人が、熱中症になる可能性があります。特に、体温を調節する機能が低下している／未発達である、体温が上がりやすいのなど特徴がある高齢者や子ども等は、熱中症になりやすいと言えます。熱中症になりやすい人は、特に注意してください。\nまた、周囲にいる人たちは、呼びかけ・声かけや、様々なサポート等を行ってください。",
+   "text": "As described so far, everyone who spends the summer in Japan can get heat illness. Older people, children and others whose body controls its temperature less well, or not fully yet, or whose body temperature rises easily, are especially likely to get it. People at higher risk should take special care.\nPeople around them should speak to them, check on them and help them in various ways.",
+   "reviewed": false
+  },
+  "cee50ff4d331a919": {
+   "source": "屋内・住まい内でも、熱中症は発生しており、最悪の場合、亡くなる人もいます。屋内・住まい内では、空調機器等を適切に使用し、涼しい環境で過ごしましょう。なお、窓から差し込む日光を遮ることは、屋内・住まい内の温度上昇の抑制に有効です。\n暑い時期は、こまめに、定期的に水分補給を行いましょう。\nまた、汗をかく際には、水分とともに塩分も失われます。このため、塩分タブレットや塩分を含む飲料水などを用いて水分だけでなく、塩分も補給しましょう。",
+   "text": "Heat illness also happens indoors and at home, and in the worst case people die. Indoors and at home, use air conditioning and similar equipment properly and stay in a cool environment. Blocking the sunlight that comes in through the windows also helps to keep the temperature indoors from rising.\nIn the hot season, drink water often and regularly.\nWhen you sweat, you lose salt together with water. So replace not only water but also salt, for example with salt tablets or drinks that contain salt.",
+   "reviewed": false
+  },
+  "d104bbe1373a81d6": {
+   "source": "発汗する機会が多くなる夏には、高齢者はのどの渇きが起こらなくても、早め早めにこまめな水分補給を心がけましょう。\n高齢者の部屋に「温湿度計」を置き、周囲の方も協力して、室内温度をこまめにチェックし、暑い日には冷房を積極的に使用して室温をほぼ28℃前後に保つようにしましょう。\n水分をとっているか、エアコンの温度調整ができているか等は、本人に任せず周りの人が気にかけてサポートしましょう。\n高齢者が熱中症にかかりやすい理由：「暑い」と感じにくくなる、のどの渇きを感じにくくなる、体内の水分量が減少する",
+   "text": "In summer, when people sweat more often, older people should drink water early and often, even when they do not feel thirsty.\nPut a thermometer with a humidity display in the older person's room. People around them should help to check the room temperature often, and on hot days use the air conditioning actively to keep the room at about 28°C.\nDo not leave it to the older person alone to drink enough or to set the air conditioner: people around them should pay attention and help.\nWhy older people get heat illness easily: they feel the heat less, they feel thirst less, and there is less water in their body.",
+   "reviewed": false
+  },
+  "a6b8afb5ef244368": {
+   "source": "体育館や公民館等の避難所に多数の住民が集まり、室温が上昇することがあります。\n特に、高齢者や子ども、持病や既往症のある方などは熱中症リスクが高いので、周囲の方が気を配るようにしてください。\n水分はのどが渇いていなくてもこまめに少しずつとることを心掛けましょう。1時間あたりコップ1杯程度が目安です。\nエアコン等が使えない状況でからだを冷却する方法としては、水シャワーを浴びる、肌に濡れたタオルを当ててうちわであおぐ、ネッククーラーなどの冷却グッズの活用などが挙げられます。\n避難生活では互いに周囲に気を配って、体調を崩している人がいないか、声を掛け合いましょう。",
+   "text": "When many residents gather in a shelter such as a gym or a community centre, the room temperature may rise.\nOlder people, children and people with a chronic or past illness are at especially high risk of heat illness, so people around them should look out for them.\nDrink water often, a little at a time, even when you are not thirsty. About 1 cup per hour is a guide.\nWhen there is no air conditioning, ways to cool the body include taking a shower with cold water, putting a wet towel on the skin and fanning it, and using cooling items such as a neck cooler.\nDuring evacuation, look out for each other and ask whether anyone is feeling unwell.",
+   "reviewed": false
+  },
+  "1d8dfc0bd75298c0": {
+   "source": "高齢者、子ども、障がい者等の要配慮者は優先して冷房設備が稼働している避難所へ避難できるようにしましょう。\n間仕切りはプライバシーの確保には有効ですが、風通しが悪くなり居住スペースに熱がこもりがちになります。風通しを考慮し、日光の直射を避けて設営しましょう。\nトイレを十分に確保し、避難者にトイレの場所や利用方法について丁寧に教えて、水分補給をためらうことがないよう環境を整備しましょう。\n飲料を十分に確保し、避難者等にこまめな水分補給を心がけるよう呼びかけを行いましょう。\n炎天下で給水や飲料等の配布を待つ人の列が長くなることがないよう、日陰を作る、列が短くなる工夫をする等の対策をとりましょう。",
+   "text": "Make it possible for older people, children, people with disabilities and others who need special care to evacuate first to shelters where air conditioning is working.\nPartitions are good for privacy, but they block the air flow, and heat tends to build up in the living space. Set them up with air flow in mind and out of direct sunlight.\nProvide enough toilets, and explain kindly to evacuees where they are and how to use them, so that nobody holds back from drinking water.\nHave enough drinks ready, and call on evacuees to drink water often.\nTake steps so that people do not wait in long lines under the blazing sun for water or drinks: make shade, find ways to keep the lines short, and so on.",
+   "reviewed": false
+  },
+  "e45b3fdecc77ff65": {
+   "source": "可能な限り車中避難はやめて、避難所等のより熱中症リスクが低い場所に移動することをおすすめします。やむを得ず車中避難をする場合には以下のことに気をつけましょう。\n自動車を置くスペースはできるだけ日陰や風通しの良い場所を確保しましょう。\n狭い車内は気温が上がりやすく夜間でも熱中症のリスクがあるため、寝苦しいと感じたら避難所に移動しましょう。\nカーエアコンのためにエンジンをかけたままにすることは、一酸化炭素中毒のリスクの他、燃料切れ、オーバーヒート、バッテリーが上がる原因になるので避けましょう。\nたとえ短時間でも小さな子どもを車の中で一人にすることは大変危険です。",
+   "text": "As far as possible, stop sheltering in a car. We recommend that you move to a place with a lower risk of heat illness, such as a shelter. If you have no choice but to shelter in a car, take care of the following.\nPark the car in the shade or in a place with good air flow as far as possible.\nThe temperature rises easily in a small car, and there is a risk of heat illness at night too. If it is too hot to sleep, move to a shelter.\nDo not keep the engine running for the air conditioning: it brings a risk of carbon monoxide poisoning, and it also causes the fuel to run out, the engine to overheat or the battery to go flat.\nLeaving a small child alone in a car is very dangerous, even for a short time.",
+   "reviewed": false
+  },
+  "969718f25ba63f69": {
+   "source": "作業開始前には体調を確認し、体調が悪い時は作業を中止しましょう。\n作業は複数人で行い、互いに声をかけあいながら、体調の変化に注意しましょう。\nスポーツドリンクや経口補水液等の飲料を十分に用意し、一定時間毎に休憩し、こまめに水分・塩分補給をしましょう。\n休憩時には日陰等の涼しい場所を確保し、服装をゆるめて風通しをよくしましょう。\n暑い時間帯の重労働は避けましょう。\n水に濡らしたハンドタオルなどを、休憩中や作業後に首筋やわきの下などに当てると効果的に体を冷却できます。",
+   "text": "Check how you feel before you start work, and stop working when you feel unwell.\nWork with several people, talk to each other, and watch for changes in how you feel.\nHave plenty of drinks ready, such as sports drinks or oral rehydration solution. Take a break at regular intervals, and take water and salt often.\nFor breaks, find a cool place such as shade, and loosen your clothes to let air through.\nAvoid heavy work during the hot hours of the day.\nA hand towel wetted with water cools the body well when you put it on the neck or armpits during breaks or after work.",
+   "reviewed": false
+  },
+  "17a8d6fa67432c39": {
+   "source": "故障時や停電時など、エアコンが使用できないとき、熱中症リスクが高くなるため、注意しましょう。\n涼しい服装に着替え、風通しをよくしましょう。\nのどが乾いていなくても、こまめに水分補給をしましょう。\n濡れたタオル等を肌に当て、うちわであおぐと熱が放散されます。\n水道が使えるようなら、水浴び等で体を冷やしましょう。\n車内は短時間で気温が上昇しやすいため、車内への避難は可能な限り避けて、冷房設備が稼働している場所へ移動することをおすすめします。\nやむを得ず車内で過ごす場合は、たとえ短時間でも小さな子どものみを車内に残すことは大変危険であり、絶対にやめましょう。",
+   "text": "When the air conditioner cannot be used, for example because of a fault or a power cut, the risk of heat illness is higher, so take care.\nChange into cool clothes and let air flow through the room.\nDrink water often, even when you are not thirsty.\nPutting a wet towel or similar on the skin and fanning it releases heat.\nIf the tap water works, cool your body by pouring water over yourself or in a similar way.\nThe temperature in a car rises quickly. So avoid taking refuge in a car as far as possible; we recommend that you move to a place where air conditioning is working.\nIf you have no choice but to stay in a car, never leave small children alone in it, even for a short time: it is very dangerous.",
+   "reviewed": false
+  },
+  "ddc10ce3b1a44dcc": {
+   "source": "停電時は断水が起こる可能性があります。\n飲料や非常トイレ等を備蓄しましょう。\n熱中症予防に利用できるように、浴槽やポリタンクに水を貯めておきましょう。\n水をペットボトルに入れて凍らせておくと、もしものときに飲料にも冷却にも使えて便利です。",
+   "text": "During a power cut, the water supply may stop too.\nStore drinks, emergency toilets and similar items.\nStore water in the bathtub or in plastic tanks, so that you can use it to prevent heat illness.\nFreeze water in plastic bottles: in an emergency it is handy both for drinking and for cooling.",
+   "reviewed": false
+  },
+  "cb13f75aac240a6f": {
+   "source": "周囲の安全を確認する。\n肩をやさしくたたきながら、大声で呼びかけて、何らかの応答や目的のある仕草がなければ「反応なし」とみなす。\n反応がない場合や、反応があるかないかの判断に迷う場合、またはわからない場合は心停止の可能性がある。その場で、大声で叫んで応援を呼ぶ。\n誰かが来たら、その人に119番通報とAEDの手配（近くにある場合）を依頼する。\n救助者一人の場合：自分で119番通報を行い、すぐ近くにAEDがあれば取りに行く。\n119番通報をすると、通信指令員から行うべきことの指導を受けることもできる。\n（この際、電話のスピーカー機能などを活用すれば、通信指令員の口頭指導を受けながら胸骨圧迫を行うことができる。）",
+   "text": "Check that the area around you is safe.\nTap the person gently on the shoulder and call to them loudly. If there is no answer or purposeful movement, treat it as \"no response\".\nIf there is no response, or if you are unsure or cannot tell whether there is one, it may be cardiac arrest. Shout loudly for help on the spot.\nWhen someone comes, ask them to call 119 and to get an AED (if there is one nearby).\nIf you are alone: call 119 yourself, and fetch an AED if there is one very close.\nWhen you call 119, the dispatcher can also tell you what to do.\n(If you use the speaker function of the phone, you can do chest compressions while the dispatcher guides you.)",
+   "reviewed": false
+  },
+  "df4f92a27f8d9974": {
+   "source": "呼吸は胸と腹部の動きを見て「普段どおりの呼吸か」を10秒以内で確認する。\n呼吸がないか、普段どおりでない（死戦期呼吸：しゃくりあげるような途切れ途切れの呼吸）場合は、心停止と判断する。また、「普段どおりの呼吸か」どうか判断に迷う場合、またはわからない場合も、胸骨圧迫を開始する。\n反応はないが、普段どおりの呼吸がある場合は、様子をみながら応援や救急隊の到着を待つ。普段どおりの呼吸が認められなくなったら、胸骨圧迫を開始する。",
+   "text": "Look at the movement of the chest and belly and check within 10 seconds whether the person is \"breathing normally\".\nIf there is no breathing, or it is not normal (agonal breathing: broken, gasping breaths), judge it to be cardiac arrest. Start chest compressions also when you are unsure or cannot tell whether the person is \"breathing normally\".\nIf there is no response but the person is breathing normally, watch them while you wait for help or the ambulance crew. If you can no longer see normal breathing, start chest compressions.",
+   "reviewed": false
+  },
+  "1b0eebb8da9c8a84": {
+   "source": "位置：胸骨圧迫の位置は胸骨の下半分とし、目安は胸の真ん中（左右の真ん中で、かつ、上下の真ん中）である。（必ずしも衣服を脱がせて確認する必要はない。）\n方法：一方の手のひらの付け根をあて、その手の上にもう一方の手を重ねて、指を組む。両肘をまっすぐ伸ばし真上から垂直に圧迫する。\n深さ：約5cm沈むまでしっかり圧迫する。\n圧迫のテンポは100～120回/分\n胸骨圧迫の中断時間は最小にすべきである。\n交代可能な場合には、疲労により胸骨圧迫の質が低下しないように、1～2分間を目安に交代することが望ましいが、交代による中断時間をできるだけ短くする。\n救急隊などに引き継ぐまで、または傷病者に普段どおりの呼吸や目的のある仕草が認められるまで続ける。",
+   "text": "Position: press on the lower half of the breastbone. As a guide, this is the centre of the chest (the middle from left to right, and the middle from top to bottom). (You do not always need to take off the clothes to check.)\nMethod: put the heel of one hand there, place the other hand on top and lock the fingers. Keep both elbows straight and press straight down from above.\nDepth: press firmly until the chest sinks about 5 cm.\nPress at a rate of 100 to 120 times a minute.\nKeep interruptions of chest compressions as short as possible.\nIf others can take over, it is best to change about every 1 to 2 minutes, so that the compressions do not get weaker because of tiredness, but keep the break for the change as short as possible.\nContinue until you hand over to the ambulance crew or others, or until you see normal breathing or purposeful movement in the person.",
+   "reviewed": false
+  },
+  "91d43de226920e9e": {
+   "source": "小児の位置：胸骨圧迫の位置は胸骨の下半分とし、目安は胸の真ん中（左右の真ん中で、かつ、上下の真ん中）である。\n小児の方法：一方の手のひらの付け根をあて、その手の上にもう一方の手を重ねて、指を組む。両肘をまっすぐ伸ばし真上から垂直に圧迫する。体格に応じて片手で行ってもよい。\n乳児の位置：胸骨圧迫の位置は胸の真ん中（左右の乳頭を結ぶ線の真ん中あたり）とする。\n乳児の方法：片手の手のひらの付け根で押す。\n小児と乳児の深さ：胸の厚さの約1/3までしっかり圧迫する。\n圧迫のテンポは100～120回/分",
+   "text": "Child, position: press on the lower half of the breastbone. As a guide, this is the centre of the chest (the middle from left to right, and the middle from top to bottom).\nChild, method: put the heel of one hand there, place the other hand on top and lock the fingers. Keep both elbows straight and press straight down from above. Depending on the size of the child, you may use one hand.\nBaby, position: press on the centre of the chest (around the middle of the line between the left and right nipples).\nBaby, method: press with the heel of one hand.\nChild and baby, depth: press firmly to about 1/3 of the thickness of the chest.\nPress at a rate of 100 to 120 times a minute.",
+   "reviewed": false
+  },
+  "64127877b830a508": {
+   "source": "救助者が人工呼吸の訓練を受けており、それを行う技術と意思がある場合は、胸骨圧迫と人工呼吸を30：2の比で行う。特に、小児の心停止では、人工呼吸を組み合わせた心肺蘇生を行うことが望ましい。（人工呼吸のやり方に自信がない場合や、人工呼吸を行うことにためらいがある場合には、胸骨圧迫だけを続ける。）\n人工呼吸を行う際には、外傷の有無に関わらず、気道確保を頭部後屈あご先挙上法で行う。\n吹き込みは約1秒かけて行い、胸の上がりを確認できる程度とする。胸の上がりがわからなくても吹き込みは2回まで行う。また、手元に感染防護具があれば使用する。",
+   "text": "If the rescuer is trained in rescue breathing and has the skill and the will to do it, give chest compressions and rescue breaths at a ratio of 30:2. Especially for a child in cardiac arrest, CPR combined with rescue breaths is preferred. (If you are not confident about how to give rescue breaths, or hesitate to give them, continue chest compressions only.)\nWhen you give rescue breaths, open the airway by tilting the head back and lifting the chin, whether or not there is an injury.\nBlow air into the person for about 1 second, just enough to see the chest rise. Give no more than 2 breaths, even if you cannot tell whether the chest rises. If you have protective equipment against infection at hand, use it.",
+   "reviewed": false
+  },
+  "206a586da01f7975": {
+   "source": "AEDが到着したら、速やかに電源を入れる。\nAEDの電極パッドは、電極パッドや袋に描かれたイラストに従って、胸の右上（鎖骨の下で胸骨の右）と胸の左下側（脇の下から5～8cm、乳頭の斜め下）に貼り付ける。この間も胸骨圧迫は続ける。\n電極パッドを貼る場所に医療用の植え込み器具がある場合には、パッドを離して貼る。\n貼り薬や湿布薬が電極パッドを貼り付ける位置にある場合は、それを剥がして電極パッドを貼り付ける。傷病者の胸が濡れている場合には、乾いた布やタオルで拭き取ってから、電極パッドを貼り付ける。\n未就学児（小学校入学前）に対しては、未就学児用パッドや未就学児用モード（従来の小児用パッドや小児用モード）を用いる。\n未就学児用パッドがない場合、小学生～大人用パッド（従来の成人用パッド）で代用する。その場合、乳児は体が小さいので、胸と背中に貼り付ける。",
+   "text": "When the AED arrives, switch it on quickly.\nFollow the pictures on the pads or their bag, and attach the AED pads to the upper right of the chest (below the collarbone, to the right of the breastbone) and to the lower left side of the chest (5 to 8 cm below the armpit, diagonally below the nipple). Continue chest compressions during this time too.\nIf there is an implanted medical device where a pad should go, attach the pad away from it.\nIf there is a medicated patch or a pain relief patch where a pad should go, peel it off and attach the pad. If the person's chest is wet, wipe it with a dry cloth or towel before you attach the pads.\nFor preschool children (before they enter primary school), use the pads or the mode for preschool children (formerly called child pads or child mode).\nIf there are no pads for preschool children, use the pads for schoolchildren to adults (formerly called adult pads) instead. In that case, attach them to the chest and the back of a baby, because a baby's body is small.",
+   "reviewed": false
+  },
+  "0fe49892704e528a": {
+   "source": "AEDによる心電図解析が開始されたら、傷病者に触れないようにする。AEDの音声メッセージに従って電気ショックを行う。\n電気ショック後は直ちに胸骨圧迫から心肺蘇生を再開する。\nAED音声メッセージが「ショックは不要です。」の場合は、ただちに胸骨圧迫から心肺蘇生を再開する。\nAEDは2分おきに自動的に心電図解析を行うので、音声メッセージに従う。その後も同様に心肺蘇生とAEDの手順を繰り返す。\n救急隊などに引き継ぐまで、または傷病者に普段どおりの呼吸や目的のある仕草が認められるまで続ける。\nAEDを装着している場合は電源を切らず、パッドは貼付したままにする。",
+   "text": "When the AED starts to analyse the heart rhythm, do not touch the person. Follow the AED's voice messages to give the shock.\nAfter the shock, restart CPR at once, beginning with chest compressions.\nIf the AED's voice message says that no shock is needed, restart CPR at once, beginning with chest compressions.\nThe AED analyses the heart rhythm automatically every 2 minutes, so follow its voice messages. After that, keep repeating CPR and the AED steps in the same way.\nContinue until you hand over to the ambulance crew or others, or until you see normal breathing or purposeful movement in the person.\nIf an AED is attached, do not switch it off, and leave the pads on.",
+   "reviewed": false
+  },
+  "02a8a73c65719bee": {
+   "source": "大出血に対しては、直接圧迫止血法で止血します。片手で圧迫しても止血しないときは、両手で体重を乗せながら止血しましょう。\n圧迫にもかかわらず出血がおさまらないときは、圧迫位置が出血部位からずれていたり、圧迫する力が弱い場合があります。\n救助者の感染予防のために、ビニール手袋・ゴム手袋・ビニール袋等で手を覆ってから止血しましょう。\n出血が多い時は、速やかに止血の手当をしなければなりません。",
+   "text": "For heavy bleeding, stop it with direct pressure. If pressing with one hand does not stop it, press with both hands and put your body weight on them.\nIf the bleeding does not stop although you are pressing, you may be pressing beside the bleeding area, or not hard enough.\nTo protect yourself from infection, cover your hands with plastic gloves, rubber gloves, plastic bags or similar before you stop the bleeding.\nWhen there is a lot of bleeding, you must act quickly to stop it.",
    "reviewed": false
   }
  }

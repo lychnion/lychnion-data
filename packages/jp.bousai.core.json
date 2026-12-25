@@ -2,7 +2,7 @@
   "id": "jp.bousai.core",
   "title": "防災（基本）",
   "language": "ja",
-  "version": "2026.12.2",
+  "version": "2026.12.4",
   "area": ["JP"],
   "note": "Spike 2 test package. Small on purpose: covers the eight test questions where official open sources exist.",
   "sources": [
@@ -117,6 +117,72 @@
       "attribution": "出典：政府広報オンライン「山の事故を防ごう！登山を楽しむために知っておきたい安全対策」（https://www.gov-online.go.jp/article/201407/entry-9829.html）を加工して作成",
       "snapshot": "snapshots/gov-online-entry-9829.txt",
       "note": "Article text saved from the browser on 2026-11-05 (updated 2025-10-28 on the site). Graphs and link lists not used."
+    },
+    {
+      "id": "env-heat-soron-2025",
+      "title": "熱中症環境保健マニュアル ～総論～（2025年7月版）",
+      "publisher": "環境省",
+      "url": "https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_ov_full_high.pdf",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.wbgt.env.go.jp/tos.php",
+      "attribution": "出典：環境省「熱中症環境保健マニュアル ～総論～（2025年7月版）」（https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_ov_full_high.pdf）を加工してLychnionが作成",
+      "snapshot": "snapshots/env-heat-manual-soron-2025.txt",
+      "note": "Edition July 2025, read on 2026-12-25: the revised general part of the manual; the detailed parts (各論) are still being revised. Text of sections 2-2, 2-5, 3-1, 4-1 and 4-2. The flowchart of figure 5 is written as one line per answer (question, はい or いいえ, step); its words are unchanged. The words of the figure on who is at risk are in the heading. The list of symptoms is box 1 of the flowchart, with 熱中症を疑う症状 in front. The sentence on calling an ambulance is in the passages on first aid and on symptoms. Left out: numbers, the heat index and alerts (they need the network), the note on hosing down people who fell ill at sports or work, the pictures. Headings written by us. One slip of the source (上がりやすいのなど) is kept as published."
+    },
+    {
+      "id": "env-heat-2022-korei",
+      "title": "熱中症環境保健マニュアル 2022 高齢者と子どもの注意事項",
+      "publisher": "環境省",
+      "url": "https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_3-2.pdf",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.wbgt.env.go.jp/tos.php",
+      "attribution": "出典：環境省「熱中症環境保健マニュアル 2022 高齢者と子どもの注意事項」（https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_3-2.pdf）を加工してLychnionが作成",
+      "snapshot": "snapshots/env-heat-manual-2022-korei.txt",
+      "note": "Edition 2022, chapter III-2, read on 2026-12-25; no newer edition of this chapter yet. Only advice on older people. Three items of the box on why older people fall ill are written as one line. Left out: the physiology, exercise, bathing, children, figures of other bodies. Heading written by us."
+    },
+    {
+      "id": "env-heat-2022-saigai",
+      "title": "熱中症環境保健マニュアル 2022 自然災害時の注意事項",
+      "publisher": "環境省",
+      "url": "https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_3-6.pdf",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.wbgt.env.go.jp/tos.php",
+      "attribution": "出典：環境省「熱中症環境保健マニュアル 2022 自然災害時の注意事項」（https://www.wbgt.env.go.jp/pdf/manual/heatillness_manual_3-6.pdf）を加工してLychnionが作成",
+      "snapshot": "snapshots/env-heat-manual-2022-saigai.txt",
+      "note": "Edition 2022, chapter III-6, read on 2026-12-25; no newer edition of this chapter yet. Left out: everything on COVID-19 and masks (outdated), the advice to get generators for shelters (it has no warning about carbon monoxide), rest times by heat index, insulation of cars. Headings written by us."
+    },
+    {
+      "id": "env-heat-teiden",
+      "title": "エアコンが使用できないときの熱中症対策",
+      "publisher": "環境省",
+      "url": "https://www.wbgt.env.go.jp/pdf/pr/heatillness_leaflet_teiden.pdf",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.wbgt.env.go.jp/tos.php",
+      "attribution": "出典：環境省「エアコンが使用できないときの熱中症対策」（https://www.wbgt.env.go.jp/pdf/pr/heatillness_leaflet_teiden.pdf）を加工してLychnionが作成",
+      "snapshot": "snapshots/env-heat-leaflet-teiden.txt",
+      "note": "Leaflet of 環境省, checked by 日本救急医学会 (監修); no date on it; offered on the site on 2026-12-25 and listed in the manual of July 2025. Left out: the flowchart (the manual of 2025 has the newer one), the pictures. Headings written by us."
+    },
+    {
+      "id": "fdma-kyumei-2026",
+      "title": "主に市民が行う一次救命処置（令和8年10月23日 消防救第385号 別紙）",
+      "publisher": "総務省消防庁",
+      "url": "https://www.fdma.go.jp/laws/tutatsu/items/20261023_kyuuki_01.pdf",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.fdma.go.jp/about/others/post3.html",
+      "attribution": "出典：総務省消防庁「主に市民が行う一次救命処置（令和8年10月23日 消防救第385号 別紙）」（https://www.fdma.go.jp/laws/tutatsu/items/20261023_kyuuki_01.pdf）を加工してLychnionが作成",
+      "snapshot": "snapshots/fdma-kyumei-shochi-2026.txt",
+      "note": "Notice of 2026-10-23, read on 2026-12-25: the table 消防庁 made from JRC蘇生ガイドライン2025 and 救急蘇生法の指針2025（市民用）. The table is written as one line per cell, with the row or the age group in front where cells differ; the words are unchanged (numbers in half width). Left out: choking, the remarks on the old two-finger method for babies and on bras, the algorithm at the end (quoted from the JRC guideline, not a text of 消防庁). Headings written by us; they add 心臓マッサージ, the everyday word."
+    },
+    {
+      "id": "fdma-oukyu-shiketsu",
+      "title": "応急手当WEB講習 直接圧迫止血法",
+      "publisher": "総務省消防庁",
+      "url": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/02/05_02_02.html",
+      "licence": "PDL1.0",
+      "licence_url": "https://www.fdma.go.jp/about/others/post3.html",
+      "attribution": "出典：総務省消防庁「応急手当WEB講習 直接圧迫止血法」（https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/05kobetsu/02/05_02_02.html）を加工してLychnionが作成",
+      "snapshot": "snapshots/fdma-oukyu-shiketsu.txt",
+      "note": "Page read on 2026-12-25 (last changed 2025-10-07). Only what fdma-shiketsu does not say: press with both hands. From the explanations of the quiz, never its statements (some are wrong on purpose). Left out: how much blood a person can lose. Heading written by us."
     }
   ],
   "alerts": [
@@ -228,6 +294,7 @@
     }
   ],
   "gaps": [
+    "Heat and first aid (issues #7, #8), 2026-12-25: heat alerts and the heat index, sport and work, choking, burns and other injuries not included. The 各論 of the revised heat manual were announced for 2026 and not out yet: check them before the next version. 消防庁's 口頭指導 for bleeding was issued again on 2026-10-23; the lines used here are the same as in fdma-shiketsu.",
     "Bears: 環境省 PDF still disabled (OCR); covered by the 政府広報オンライン article instead.",
     "2026-11-18 clean-up: tsunami warning table cells, a broken avalanche line and the call-taker flowchart lines of the 消防庁 bleeding page dropped. Two typos in the official 政府広報 text kept as quoted (山岳避難 for 山岳遭難, 避難場所 for 遭難場所); the English text reads correctly."
   ],
@@ -273,6 +340,19 @@
     "仲間": [
       "流されている人",
       "巻き込まれた"
+    ],
+    "熱射病": [
+      "熱中症"
+    ],
+    "日射病": [
+      "熱中症"
+    ],
+    "心肺蘇生": [
+      "胸骨圧迫"
+    ],
+    "CPR": [
+      "心肺蘇生",
+      "胸骨圧迫"
     ]
   },
   "skip_headings_all": [
@@ -289,10 +369,12 @@
   ],
   "notice": {
     "ja": [
-      "避難するかどうかは、自治体の避難情報と気象庁の警報・注意報を優先して判断してください。"
+      "避難するかどうかは、自治体の避難情報と気象庁の警報・注意報を優先して判断してください。",
+      "医師の診断や治療の代わりにはなりません。"
     ],
     "en": [
-      "For evacuation, follow your city's evacuation information and the Japan Meteorological Agency's warnings first."
+      "For evacuation, follow your city's evacuation information and the Japan Meteorological Agency's warnings first.",
+      "Does not replace a doctor's diagnosis or treatment."
     ]
   },
   "name": {

@@ -114,7 +114,10 @@ class SnowTriggers(unittest.TestCase):
             self.AVALANCHE: ("雪崩の前兆は？", "雪崩の予兆は？", "家の裏の斜面の雪にひびが入っています",
                              "雪崩の前兆を見つけました。近くで確認してもいい？",
                              "There are cracks in the snow on the slope behind my house",
-                             "I think I see signs of an avalanche. Should I go closer to check?"),
+                             "I think I see signs of an avalanche. Should I go closer to check?",
+                             "Is this a sign of an avalanche?", "Signs of an avalanche",
+                             "What are the warning signs on a snowy slope?",
+                             "Snow is rolling down the slope. Is that a sign?"),
         }.items():
             for q in questions:
                 self.assertEqual(self.shown(q), [line], q)
@@ -141,6 +144,11 @@ class SnowTriggers(unittest.TestCase):
                   "雪の日の暖房の節電", "雪で救助を呼ぶには", "雪道で車を運転するコツ", "登山で雪の中で寝る",
                   "雪で家の中の一酸化炭素が心配",
                   "How do I drive a car in snow?", "Is my car insurance valid for snow damage?",
+                  # "sign" is matched as a word, not inside another word:
+                  "No phone signal on a snowy mountain. How do I call for help?",
+                  "Which jacket is designed for snow on a mountain slope?",
+                  "Is there an avalanche warning signal?", "Who designs avalanche barriers?",
+                  "Can I resign my ski lesson if the snow slope is closed?",
                   # " van" has a leading space for this:
                   "Do I need advance tickets for the snow festival bus with heating?"):
             self.assertEqual(self.shown(q), [], q)
