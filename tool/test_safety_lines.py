@@ -549,8 +549,7 @@ class CarbonMonoxideTriggers(unittest.TestCase):
             for sentence in text.split("。")[:-1]:
                 at = saved.find(sentence + "。", at)
                 self.assertGreater(at, 0, sentence)
-                self.assertIn(saved[at - 1], "
-。", sentence)
+                self.assertIn(saved[at - 1], "\n。", sentence)
 
     def test_every_word_counts(self):
         # Each word brings up its line together with one of the other group:
