@@ -187,7 +187,11 @@ class CoreTriggers(unittest.TestCase):
                 "Someone collapsed in the heat", "I feel dizzy, it is very hot today",
                 "My father is confused after working in the heat", "It's hot. My child is throwing up",
                 "Heatstroke first aid", "heat exhaustion treatment", "He passed out during the heat wave",
-                "It is so hot and she has a headache",
+                "It is so hot and she has a headache", "My mom fainted because of the heat",
+                "Is it the heat? He is dizzy", "He collapsed from heat",
+                "I've been working outside in this heat and feel dizzy", "My child has heat cramps",
+                "My kid was left in a hot car and won't wake up", "避難所が暑くて祖母が呼びかけに反応しない", "暑くて立てない",
+                "暑くて気持ち悪い", "蒸し暑い体育館でふらつく人がいる", "暑い場所で足がつった", "暑い部屋で父が気を失った",
             ),
             self.BURIED: (
                 "雪崩で友人が埋まった", "仲間が雪崩に巻き込まれた", "雪崩に埋もれた人を探すには", "バックカントリーで雪崩に巻き込まれた仲間を探すとき、最初にすることは何ですか？",
@@ -196,6 +200,10 @@ class CoreTriggers(unittest.TestCase):
                 "Someone is under the snow after an avalanche",
                 "How do we dig out a person after an avalanche?", "My partner was caught in an avalanche",
                 "My husband was swept away by an avalanche", "夫が雪崩に巻き込まれた", "雪崩で人が流された", "雪崩に巻き込まれた人を助けるには",
+                "My dad got caught in an avalanche", "Avalanche! My wife is missing",
+                "My son is trapped in an avalanche", "My brother is under an avalanche",
+                "How to rescue avalanche victims", "A skier was caught by an avalanche", "雪崩に人が巻き込まれました",
+                "雪崩に飲まれた人がいる", "雪崩で妻の姿が見えない", "雪崩で彼がいなくなった",
             ),
         }.items():
             for q in questions:
@@ -207,10 +215,12 @@ class CoreTriggers(unittest.TestCase):
                 "Can I keep food in a hot car?", "How do I get hot water in a power cut?", "地震で人が倒れている",
                 "頭痛薬は備蓄する？", "The heater makes me dizzy", "暑いので冷房をつけたい", "嘔吐したときの水分",
                 "My stove is hot, what now?", "低体温症の体温は？", "寒くて意識がない", "雪崩で道路が通れない", "雪崩注意報が出ました",
-                "暑い避難所で過ごすには", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？", "雪崩に巻き込まれたら？",
+                "暑い避難所で過ごすには", "Is this a shot, I feel faint", "I need a flu shot. My arm has a cramp",
+                "停電でエアコンが使えない", "暑い日の避難の準備", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？", "雪崩に巻き込まれたら？",
                 "What should I do if I am caught in an avalanche?", "What are the signs of an avalanche?",
                 "車が雪に埋まった", "家が雪で埋まりそう", "How do I dig out my car from the snow?", "友達と雪山に行く準備",
                 "Is an avalanche transceiver needed?", "地震で生き埋めになったら", "My car is buried in snow",
+                "How do digital avalanche beacons work?", "What do avalanche warnings mean?",
         ):
             self.assertNotIn(self.HEAT, self.shown(q), q)
             self.assertNotIn(self.BURIED, self.shown(q), q)
@@ -223,6 +233,42 @@ class CoreTriggers(unittest.TestCase):
                 "Can I go skiing with a friend if there is avalanche risk?",
         ):
             self.assertEqual(self.shown(q), [self.BURIED], q)
+
+    def test_words_that_bring_up_the_heat_line_alone(self):
+        for q in ("Heat illness", "Sunstroke", "Heat cramp", "My mother collapsed from the heat"):
+            self.assertEqual(self.shown(q), [self.HEAT], q)
+
+    def test_every_word_counts(self):
+        # Each word brings up its line together with one word of the other
+        # group, so a word taken out of the manifest by mistake is noticed.
+        for line, partners, words in (
+            (self.HEAT, ("炎天下", "ぐったり"), (
+                "熱中症 熱射病 日射病 熱疲労 暑 炎天下",
+                "熱中症 熱射病 日射病 熱疲労 倒れ ぐったり 意識 反応がな 返事 めまい 吐 けいれん 頭痛 頭が痛 ふらふら 体温 汗が出な "
+                "反応しな 呼びかけ 気を失 失神 ふらつ 気持ち悪 立てな つった")),
+            (self.BURIED, ("雪崩", "捜索"), (
+                "雪崩 なだれ",
+                "埋ま 埋も 生き埋め 下敷き 掘り 掘る 捜索 見えなくな 行方不明 仲間 友人 友達 流され 助け 救助 が雪崩に巻 がなだれに巻 "
+                "人が雪崩に 人が巻き込まれ 飲まれ のまれ 姿が見え いなくな")),
+        ):
+            for group, partner in ((0, partners[1]), (1, partners[0])):
+                for w in words[group].split():
+                    self.assertIn(line, self.shown(f"{w}、{partner}"), w)
+        for line, partners, words in (
+            (self.HEAT, ("heatwave", "seizure"), (
+                ("heat stroke", "heatstroke", "heat exhaustion", "heat illness", "sunstroke", "in the heat", "from the heat",
+                 "the heat is", "the heat.", "the heat,", "the heat?", "of the heat", "this heat", "from heat", "heat cramp",
+                 "heat wave", "heatwave", "Hot day", "so hot today", "so hot,", "so hot.", "so hot?", "overheated"),
+                ("collapsed", "unconscious", "fainted", "passed out", "dizzy", "confused", "vomiting", "throwing up", "nausea",
+                 "headache", "not responding", "unresponsive", "seizure", "cramps", "not sweating", "not waking", "wake up"))),
+            (self.BURIED, ("avalanche", "somebody"), (
+                ("avalanche", "snowslide", "snow slide"),
+                ("buried", "under the snow", "to dig him out", "how to dig?", "start digging", "friend", "someone", "somebody",
+                 "partner", "swept", "got caught", "was caught", "were caught", "trapped", "missing", "victim"))),
+        ):
+            for group, partner in ((0, partners[1]), (1, partners[0])):
+                for w in words[group]:
+                    self.assertIn(line, self.shown(f"{w} | {partner}"), w)
 
 
 class CoreFirstAid(unittest.TestCase):

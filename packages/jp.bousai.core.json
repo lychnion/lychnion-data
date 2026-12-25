@@ -320,7 +320,15 @@
           "頭が痛",
           "ふらふら",
           "体温",
-          "汗が出な"
+          "汗が出な",
+          "反応しな",
+          "呼びかけ",
+          "気を失",
+          "失神",
+          "ふらつ",
+          "気持ち悪",
+          "立てな",
+          "つった"
         ]
       ],
       "all_en": [
@@ -337,10 +345,17 @@
           "the heat,",
           "heat wave",
           "heatwave",
-          "hot ",
-          "hot,",
-          "hot.",
-          "overheat"
+          "overheat",
+          " hot ",
+          " hot,",
+          " hot.",
+          " hot?",
+          "Hot ",
+          "of the heat",
+          "this heat",
+          "from heat",
+          "the heat?",
+          "heat cramp"
         ],
         [
           "heat stroke",
@@ -362,7 +377,10 @@
           "unresponsive",
           "seizure",
           "cramp",
-          "not sweating"
+          "not sweating",
+          "heat cramp",
+          "not waking",
+          "wake up"
         ]
       ],
       "source": "env-heat-soron-2025",
@@ -398,7 +416,13 @@
           "助け",
           "救助",
           "が雪崩に巻",
-          "がなだれに巻"
+          "がなだれに巻",
+          "人が雪崩に",
+          "人が巻き込まれ",
+          "飲まれ",
+          "のまれ",
+          "姿が見え",
+          "いなくな"
         ]
       ],
       "all_en": [
@@ -410,12 +434,21 @@
         [
           "buried",
           "under the snow",
-          " dig",
           "friend",
           "someone",
           "somebody",
           "partner",
-          "swept"
+          "swept",
+          " dig ",
+          " dig?",
+          " digging",
+          "got caught",
+          "was caught",
+          "were caught",
+          "trapped",
+          "missing",
+          "victim",
+          "under an avalanche"
         ]
       ],
       "source": "kantei-setsugai",
