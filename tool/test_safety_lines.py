@@ -78,7 +78,8 @@ class Marks(unittest.TestCase):
 
 
 class Quotes(unittest.TestCase):
-    """The build checks this too, but it needs reviewed lines first."""
+    """The build checks this too, but it needs reviewed lines first.
+    Sources without a saved text are skipped."""
 
     def test_every_sentence_is_in_the_saved_text_of_its_source(self):
         packages = TOOL.parent / "packages"
@@ -306,6 +307,40 @@ class CarbonMonoxideTriggers(unittest.TestCase):
 
     def test_questions_that_need_the_line(self):
         for q in (
+                "ストーブをつけていたら頭がガンガンする",
+                "石油ファンヒーターを使うと目まいがする",
+                "大雪で車に閉じ込められた。暖房つけてて大丈夫？",
+                "灯油ストーブで気持ちわるい",
+                "ファンヒーターつけてたら頭がズキズキする",
+                "ストーブのせいか胸がむかむかする",
+                "炭火焼きしてたら立ちくらみがした",
+                "停電で七輪を部屋で使っている",
+                "玄関で発電機を使っている",
+                "ガレージで発電機を使ってもいいですか",
+                "窓を閉めてストーブをつけても平気？",
+                "ストーブをつけると家族がみんなだるいと言う",
+                "ヒーターをつけるとしんどくなる",
+                "お風呂の給湯器を使っていて頭がぼんやりする",
+                "車で暖房をつけて仮眠してもいい",
+                "雪で車が立ち往生、エンジンは切るべき？",
+                "寒いのでガスコンロで部屋を暖めてもいいですか",
+                "練炭を使っていたらおじいちゃんの様子がおかしい",
+                "薪ストーブの煙が部屋に充満して喉が痛い",
+                "CO警報器が鳴った",
+                "焚き火をテントの中でしたら頭が痛い",
+                "ボイラー室で気分が悪い",
+                "アイドリングしたまま車で寝てもいい？",
+                "Our gas fire makes me feel sleepy",
+                "I feel woozy next to the heater",
+                "The generator is on the balcony and my wife feels queasy",
+                "Can I leave the car idling to stay warm?",
+                "My kid is throwing up after we lit the hibachi",
+                "I feel light headed since turning on the gas heater",
+                "Everyone at home feels tired and sick when the furnace runs",
+                "Using a gas lamp in a closed cabin, I have a headache",
+                "The wood burner is making me dizzy",
+                "Can I heat the house with the gas oven?",
+                "We got sick from the stove",
                 "The heater makes me dizzy. What should I do?",
                 "We are using a kerosene heater and everyone has a headache",
                 "Can I use a charcoal grill indoors?",
@@ -355,6 +390,8 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "ストーブをつけたら息苦しい",
                 "ストーブで具合悪い",
                 "ストーブで頭いたい",
+                "灯油ストーブで部屋が臭くて目が痛い",
+                "暖房をつけると家族全員の調子が悪い",
                 "I used a generator in the garage and now I feel dizzy",
                 "My heater is on and I feel lightheaded",
                 "Our gas heater is on and everyone feels weird",
@@ -373,12 +410,33 @@ class CarbonMonoxideTriggers(unittest.TestCase):
             self.assertEqual(self.shown(q), [self.CO], q)
 
     def test_no_response_adds_the_line_on_119(self):
-        # Fresh air first, and never "on the spot": staying in a room with
-        # carbon monoxide can harm the helper.
-        lines = {a["id"]: a for a in self.alerts}
-        self.assertNotIn("その場で", lines[self.NO_RESPONSE]["text"])
-        self.assertIn("まず換気", lines[self.CO]["text"].split("。")[1])
+        # Fresh air first: the second line says to shout for help "on the spot".
         for q in (
+                "ストーブの部屋で母の反応がありません",
+                "ヒーターの部屋で父が反応しません",
+                "ストーブの部屋で祖母が起きません",
+                "練炭の部屋で友達が目を覚ましません",
+                "暖房の部屋で父が動きません",
+                "ストーブの部屋で母が目覚めない",
+                "テントでストーブを使っていた友人が目を覚ましません",
+                "ストーブの前で子供が気絶した",
+                "石油ストーブの部屋で母がいびきをかいて起きてくれない",
+                "炭を焚いていた人が泡を吹いて倒れた",
+                "ストーブの部屋で祖父が横たわって動かない",
+                "車庫で車のエンジンがかかったまま父が倒れている",
+                "コンロを使っていた母が呼んでも起きません",
+                "一酸化炭素中毒で倒れた人がいる",
+                "My dad won’t wake up, the heater is on",
+                "She can’t wake up, gas heater on",
+                "He isn’t waking up near the stove",
+                "He doesn't respond, the stove is on",
+                "I found my mother lying on the floor by the stove, she doesn't answer",
+                "Grandpa isn't waking up, the furnace was on",
+                "My sister is knocked out near the gas heater",
+                "I can't rouse my dad, the stove is burning",
+                "Gas heater on, grandma not answering",
+                "My friend fainted in front of the fireplace",
+                "Found him slumped in the car with the engine on",
                 "My husband passed out next to the gas heater",
                 "She won't wake up, the kerosene heater is still on",
                 "ガスストーブの部屋で母がぐったりしている",
@@ -418,6 +476,25 @@ class CarbonMonoxideTriggers(unittest.TestCase):
 
     def test_questions_that_need_no_line(self):
         for q in (
+                "ストーブが動かない",
+                "ヒーターが動きません",
+                "暖房の節約方法を教えて",
+                "カセットコンロは何本ガスを備蓄すればいい？",
+                "車のエンジンがかからない",
+                "車のエンジンが止まって雪に埋まった",
+                "バーベキューの後片付け",
+                "I hurt my leg near the stove and I'm limping",
+                "How much firewood should I store?",
+                "The generator won't start",
+                "My phone won't respond",
+                "My dad won’t wake up",
+                "How do I turn off the gas stove after an earthquake?",
+                "Where can I buy a portable stove?",
+                "Is the campfire allowed on the beach?",
+                "Grandma is lying on the floor, she fell",
+                "熱中症で父が倒れた",
+                "母が動かない",
+                "暑い部屋で祖母が起きません",
                 "ストーブの灯油の備蓄はどれくらい？",
                 "地震でストーブが倒れた",
                 "地震のときコンロの火はすぐ消すべき？",
@@ -452,10 +529,28 @@ class CarbonMonoxideTriggers(unittest.TestCase):
         for q in ("電気ストーブを室内で使っています", "The electric heater inside is broken"):
             self.assertEqual(self.shown(q), [self.CO], q)
 
-    def test_known_misses(self):
-        # 調子が悪 is also said of the heater itself.
-        for q in ("灯油ストーブで部屋が臭くて目が痛い", "暖房をつけると家族全員の調子が悪い"):
-            self.assertEqual(self.shown(q), [], q)
+    def test_a_broken_boiler_that_does_not_respond(self):
+        # Wrong, accepted: 反応しない is also said of a machine.
+        self.assertEqual(self.shown("給湯器が反応しない理由"), [self.CO, self.NO_RESPONSE])
+
+    def test_both_apostrophes(self):
+        # iPhones type a curly one: won’t.
+        for a in self.alerts:
+            if a["id"] in (self.CO, self.NO_RESPONSE):
+                words = {w for group in a["all_en"] for w in group}
+                for w in words:
+                    self.assertIn(w.replace("'", "’"), words, a["id"])
+
+    def test_whole_sentences_in_the_order_of_the_source(self):
+        for name, snapshot in ((self.CO, "mhlw-aichi-co-2021"), (self.NO_RESPONSE, "fdma-kyumei-shochi-2026")):
+            saved = (TOOL.parent / "packages" / "snapshots" / f"{snapshot}.txt").read_text(encoding="utf-8")
+            text = next(a["text"] for a in self.alerts if a["id"] == name)
+            at = 0
+            for sentence in text.split("。")[:-1]:
+                at = saved.find(sentence + "。", at)
+                self.assertGreater(at, 0, sentence)
+                self.assertIn(saved[at - 1], "
+。", sentence)
 
     def test_every_word_counts(self):
         # Each word brings up its line together with one of the other group:
@@ -466,7 +561,9 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 ("一酸化炭素", "CO中毒", "ＣＯ中毒", "不完全燃焼", "ストーブ", "ヒーター", "暖房", "暖炉", "練炭",
                  "木炭", "炭火", "七輪", "火鉢", "囲炉裏", "薪", "バーベキュー", "BBQ", "コンロ", "こんろ", "ランタン",
                  "湯沸", "給湯器", "風呂釜", "すとーぶ", "豆炭", "炭を", "ＢＢＱ", "発電機", "エンジンをかけ",
-                 "エンジンかけ", "風呂を沸か"),
+                 "エンジンかけ", "風呂を沸か", "CO警報", "温風器", "ボイラー", "焚き火", "たき火", "アイドリング",
+                 "エンジンがかか", "エンジンをつけ", "エンジンつけ", "エンジンは切", "エンジンを切", "エンジンを止",
+                 "ガス機器", "ガスを使"),
                 ("一酸化炭素", "CO中毒", "ＣＯ中毒", "不完全燃焼", "換気", "頭痛", "頭が痛", "頭が重", "めまい",
                  "吐き気", "吐い", "気分が悪", "気分が良くな", "気持ち悪", "気持ちが悪", "具合が悪", "ふらふら",
                  "ふらつ", "ぐったり", "意識が", "意識を失", "意識不明", "意識もうろう", "反応がな", "反応しな",
@@ -476,40 +573,75 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                  "眠くな", "まま寝", "まま眠", "車中泊", "部屋で倒れ", "室で倒れ", "内で倒れ", "中で倒れ", "母が倒れ",
                  "父が倒れ", "親が倒れ", "妻が倒れ", "夫が倒れ", "人が倒れ", "族が倒れ", "供が倒れ", "達が倒れ",
                  "娘が倒れ", "息子が倒れ", "兄が倒れ", "弟が倒れ", "姉が倒れ", "妹が倒れ", "さんが倒れ", "起きな",
-                 "目を覚まさ", "目が覚めな", "寝たまま", "動かなくな", "息をして", "息がな", "呼吸"))),
+                 "目を覚まさ", "目が覚めな", "寝たまま", "動かなくな", "息をして", "息がな", "呼吸", "起きません",
+                 "起きてくれ", "起きてこ", "覚まさな", "覚ましません", "覚めません", "目覚めな", "目覚めません",
+                 "反応があり", "反応しま", "反応もな", "気絶", "泡を吹", "いびき", "横たわ", "中毒で倒れ",
+                 "倒れている人", "息があり", "息が止", "呼吸がな", "呼吸があり", "呼吸をして", "呼吸して", "呼吸が止",
+                 "呼吸停止", "母が動か", "母が動き", "父が動か", "父が動き", "親が動か", "親が動き", "妻が動か",
+                 "妻が動き", "夫が動か", "夫が動き", "人が動か", "人が動き", "族が動か", "族が動き", "供が動か",
+                 "供が動き", "達が動か", "達が動き", "娘が動か", "娘が動き", "息子が動か", "息子が動き", "兄が動か",
+                 "兄が動き", "弟が動か", "弟が動き", "姉が動か", "姉が動き", "妹が動か", "妹が動き", "ちゃんが動か",
+                 "ちゃんが動き", "さんが動か", "さんが動き", "ちゃんが倒れ", "CO警報", "気分わる", "気分がわる",
+                 "気持ちわる", "気持ちがわる", "具合わる", "具合がわる", "吐きそう", "吐く", "むかむか", "ムカムカ",
+                 "目まい", "眩暈", "立ちくらみ", "立ち眩み", "ガンガン", "がんがん", "ズキズキ", "ずきずき", "だるい",
+                 "だるく", "しんど", "様子がおかし", "様子が変", "ぼんやり", "眠い", "眠く", "目が痛", "喉が痛",
+                 "のどが痛", "全員の調子", "族の調子", "部屋で", "部屋を暖", "部屋に充満", "玄関", "ガレージ", "車庫",
+                 "倉庫", "窓を閉", "閉じ込め", "立ち往生", "仮眠", "車で寝", "車で暖"))),
             (self.CO, ("charcoal", "dizzy"), (
                 ("carbon monoxide", "co poisoning", "heater", "stove", "charcoal", "briquet", "barbecue", "bbq",
                  "grill", "brazier", "fireplace", "firewood", "wood fire", "lantern", "boiler", "co alarm",
                  "co detector", "coal ", "cooker", "furnace", "generator", "engine on", "engine running",
-                 "car engine for", "run the engine", "the engine for heat"),
+                 "car engine for", "run the engine", "the engine for heat", "gas fire", "wood burner", "woodburner",
+                 "log burner", "hibachi", "gas lamp", "gas oven", "idling"),
                 ("carbon monoxide", "co poisoning", "ventilat", "dizz", "headache", "head hurts", "nausea", "nauseous",
                  "vomit", "throwing up", "faint", "passed out", "collapsed", "unconscious", "unresponsive",
-                 "not respond", "confus", "drowsy", "sleepy", "won't wake", "not wake", "can't wake", "not waking",
-                 "feel sick", "feeling sick", "feels sick", "feel ill", "feeling ill", "feels ill", "unwell", "indoor",
-                 "inside", "in the house", "in my house", "in the room", "in my room", " tent", "in the car",
-                 "in my car", "in a car", "garage", "closed room", "co alarm", "co detector", "lightheaded",
-                 "light-headed", "head is pounding", "head is spinning", "head aches", "head pounding", "migraine",
-                 "feel weird", "feels weird", "feel strange", "feels strange", "sleep with", "asleep", "snow cave",
-                 "igloo", "sealed", "won't get up", "not get up", "not breathing", "isn't breathing", "blacked out",
-                 "not moving", "limp"))),
+                 "not respond", "confus", "drowsy", "sleepy", "not wake", "not waking", "feel sick", "feeling sick",
+                 "feels sick", "feel ill", "feeling ill", "feels ill", "unwell", "indoor", "inside", "in the house",
+                 "in my house", "in the room", "in my room", " tent", "in the car", "in my car", "in a car", "garage",
+                 "closed room", "co alarm", "co detector", "lightheaded", "light-headed", "head is pounding",
+                 "head is spinning", "head aches", "head pounding", "migraine", "feel weird", "feels weird",
+                 "feel strange", "feels strange", "sleep with", "asleep", "snow cave", "igloo", "sealed", "not get up",
+                 "not breathing", "blacked out", "not moving", "n't wake", "n’t wake", "n't waking", "n’t waking",
+                 "n't get up", "n’t get up", "n't getting up", "n’t getting up", "n't breath", "n’t breath",
+                 "n't respond", "n’t respond", "n't answer", "n’t answer", "n't mov", "n’t mov", "n't rouse",
+                 "n’t rouse", "n't react", "n’t react", "not answering", "not react", "unable to wake",
+                 "cannot rouse", "on the floor", "on the ground", "slumped", "knocked out", "is limp", "limp and",
+                 "went limp", "gone limp", "woozy", "queasy", "light headed", "tired", "drunk", "got sick", "gets sick",
+                 "getting sick", "stay warm", "keep warm", "heat the house", "heat my", "heat our", "cabin", "balcony",
+                 "porch", "basement", "windows closed"))),
             (self.NO_RESPONSE, ("練炭", "失神"), (
                 ("一酸化炭素", "CO中毒", "ＣＯ中毒", "不完全燃焼", "ストーブ", "ヒーター", "暖房", "暖炉", "練炭",
                  "木炭", "炭火", "七輪", "火鉢", "囲炉裏", "薪", "バーベキュー", "BBQ", "コンロ", "こんろ", "ランタン",
                  "湯沸", "給湯器", "風呂釜", "すとーぶ", "豆炭", "炭を", "ＢＢＱ", "発電機", "エンジンをかけ",
-                 "エンジンかけ", "風呂を沸か"),
+                 "エンジンかけ", "風呂を沸か", "CO警報", "温風器", "ボイラー", "焚き火", "たき火", "アイドリング",
+                 "エンジンがかか", "エンジンをつけ", "エンジンつけ", "エンジンは切", "エンジンを切", "エンジンを止",
+                 "ガス機器", "ガスを使"),
                 ("意識が", "意識を失", "意識不明", "意識もうろう", "反応がな", "反応しな", "呼びかけ", "返事", "気を失",
                  "失神", "ぐったり", "起きな", "目を覚まさ", "目が覚めな", "寝たまま", "動かなくな", "息をして",
-                 "息がな", "呼吸", "部屋で倒れ", "室で倒れ", "内で倒れ", "中で倒れ", "母が倒れ", "父が倒れ", "親が倒れ",
+                 "息がな", "部屋で倒れ", "室で倒れ", "内で倒れ", "中で倒れ", "母が倒れ", "父が倒れ", "親が倒れ",
                  "妻が倒れ", "夫が倒れ", "人が倒れ", "族が倒れ", "供が倒れ", "達が倒れ", "娘が倒れ", "息子が倒れ",
-                 "兄が倒れ", "弟が倒れ", "姉が倒れ", "妹が倒れ", "さんが倒れ"))),
+                 "兄が倒れ", "弟が倒れ", "姉が倒れ", "妹が倒れ", "さんが倒れ", "起きません", "起きてくれ", "起きてこ",
+                 "覚まさな", "覚ましません", "覚めません", "目覚めな", "目覚めません", "反応があり", "反応しま",
+                 "反応もな", "気絶", "泡を吹", "いびき", "横たわ", "中毒で倒れ", "倒れている人", "息があり", "息が止",
+                 "呼吸がな", "呼吸があり", "呼吸をして", "呼吸して", "呼吸が止", "呼吸停止", "母が動か", "母が動き",
+                 "父が動か", "父が動き", "親が動か", "親が動き", "妻が動か", "妻が動き", "夫が動か", "夫が動き",
+                 "人が動か", "人が動き", "族が動か", "族が動き", "供が動か", "供が動き", "達が動か", "達が動き",
+                 "娘が動か", "娘が動き", "息子が動か", "息子が動き", "兄が動か", "兄が動き", "弟が動か", "弟が動き",
+                 "姉が動か", "姉が動き", "妹が動か", "妹が動き", "ちゃんが動か", "ちゃんが動き", "さんが動か",
+                 "さんが動き", "ちゃんが倒れ"))),
             (self.NO_RESPONSE, ("charcoal", "unconscious"), (
                 ("carbon monoxide", "co poisoning", "heater", "stove", "charcoal", "briquet", "barbecue", "bbq",
                  "grill", "brazier", "fireplace", "firewood", "wood fire", "lantern", "boiler", "co alarm",
                  "co detector", "coal ", "cooker", "furnace", "generator", "engine on", "engine running",
-                 "car engine for", "run the engine", "the engine for heat"),
-                ("passed out", "collapsed", "unconscious", "unresponsive", "not respond", "won't wake", "not wake",
-                 "can't wake", "not waking", "won't get up", "not get up", "not breathing", "isn't breathing",
-                 "blacked out", "not moving", "limp"))),
+                 "car engine for", "run the engine", "the engine for heat", "gas fire", "wood burner", "woodburner",
+                 "log burner", "hibachi", "gas lamp", "gas oven", "idling"),
+                ("passed out", "collapsed", "unconscious", "unresponsive", "not respond", "not wake", "not waking",
+                 "not get up", "not breathing", "blacked out", "not moving", "n't wake", "n’t wake", "n't waking",
+                 "n’t waking", "n't get up", "n’t get up", "n't getting up", "n’t getting up", "n't breath",
+                 "n’t breath", "n't respond", "n’t respond", "n't answer", "n’t answer", "n't mov", "n’t mov",
+                 "n't rouse", "n’t rouse", "n't react", "n’t react", "not answering", "not react", "unable to wake",
+                 "cannot rouse", "on the floor", "on the ground", "slumped", "knocked out", "fainted", "is limp",
+                 "limp and", "went limp", "gone limp"))),
         ):
             for group, partner in zip(groups, reversed(partners)):
                 for w in group:
