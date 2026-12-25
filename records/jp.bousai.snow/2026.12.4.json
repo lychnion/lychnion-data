@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "jp.bousai.snow",
+  "kind": "package",
+  "version": "2026.12.4",
+  "publisher": "lychnion",
+  "title": {
+    "ja": "大雪・雪崩",
+    "en": "Heavy snow and avalanches"
+  },
+  "note": {
+    "ja": "雪で動けない車、一酸化炭素中毒、停電、水道管の凍結、除雪機、チェーン規制、雪崩の前兆。警報や予報ではありません",
+    "en": "Cars stuck in snow, carbon monoxide, power cuts, frozen pipes, snow blowers, chain rules, signs of an avalanche. Not a warning or forecast"
+  },
+  "licence": "PDL 1.0（出典は各回答に表示）",
+  "notice": {
+    "ja": [
+      "このガイドは警報や予報ではありません。発表中の警報・注意報は気象庁、通行止めは道路の管理者の最新の情報で確認してください。",
+      "雪崩の危険度の判断には使えません。冬山登山やバックカントリーのための資料ではありません。"
+    ],
+    "en": [
+      "This guide is not a warning or a forecast. Check the latest information: warnings in force from the Japan Meteorological Agency, closed roads from the road operators.",
+      "Not suitable for judging avalanche risk. Not made for winter climbing or backcountry skiing."
+    ]
+  },
+  "area": [
+    "JP"
+  ],
+  "files": [
+    {
+      "name": "jp.bousai.snow.sqlite",
+      "size": 475136,
+      "sha256": "749db42f96b2b6210ea13dc546987c24ebd3ba342b1aa7816b51ac9a42b0b8c2"
+    }
+  ],
+  "signed": "2026-12-25T16:53:30+09:00",
+  "key": "vRIbo4Gi",
+  "signature": "3iXm3X7dlRbirF_uufoZmf90kJb9pCnmjhNMJikGkB3p-P2wCuOMsML_YP-PMmNRxaBrMSSUibiytZM0rLdTAQ"
+}
