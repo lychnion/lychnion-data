@@ -100,7 +100,7 @@
     {
       "id": "jp.bousai.core",
       "kind": "package",
-      "version": "2026.12.4",
+      "version": "2026.12.5",
       "title": {
         "ja": "防災（基本）",
         "en": "Disaster preparedness (basics)"
@@ -114,7 +114,7 @@
         {
           "name": "jp.bousai.core.sqlite",
           "path": "build/packages/jp.bousai.core.sqlite",
-          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.4/jp.bousai.core.sqlite"
+          "url": "https://github.com/lychnion/lychnion-data/releases/download/2026.12.5/jp.bousai.core.sqlite"
         }
       ]
     },
