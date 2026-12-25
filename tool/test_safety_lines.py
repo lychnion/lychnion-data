@@ -1268,6 +1268,7 @@ class HypothermiaTriggers(unittest.TestCase):
     (lychnion/lychnion#204). The tests here are of the words alone."""
 
     WRAP, NO_RESPONSE, HEAT = "hypothermia-wrap-up", CarbonMonoxideTriggers.NO_RESPONSE, CoreTriggers.HEAT
+    DIG_OUT = "avalanche-buried-dig-out"
 
     @classmethod
     def setUpClass(cls):
@@ -1568,12 +1569,21 @@ class HypothermiaTriggers(unittest.TestCase):
 
     def test_order(self):
         # In the manifest. The app shows guarded lines after all others.
-        # Fresh air, then 119 for a person who does not respond, then
-        # "wrap up": a screen reader may read only the first line.
+        # Fresh air, then dig out, then 119 for a person who does not respond,
+        # then "wrap up": a screen reader may read only the first line.
         ids = [a["id"] for a in self.alerts]
         at = ids.index(self.WRAP)
-        self.assertEqual(ids[at - 2:at + 2],
-                         [CarbonMonoxideTriggers.CO, self.NO_RESPONSE, self.WRAP, self.HEAT])
+        self.assertEqual(ids[at - 3:at + 2],
+                         [CarbonMonoxideTriggers.CO, self.DIG_OUT, self.NO_RESPONSE, self.WRAP, self.HEAT])
+        # Nobody can use an AED on someone who is still buried (2026.12.6 had
+        # 119 first).
+        for q in ("friend is buried in an avalanche and not responding",
+                  "my buddy got buried by the avalanche, he doesnt answer"):
+            self.assertEqual(self.shown(q)[:2], [self.DIG_OUT, self.NO_RESPONSE], q)
+        # But out of the gas first: the words also match a warning.
+        for q in ("avalanche warning and our car is buried in snow, can we sleep with the engine running",
+                  "雪崩注意報で車が雪に埋まった、エンジンかけたまま寝ていい？"):
+            self.assertEqual(self.shown(q)[:2], [CarbonMonoxideTriggers.CO, self.DIG_OUT], q)
         for q in ("he is so cold and not breathing", "低体温の人の脈がわからない 心臓マッサージしていい？"):
             self.assertEqual(self.shown(q), [self.NO_RESPONSE, self.WRAP], q)
 

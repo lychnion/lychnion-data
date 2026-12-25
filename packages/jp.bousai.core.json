@@ -2,7 +2,7 @@
   "id": "jp.bousai.core",
   "title": "防災（基本）",
   "language": "ja",
-  "version": "2026.12.6",
+  "version": "2026.12.7",
   "area": ["JP"],
   "note": "Spike 2 test package. Small on purpose: covers the eight test questions where official open sources exist.",
   "sources": [
@@ -875,6 +875,74 @@
       "text_en_reviewed": {
         "date": "2026-12-25",
         "for": "53fdf9a07efb03b0"
+      },
+      "text_en_note": "Translation by Lychnion, not an official text."
+    },
+    {
+      "id": "avalanche-buried-dig-out",
+      "all": [
+        [
+          "雪崩",
+          "なだれ"
+        ],
+        [
+          "埋ま",
+          "埋も",
+          "生き埋め",
+          "下敷き",
+          "掘り",
+          "掘る",
+          "捜索",
+          "見えなくな",
+          "行方不明",
+          "仲間",
+          "友人",
+          "友達",
+          "流され",
+          "助け",
+          "救助",
+          "が雪崩に巻",
+          "がなだれに巻",
+          "人が雪崩に",
+          "人が巻き込まれ",
+          "飲まれ",
+          "のまれ",
+          "姿が見え",
+          "いなくな"
+        ]
+      ],
+      "all_en": [
+        [
+          "avalanche",
+          "snowslide",
+          "snow slide"
+        ],
+        [
+          "buried",
+          "under the snow",
+          "friend",
+          "someone",
+          "somebody",
+          "partner",
+          "swept",
+          " dig ",
+          " dig?",
+          " digging",
+          "got caught",
+          "was caught",
+          "were caught",
+          "trapped",
+          "missing",
+          "victim",
+          "under an avalanche"
+        ]
+      ],
+      "source": "kantei-setsugai",
+      "text": "すぐに雪崩ビーコン（無線機）などを用いて、捜索する。見つかれば、直ちに掘り起こして救急処置を行う。遭難したら、携行した無線機や携帯電話で必要に応じて110番や119番通報し救助を求め、状況や現在地の地形など分かる限りの情報を伝えましょう。",
+      "text_en": "Search at once, using an avalanche beacon (transceiver) or similar. When you find the person, dig them out immediately and give first aid. If you are in distress, call 110 or 119 as needed with the radio or mobile phone you carry, ask for rescue, and tell them all you can about the situation and the terrain where you are.",
+      "text_en_reviewed": {
+        "date": "2026-12-25",
+        "for": "248ae5f8daccff48"
       },
       "text_en_note": "Translation by Lychnion, not an official text."
     },
@@ -4303,74 +4371,6 @@
         "for": "c4352059f71379f0"
       },
       "text_en_note": "Translation by Lychnion, not an official text. \"(119)\" is added by us."
-    },
-    {
-      "id": "avalanche-buried-dig-out",
-      "all": [
-        [
-          "雪崩",
-          "なだれ"
-        ],
-        [
-          "埋ま",
-          "埋も",
-          "生き埋め",
-          "下敷き",
-          "掘り",
-          "掘る",
-          "捜索",
-          "見えなくな",
-          "行方不明",
-          "仲間",
-          "友人",
-          "友達",
-          "流され",
-          "助け",
-          "救助",
-          "が雪崩に巻",
-          "がなだれに巻",
-          "人が雪崩に",
-          "人が巻き込まれ",
-          "飲まれ",
-          "のまれ",
-          "姿が見え",
-          "いなくな"
-        ]
-      ],
-      "all_en": [
-        [
-          "avalanche",
-          "snowslide",
-          "snow slide"
-        ],
-        [
-          "buried",
-          "under the snow",
-          "friend",
-          "someone",
-          "somebody",
-          "partner",
-          "swept",
-          " dig ",
-          " dig?",
-          " digging",
-          "got caught",
-          "was caught",
-          "were caught",
-          "trapped",
-          "missing",
-          "victim",
-          "under an avalanche"
-        ]
-      ],
-      "source": "kantei-setsugai",
-      "text": "すぐに雪崩ビーコン（無線機）などを用いて、捜索する。見つかれば、直ちに掘り起こして救急処置を行う。遭難したら、携行した無線機や携帯電話で必要に応じて110番や119番通報し救助を求め、状況や現在地の地形など分かる限りの情報を伝えましょう。",
-      "text_en": "Search at once, using an avalanche beacon (transceiver) or similar. When you find the person, dig them out immediately and give first aid. If you are in distress, call 110 or 119 as needed with the radio or mobile phone you carry, ask for rescue, and tell them all you can about the situation and the terrain where you are.",
-      "text_en_reviewed": {
-        "date": "2026-12-25",
-        "for": "248ae5f8daccff48"
-      },
-      "text_en_note": "Translation by Lychnion, not an official text."
     }
   ],
   "gaps": [
