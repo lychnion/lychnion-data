@@ -235,7 +235,8 @@ class CoreTriggers(unittest.TestCase):
             self.assertEqual(self.shown(q), [self.BURIED], q)
 
     def test_words_that_bring_up_the_heat_line_alone(self):
-        for q in ("Heat illness", "Sunstroke", "Heat cramp", "My mother collapsed from the heat"):
+        for q in ("Heat illness", "Sunstroke", "Heat cramp", "My mother collapsed from the heat",
+                  "hot car and my baby is not responding", "hot weather, grandpa is dizzy", "hot day, I feel faint"):
             self.assertEqual(self.shown(q), [self.HEAT], q)
 
     def test_every_word_counts(self):
