@@ -85,6 +85,39 @@ class Marks(unittest.TestCase):
             db.execute(f"INSERT INTO {table} VALUES('a', 's', ?, ?, ?, ?)", (JA, words, EN, words_en))
         return db
 
+    def test_sources(self):
+        for extra, why in (({"line_only": True}, "unknown key line_only"), ({"lines_only": "false"}, "must be true"),
+                           ({"lines_only": True, "own_passages": [{"text": "x"}]}, "exclude each other")):
+            found = sl.problems({"sources": [{"id": "s", **extra}]})
+            self.assertEqual(len(found), 1, extra)
+            self.assertIn(why, found[0])
+        self.assertEqual(sl.problems({"sources": [{"id": "s", "lines_only": True}]}), [])
+
+    def test_a_built_package_with_passages_of_a_source_only_for_lines(self):
+        db = self.built(("alerts", '[["津波"]]', "[]"))
+        db.execute("CREATE TABLE passages(source_id TEXT)")
+        manifest = {"alerts": [reviewed()], "sources": [{"id": "s", "lines_only": True}]}
+        self.assertEqual(sl.built_problems(db, manifest), [])
+        db.execute("INSERT INTO passages VALUES('s')")
+        self.assertIn("has passages of it", "".join(sl.built_problems(db, manifest)))
+
+    def test_a_package_that_cannot_be_read(self):
+        with tempfile.TemporaryDirectory() as d:
+            manifest, package = Path(d) / "m.json", Path(d) / "p.sqlite"
+            manifest.write_text(json.dumps({"alerts": [reviewed()]}), encoding="utf-8")
+            package.write_text("not a database, but long enough to be read as one" * 20)
+            self.assertIn("cannot read its safety lines", "".join(sl.check_built(package, manifest)))
+            # An incomplete line in the manifest gets its own message, no crash.
+            a = reviewed()
+            del a["source"]
+            manifest.write_text(json.dumps({"alerts": [a]}), encoding="utf-8")
+            package.unlink()
+            db = sqlite3.connect(package)
+            db.execute("CREATE TABLE alerts(id, source_id, text, match_all, text_en, match_all_en)")
+            db.commit()
+            db.close()
+            self.assertIn("no source", "".join(sl.check_built(package, manifest)))
+
     def test_the_same_words_in_other_json(self):
         manifest = {"alerts": [reviewed()]}
         for words in ('[["津波"]]', '[ ["\\u6d25\\u6ce2"] ]'):

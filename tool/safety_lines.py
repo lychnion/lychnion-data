@@ -61,12 +61,25 @@ def _real_date(value):
 # A misspelled "guarded" would put a harmful line where every app shows it.
 KEYS = {"id", "source", "all", "all_en", "text", "text_en", "text_en_reviewed", "text_en_note", "guarded"}
 
+# A misspelled "lines_only" would give the AI passages it must not have.
+SOURCE_KEYS = {"id", "title", "publisher", "url", "licence", "licence_url", "attribution", "region", "note",
+               "snapshot", "disabled", "lines_only", "own_passages", "end_marker", "drop_lines_containing",
+               "skip_headings", "skip_heading_prefixes", "own_skip_headings_only", "min_japanese_ratio"}
+
 
 def problems(manifest):
     """What is wrong with the safety lines of a manifest: an unknown key, a
     "guarded" that is not true, an id used twice, and one message per
-    English line without a valid review mark."""
+    English line without a valid review mark. Also a source with an unknown
+    key or an odd "lines_only"."""
     out, seen = [], set()
+    for s in manifest.get("sources", []):
+        if unknown := sorted(s.keys() - SOURCE_KEYS):
+            out.append(f"source {s.get('id')}: unknown key {', '.join(unknown)}")
+        if s.get("lines_only", True) is not True:
+            out.append(f'source {s.get("id")}: "lines_only" must be true, or left out')
+        elif "lines_only" in s and s.get("own_passages"):
+            out.append(f'source {s.get("id")}: "own_passages" and "lines_only" exclude each other')
     for n, a in enumerate(manifest.get("alerts", []), 1):
         if missing := [k for k in ("id", "source", "text") if not isinstance(a.get(k), str)] + \
                 [k for k in ("all",) if not isinstance(a.get(k), list)]:
@@ -114,6 +127,9 @@ def built_problems(db, manifest):
     plain = {i for (i,) in db.execute("SELECT id FROM alerts")}
     out += [f"alert {i}: guarded in only one of the manifest and the built package; build it again"
             for i in sorted(now.keys() & built.keys()) if (i in guarded) == (i in plain)]
+    out += [f"source {s['id']}: only for safety lines, but the built package has passages of it; build it again"
+            for s in manifest.get("sources", []) if s.get("lines_only")
+            and db.execute("SELECT 1 FROM passages WHERE source_id = ?", (s["id"],)).fetchone()]
     return out
 
 
