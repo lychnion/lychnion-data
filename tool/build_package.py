@@ -12,7 +12,9 @@ into short passages and writes build/packages/<id>.sqlite.
 Per source, optional: skip_headings, skip_heading_prefixes,
 drop_lines_containing, end_marker (drop the menu or footer after the
 content), min_japanese_ratio (drop tables of numbers), own_passages (lines
-or sentences that also get a passage of their own, so search finds them). Per manifest:
+or sentences that also get a passage of their own, so search finds them),
+lines_only (true: only the safety lines quote it, no passages, so the AI
+answer never uses it). Per manifest:
 skip_headings_all, drop_lines_containing, drop_lines (exact lines),
 drop_lines_matching (regular expressions for whole lines, e.g. page
 numbers), region (ISO 3166 for all sources).
@@ -247,6 +249,9 @@ def main(manifest_path, max_chars=MAX_CHARS):
     for src in manifest["sources"]:
         text = extract(fetch(src, Path(manifest_path).parent))
         texts[src["id"]] = squash(text)
+        if src.get("lines_only"):
+            print(f"{src['id']}: only for safety lines, no passages")
+            continue
         # e.g. cover, contents and link-list sections, and video captions
         skip = set(src.get("skip_headings", []))
         if not src.get("own_skip_headings_only"):

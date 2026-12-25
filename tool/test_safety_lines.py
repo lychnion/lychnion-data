@@ -1563,11 +1563,15 @@ class HypothermiaTriggers(unittest.TestCase):
         at = [saved.index(s + "。") for s in text.split("。")[:-1]]
         self.assertEqual(at, sorted(at))
 
-    def test_the_passage_is_the_whole_saved_section(self):
+    def test_its_source_gives_the_ai_no_passages(self):
+        # With them the AI told people to warm someone ill from heat, also in
+        # app versions that never show this line.
         packages = TOOL.parent / "packages"
-        body = (packages / "snapshots" / "mhlw-hinanjo-kenko-2011.txt").read_text(encoding="utf-8").strip().split("\n", 1)[1]
+        manifest = json.loads((packages / "jp.bousai.core.json").read_text(encoding="utf-8"))
+        source = next(s for s in manifest["sources"] if s["id"] == "mhlw-hinanjo-kenko-2011")
+        self.assertIs(source.get("lines_only"), True)
         passages = json.loads((packages / "translations" / "jp.bousai.core.en.json").read_text(encoding="utf-8"))["passages"]
-        self.assertIn(body, [p["source"] for p in passages.values()])
+        self.assertFalse([p for p in passages.values() if "毛布などにくるまる" in p["source"]])
 
     def test_it_is_guarded(self):
         # App versions without the rule must never show it.
@@ -1629,10 +1633,13 @@ class Build(unittest.TestCase):
                                         encoding="utf-8")
         self.out = self.dir / "build" / "packages" / "t.sqlite"
 
+    @staticmethod
+    def manifest(*alerts, version="1"):
+        return json.dumps({"id": "t", "title": "t", "language": "ja", "version": version, "alerts": list(alerts),
+                           "sources": [{"id": "s", "title": "s", "url": "https://example.com/", "snapshot": "s.txt"}]})
+
     def build(self, *alerts, version="1", flags=()):
-        m = {"id": "t", "title": "t", "language": "ja", "version": version, "alerts": list(alerts),
-             "sources": [{"id": "s", "title": "s", "url": "https://example.com/", "snapshot": "s.txt"}]}
-        (self.dir / "t.json").write_text(json.dumps(m), encoding="utf-8")
+        (self.dir / "t.json").write_text(self.manifest(*alerts, version=version), encoding="utf-8")
         return subprocess.run([sys.executable, "-I", str(self.dir / "tool" / "build_package.py"),
                                *flags, str(self.dir / "t.json")], capture_output=True, text=True)
 
@@ -1771,6 +1778,24 @@ class Build(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.read("SELECT text_en FROM guarded_alerts"), en)
         self.assertEqual(self.read("SELECT text_en FROM alerts"), EN)
+
+    def test_a_source_only_for_lines_has_no_passages(self):
+        m = json.loads(self.manifest(reviewed()))
+        (self.dir / "l.txt").write_text(f"## 高台\n{JA}\n", encoding="utf-8")
+        m["sources"].append({**m["sources"][0], "id": "l", "snapshot": "l.txt", "lines_only": True})
+        m["alerts"] = [reviewed(source="l")]
+        (self.dir / "t.json").write_text(json.dumps(m), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", str(self.dir / "tool" / "build_package.py"), str(self.dir / "t.json")],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.read("SELECT group_concat(DISTINCT source_id) FROM passages"), "s")
+        self.assertEqual(self.read("SELECT source_id FROM alerts"), "l")
+        self.assertEqual(self.read("SELECT count(*) FROM sources"), 2)
+        # The line is still checked against its source.
+        (self.dir / "l.txt").write_text("## 高台\nほかの文。\n", encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", str(self.dir / "tool" / "build_package.py"), str(self.dir / "t.json")],
+                           capture_output=True, text=True)
+        self.assertIn("not found in l", r.stderr)
 
     def test_no_table_for_guarded_lines_without_one(self):
         self.assertEqual(self.build(reviewed()).returncode, 0)

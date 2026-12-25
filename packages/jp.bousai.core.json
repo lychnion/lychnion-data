@@ -226,7 +226,8 @@
       "licence_url": "https://www.mhlw.go.jp/chosakuken/index.html",
       "attribution": "出典：厚生労働省「避難所生活を過ごされる方々の健康管理に関するガイドライン（平成23年6月3日）」（https://www.mhlw.go.jp/stf/houdou/2r9852000001enhj-att/2r9852000001enj7.pdf）を加工してLychnionが作成",
       "snapshot": "snapshots/mhlw-hinanjo-kenko-2011.txt",
-      "note": "Guideline of 2011-06-03 for the people who run evacuation shelters, read on 2026-12-25. Only the section （７）低体温症予防, complete and in its order, one sentence per line. The advice is written for shelters; what it says to do is not limited to them. Heading written by us."
+      "lines_only": true,
+      "note": "Guideline of 2011-06-03 for the people who run evacuation shelters, read on 2026-12-25. Only the section （７）低体温症予防, complete and in its order, one sentence per line. The advice is written for shelters; what it says to do is not limited to them. Heading written by us. No passages (lines_only), decided 2026-12-25: with them the AI told people to warm someone ill from heat, in every app version. The section can come back when app versions keep it away from heat questions."
     }
   ],
   "alerts": [
