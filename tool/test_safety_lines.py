@@ -166,6 +166,65 @@ class SnowTriggers(unittest.TestCase):
         self.assertEqual(self.shown("Where is the sign for the closed mountain road? Snow is falling"), [self.AVALANCHE])
 
 
+class CoreTriggers(unittest.TestCase):
+    """Which questions bring up the two lines on heat stroke and on a person
+    buried by an avalanche in jp.bousai.core. Same rule as SnowTriggers."""
+
+    HEAT, BURIED = "heatstroke-call-ambulance", "avalanche-buried-dig-out"
+
+    @classmethod
+    def setUpClass(cls):
+        manifest = json.loads((TOOL.parent / "packages" / "jp.bousai.core.json").read_text(encoding="utf-8"))
+        cls.alerts = manifest["alerts"]
+
+    shown = SnowTriggers.shown
+
+    def test_questions_that_need_a_line(self):
+        for line, questions in {
+            self.HEAT: (
+                "熱中症の応急手当は？", "熱中症かも", "日射病になったらどうする", "暑い部屋で母がぐったりしている", "炎天下で人が倒れた", "暑くてめまいがする",
+                "暑さで吐き気がする", "子どもが暑い車の中で意識がない", "熱中症を防ぐには？", "What are the signs of heat stroke?",
+                "Someone collapsed in the heat", "I feel dizzy, it is very hot today",
+                "My father is confused after working in the heat", "It's hot. My child is throwing up",
+                "Heatstroke first aid", "heat exhaustion treatment", "He passed out during the heat wave",
+                "It is so hot and she has a headache",
+            ),
+            self.BURIED: (
+                "雪崩で友人が埋まった", "仲間が雪崩に巻き込まれた", "雪崩に埋もれた人を探すには", "バックカントリーで雪崩に巻き込まれた仲間を探すとき、最初にすることは何ですか？",
+                "なだれで人が生き埋めになった", "雪崩の下敷きになった人の助け方", "雪崩で人が見えなくなった",
+                "A friend was buried by an avalanche. What do we do first?",
+                "Someone is under the snow after an avalanche",
+                "How do we dig out a person after an avalanche?", "My partner was caught in an avalanche",
+                "My husband was swept away by an avalanche", "夫が雪崩に巻き込まれた", "雪崩で人が流された", "雪崩に巻き込まれた人を助けるには",
+            ),
+        }.items():
+            for q in questions:
+                self.assertEqual(self.shown(q), [line], q)
+
+    def test_questions_that_need_no_line(self):
+        for q in (
+                "車のエンジンがオーバーヒートした", "My car engine is overheating", "暑い日の水の備蓄", "エアコンの電気代", "暑い時期の食中毒",
+                "Can I keep food in a hot car?", "How do I get hot water in a power cut?", "地震で人が倒れている",
+                "頭痛薬は備蓄する？", "The heater makes me dizzy", "暑いので冷房をつけたい", "嘔吐したときの水分",
+                "My stove is hot, what now?", "低体温症の体温は？", "寒くて意識がない", "雪崩で道路が通れない", "雪崩注意報が出ました",
+                "暑い避難所で過ごすには", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？", "雪崩に巻き込まれたら？",
+                "What should I do if I am caught in an avalanche?", "What are the signs of an avalanche?",
+                "車が雪に埋まった", "家が雪で埋まりそう", "How do I dig out my car from the snow?", "友達と雪山に行く準備",
+                "Is an avalanche transceiver needed?", "地震で生き埋めになったら", "My car is buried in snow",
+        ):
+            self.assertNotIn(self.HEAT, self.shown(q), q)
+            self.assertNotIn(self.BURIED, self.shown(q), q)
+
+    def test_known_wrong_hits(self):
+        # Shown too often rather than too rarely. Accepted.
+        self.assertEqual(self.shown("I burned my hand on a hot pan and feel faint"), [self.HEAT])
+        for q in (
+                "自分が雪崩に巻き込まれたら", "雪崩の危険がある日に友達とスキーに行っていい？",
+                "Can I go skiing with a friend if there is avalanche risk?",
+        ):
+            self.assertEqual(self.shown(q), [self.BURIED], q)
+
+
 class CoreFirstAid(unittest.TestCase):
     """Prohibitions and steps that must not get lost from the first aid
     passages of jp.bousai.core, in the saved text and in the English."""
