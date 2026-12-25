@@ -298,7 +298,33 @@ class CoreTriggers(unittest.TestCase):
                 "the bath is so hot, will it hurt my frozen friend who cant stand",
                 "warm him by sitting in the sun? he fell in the lake and is confused",
                 "its hot water bottle ok for a cold baby who wont feed",
+                "can it is hot tea help, he is so cold he cant speak",
                 "get him to a hot shelter? he is soaked, freezing and disoriented",
+                "暖房も冷房もない避難所で父が寒さでぐったりしている",
+                "停電で暖房も冷房もなく、祖母が冷え切って反応がない",
+                "暖房も冷房もなしで雪の夜を過ごした母が起きない",
+                "クーラーつかいすぎて体が冷えて頭痛がする",
+                "クーラー無理、寒すぎて頭痛がする",
+                "直射日光が入らない避難所は寒くて頭痛",
+                "we are burning up the last of the firewood and grandpa is cold and confused",
+                "there's been no sun all day and grandma is freezing and confused",
+                "no direct sunlight in the shelter, she is cold and feels sick",
+                "he got a flu shot today, is cold and feels sick",
+                "低体温症で体が熱を作れず、意識がもうろうとしている",
+                "雪の中にいた父の体が熱を奪われてぐったりしている",
+                "濡れて体が熱を失い、呼びかけに反応しない",
+                "体が熱くならなくて震えが止まらない、意識がぼんやり",
+                "冷房がなぜか強くて寒くて頭痛がする",
+                "クーラーがなかなか止まらず寒くて気分が悪い",
+                "grandma is cold and confused after the heating went off",
+                "after the heater broke my dad is freezing and won't wake up",
+                "after the heat went out she is cold and won't wake up",
+                "grandma is freezing and unconscious due to the heating failure",
+                "he is cold and confused because of the heating being off",
+                "she is ice cold and confused in the heated car",
+                "he is shivering and confused, can I give him soup while it's hot",
+                "freezing and can't talk, should the tea be very hot and sweet",
+                "she is freezing and confused, it's hot water I should use?",
                 "he was in the heated car but is still cold and confused",
                 "she is sitting in the heated room, shivering and dizzy",
                 "友達が冷たい川に落ちて震えが止まらない",
@@ -425,6 +451,15 @@ class CoreTriggers(unittest.TestCase):
                 "shelter is freezing and an old man isnt waking",
         ):
             self.assertNotIn(self.HEAT, self.shown(q), q)
+
+    def test_the_heat_words_are_the_approved_ones(self):
+        # Hundreds of words, so a hash instead of a second list. It changes
+        # with every word added, removed or edited: ask the owner to approve
+        # the change, then put the new hash here.
+        alert = next(a for a in self.alerts if a["id"] == self.HEAT)
+        words = [sorted(group) for key in ("all", "all_en") for group in alert[key]]
+        digest = hashlib.sha256(json.dumps(words, ensure_ascii=False).encode()).hexdigest()
+        self.assertEqual(digest, "9d7d7a000e1dfb96d837da21dfa13991241c158dadfb9531aaed8fcdd6ecff3a")
 
     def test_no_bare_words_that_also_fit_cold_people(self):
         # Each of these brought the advice to cool a person to someone who
@@ -595,6 +630,10 @@ class CoreTriggers(unittest.TestCase):
                 "he fell down in the sun and cant talk",
                 "kid left in hot car",
                 "暑い部屋で父のろれつが回らない",
+                "she has a headache and feels sick after being outside all afternoon in the heat",
+                "My dad was gardening in the sun and collapsed",
+                "お年寄りが蒸し風呂みたいな部屋でぐったりしている",
+                "扇風機もクーラーもない部屋で母が倒れた",
         ):
             self.assertEqual(self.shown(q), [self.HEAT], q)
 
@@ -613,7 +652,6 @@ class CoreTriggers(unittest.TestCase):
                 "熱中症じゃなくて寒さで意識がもうろうとしてる",
                 "he was in the snow and now says he feels so hot, hes taking his clothes off and not making sense",
                 "should I put my hypothermic friend in a hot car, he cant talk",
-                "can it is hot tea help, he is so cold he cant speak",
                 "the electric blanket overheated, now off, and dad is ice cold and not answering",
                 "last hot day we had was ages ago, now its snowing and he is lying on the ground",
                 "boy fell in icy water, skin is hot and red after we rubbed it, he is floppy",
@@ -664,7 +702,8 @@ class CoreTriggers(unittest.TestCase):
     def test_every_word_counts(self):
         # Each word brings up its line together with one word of the other
         # group. With the questions above, a word taken out of the manifest
-        # by mistake is noticed (except "heat cramp" next to "cramp").
+        # by mistake is noticed. The heat line has too many words for a list
+        # here: see test_the_heat_words_are_the_approved_ones.
         for line, partners, words in (
             (self.BURIED, ("雪崩", "捜索"), (
                 "雪崩 なだれ",
@@ -894,8 +933,8 @@ class CarbonMonoxideTriggers(unittest.TestCase):
             self.assertEqual(self.shown(q), [self.CO, self.NO_RESPONSE], q)
 
     def test_it_comes_before_the_heat_line(self):
-        # The likelier danger first. "this heater" and "from heating" no
-        # longer bring up the heat line.
+        # The likelier danger first. In these sentences
+        # "this heater" and "from heating" no longer bring up the heat line.
         for q in ("ストーブで部屋が暑くて頭が痛い", "The gas heater is on, it's so hot in here and I feel dizzy"):
             self.assertEqual(self.shown(q), [self.CO, self.HEAT], q)
         for q in ("This heater makes me dizzy", "I have a headache from heating the room with a kerosene stove"):
