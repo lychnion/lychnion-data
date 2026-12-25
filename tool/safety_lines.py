@@ -67,7 +67,11 @@ def problems(manifest):
     "guarded" that is not true, an id used twice, and one message per
     English line without a valid review mark."""
     out, seen = [], set()
-    for a in manifest.get("alerts", []):
+    for n, a in enumerate(manifest.get("alerts", []), 1):
+        if missing := [k for k in ("id", "source", "text") if not isinstance(a.get(k), str)] + \
+                [k for k in ("all",) if not isinstance(a.get(k), list)]:
+            out.append(f"alert {a.get('id')} (number {n}): no {', '.join(missing)}")
+            continue
         if unknown := sorted(a.keys() - KEYS):
             out.append(f"alert {a['id']}: unknown key {', '.join(unknown)}")
         if a.get("guarded", True) is not True:
@@ -101,6 +105,9 @@ def built_problems(db, manifest):
     built = {i: (ja, en) for i, ja, en in built_lines(db, "id, text, text_en")}
     out = [f"alert {i}: the built package has another text than the manifest; build it again"
            for i in sorted(now.keys() | built.keys()) if now.get(i) != built.get(i)]
+    ids = [i for (i,) in built_lines(db, "id")]
+    out += [f"alert {i}: more than once in the built package; build it again"
+            for i in sorted(set(ids)) if ids.count(i) > 1]
     # A guarded line in the table alerts would show in app versions that
     # have no rule for it.
     guarded = {a["id"] for a in manifest.get("alerts", []) if a.get("guarded")}
@@ -118,9 +125,12 @@ def other_changes(db, manifest):
         db, "id, source_id, match_all, match_all_en, text_en IS NULL")}
     out = []
     for a in manifest.get("alerts", []):
-        want = (a["source"], json.dumps(a["all"], ensure_ascii=False),
-                json.dumps(a.get("all_en", []), ensure_ascii=False), int(a.get("text_en") is None))
-        if a["id"] in built and built[a["id"]] != want:
+        if a["id"] not in built:
+            continue
+        source, words, words_en, no_english = built[a["id"]]
+        # The words as values: another builder may write the JSON differently.
+        have = (source, json.loads(words or "[]"), json.loads(words_en or "[]"), no_english)
+        if have != (a["source"], a["all"], a.get("all_en", []), int(a.get("text_en") is None)):
             out.append(f"alert {a['id']}: its source, its words (\"all\", \"all_en\") or whether it has an "
                        "English text changed; build it again")
     return out
@@ -134,9 +144,12 @@ def check_built(package, manifest_path):
     try:
         if Path(manifest_path).exists():
             manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
-            return problems(manifest) + built_problems(db, manifest) + other_changes(db, manifest)
+            # The comparisons need lines that are complete.
+            return problems(manifest) or built_problems(db, manifest) + other_changes(db, manifest)
         return [f"alert {i}: English safety line without a review: no manifest {manifest_path}"
                 for i, en in built_lines(db, "id, text_en") if en is not None]
+    except (sqlite3.Error, ValueError) as e:
+        return [f"{package}: cannot read its safety lines ({e}); build it again"]
     finally:
         db.close()
 

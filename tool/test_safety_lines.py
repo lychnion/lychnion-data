@@ -68,6 +68,33 @@ class Marks(unittest.TestCase):
     def test_misspelled_key(self):
         self.assertEqual(self.check(reviewed(gaurded=True)), ["alert a: unknown key gaurded"])
 
+    def test_an_incomplete_line_gets_a_message(self):
+        for key in ("id", "source", "text", "all"):
+            a = reviewed()
+            del a[key]
+            found = self.check(a)
+            self.assertEqual(len(found), 1, key)
+            self.assertIn(f"no {key}", found[0])
+
+    def built(self, *rows, columns="id, source_id, text, match_all, text_en, match_all_en"):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        for table in ("alerts", "guarded_alerts"):
+            db.execute(f"CREATE TABLE {table}({columns})")
+        for table, words, words_en in rows:
+            db.execute(f"INSERT INTO {table} VALUES('a', 's', ?, ?, ?, ?)", (JA, words, EN, words_en))
+        return db
+
+    def test_the_same_words_in_other_json(self):
+        manifest = {"alerts": [reviewed()]}
+        for words in ('[["津波"]]', '[ ["\\u6d25\\u6ce2"] ]'):
+            self.assertEqual(sl.other_changes(self.built(("alerts", words, None)), manifest), [], words)
+        self.assertEqual(len(sl.other_changes(self.built(("alerts", '[["地震"]]', None)), manifest)), 1)
+
+    def test_an_old_copy_in_the_other_table(self):
+        db = self.built(("alerts", "[]", "[]"), ("guarded_alerts", '[["津波"]]', "[]"))
+        self.assertIn("more than once", "".join(sl.built_problems(db, {"alerts": [reviewed()]})))
+
     def test_an_id_used_twice(self):
         # One copy could be guarded and the other not.
         found = sl.problems({"alerts": [reviewed(), reviewed(guarded=True)]})

@@ -397,7 +397,9 @@ ship. That person then sets the mark, never a tool:
 the hash of both texts as reviewed (the error message gives it), so an
 edit to either one needs a new review. The build, also with `--meta-only`,
 and CI fail while a mark is missing or out of date, and `records.dart
-sign` refuses a built package whose lines are not the reviewed ones. It
+sign` refuses a built package whose lines are not the reviewed ones, or
+whose trigger words or sources are not those of the manifest. An unknown key
+in a line, or an id used twice, is refused too. It
 reads the marks from `packages/<id>.json` next to the items file, also for
 another publisher's package with English lines.
 `tool/safety_lines.py` checks all manifests.
