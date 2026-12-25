@@ -397,10 +397,22 @@ ship. That person then sets the mark, never a tool:
 the hash of both texts as reviewed (the error message gives it), so an
 edit to either one needs a new review. The build, also with `--meta-only`,
 and CI fail while a mark is missing or out of date, and `records.dart
-sign` refuses a built package whose lines are not the reviewed ones. It
+sign` refuses a built package whose lines are not the reviewed ones, or
+whose trigger words or sources are not those of the manifest. An unknown key
+in a line or a source, an id used twice, and passages of a source marked
+`"lines_only": true` (only safety lines quote it) are refused too. It
 reads the marks from `packages/<id>.json` next to the items file, also for
 another publisher's package with English lines.
 `tool/safety_lines.py` checks all manifests.
+
+**Guarded lines.** A line that can harm the wrong person ("wrap up" for
+someone ill from heat) may need a rule in the app that hides it. With
+`"guarded": true` in the manifest it goes into the table `guarded_alerts`
+instead of `alerts` (same columns). App versions that do not know this table
+show the rest of the guide without the line, and newer ones show only
+guarded lines they have a rule for, by id, after all other lines: a new id
+shows nowhere until the app has its rule. Never remove the mark while such older
+versions are in use.
 
 ```sh
 python3 -I tool/check_translations.py          # all translation files
@@ -504,6 +516,8 @@ The text was split into passages; some pages were edited (加工).
 - 出典：愛知労働局「一酸化炭素中毒を防ぎましょう」（令和3年11月） を加工して作成
 - 出典：経済産業省「［都市ガス］東京都内で一酸化炭素中毒事故（8名）が発生しました」
   （2026年4月3日）、「登山者の方へ」（山小屋等での換気） を加工して作成
+- 出典：厚生労働省「避難所生活を過ごされる方々の健康管理に関するガイドライン」
+  （平成23年6月3日） を加工して作成 (only for a safety line)
 
 The terms pages of 環境省 (heat illness site), 消防庁, 愛知労働局 and 経済産業省
 were read on 2026-12-25. The exact page addresses are in the package and shown in the

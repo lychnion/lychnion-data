@@ -31,6 +31,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def line_tables(db):
+    """The tables with safety lines in a built package: guarded_alerts only
+    when the package has guarded lines (tool/build_package.py)."""
+    guarded = db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'guarded_alerts'").fetchone()
+    return ["alerts", "guarded_alerts"] if guarded else ["alerts"]
+
+
+def built_lines(db, columns):
+    """[columns] of every safety line in a built package, guarded or not."""
+    return [row for t in line_tables(db) for row in db.execute(f"SELECT {columns} FROM {t}")]
+
+
 def line_hash(text, text_en):
     return hashlib.sha256(json.dumps([text, text_en], ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
 
@@ -46,10 +58,40 @@ def _real_date(value):
     return True
 
 
+# A misspelled "guarded" would put a harmful line where every app shows it.
+KEYS = {"id", "source", "all", "all_en", "text", "text_en", "text_en_reviewed", "text_en_note", "guarded"}
+
+# A misspelled "lines_only" would give the AI passages it must not have.
+SOURCE_KEYS = {"id", "title", "publisher", "url", "licence", "licence_url", "attribution", "region", "note",
+               "snapshot", "disabled", "lines_only", "own_passages", "end_marker", "drop_lines_containing",
+               "skip_headings", "skip_heading_prefixes", "own_skip_headings_only", "min_japanese_ratio"}
+
+
 def problems(manifest):
-    """One message per English safety line without a valid review mark."""
-    out = []
-    for a in manifest.get("alerts", []):
+    """What is wrong with the safety lines of a manifest: an unknown key, a
+    "guarded" that is not true, an id used twice, and one message per
+    English line without a valid review mark. Also a source with an unknown
+    key or an odd "lines_only"."""
+    out, seen = [], set()
+    for s in manifest.get("sources", []):
+        if unknown := sorted(s.keys() - SOURCE_KEYS):
+            out.append(f"source {s.get('id')}: unknown key {', '.join(unknown)}")
+        if s.get("lines_only", True) is not True:
+            out.append(f'source {s.get("id")}: "lines_only" must be true, or left out')
+        elif "lines_only" in s and s.get("own_passages"):
+            out.append(f'source {s.get("id")}: "own_passages" and "lines_only" exclude each other')
+    for n, a in enumerate(manifest.get("alerts", []), 1):
+        if missing := [k for k in ("id", "source", "text") if not isinstance(a.get(k), str)] + \
+                [k for k in ("all",) if not isinstance(a.get(k), list)]:
+            out.append(f"alert {a.get('id')} (number {n}): no {', '.join(missing)}")
+            continue
+        if unknown := sorted(a.keys() - KEYS):
+            out.append(f"alert {a['id']}: unknown key {', '.join(unknown)}")
+        if a.get("guarded", True) is not True:
+            out.append(f'alert {a["id"]}: "guarded" must be true, or left out')
+        if a["id"] in seen:
+            out.append(f"alert {a['id']}: the id is used twice")
+        seen.add(a["id"])
         # Absent or null: the app has no English line to show. Anything
         # else, also an empty text, would be stored in the package.
         if a.get("text_en") is None:
@@ -73,9 +115,41 @@ def built_problems(db, manifest):
     """What keeps a package built earlier from shipping with this manifest:
     a safety line in it that is not the manifest's (reviewed) one."""
     now = {a["id"]: (a["text"], a.get("text_en")) for a in manifest.get("alerts", [])}
-    built = {i: (ja, en) for i, ja, en in db.execute("SELECT id, text, text_en FROM alerts")}
-    return [f"alert {i}: the built package has another text than the manifest; build it again"
-            for i in sorted(now.keys() | built.keys()) if now.get(i) != built.get(i)]
+    built = {i: (ja, en) for i, ja, en in built_lines(db, "id, text, text_en")}
+    out = [f"alert {i}: the built package has another text than the manifest; build it again"
+           for i in sorted(now.keys() | built.keys()) if now.get(i) != built.get(i)]
+    ids = [i for (i,) in built_lines(db, "id")]
+    out += [f"alert {i}: more than once in the built package; build it again"
+            for i in sorted(set(ids)) if ids.count(i) > 1]
+    # A guarded line in the table alerts would show in app versions that
+    # have no rule for it.
+    guarded = {a["id"] for a in manifest.get("alerts", []) if a.get("guarded")}
+    plain = {i for (i,) in db.execute("SELECT id FROM alerts")}
+    out += [f"alert {i}: guarded in only one of the manifest and the built package; build it again"
+            for i in sorted(now.keys() & built.keys()) if (i in guarded) == (i in plain)]
+    out += [f"source {s['id']}: only for safety lines, but the built package has passages of it; build it again"
+            for s in manifest.get("sources", []) if s.get("lines_only")
+            and db.execute("SELECT 1 FROM passages WHERE source_id = ?", (s["id"],)).fetchone()]
+    return out
+
+
+def other_changes(db, manifest):
+    """Changes of the safety lines that only a real build puts into the
+    package: when a line shows, its source, or an English text added or
+    removed."""
+    built = {r[0]: r[1:] for r in built_lines(
+        db, "id, source_id, match_all, match_all_en, text_en IS NULL")}
+    out = []
+    for a in manifest.get("alerts", []):
+        if a["id"] not in built:
+            continue
+        source, words, words_en, no_english = built[a["id"]]
+        # The words as values: another builder may write the JSON differently.
+        have = (source, json.loads(words or "[]"), json.loads(words_en or "[]"), no_english)
+        if have != (a["source"], a["all"], a.get("all_en", []), int(a.get("text_en") is None)):
+            out.append(f"alert {a['id']}: its source, its words (\"all\", \"all_en\") or whether it has an "
+                       "English text changed; build it again")
+    return out
 
 
 def check_built(package, manifest_path):
@@ -86,9 +160,12 @@ def check_built(package, manifest_path):
     try:
         if Path(manifest_path).exists():
             manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
-            return problems(manifest) + built_problems(db, manifest)
+            # The comparisons need lines that are complete.
+            return problems(manifest) or built_problems(db, manifest) + other_changes(db, manifest)
         return [f"alert {i}: English safety line without a review: no manifest {manifest_path}"
-                for (i,) in db.execute("SELECT id FROM alerts WHERE text_en IS NOT NULL")]
+                for i, en in built_lines(db, "id, text_en") if en is not None]
+    except (sqlite3.Error, ValueError) as e:
+        return [f"{package}: cannot read its safety lines ({e}); build it again"]
     finally:
         db.close()
 
