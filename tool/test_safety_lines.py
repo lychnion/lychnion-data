@@ -353,6 +353,13 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "car running in garage and I feel dizzy",
                 "I feel tired, the heater is on",
                 "コンロで頭が痛い",
+                "コンロ点けたら頭痛い",
+                "部屋でコンロ焚いたら頭痛",
+                "テントでコンロ",
+                "コンロ、室内で大丈夫？",
+                "heater is on and my head is killing me",
+                "tired and the heater is on",
+                "ヒーターつけてたら吐く",
                 "The heater makes me dizzy. What should I do?",
                 "We are using a kerosene heater and everyone has a headache",
                 "Can I use a charcoal grill indoors?",
@@ -470,6 +477,16 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "my roommate wont wake up we had a heater on all night",
                 "kid knocked out beside the fireplace",
                 "ストーブの部屋で母がグッタリしている",
+                "ストーブつけて寝たら母が朝になっても起きません",
+                "母が全然起きません、ストーブついてた",
+                "暖房つけてたら旦那が起きません",
+                "練炭で弟が起きてこず",
+                "found mom on the floor by the heater",
+                "he's on the ground by the running generator",
+                "dad can't move and the stove is on",
+                "he won't move, the heater was on",
+                "heater on, she is limp",
+                "dad knocked out in the garage with the generator",
                 "My husband passed out next to the gas heater",
                 "She won't wake up, the kerosene heater is still on",
                 "ガスストーブの部屋で母がぐったりしている",
@@ -528,11 +545,9 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "熱中症で父が倒れた",
                 "母が動かない",
                 "暑い部屋で祖母が起きません",
-                "このストーブで火事は起きませんか",
                 "子供が動き回るのでストーブが心配",
                 "朝起きてこたつとストーブをつけた",
                 "コンロの鍋が泡を吹いた",
-                "the heater fell on the floor",
                 "medicine cabinet fell on the stove",
                 "my retired parents want to buy a heater",
                 "how to heat my baby's milk on the stove",
@@ -577,9 +592,11 @@ class CarbonMonoxideTriggers(unittest.TestCase):
         for q in ("電気ストーブを室内で使っています", "The electric heater inside is broken"):
             self.assertEqual(self.shown(q), [self.CO], q)
 
-    def test_a_broken_boiler_that_does_not_respond(self):
-        # Wrong, accepted: 反応しない is also said of a machine.
-        self.assertEqual(self.shown("給湯器が反応しない理由"), [self.CO, self.NO_RESPONSE])
+    def test_words_also_said_of_things(self):
+        # Wrong, accepted: narrower words missed people who do not wake up.
+        for q in ("給湯器が反応しない理由", "このストーブで火事は起きませんか", "the heater fell on the floor",
+                  "I can't move the generator"):
+            self.assertEqual(self.shown(q), [self.CO, self.NO_RESPONSE], q)
 
     def test_both_apostrophes(self):
         # iPhones type a curly one: won’t.
@@ -613,7 +630,8 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                  "エンジンをつけ", "エンジンつけ", "エンジンは切", "エンジンを切", "エンジンを止", "ガス機器",
                  "ガスを使", "ガス使", "ガスつけ", "ガスコンロ", "カセットコンロ", "カセコン", "炭コンロ", "卓上コンロ",
                  "キャンプコンロ", "バーベキューコンロ", "コンロを", "コンロの", "コンロで", "コンロに", "コンロが",
-                 "コンロは", "コンロつけ", "コンロ使"),
+                 "コンロは", "コンロつけ", "コンロ使", "コンロ点", "コンロ焚", "コンロ、", "コンロ。", "コンロ ",
+                 "でコンロ"),
                 ("一酸化炭素", "CO中毒", "ＣＯ中毒", "不完全燃焼", "換気", "頭痛", "頭が痛", "頭が重", "めまい",
                  "吐き気", "吐い", "気分が悪", "気分が良くな", "気持ち悪", "気持ちが悪", "具合が悪", "ふらふら",
                  "ふらつ", "ぐったり", "意識が", "意識を失", "意識不明", "意識もうろう", "反応がな", "反応しな",
@@ -647,7 +665,7 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                  "人が起きません", "族が起きません", "供が起きません", "達が起きません", "娘が起きません",
                  "息子が起きません", "兄が起きません", "弟が起きません", "姉が起きません", "妹が起きません",
                  "ちゃんが起きません", "さんが起きません", "しんどい", "しんどく", "目が回", "フラフラ", "埋ま", "埋も",
-                 "マフラー"))),
+                 "マフラー", "起きません", "起きてこず", "動けな", "動けません", "吐く"))),
             (self.CO, ("charcoal", "dizzy"), (
                 ("carbon monoxide", "co poisoning", "heater", "stove", "charcoal", "briquet", "barbecue", "bbq",
                  "grill", "brazier", "fireplace", "firewood", "wood fire", "lantern", "boiler", "co alarm",
@@ -675,7 +693,10 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                  "didnt respond", "wont answer", "doesnt answer", "isnt answer", "wont get up", "cant get up",
                  "isnt moving", "cant rouse", "in a cabin", "in the cabin", "closed cabin", "in our cabin", " tired",
                  "buried", "stuck in snow", "stuck in the snow", "snowed in", "exhaust", "heat my room",
-                 "heat my house", "heat our room", "heat our house", "heat our home"))),
+                 "heat my house", "heat our room", "heat our house", "heat our home", "on the floor", "on the ground",
+                 "n't mov", "n’t mov", "is limp", "s limp", "seems limp", "looks limp", "went limp", "gone limp",
+                 "baby limp", "knocked out in", "knocked out by", "knocked out near", "knocked out next",
+                 "knocked out my", "cant move", "wont move", "wont get", "tired and", "head is killing"))),
             (self.NO_RESPONSE, ("練炭", "失神"), (
                 ("一酸化炭素", "CO中毒", "ＣＯ中毒", "不完全燃焼", "ストーブ", "ヒーター", "暖房", "暖炉", "練炭",
                  "木炭", "炭火", "七輪", "火鉢", "囲炉裏", "薪", "バーベキュー", "BBQ", "こんろ", "ランタン", "湯沸",
@@ -684,7 +705,8 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                  "エンジンをつけ", "エンジンつけ", "エンジンは切", "エンジンを切", "エンジンを止", "ガス機器",
                  "ガスを使", "ガス使", "ガスつけ", "ガスコンロ", "カセットコンロ", "カセコン", "炭コンロ", "卓上コンロ",
                  "キャンプコンロ", "バーベキューコンロ", "コンロを", "コンロの", "コンロで", "コンロに", "コンロが",
-                 "コンロは", "コンロつけ", "コンロ使"),
+                 "コンロは", "コンロつけ", "コンロ使", "コンロ点", "コンロ焚", "コンロ、", "コンロ。", "コンロ ",
+                 "でコンロ"),
                 ("意識が", "意識を失", "意識不明", "意識もうろう", "反応がな", "反応しな", "呼びかけ", "返事", "気を失",
                  "失神", "ぐったり", "起きな", "目を覚まさ", "目が覚めな", "寝たまま", "動かなくな", "息をして",
                  "息がな", "部屋で倒れ", "室で倒れ", "内で倒れ", "中で倒れ", "母が倒れ", "父が倒れ", "親が倒れ",
@@ -707,7 +729,7 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                  "父が起きません", "親が起きません", "妻が起きません", "夫が起きません", "人が起きません",
                  "族が起きません", "供が起きません", "達が起きません", "娘が起きません", "息子が起きません",
                  "兄が起きません", "弟が起きません", "姉が起きません", "妹が起きません", "ちゃんが起きません",
-                 "さんが起きません"))),
+                 "さんが起きません", "起きません", "起きてこず", "動けな", "動けません"))),
             (self.NO_RESPONSE, ("charcoal", "unconscious"), (
                 ("carbon monoxide", "co poisoning", "heater", "stove", "charcoal", "briquet", "barbecue", "bbq",
                  "grill", "brazier", "fireplace", "firewood", "wood fire", "lantern", "boiler", "co alarm",
@@ -724,7 +746,10 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                  "kid knocked out", "n't moving", "n’t moving", "limp ", "limp,", "limp.", "limp?", "wont wake",
                  "cant wake", "doesnt wake", "didnt wake", "isnt waking", "isnt breath", "wont respond",
                  "doesnt respond", "isnt respond", "didnt respond", "wont answer", "doesnt answer", "isnt answer",
-                 "wont get up", "cant get up", "isnt moving", "cant rouse"))),
+                 "wont get up", "cant get up", "isnt moving", "cant rouse", "on the floor", "on the ground", "n't mov",
+                 "n’t mov", "is limp", "s limp", "seems limp", "looks limp", "went limp", "gone limp", "baby limp",
+                 "knocked out in", "knocked out by", "knocked out near", "knocked out next", "knocked out my",
+                 "cant move", "wont move", "wont get"))),
         ):
             for group, partner in zip(groups, reversed(partners)):
                 for w in group:
