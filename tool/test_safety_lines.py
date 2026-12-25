@@ -273,6 +273,139 @@ class CoreTriggers(unittest.TestCase):
                     self.assertIn(line, self.shown(f"{w} | {partner}"), w)
 
 
+class CarbonMonoxideTriggers(unittest.TestCase):
+    """Which questions bring up the line on carbon monoxide in jp.bousai.core.
+    The app shows every line that matches, in the order of the manifest."""
+
+    CO, HEAT = "carbon-monoxide-fresh-air", CoreTriggers.HEAT
+
+    @classmethod
+    def setUpClass(cls):
+        manifest = json.loads((TOOL.parent / "packages" / "jp.bousai.core.json").read_text(encoding="utf-8"))
+        cls.alerts = manifest["alerts"]
+
+    shown = SnowTriggers.shown
+
+    def test_questions_that_need_the_line(self):
+        for q in (
+                "The heater makes me dizzy. What should I do?",
+                "We are using a kerosene heater and everyone has a headache",
+                "Can I use a charcoal grill indoors?",
+                "Can I use a charcoal grill in a tent?",
+                "Is it safe to burn charcoal inside to keep warm?",
+                "Can I bring the barbecue into the tent when it rains?",
+                "Is it safe to use a gas stove in my tent?",
+                "My husband passed out next to the gas heater",
+                "Mum is confused and the stove has been on all night",
+                "I feel sick, the wood stove is burning",
+                "What are the symptoms of carbon monoxide poisoning?",
+                "My carbon monoxide alarm is ringing",
+                "Can I heat the house with a camping stove inside during a power cut?",
+                "Can I sleep in my car with the heater on?",
+                "My kids are sleepy and the paraffin heater is on",
+                "The fireplace is smoking and I have a headache",
+                "CO poisoning first aid",
+                "She won't wake up, the kerosene heater is still on",
+                "ストーブをつけていたら頭が痛くなった",
+                "石油ストーブで部屋を暖めていたら頭痛がする",
+                "灯油ストーブを使っていて気持ちが悪い",
+                "石油ファンヒーターをつけていて吐き気がする",
+                "ヒーターでめまいがする",
+                "練炭を室内で使ってもいい？",
+                "練炭で頭痛がする",
+                "七輪を家の中で使える？",
+                "テントの中で炭火を使ってもいい？",
+                "バーベキューコンロをテントに入れてもいい？",
+                "停電中に室内でカセットコンロを使っても大丈夫？",
+                "ガスストーブの部屋で母がぐったりしている",
+                "暖房をつけた部屋で父の意識がない",
+                "薪ストーブで気分が悪くなった",
+                "一酸化炭素中毒の症状は？",
+                "一酸化炭素警報器が鳴った",
+                "CO中毒かもしれない",
+                "ストーブの換気はどれくらい？",
+                "火鉢を締め切った部屋で使っていたらふらふらする",
+                "給湯器を使ったら頭痛がする",
+                "囲炉裏のそばで眠気がする",
+        ):
+            self.assertEqual(self.shown(q), [self.CO], q)
+
+    def test_it_comes_before_the_heat_line(self):
+        # "this heat" and "from heat" are also in "this heater" and "from
+        # heating": both lines are shown, the likelier danger first.
+        for q in ("This heater makes me dizzy", "I have a headache from heating the room with a kerosene stove",
+                  "ストーブで部屋が暑くて頭が痛い"):
+            self.assertEqual(self.shown(q), [self.CO, self.HEAT], q)
+
+    def test_heat_questions_keep_only_the_heat_line(self):
+        for q in (
+                "My mom fainted because of the heat",
+                "Someone collapsed in the heat",
+                "I feel dizzy, it is very hot today",
+                "熱中症の応急手当は？",
+                "暑い部屋で母がぐったりしている",
+                "炎天下で人が倒れた",
+                "暑い車の中で子どもの意識がない",
+                "My kid was left in a hot car and won't wake up",
+        ):
+            self.assertEqual(self.shown(q), [self.HEAT], q)
+
+    def test_questions_that_need_no_line(self):
+        for q in (
+                "ストーブの灯油の備蓄はどれくらい？",
+                "地震でストーブが倒れた",
+                "地震のときコンロの火はすぐ消すべき？",
+                "暖房の節電を意識したい",
+                "停電で暖房が使えない",
+                "寒い避難所で暖を取るには",
+                "How much fuel should I store for my heater?",
+                "What should I do about the stove in an earthquake?",
+                "Stay warm without heating in a power cut",
+                "How do I clean my grill?",
+                "My heater is broken",
+                "It's cold and I have a headache",
+                "I feel dizzy",
+                "めまいがする",
+                "頭痛がする",
+                "テントで寝るとき寒い",
+                "Should I bring a tent?",
+                "室内の温度は何度がいい？",
+                "車の中で寝るときの注意は？",
+        ):
+            self.assertNotIn(self.CO, self.shown(q), q)
+
+    def test_known_wrong_hits(self):
+        # Electric heaters give off no carbon monoxide, but a rule cannot
+        # leave a word out. Accepted.
+        for q in ("電気ストーブを室内で使っています", "The electric heater inside is broken"):
+            self.assertEqual(self.shown(q), [self.CO], q)
+
+    def test_every_word_counts(self):
+        # Each word brings up the line together with one of the other group:
+        # one taken out of the manifest by mistake is noticed.
+        for partners, groups in (
+            (("練炭", "めまい"), (
+                ("一酸化炭素", "CO中毒", "ＣＯ中毒", "不完全燃焼", "ストーブ", "ヒーター", "暖房", "暖炉", "練炭", "木炭", "炭火", "七輪", "火鉢", "囲炉裏", "薪",
+                 "バーベキュー", "BBQ", "コンロ", "こんろ", "ランタン", "湯沸", "給湯器", "風呂釜"),
+                ("一酸化炭素", "CO中毒", "ＣＯ中毒", "不完全燃焼", "換気", "頭痛", "頭が痛", "頭が重", "めまい", "吐き気", "吐い", "気分が悪", "気分が良くな", "気持ち悪",
+                 "気持ちが悪", "具合が悪", "体調", "ふらふら", "ふらつ", "ぐったり", "意識が", "意識を失", "意識不明", "意識もうろう", "反応がな", "反応しな", "呼びかけ",
+                 "返事", "気を失", "失神", "立てな", "耳鳴", "眠気", "室内", "屋内", "家の中", "部屋の中", "テント", "車内", "車の中", "閉め切", "締め切", "閉めき",
+                 "密閉"))),
+            (("charcoal", "dizzy"), (
+                ("carbon monoxide", "co poisoning", "heater", "stove", "charcoal", "briquet", "barbecue", "bbq", "grill",
+                 "brazier", "fireplace", "firewood", "wood fire", "lantern", "boiler"),
+                ("carbon monoxide", "co poisoning", "ventilat", "dizz", "headache", "head hurts", "nausea", "nauseous",
+                 "vomit", "throwing up", "faint", "passed out", "collapsed", "unconscious", "unresponsive", "not respond",
+                 "confus", "drowsy", "sleepy", "won't wake", "not wake", "can't wake", "cannot wake", "not waking",
+                 "feel sick", "feeling sick", "feels sick", "feel ill", "feeling ill", "feels ill", "unwell", "indoor",
+                 "inside", "in the house", "in my house", "in the room", "in my room", " tent", "in the car", "in my car",
+                 "in a car", "garage", "closed room"))),
+        ):
+            for group, partner in zip(groups, reversed(partners)):
+                for w in group:
+                    self.assertIn(self.CO, self.shown(f"{w} | {partner}"), w)
+
+
 class CoreFirstAid(unittest.TestCase):
     """Prohibitions and steps that must not get lost from the first aid
     passages of jp.bousai.core, in the saved text and in the English."""
