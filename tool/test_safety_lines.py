@@ -1586,8 +1586,9 @@ class HypothermiaTriggers(unittest.TestCase):
             self.assertEqual(self.shown(q)[:2], [CarbonMonoxideTriggers.CO, self.DIG_OUT], q)
         for q in ("he is so cold and not breathing", "低体温の人の脈がわからない 心臓マッサージしていい？"):
             self.assertEqual(self.shown(q), [self.NO_RESPONSE, self.WRAP], q)
-        # Going back the way you came must not stand above help for a person
-        # in danger: nobody should leave a buried friend.
+        # Going back the way you came must not stand above these lines: nobody
+        # should leave a buried friend. "Wrap up" is guarded, so it always
+        # comes after "go back"; only the app can change that.
         lost = "lost-go-back"
         self.assertEqual(ids[-1], lost)
         for q, first in (("lost hiking, my friend is buried in an avalanche", self.DIG_OUT),
