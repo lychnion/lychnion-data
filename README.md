@@ -407,7 +407,8 @@ someone ill from heat) may need a rule in the app that hides it. With
 `"guarded": true` in the manifest it goes into the table `guarded_alerts`
 instead of `alerts` (same columns). App versions that do not know this table
 show the rest of the guide without the line, and newer ones show only
-guarded lines they have a rule for. Never remove the mark while such older
+guarded lines they have a rule for, by id, after all other lines: a new id
+shows nowhere until the app has its rule. Never remove the mark while such older
 versions are in use.
 
 ```sh

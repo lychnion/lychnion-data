@@ -58,10 +58,23 @@ def _real_date(value):
     return True
 
 
+# A misspelled "guarded" would put a harmful line where every app shows it.
+KEYS = {"id", "source", "all", "all_en", "text", "text_en", "text_en_reviewed", "text_en_note", "guarded"}
+
+
 def problems(manifest):
-    """One message per English safety line without a valid review mark."""
-    out = []
+    """What is wrong with the safety lines of a manifest: an unknown key, a
+    "guarded" that is not true, an id used twice, and one message per
+    English line without a valid review mark."""
+    out, seen = [], set()
     for a in manifest.get("alerts", []):
+        if unknown := sorted(a.keys() - KEYS):
+            out.append(f"alert {a['id']}: unknown key {', '.join(unknown)}")
+        if a.get("guarded", True) is not True:
+            out.append(f'alert {a["id"]}: "guarded" must be true, or left out')
+        if a["id"] in seen:
+            out.append(f"alert {a['id']}: the id is used twice")
+        seen.add(a["id"])
         # Absent or null: the app has no English line to show. Anything
         # else, also an empty text, would be stored in the package.
         if a.get("text_en") is None:
@@ -97,6 +110,22 @@ def built_problems(db, manifest):
     return out
 
 
+def other_changes(db, manifest):
+    """Changes of the safety lines that only a real build puts into the
+    package: when a line shows, its source, or an English text added or
+    removed."""
+    built = {r[0]: r[1:] for r in built_lines(
+        db, "id, source_id, match_all, match_all_en, text_en IS NULL")}
+    out = []
+    for a in manifest.get("alerts", []):
+        want = (a["source"], json.dumps(a["all"], ensure_ascii=False),
+                json.dumps(a.get("all_en", []), ensure_ascii=False), int(a.get("text_en") is None))
+        if a["id"] in built and built[a["id"]] != want:
+            out.append(f"alert {a['id']}: its source, its words (\"all\", \"all_en\") or whether it has an "
+                       "English text changed; build it again")
+    return out
+
+
 def check_built(package, manifest_path):
     """Messages for a built package that must not be signed. A package
     without a manifest here passes only without English safety lines."""
@@ -105,7 +134,7 @@ def check_built(package, manifest_path):
     try:
         if Path(manifest_path).exists():
             manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
-            return problems(manifest) + built_problems(db, manifest)
+            return problems(manifest) + built_problems(db, manifest) + other_changes(db, manifest)
         return [f"alert {i}: English safety line without a review: no manifest {manifest_path}"
                 for i, en in built_lines(db, "id, text_en") if en is not None]
     finally:

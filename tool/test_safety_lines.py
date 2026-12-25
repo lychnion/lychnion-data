@@ -60,6 +60,19 @@ class Marks(unittest.TestCase):
                      {"date": "2026-13-01", "for": h}, {"date": "20261224", "for": h}):
             self.assertEqual(len(self.check(alert(text_en_reviewed=mark))), 1, mark)
 
+    def test_guarded_is_true_or_left_out(self):
+        self.assertEqual(self.check(reviewed(guarded=True)), [])
+        for value in (False, 0, 1, "", "true", "false", None):
+            self.assertIn('"guarded" must be true', "".join(self.check(reviewed(guarded=value))), repr(value))
+
+    def test_misspelled_key(self):
+        self.assertEqual(self.check(reviewed(gaurded=True)), ["alert a: unknown key gaurded"])
+
+    def test_an_id_used_twice(self):
+        # One copy could be guarded and the other not.
+        found = sl.problems({"alerts": [reviewed(), reviewed(guarded=True)]})
+        self.assertEqual(found, ["alert a: the id is used twice"])
+
     def test_line_without_english_text_needs_no_review(self):
         a = alert()
         del a["text_en"]
@@ -1494,6 +1507,7 @@ class HypothermiaTriggers(unittest.TestCase):
             self.assertEqual(hashlib.sha256(json.dumps(words, ensure_ascii=False).encode()).hexdigest(), want, line)
 
     def test_order(self):
+        # In the manifest. The app shows guarded lines after all others.
         # Fresh air, then 119 for a person who does not respond, then
         # "wrap up": a screen reader may read only the first line.
         ids = [a["id"] for a in self.alerts]
@@ -1764,12 +1778,14 @@ class Sign(unittest.TestCase):
 
     def sign(self, name, text_en, manifest, suffix=".sqlite", table="alerts"):
         package = self.dir / f"{name}{suffix}"
+        columns = "id TEXT, source_id TEXT, text TEXT, match_all TEXT, text_en TEXT, match_all_en TEXT"
         db = sqlite3.connect(package)
         db.executescript("CREATE TABLE meta(key TEXT, value TEXT); INSERT INTO meta VALUES('version', '1');"
-                         "CREATE TABLE alerts(id TEXT, text TEXT, text_en TEXT)")
+                         f"CREATE TABLE alerts({columns})")
         if table != "alerts":
-            db.execute(f"CREATE TABLE {table}(id TEXT, text TEXT, text_en TEXT)")
-        db.execute(f"INSERT INTO {table} VALUES('a', ?, ?)", (JA, text_en))
+            db.execute(f"CREATE TABLE {table}({columns})")
+        db.execute(f"INSERT INTO {table} VALUES('a', 's', ?, ?, ?, '[]')",
+                   (JA, json.dumps(alert()["all"], ensure_ascii=False), text_en))
         db.commit()
         db.close()
         if manifest is not None:
@@ -1795,6 +1811,14 @@ class Sign(unittest.TestCase):
         r = self.sign("stale", "An older text.", reviewed())
         self.assertIn("build it again", r.stdout + r.stderr)
         self.assertNotEqual(r.returncode, 0)
+
+    def test_a_package_with_other_words_is_not_signed(self):
+        # Words made narrower for safety must not ship in their old form.
+        for name, change in (("words", {"all": [["地震"]]}), ("words-en", {"all_en": [["wave"]]}),
+                             ("source", {"source": "other"})):
+            r = self.sign(name, EN, reviewed() | change)
+            self.assertIn("build it again", r.stdout + r.stderr, name)
+            self.assertNotEqual(r.returncode, 0, name)
 
     def test_guarded_lines_are_checked_too(self):
         own = {"table": "guarded_alerts"}

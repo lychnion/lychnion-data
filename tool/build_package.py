@@ -394,22 +394,6 @@ def _not_released(package, pid):
     return None
 
 
-def _other_alert_changes(db, manifest):
-    """Changes of the safety lines that only a real build puts into the
-    package: when a line shows, its source, or an English text added or
-    removed."""
-    out = []
-    built = {r[0]: r[1:] for r in _safety_lines().built_lines(
-        db, "id, source_id, match_all, match_all_en, text_en IS NULL")}
-    for a in manifest.get("alerts", []):
-        want = (a["source"], json.dumps(a["all"], ensure_ascii=False),
-                json.dumps(a.get("all_en", []), ensure_ascii=False), int(a.get("text_en") is None))
-        if a["id"] in built and built[a["id"]] != want:
-            out.append(f"alert {a['id']}: its source, its words (\"all\", \"all_en\") or whether it has an "
-                       "English text changed; build it again")
-    return out
-
-
 if __name__ == "__main__":
     args = sys.argv[1:]
     new_lines = "--safety-lines" in args
@@ -441,7 +425,7 @@ if __name__ == "__main__":
         if new_lines and (why := _not_released(package, m["id"])):
             sys.exit(why)
         db = sqlite3.connect(package)
-        if other := _other_alert_changes(db, m):
+        if other := lines.other_changes(db, m):
             sys.exit("\n".join(other))
         if new_lines:
             # Not kept when a check below fails: committed at the end.
