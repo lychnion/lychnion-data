@@ -240,7 +240,8 @@ class CoreTriggers(unittest.TestCase):
 
     def test_every_word_counts(self):
         # Each word brings up its line together with one word of the other
-        # group, so a word taken out of the manifest by mistake is noticed.
+        # group. With the questions above, a word taken out of the manifest
+        # by mistake is noticed (except "heat cramp" next to "cramp").
         for line, partners, words in (
             (self.HEAT, ("炎天下", "ぐったり"), (
                 "熱中症 熱射病 日射病 熱疲労 暑 炎天下",
