@@ -210,6 +210,8 @@ class CoreTriggers(unittest.TestCase):
                 "I've been working outside in this heat and feel dizzy", "My child has heat cramps",
                 "My kid was left in a hot car and won't wake up", "避難所が暑くて祖母が呼びかけに反応しない", "暑くて立てない",
                 "暑くて気持ち悪い", "蒸し暑い体育館でふらつく人がいる", "暑い場所で足がつった", "暑い部屋で父が気を失った",
+                "暑い日の登山中、仲間の受け答えがおかしく、汗が止まっています。どうすればいいですか？",
+                "暑い体育館で祖父の受け答えがはっきりしない", "炎天下で作業していた同僚の汗が止まった", "暑くて汗が止まらない",
             ),
             self.BURIED: (
                 "雪崩で友人が埋まった", "仲間が雪崩に巻き込まれた", "雪崩に埋もれた人を探すには", "バックカントリーで雪崩に巻き込まれた仲間を探すとき、最初にすることは何ですか？",
@@ -234,6 +236,8 @@ class CoreTriggers(unittest.TestCase):
                 "頭痛薬は備蓄する？", "The heater makes me dizzy", "暑いので冷房をつけたい", "嘔吐したときの水分",
                 "My stove is hot, what now?", "低体温症の体温は？", "寒くて意識がない", "雪崩で道路が通れない", "雪崩注意報が出ました",
                 "暑い避難所で過ごすには", "Is this a shot, I feel faint", "I need a flu shot. My arm has a cramp",
+                "避難所の受付での受け答え", "電話の受け答えのコツ", "119番の受け答えで聞かれることは？", "緊張して汗が止まらない",
+                "寒いのに汗が止まらない", "暑い日に汗をかいた服の洗濯", "暑い日の仕事の受け方",
                 "停電でエアコンが使えない", "暑い日の避難の準備", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？", "雪崩に巻き込まれたら？",
                 "What should I do if I am caught in an avalanche?", "What are the signs of an avalanche?",
                 "車が雪に埋まった", "家が雪で埋まりそう", "How do I dig out my car from the snow?", "友達と雪山に行く準備",
@@ -246,6 +250,7 @@ class CoreTriggers(unittest.TestCase):
     def test_known_wrong_hits(self):
         # Shown too often rather than too rarely. Accepted.
         self.assertEqual(self.shown("I burned my hand on a hot pan and feel faint"), [self.HEAT])
+        self.assertEqual(self.shown("暑い日の面接の受け答えのコツ"), [self.HEAT])
         for q in (
                 "自分が雪崩に巻き込まれたら", "雪崩の危険がある日に友達とスキーに行っていい？",
                 "Can I go skiing with a friend if there is avalanche risk?",
@@ -265,7 +270,7 @@ class CoreTriggers(unittest.TestCase):
             (self.HEAT, ("炎天下", "ぐったり"), (
                 "熱中症 熱射病 日射病 熱疲労 暑 炎天下",
                 "熱中症 熱射病 日射病 熱疲労 倒れ ぐったり 意識 反応がな 返事 めまい 吐 けいれん 頭痛 頭が痛 ふらふら 体温 汗が出な "
-                "反応しな 呼びかけ 気を失 失神 ふらつ 気持ち悪 立てな つった")),
+                "反応しな 呼びかけ 気を失 失神 ふらつ 気持ち悪 立てな つった 受け答え 汗が止ま")),
             (self.BURIED, ("雪崩", "捜索"), (
                 "雪崩 なだれ",
                 "埋ま 埋も 生き埋め 下敷き 掘り 掘る 捜索 見えなくな 行方不明 仲間 友人 友達 流され 助け 救助 が雪崩に巻 がなだれに巻 "
