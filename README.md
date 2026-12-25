@@ -402,6 +402,14 @@ reads the marks from `packages/<id>.json` next to the items file, also for
 another publisher's package with English lines.
 `tool/safety_lines.py` checks all manifests.
 
+**Guarded lines.** A line that can harm the wrong person ("wrap up" for
+someone ill from heat) may need a rule in the app that hides it. With
+`"guarded": true` in the manifest it goes into the table `guarded_alerts`
+instead of `alerts` (same columns). App versions that do not know this table
+show the rest of the guide without the line, and newer ones show only
+guarded lines they have a rule for. Never remove the mark while such older
+versions are in use.
+
 ```sh
 python3 -I tool/check_translations.py          # all translation files
 python3 -I tool/safety_lines.py                # all English safety lines

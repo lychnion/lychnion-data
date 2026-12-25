@@ -928,12 +928,9 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "The kerosene heater is on and grandma is not breathing",
                 "My baby won't stop crying and is limp, the stove is on",
                 "I blacked out near the heater",
+                "暖房つけて寝てた祖父が呼んでも答えない",
         ):
             self.assertEqual(self.shown(q), [self.CO, self.NO_RESPONSE], q)
-        # 暖房つ is meant for a heater that will not come on, and also fits
-        # one that is on: "wrap up" shows too. Fresh air still comes first.
-        self.assertEqual(self.shown("暖房つけて寝てた祖父が呼んでも答えない"),
-                         [self.CO, self.NO_RESPONSE, "hypothermia-wrap-up"])
 
     def test_it_comes_before_the_heat_line(self):
         # The likelier danger first. In these sentences
@@ -1478,7 +1475,6 @@ class HypothermiaTriggers(unittest.TestCase):
 
     def test_known_wrong_hits(self):
         for q in (
-                "暖房つけて寝てた祖父が呼んでも答えない",
                 "寒さでスマホが反応しない",
                 "the evacuation shelter is so cold, how to stay comfy",
                 "where can we get warm meals after the disaster",
@@ -1490,7 +1486,7 @@ class HypothermiaTriggers(unittest.TestCase):
         # As in CoreTriggers: ask the owner to approve a change of words,
         # then put the new hash here.
         for line, want in (
-                (self.WRAP, "a07247dad9b7f760dde0c4c43720586dc786dc1d582456123f5f8eb3e09f00de"),
+                (self.WRAP, "288ffaa43c96196ac563258d73b429fc24a01f7fed33d68919150743ef534170"),
                 (self.NO_RESPONSE, "f49b4cad16cec380f36af3c0d87bc802a714e859423d86607a7324a893482de9"),
         ):
             alert = next(a for a in self.alerts if a["id"] == line)
@@ -1531,6 +1527,27 @@ class HypothermiaTriggers(unittest.TestCase):
         body = (packages / "snapshots" / "mhlw-hinanjo-kenko-2011.txt").read_text(encoding="utf-8").strip().split("\n", 1)[1]
         passages = json.loads((packages / "translations" / "jp.bousai.core.en.json").read_text(encoding="utf-8"))["passages"]
         self.assertIn(body, [p["source"] for p in passages.values()])
+
+    def test_it_is_guarded(self):
+        # App versions without the rule must never show it.
+        self.assertEqual([a["id"] for a in self.alerts if a.get("guarded")], [self.WRAP])
+
+    def test_words_the_first_review_narrowed(self):
+        # A heater that is on, and cold water for someone too hot.
+        for q in ("暖房つけて寝てた祖父が呼んでも答えない", "should I get cold water for him, he passed out",
+                  "is cold water for her ok? she fainted from the sun"):
+            self.assertNotIn(self.WRAP, self.shown(q), q)
+        for q in ("おばあちゃんが暖房つけてない部屋で震えてる", "暖房つかなくて祖母がぐったり", "his mother is cold and confused",
+                  "he was in cold water for an hour and is confused"):
+            self.assertIn(self.WRAP, self.shown(q), q)
+
+    def test_cooling_questions_only_the_app_can_hold_back(self):
+        # It hides the line on 冷暖房, 保冷剤, "cold drink" and similar words.
+        for q in ("冷暖房が壊れた部屋で祖母がぐったりしている", "保冷剤が冷えてない、子供がぐったり",
+                  "I put frozen bottles under his armpits but he is still confused"):
+            self.assertIn(self.WRAP, self.shown(q), q)
+        # Known, and not held back by the app either.
+        self.assertIn(self.WRAP, self.shown("water is cold, he collapsed, heat was brutal"))
 
 
 class CoreFirstAid(unittest.TestCase):
@@ -1686,6 +1703,38 @@ class Build(unittest.TestCase):
         self.assertEqual(self.read("SELECT text_en FROM alerts"), en)
         self.assertEqual(self.read("SELECT value FROM meta WHERE key='version'"), "2")
 
+    def test_a_guarded_line_is_only_in_its_own_table(self):
+        # App versions without a rule for the line read only alerts.
+        guarded = reviewed(id="g", guarded=True)
+        self.assertEqual(self.build(reviewed(), guarded).returncode, 0)
+        self.assertEqual(self.read("SELECT group_concat(id) FROM alerts"), "a")
+        self.assertEqual(self.read("SELECT group_concat(id) FROM guarded_alerts"), "g")
+        columns = "SELECT group_concat(name || type) FROM pragma_table_info('%s')"
+        self.assertEqual(self.read(columns % "guarded_alerts"), self.read(columns % "alerts"))
+        # It needs the review like any other line.
+        r = self.build(reviewed(), alert(id="g", guarded=True))
+        self.assertIn("alert g: English safety line not reviewed", r.stderr)
+        # Its words, or whether it is guarded, change only with a real build.
+        for other in (reviewed(id="g"), reviewed(id="g", guarded=True, all=[["地震"]])):
+            for flag in ("--meta-only", "--safety-lines"):
+                self.release()
+                r = self.build(reviewed(), other, version="2", flags=[flag])
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("alert g: ", r.stderr)
+                self.assertIn("build it again", r.stderr)
+        # Its English text can be replaced like that of the others.
+        en = "Leave the coast."
+        mark = {"date": "2026-12-24", "for": sl.line_hash(JA, en)}
+        r = self.build(reviewed(), alert(id="g", guarded=True, text_en=en, text_en_reviewed=mark), version="2",
+                       flags=["--safety-lines"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.read("SELECT text_en FROM guarded_alerts"), en)
+        self.assertEqual(self.read("SELECT text_en FROM alerts"), EN)
+
+    def test_no_table_for_guarded_lines_without_one(self):
+        self.assertEqual(self.build(reviewed()).returncode, 0)
+        self.assertEqual(self.read("SELECT count(*) FROM sqlite_master WHERE name = 'guarded_alerts'"), 0)
+
     def test_export_option_does_not_skip_the_review(self):
         # Without "translate_to" the option is ignored and a package is built.
         r = self.build(alert(), flags=["--export-untranslated", str(self.dir / "out.json")])
@@ -1713,12 +1762,14 @@ class Sign(unittest.TestCase):
         return subprocess.run(["dart", "run", "tool/records.dart", *args], cwd=TOOL.parent,
                               capture_output=True, text=True)
 
-    def sign(self, name, text_en, manifest, suffix=".sqlite"):
+    def sign(self, name, text_en, manifest, suffix=".sqlite", table="alerts"):
         package = self.dir / f"{name}{suffix}"
         db = sqlite3.connect(package)
         db.executescript("CREATE TABLE meta(key TEXT, value TEXT); INSERT INTO meta VALUES('version', '1');"
                          "CREATE TABLE alerts(id TEXT, text TEXT, text_en TEXT)")
-        db.execute("INSERT INTO alerts VALUES('a', ?, ?)", (JA, text_en))
+        if table != "alerts":
+            db.execute(f"CREATE TABLE {table}(id TEXT, text TEXT, text_en TEXT)")
+        db.execute(f"INSERT INTO {table} VALUES('a', ?, ?)", (JA, text_en))
         db.commit()
         db.close()
         if manifest is not None:
@@ -1744,6 +1795,20 @@ class Sign(unittest.TestCase):
         r = self.sign("stale", "An older text.", reviewed())
         self.assertIn("build it again", r.stdout + r.stderr)
         self.assertNotEqual(r.returncode, 0)
+
+    def test_guarded_lines_are_checked_too(self):
+        own = {"table": "guarded_alerts"}
+        r = self.sign("guarded", EN, reviewed(guarded=True), **own)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for name, text_en, manifest, table, why in (
+                ("guarded-unreviewed", EN, alert(guarded=True), own, "not reviewed"),
+                ("guarded-stale", "An older text.", reviewed(guarded=True), own, "build it again"),
+                ("guarded-in-alerts", EN, reviewed(guarded=True), {}, "guarded in only one"),
+                ("not-guarded", EN, reviewed(), own, "guarded in only one"),
+                ("guarded-no-manifest", EN, None, own, "without a review")):
+            r = self.sign(name, text_en, manifest, **table)
+            self.assertIn(why, r.stdout + r.stderr, name)
+            self.assertNotEqual(r.returncode, 0, name)
 
     def test_without_a_manifest_only_japanese_lines_are_signed(self):
         r = self.sign("other-en", EN, None)

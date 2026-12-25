@@ -360,10 +360,20 @@ def main(manifest_path, max_chars=MAX_CHARS):
                    [(sid, h, t, *originals.get(i, (None, None))) for i, (sid, h, t) in enumerate(rows)])
     db.execute("INSERT INTO passages_fts(passages_fts) VALUES('rebuild')")
     # text_en is our translation, shown next to the official Japanese text.
-    db.executemany("INSERT INTO alerts VALUES(?,?,?,?,?,?)",
-                   [(a["id"], a["source"], a["text"], json.dumps(a["all"], ensure_ascii=False),
-                     a.get("text_en"), json.dumps(a.get("all_en", []), ensure_ascii=False))
-                    for a in manifest.get("alerts", [])])
+    # A "guarded" line can harm when the app has no rule for it. It goes into
+    # a table of its own: app versions that do not know the table skip it.
+    lines = {"alerts": [], "guarded_alerts": []}
+    for a in manifest.get("alerts", []):
+        lines["guarded_alerts" if a.get("guarded") else "alerts"].append(
+            (a["id"], a["source"], a["text"], json.dumps(a["all"], ensure_ascii=False),
+             a.get("text_en"), json.dumps(a.get("all_en", []), ensure_ascii=False)))
+    if lines["guarded_alerts"]:
+        db.execute("""CREATE TABLE guarded_alerts(id TEXT PRIMARY KEY, source_id TEXT NOT NULL REFERENCES sources(id),
+                      text TEXT NOT NULL, match_all TEXT NOT NULL,
+                      text_en TEXT, match_all_en TEXT)""")
+    for table, values in lines.items():
+        if values:
+            db.executemany(f"INSERT INTO {table} VALUES(?,?,?,?,?,?)", values)
     db.commit()
     db.execute("VACUUM")
     db.close()
@@ -389,8 +399,8 @@ def _other_alert_changes(db, manifest):
     package: when a line shows, its source, or an English text added or
     removed."""
     out = []
-    built = {r[0]: r[1:] for r in db.execute(
-        "SELECT id, source_id, match_all, match_all_en, text_en IS NULL FROM alerts")}
+    built = {r[0]: r[1:] for r in _safety_lines().built_lines(
+        db, "id, source_id, match_all, match_all_en, text_en IS NULL")}
     for a in manifest.get("alerts", []):
         want = (a["source"], json.dumps(a["all"], ensure_ascii=False),
                 json.dumps(a.get("all_en", []), ensure_ascii=False), int(a.get("text_en") is None))
@@ -435,8 +445,9 @@ if __name__ == "__main__":
             sys.exit("\n".join(other))
         if new_lines:
             # Not kept when a check below fails: committed at the end.
-            db.executemany("UPDATE alerts SET text_en = ? WHERE id = ? AND text = ?",
-                           [(a.get("text_en"), a["id"], a["text"]) for a in m.get("alerts", [])])
+            for table in lines.line_tables(db):
+                db.executemany(f"UPDATE {table} SET text_en = ? WHERE id = ? AND text = ?",
+                               [(a.get("text_en"), a["id"], a["text"]) for a in m.get("alerts", [])])
         if other := lines.built_problems(db, m):
             sys.exit("\n".join(other))
         for k, v in (("notice", json.dumps(m.get("notice", {}), ensure_ascii=False)),

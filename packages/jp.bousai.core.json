@@ -1815,6 +1815,7 @@
     },
     {
       "id": "hypothermia-wrap-up",
+      "guarded": true,
       "all": [
         [
           "低体温",
@@ -2079,7 +2080,11 @@
           "夜通し",
           "暖房も",
           "暖房な",
-          "暖房つ",
+          "暖房つかな",
+          "暖房つけてな",
+          "暖房つけな",
+          "暖房つけず",
+          "暖房つけん",
           "ストーブがつか",
           "ストーブが壊",
           "ヒーターが使え",
@@ -2821,7 +2826,7 @@
           "cold apartment",
           "cold sea",
           "icy water",
-          "cold water for",
+          "in cold water for",
           "been in cold water",
           "unheated",
           "no heating",
@@ -2879,7 +2884,12 @@
           "he is cold",
           "he's cold",
           "hes cold",
-          "er is cold",
+          "mother is cold",
+          "father is cold",
+          "brother is cold",
+          "sister is cold",
+          "daughter is cold",
+          "partner is cold",
           "ma is cold",
           "pa is cold",
           "dad is cold",
@@ -3392,7 +3402,7 @@
         "date": "2026-12-25",
         "for": "dd231e4f5c625314"
       },
-      "text_en_note": "Translation by Lychnion, not an official text. It must stay after the line on no response, which says to call 119. It can harm a person ill from heat: the app has to hide it when the question names heat illness, when the heat stroke line shows, or on words such as fever, sauna and cooling (lychnion/lychnion#204). Do not release this package before an app version with that rule."
+      "text_en_note": "Translation by Lychnion, not an official text. It can harm a person ill from heat, so it is guarded: it goes into the table guarded_alerts, which only app versions with a rule for this line read (lychnion/lychnion#204). They hide it for heat illness and show it after the other lines, so 119 comes first."
     },
     {
       "id": "heatstroke-call-ambulance",

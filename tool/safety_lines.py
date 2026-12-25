@@ -31,6 +31,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def line_tables(db):
+    """The tables with safety lines in a built package: guarded_alerts only
+    when the package has guarded lines (tool/build_package.py)."""
+    guarded = db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'guarded_alerts'").fetchone()
+    return ["alerts", "guarded_alerts"] if guarded else ["alerts"]
+
+
+def built_lines(db, columns):
+    """[columns] of every safety line in a built package, guarded or not."""
+    return [row for t in line_tables(db) for row in db.execute(f"SELECT {columns} FROM {t}")]
+
+
 def line_hash(text, text_en):
     return hashlib.sha256(json.dumps([text, text_en], ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
 
@@ -73,9 +85,16 @@ def built_problems(db, manifest):
     """What keeps a package built earlier from shipping with this manifest:
     a safety line in it that is not the manifest's (reviewed) one."""
     now = {a["id"]: (a["text"], a.get("text_en")) for a in manifest.get("alerts", [])}
-    built = {i: (ja, en) for i, ja, en in db.execute("SELECT id, text, text_en FROM alerts")}
-    return [f"alert {i}: the built package has another text than the manifest; build it again"
-            for i in sorted(now.keys() | built.keys()) if now.get(i) != built.get(i)]
+    built = {i: (ja, en) for i, ja, en in built_lines(db, "id, text, text_en")}
+    out = [f"alert {i}: the built package has another text than the manifest; build it again"
+           for i in sorted(now.keys() | built.keys()) if now.get(i) != built.get(i)]
+    # A guarded line in the table alerts would show in app versions that
+    # have no rule for it.
+    guarded = {a["id"] for a in manifest.get("alerts", []) if a.get("guarded")}
+    plain = {i for (i,) in db.execute("SELECT id FROM alerts")}
+    out += [f"alert {i}: guarded in only one of the manifest and the built package; build it again"
+            for i in sorted(now.keys() & built.keys()) if (i in guarded) == (i in plain)]
+    return out
 
 
 def check_built(package, manifest_path):
@@ -88,7 +107,7 @@ def check_built(package, manifest_path):
             manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
             return problems(manifest) + built_problems(db, manifest)
         return [f"alert {i}: English safety line without a review: no manifest {manifest_path}"
-                for (i,) in db.execute("SELECT id FROM alerts WHERE text_en IS NOT NULL")]
+                for i, en in built_lines(db, "id, text_en") if en is not None]
     finally:
         db.close()
 
