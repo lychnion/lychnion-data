@@ -356,7 +356,11 @@ class CarbonMonoxideTriggers(unittest.TestCase):
             self.assertEqual(self.shown(q), [self.CO], q)
 
     def test_no_response_adds_the_line_on_119(self):
-        # Fresh air first: the second line says to shout for help "on the spot".
+        # Fresh air first, and never "on the spot": staying in a room with
+        # carbon monoxide can harm the helper.
+        lines = {a["id"]: a for a in self.alerts}
+        self.assertNotIn("その場で", lines[self.NO_RESPONSE]["text"])
+        self.assertIn("まず換気", lines[self.CO]["text"].split("。")[1])
         for q in (
                 "My husband passed out next to the gas heater",
                 "She won't wake up, the kerosene heater is still on",
