@@ -508,8 +508,9 @@ app. What was left out of each page, and its date, is in the manifest's
 notes. The CPR and AED passages follow the Japanese guideline of 2025 (JRC
 蘇生ガイドライン2025); check them again when a new one comes out.
 
-The English text is Lychnion's translation, not an official one. No person
-has reviewed the English of the heat illness and first aid passages yet.
+The English text is Lychnion's translation, not an official one. A person
+reviewed the English of the heat illness and first aid passages on
+2026-12-25, and the safety lines; the other passages are not reviewed yet.
 
 ### 登山（基本） `jp.outdoor.hiking`
 
