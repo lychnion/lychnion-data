@@ -1268,6 +1268,7 @@ class HypothermiaTriggers(unittest.TestCase):
     (lychnion/lychnion#204). The tests here are of the words alone."""
 
     WRAP, NO_RESPONSE, HEAT = "hypothermia-wrap-up", CarbonMonoxideTriggers.NO_RESPONSE, CoreTriggers.HEAT
+    DIG_OUT = "avalanche-buried-dig-out"
 
     @classmethod
     def setUpClass(cls):
@@ -1568,14 +1569,34 @@ class HypothermiaTriggers(unittest.TestCase):
 
     def test_order(self):
         # In the manifest. The app shows guarded lines after all others.
-        # Fresh air, then 119 for a person who does not respond, then
-        # "wrap up": a screen reader may read only the first line.
+        # Fresh air, then dig out, then 119 for a person who does not respond,
+        # then "wrap up": a screen reader may read only the first line.
         ids = [a["id"] for a in self.alerts]
         at = ids.index(self.WRAP)
-        self.assertEqual(ids[at - 2:at + 2],
-                         [CarbonMonoxideTriggers.CO, self.NO_RESPONSE, self.WRAP, self.HEAT])
+        self.assertEqual(ids[at - 3:at + 2],
+                         [CarbonMonoxideTriggers.CO, self.DIG_OUT, self.NO_RESPONSE, self.WRAP, self.HEAT])
+        # Nobody can use an AED on someone who is still buried (2026.12.6 had
+        # 119 first).
+        for q in ("friend is buried in an avalanche and not responding",
+                  "my buddy got buried by the avalanche, he doesnt answer"):
+            self.assertEqual(self.shown(q)[:2], [self.DIG_OUT, self.NO_RESPONSE], q)
+        # But out of the gas first: the words also match a warning.
+        for q in ("avalanche warning and our car is buried in snow, can we sleep with the engine running",
+                  "雪崩注意報で車が雪に埋まった、エンジンかけたまま寝ていい？"):
+            self.assertEqual(self.shown(q)[:2], [CarbonMonoxideTriggers.CO, self.DIG_OUT], q)
         for q in ("he is so cold and not breathing", "低体温の人の脈がわからない 心臓マッサージしていい？"):
             self.assertEqual(self.shown(q), [self.NO_RESPONSE, self.WRAP], q)
+        # Going back the way you came must not stand above these lines: nobody
+        # should leave a buried friend. "Wrap up" is guarded, so it always
+        # comes after "go back"; only the app can change that.
+        lost = "lost-go-back"
+        self.assertEqual(ids[-1], lost)
+        for q, first in (("lost hiking, my friend is buried in an avalanche", self.DIG_OUT),
+                         ("山で道に迷って雪崩に友人が流された", self.DIG_OUT),
+                         ("山で道に迷って仲間が低体温で反応がない", self.NO_RESPONSE),
+                         ("登山で道に迷って友達が熱中症で倒れた", self.HEAT)):
+            got = [i for i in self.shown(q) if i != self.WRAP]
+            self.assertEqual(got, [first, lost], q)
 
     def test_the_app_can_read_the_words(self):
         # The app refuses a line with more than 16,000 characters of words
