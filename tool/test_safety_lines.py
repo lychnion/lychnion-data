@@ -159,9 +159,11 @@ class SnowTriggers(unittest.TestCase):
         # a word out. Accepted.
         for q in ("電車が雪で動けなくなりました", "雪で救急車の救助が遅れる", "車椅子で雪の中、救助を待つ", "除雪車の排ガス"):
             self.assertEqual(self.shown(q), [self.CAR], q)
-        # "avalanche sign" and "warning sign" are there for questions that
+        # "avalanche sign" and "avalanche warning sign" are there for questions that
         # end without a question mark. Still about avalanches: accepted.
         self.assertEqual(self.shown("Is there an avalanche warning signal?"), [self.AVALANCHE])
+        # A road sign is a sign too.
+        self.assertEqual(self.shown("Where is the sign for the closed mountain road? Snow is falling"), [self.AVALANCHE])
 
 
 class CoreFirstAid(unittest.TestCase):
