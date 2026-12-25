@@ -305,39 +305,6 @@
       "text_en_note": "Translation by Lychnion, not an official text."
     },
     {
-      "id": "lost-go-back",
-      "all": [
-        [
-          "道に迷",
-          "迷った",
-          "迷子",
-          "道迷い"
-        ],
-        [
-          "山",
-          "登山",
-          "ハイキング",
-          "下山"
-        ]
-      ],
-      "all_en": [
-        [
-          "lost"
-        ],
-        [
-          "hik",
-          "mountain",
-          "trail",
-          "climb"
-        ]
-      ],
-      "source": "gov-online-yama",
-      "text": "もし、道に迷ってしまったら、そのまま下山をするのではなく、元の道に引き返すようにしましょう。",
-      "text_en": "If you get lost, do not keep going down; go back the way you came.",
-      "text_en_reviewed": {"date": "2026-12-24", "for": "642abe98ed5609a3"},
-      "text_en_note": "Translation by Lychnion, not an official text."
-    },
-    {
       "id": "carbon-monoxide-fresh-air",
       "all": [
         [
@@ -4371,6 +4338,39 @@
         "for": "c4352059f71379f0"
       },
       "text_en_note": "Translation by Lychnion, not an official text. \"(119)\" is added by us."
+    },
+    {
+      "id": "lost-go-back",
+      "all": [
+        [
+          "道に迷",
+          "迷った",
+          "迷子",
+          "道迷い"
+        ],
+        [
+          "山",
+          "登山",
+          "ハイキング",
+          "下山"
+        ]
+      ],
+      "all_en": [
+        [
+          "lost"
+        ],
+        [
+          "hik",
+          "mountain",
+          "trail",
+          "climb"
+        ]
+      ],
+      "source": "gov-online-yama",
+      "text": "もし、道に迷ってしまったら、そのまま下山をするのではなく、元の道に引き返すようにしましょう。",
+      "text_en": "If you get lost, do not keep going down; go back the way you came.",
+      "text_en_reviewed": {"date": "2026-12-24", "for": "642abe98ed5609a3"},
+      "text_en_note": "Translation by Lychnion, not an official text."
     }
   ],
   "gaps": [

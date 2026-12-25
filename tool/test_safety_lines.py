@@ -1586,6 +1586,16 @@ class HypothermiaTriggers(unittest.TestCase):
             self.assertEqual(self.shown(q)[:2], [CarbonMonoxideTriggers.CO, self.DIG_OUT], q)
         for q in ("he is so cold and not breathing", "低体温の人の脈がわからない 心臓マッサージしていい？"):
             self.assertEqual(self.shown(q), [self.NO_RESPONSE, self.WRAP], q)
+        # Going back the way you came must not stand above help for a person
+        # in danger: nobody should leave a buried friend.
+        lost = "lost-go-back"
+        self.assertEqual(ids[-1], lost)
+        for q, first in (("lost hiking, my friend is buried in an avalanche", self.DIG_OUT),
+                         ("山で道に迷って雪崩に友人が流された", self.DIG_OUT),
+                         ("山で道に迷って仲間が低体温で反応がない", self.NO_RESPONSE),
+                         ("登山で道に迷って友達が熱中症で倒れた", self.HEAT)):
+            got = [i for i in self.shown(q) if i != self.WRAP]
+            self.assertEqual(got, [first, lost], q)
 
     def test_the_app_can_read_the_words(self):
         # The app refuses a line with more than 16,000 characters of words
