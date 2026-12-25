@@ -861,17 +861,17 @@
   "02965e7fde7d5bd4": {
    "source": "ガス機器の使用中に体調不良を感じた場合は、直ちにガス機器の使用を停止してください。\n一酸化炭素中毒のもっとも軽い症状は、前頭部に軽度の頭痛を感じることです。ガス機器を使用中、いつもと違って気分が悪い、体調に違和感がある、といった症状が出たときは、ガス機器の使用を停止してください。",
    "text": "If you feel unwell while using a gas appliance, stop using it at once.\nThe mildest sign of carbon monoxide poisoning is a slight headache at the front of the head. If you feel ill in an unusual way or something feels wrong with your body while you use a gas appliance, stop using it.",
-   "reviewed": false
+   "reviewed": true
   },
   "66fe01cd90c2daa7": {
    "source": "山小屋等で灯油、ガス、薪を使って燃焼器具を使用する際には、必ず換気をしてください。\n密閉された状況で燃焼器具を長時間使用されて、換気不足による一酸化炭素中毒が発生しています。\n一酸化炭素は毒性が強く、わずかな量でも死に至ることがあります。燃焼器具を使用する際には必ず、定期的に換気するよう注意してください。",
    "text": "When you use an appliance that burns kerosene, gas or wood in a mountain hut or a similar place, always let in fresh air.\nCarbon monoxide poisoning has happened because such appliances were used for a long time in a closed space without enough fresh air.\nCarbon monoxide is very poisonous, and even a small amount can kill. When you use an appliance that burns fuel, always take care to let in fresh air regularly.",
-   "reviewed": false
+   "reviewed": true
   },
   "2450d039ec323004": {
    "source": "一酸化炭素中毒は、ひとたび発生すると多くの方を巻き込む重大災害になる場合があります。\nガス機器、石油機器などを多く利用する冬季・年末期は、特に注意しましょう。\n一酸化炭素中毒を防ぎましょう。\n閉め切った場所で内燃機関を使わない。\nもし気分の悪い人が出たら、まず換気しましょう。\n同じ部屋にいた方が次々と気分が悪くなった事例が多くあります。もし気分が悪い人が出たら、同室の方の様子を確認しましょう。\n気分の悪い人が出たときは、処置が遅れぬように、ためらわず病院を受診しましょう。",
    "text": "Carbon monoxide poisoning can become a serious accident that harms many people at once.\nTake special care in winter and at the end of the year, when gas, oil and similar appliances are used a lot.\nPrevent carbon monoxide poisoning.\nDo not use engines (for example a generator) in a closed space.\nIf someone feels ill, let in fresh air first.\nThere are many cases where people in the same room felt ill one after another. If someone feels ill, check how the others in the room are.\nWhen someone feels ill, do not hesitate to go to a hospital, so that treatment is not delayed.",
-   "reviewed": false
+   "reviewed": true
   }
  }
 }
