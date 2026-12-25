@@ -933,7 +933,7 @@ class CarbonMonoxideTriggers(unittest.TestCase):
         # 暖房つ is meant for a heater that will not come on, and also fits
         # one that is on: "wrap up" shows too. Fresh air still comes first.
         self.assertEqual(self.shown("暖房つけて寝てた祖父が呼んでも答えない"),
-                         [self.CO, "hypothermia-wrap-up", self.NO_RESPONSE])
+                         [self.CO, self.NO_RESPONSE, "hypothermia-wrap-up"])
 
     def test_it_comes_before_the_heat_line(self):
         # The likelier danger first. In these sentences
@@ -1498,9 +1498,14 @@ class HypothermiaTriggers(unittest.TestCase):
             self.assertEqual(hashlib.sha256(json.dumps(words, ensure_ascii=False).encode()).hexdigest(), want, line)
 
     def test_order(self):
-        # What to do for a cold person first, then the line on 119.
+        # Fresh air, then 119 for a person who does not respond, then
+        # "wrap up": a screen reader may read only the first line.
         ids = [a["id"] for a in self.alerts]
-        self.assertEqual(ids.index(self.NO_RESPONSE), ids.index(self.WRAP) + 1)
+        at = ids.index(self.WRAP)
+        self.assertEqual(ids[at - 2:at + 2],
+                         [CarbonMonoxideTriggers.CO, self.NO_RESPONSE, self.WRAP, self.HEAT])
+        for q in ("he is so cold and not breathing", "低体温の人の脈がわからない 心臓マッサージしていい？"):
+            self.assertEqual(self.shown(q), [self.NO_RESPONSE, self.WRAP], q)
 
     def test_the_app_can_read_the_words(self):
         # The app refuses a line with more than 16,000 characters of words
@@ -1517,8 +1522,15 @@ class HypothermiaTriggers(unittest.TestCase):
     def test_whole_sentences_in_the_order_of_the_source(self):
         saved = (TOOL.parent / "packages" / "snapshots" / "mhlw-hinanjo-kenko-2011.txt").read_text(encoding="utf-8").split("\n")
         text = next(a["text"] for a in self.alerts if a["id"] == self.WRAP)
+        self.assertTrue(text.endswith("。"))
         at = [saved.index(s + "。") for s in text.split("。")[:-1]]
         self.assertEqual(at, sorted(at))
+
+    def test_the_passage_is_the_whole_saved_section(self):
+        packages = TOOL.parent / "packages"
+        body = (packages / "snapshots" / "mhlw-hinanjo-kenko-2011.txt").read_text(encoding="utf-8").strip().split("\n", 1)[1]
+        passages = json.loads((packages / "translations" / "jp.bousai.core.en.json").read_text(encoding="utf-8"))["passages"]
+        self.assertIn(body, [p["source"] for p in passages.values()])
 
 
 class CoreFirstAid(unittest.TestCase):
