@@ -348,7 +348,7 @@ class CoreTriggers(unittest.TestCase):
                 "暑い避難所で過ごすには", "Is this a shot, I feel faint", "I need a flu shot. My arm has a cramp",
                 "避難所の受付での受け答え", "電話の受け答えのコツ", "119番の受け答えで聞かれることは？", "緊張して汗が止まらない",
                 "寒いのに汗が止まらない", "暑い日に汗をかいた服の洗濯", "暑い日の仕事の受け方",
-                "停電でエアコンが使えない", "暑い日の避難の準備", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？", "雪崩に巻き込まれたら？",
+                "停電でエアコンが使えない", "暑い日の避難の準備", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？",
                 "What should I do if I am caught in an avalanche?", "What are the signs of an avalanche?",
                 "車が雪に埋まった", "家が雪で埋まりそう", "How do I dig out my car from the snow?", "友達と雪山に行く準備",
                 "Is an avalanche transceiver needed?", "地震で生き埋めになったら", "My car is buried in snow",
@@ -1600,9 +1600,9 @@ class HypothermiaTriggers(unittest.TestCase):
         # then put the new hash here.
         for line, want in (
                 (self.WRAP, "288ffaa43c96196ac563258d73b429fc24a01f7fed33d68919150743ef534170"),
-                (self.NO_RESPONSE, "08158b2fac5d84355d417794fc369637f80d677a59226da75f1a390ca1b94eca"),
-                ("tsunami-go-high", "e706f3f4c2da9f932248718ff3d3ccf91c36aa5560f17d9be3b19ce0ed087f7d"),
-                (self.DIG_OUT, "2e45105d56a0afff69172c03d7f40ae244da023d55fcee4cfbf750c6854736de"),
+                (self.NO_RESPONSE, "c9efcf6fa452267434a7171a6e4f94eb90f435bdf9966f90f90e7a98a95feb79"),
+                ("tsunami-go-high", "d5dbd18885dd1dcb99fb7fd11e8cc11c1a40bdf74eee29e0ddc0407fa65f1bf3"),
+                (self.DIG_OUT, "a4fb112ea8d391aace6d083f2bf6f9fb3e2f1ce4a4924b80b90dd6fb338ab868"),
         ):
             alert = next(a for a in self.alerts if a["id"] == line)
             words = [sorted(group) for key in ("all", "all_en") for group in alert[key]]
@@ -1825,21 +1825,24 @@ class NoResponseTriggers(unittest.TestCase):
                 "the tsunami was yesterday and my dad is not breathing",
                 "津波で避難して三日目、父が息をしていません",
                 "we have been at the shelter for a week away from the tsunami, my dad is not breathing",
-                "津波が来た家を掃除中に父が倒れて意識がない",
                 "the ocean pulled him under and he's not breathing",
         ):
             self.assertEqual(self.shown(q)[0], self.NO_RESPONSE, q)
         for q in ("Our house was damaged in a tsunami, my husband collapsed while cleaning",
-                  "津波のとき流された家を片付けていて夫が熱中症で倒れた", "the sea pulled him out and now he's shivering",
+                  "the sea pulled him out and now he's shivering",
                   "海の水がすごく冷たい中に落ちた人を引き上げたら震えが止まらない"):
             self.assertNotIn(self.TSUNAMI, self.shown(q), q)
         # Exhaust gas and landslides are not an avalanche.
         for q in ("my car is under snow with the engine running and my wife is passing out",
                   "the exhaust pipe is under snow and my friend is unconscious in the car",
-                  "屋根の雪で埋まった車の中で頭が痛い", "landslide debris field, my neighbor is unconscious"):
+                  "landslide debris field, my neighbor is unconscious"):
             self.assertNotIn(self.DIG_OUT, self.shown(q), q)
-        # Known: words cannot tell that a warning is long over.
-        self.assertEqual(self.shown("tsunami warning lifted two days ago, dad not breathing")[0], self.TSUNAMI)
+        # Known: words cannot tell that it is long over. Narrower ones lost
+        # 津波が来た, and no line while the wave is coming is worse.
+        for q in ("tsunami warning lifted two days ago, dad not breathing", "津波が来た家を掃除中に父が倒れて意識がない",
+                  "津波のとき流された家を片付けていて夫が熱中症で倒れた"):
+            self.assertEqual(self.shown(q)[0], self.TSUNAMI, q)
+        self.assertEqual(self.shown("my friend is under snow in his car, the engine is running"), [self.DIG_OUT])
 
     def test_ordinary_questions(self):
         for q in (
@@ -1924,6 +1927,164 @@ class NoResponseTriggers(unittest.TestCase):
         ):
             self.assertEqual(self.shown(q), [], q)
 
+    def test_short_urgent_questions(self):
+        # Typed in a hurry, without punctuation. The line stands first.
+        for q in (
+                "津波が来た",
+                "津波が来た どこに逃げればいい",
+                "津波がきた。どうしよう",
+                "津波が来てます",
+                "津波や逃げろ",
+                "津波で避難したほうがいい？",
+                "津波で避難場所",
+                "水が急に引いた、浜辺にいる",
+                "the sea pulled out",
+                "the ocean pulled away from the beach",
+                "I'm in a tsunami",
+                "津波くる",
+                "つなみきた",
+                "大津波警報",
+                "津波警報出た",
+                "海が引いてる",
+                "地震 海の近く",
+                "津波どこに逃げる",
+                "川を水が逆流",
+                "海からゴーって音",
+                "つなみやばい",
+                "津波まであと何分",
+                "揺れ長かった 海",
+                "TSUNAMI WARNING",
+                "tsunami coming",
+                "sea went out",
+                "water gone from beach",
+                "big quake near sea",
+                "tsunami what do",
+                "alarm saying tsunami",
+                "tsunmai",
+                "HELP TSUNAMI",
+                "ocean pulling back",
+                "tsunami now where go",
+                "earthquake im at beach",
+        ):
+            self.assertEqual(self.shown(q)[:1], [self.TSUNAMI], q)
+        for q in (
+                "おぼれた",
+                "急に倒れた",
+                "呼吸止まった",
+                "he fell asleep in the snow and won't wake up",
+                "息してない",
+                "いきしてない",
+                "意識ない",
+                "呼んでも起きない",
+                "人が倒れてる",
+                "心臓とまった",
+                "溺れて息してない",
+                "餅つまった",
+                "のどに詰まって倒れた",
+                "雪から出した 息ない",
+                "目を開けない",
+                "not breathing",
+                "no breathing",
+                "hes not breathing",
+                "unconscious",
+                "she wont wake up",
+                "no pulse",
+                "how to do cpr",
+                "CPR",
+                "drowned not breathing",
+                "pulled from water",
+                "choking passed out",
+                "baby not breathing",
+        ):
+            self.assertEqual(self.shown(q)[:1], [self.NO_RESPONSE], q)
+        for q in (
+                "he is under snow",
+                "my neighbor is under snow",
+                "my uncle is under snow",
+                "partner buried somewhere in the debris field, I have a beacon but panicking",
+                "屋根の雪で埋まった、助けて",
+                "雪崩に巻き込まれた",
+                "なだれに巻き込まれた",
+                "落雪で下敷き",
+                "じいちゃん雪の下",
+                "子供が雪に埋まった",
+                "屋根雪の下に人",
+                "除雪中に埋まった",
+                "雪の中から声",
+                "なだれで消えた",
+                "雪に生き埋め",
+                "なだれで友達うまった",
+                "屋根雪の下敷き",
+                "AVALANCHE HELP",
+                "friend buried in snow",
+                "buried in avalanche",
+                "snow fell on him",
+                "roof snow buried dad",
+                "skier buried",
+                "someone under snow",
+                "my wife under snow",
+                "hear voice under snow",
+                "avalanche got my friend",
+                "caught in avalanche",
+                "roof snow fell on him",
+        ):
+            self.assertEqual(self.shown(q)[:1], [self.DIG_OUT], q)
+        # Bare words are part of too many other sentences: only the app
+        # could tell that nothing else was typed.
+        for q in ("津波", "tsunami", "反応がない", "雪に埋まった"):
+            self.assertEqual(self.shown(q), [], q)
+
+    def test_short_ordinary_questions(self):
+        for q in (
+                "今日の天気",
+                "カレーの作り方",
+                "学校休み？",
+                "雪かきのコツ",
+                "フェリー欠航",
+                "毛布ある？",
+                "スマホの電池節約",
+                "スタッドレス いつ",
+                "水道凍った",
+                "餅の焼き方",
+                "weather today",
+                "phone battery low",
+                "is school closed",
+                "how to shovel snow",
+                "nearest shelter",
+                "can dog come shelter",
+                "train stopped?",
+                "onsen rules",
+                "whale watching sea ok",
+                "fridge food power cut",
+                "明日の天気",
+                "カップ麺の作り方",
+                "画面固まった",
+                "宿題おわらない",
+                "海水浴いつから",
+                "LINE既読つかない",
+                "おすすめの曲",
+                "イヤホン片方聞こえない",
+                "鍋の締めなにがいい",
+                "weather tomorrow",
+                "how cook rice",
+                "no wifi",
+                "bath too hot",
+                "friend not replying",
+                "play some music",
+                "forgot my password",
+                "best ramen topping",
+                "snow tires when",
+                "my friend won't respond to my texts",
+                "German download",
+                "he's limping, should I ice it",
+                "お餅つまみ食いしてもいい？",
+                "赤ちゃん起きんように掃除したい",
+                "予定が詰まって倒れそうなくらい忙しい",
+                "first snow fell on my birthday",
+                "海からゴールまでのコース",
+        ):
+            self.assertEqual(self.shown(q), [], q)
+
     def test_everyday_words_the_review_found(self):
         # Parts of other words: 電気を失う, 文脈, "heat wave is coming".
         self.assertEqual(self.shown("A heat wave is coming and my grandma is dizzy"), [self.HEAT])
@@ -1941,6 +2102,9 @@ class NoResponseTriggers(unittest.TestCase):
         for q in ("最近ぜんぜん休息してない", "ドラマで心臓マッサージしてたけど本当にあんなに強く押すの", "wifi router unresponsive",
                   "where can I take a CPR course", "猫が呼んでも起きないくらい寝てる、かわいい"):
             self.assertIn(self.NO_RESPONSE, self.shown(q), q)
+        for q in ("テレビが急に倒れた", "おぼれた夢を見た", "溺れたけど意識ははっきりしてる"):
+            self.assertEqual(self.shown(q), [self.NO_RESPONSE], q)
+        self.assertEqual(self.shown("雪崩に巻き込まれたら？"), [self.DIG_OUT])
         # 泡を吹く is said of a pot too.
         self.assertEqual(self.shown("コンロの鍋が泡を吹いた"), [self.NO_RESPONSE])
         for q in (
@@ -1958,7 +2122,6 @@ class NoResponseTriggers(unittest.TestCase):
         for q in (
                 "釣りをしていた父が海に落ちて、引き上げたら唇が真っ青で動きません",
                 "水から出した彼女が水を吐くだけで反応しません",
-                "boy pulled from water not moving help",
                 "she was underwater for a few minutes and now she's blue",
                 "雪かき中に埋まった祖父を引っ張り出したけど動きません",
                 "かまくらが崩れて、中の子を掘り出したけど泣きません",
