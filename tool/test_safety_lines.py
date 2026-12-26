@@ -1050,7 +1050,7 @@ class CarbonMonoxideTriggers(unittest.TestCase):
         for q in ("This heater makes me dizzy", "I have a headache from heating the room with a kerosene stove"):
             self.assertEqual(self.shown(q), [self.CO], q)
 
-    def test_heat_questions_keep_only_the_heat_line(self):
+    def test_heat_questions_and_the_119_line(self):
         for q in (
                 "My mom fainted because of the heat",
                 "I feel dizzy, it is very hot today",
@@ -1697,6 +1697,7 @@ class NoResponseTriggers(unittest.TestCase):
 
     NO_RESPONSE, HEAT = CarbonMonoxideTriggers.NO_RESPONSE, CoreTriggers.HEAT
     DIG_OUT, TSUNAMI, LOST = CoreTriggers.BURIED, "tsunami-go-high", "lost-go-back"
+    WRAP = HypothermiaTriggers.WRAP
 
     @classmethod
     def setUpClass(cls):
@@ -1819,7 +1820,7 @@ class NoResponseTriggers(unittest.TestCase):
         for q in ("津波警報が出た　友達が意識がない", "tsunami warning, my friend is unconscious"):
             self.assertEqual(self.shown(q)[:2], [self.TSUNAMI, self.NO_RESPONSE], q)
         # Days later "leave the coast" must not stand above 119, nor for
-        # someone who nearly drowned.
+        # someone the sea pulled under (known exceptions below).
         for q in (
                 "津波のあと避難所で父が息をしていない",
                 "the tsunami was yesterday and my dad is not breathing",
@@ -1842,6 +1843,14 @@ class NoResponseTriggers(unittest.TestCase):
         for q in ("tsunami warning lifted two days ago, dad not breathing", "津波が来た家を掃除中に父が倒れて意識がない",
                   "津波のとき流された家を片付けていて夫が熱中症で倒れた"):
             self.assertEqual(self.shown(q)[0], self.TSUNAMI, q)
+        # Known: a rip current. Narrower words lost "sea is pulling" and "the
+        # sea is pulling really fast", signs of a tsunami.
+        for q in ("we rescued her from the sea pulling her under, she is not breathing", "a rip current, the sea pulling him under"):
+            self.assertEqual(self.shown(q)[0], self.TSUNAMI, q)
+        for q in ("sea is pulling", "the sea is pulling really fast"):
+            self.assertEqual(self.shown(q), [self.TSUNAMI], q)
+        # Known: blue lips, but awake.
+        self.assertEqual(self.shown("lips blue and shivering, what do I do"), [self.NO_RESPONSE, self.WRAP])
         self.assertEqual(self.shown("my friend is under snow in his car, the engine is running"), [self.DIG_OUT])
 
     def test_ordinary_questions(self):
