@@ -262,6 +262,43 @@ class CoreTriggers(unittest.TestCase):
     buried by an avalanche in jp.bousai.core. Same rule as SnowTriggers."""
 
     HEAT, BURIED = "heatstroke-call-ambulance", "avalanche-buried-dig-out"
+    # Someone who does not respond: the line on 119 and an AED first.
+    WITH_119 = ["carbon-monoxide-no-response", HEAT]
+    UNRESPONSIVE_IN_HEAT = {
+        "炎天下で人が倒れた",
+        "子どもが暑い車の中で意識がない",
+        "Someone collapsed in the heat",
+        "He passed out during the heat wave",
+        "My kid was left in a hot car and won't wake up",
+        "避難所が暑くて祖母が呼びかけに反応しない",
+        "暑い部屋で父が気を失った",
+        "熱中症かもしれない、意識がない",
+        "暑さで気を失った",
+        "kid locked in hot car not waking up",
+        "old man next door passed out in his apartment during the heatwave",
+        "its so hot in here and my friend wont wake up",
+        "Heat Stroke!! unconscious",
+        "炎天下で父が泡を吹いている",
+        "暑い中で母が白目をむいた",
+        "暑さで子供が目を開けない",
+        "体があつくて意識がない",
+        "its boiling in here and mom wont wake up",
+        "my dad is hot and unresponsive",
+        "heat strok, unconsious",
+        "熱中症で意識がない",
+        "熱中症で呼びかけに反応しません",
+        "炎天下で倒れて返事がない",
+        "熱中症っぽい 呼んでも返事がない 救急車？",
+        "heatstroke and unconscious",
+        "someone collapsed in the heat",
+        "my friend passed out in the sun and wont respond",
+        "grandma is not waking up, the room is really hot",
+        "no power in summer, old man is very hot and unresponsive",
+        "hyperthermia, patient unresponsive",
+        "It's so hot, my dad won’t wake up",
+        "he fell down in the sun and cant talk",
+        "お年寄りが蒸し風呂みたいな部屋でぐったりしている",
+    }
 
     @classmethod
     def setUpClass(cls):
@@ -300,10 +337,7 @@ class CoreTriggers(unittest.TestCase):
             ),
         }.items():
             for q in questions:
-                # Above it the line on 119 when the person does not respond.
-                shown = self.shown(q)
-                self.assertEqual(shown[-1:], [line], q)
-                self.assertIn(shown[:-1], ([], ["carbon-monoxide-no-response"]), q)
+                self.assertEqual(self.shown(q), self.WITH_119 if q in self.UNRESPONSIVE_IN_HEAT else [line], q)
 
     def test_questions_that_need_no_line(self):
         for q in (
@@ -711,9 +745,7 @@ class CoreTriggers(unittest.TestCase):
                 "お年寄りが蒸し風呂みたいな部屋でぐったりしている",
                 "扇風機もクーラーもない部屋で母が倒れた",
         ):
-            shown = self.shown(q)
-            self.assertEqual(shown[-1:], [self.HEAT], q)
-            self.assertIn(shown[:-1], ([], ["carbon-monoxide-no-response"]), q)
+            self.assertEqual(self.shown(q), self.WITH_119 if q in self.UNRESPONSIVE_IN_HEAT else [self.HEAT], q)
 
     def test_known_hits_for_cold_people(self):
         # Wrong, and not solvable with words alone: people with severe
@@ -1032,6 +1064,7 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "炎天下で人が倒れた",
                 "暑い車の中で子どもの意識がない",
                 "Heat stroke, unconscious",
+                "My kid was left in a hot car and won't wake up",
                 "熱中症で倒れて意識がない",
         ):
             self.assertEqual(self.shown(q), [self.NO_RESPONSE, self.HEAT], q)
@@ -1567,9 +1600,9 @@ class HypothermiaTriggers(unittest.TestCase):
         # then put the new hash here.
         for line, want in (
                 (self.WRAP, "288ffaa43c96196ac563258d73b429fc24a01f7fed33d68919150743ef534170"),
-                (self.NO_RESPONSE, "35c6f881f48415fa8c59f2f36fd230ddc7f322e39c9d2ead291bbf0c5899841a"),
-                ("tsunami-go-high", "4456f808bc09fe7a8a16ffa8389897f4623a4c0217466f4e8147babd0b36060a"),
-                (self.DIG_OUT, "49da6b445aa3209045b7e6dbe26169bace1741a3570fb38211f93eb6e1cdd875"),
+                (self.NO_RESPONSE, "08158b2fac5d84355d417794fc369637f80d677a59226da75f1a390ca1b94eca"),
+                ("tsunami-go-high", "e706f3f4c2da9f932248718ff3d3ccf91c36aa5560f17d9be3b19ce0ed087f7d"),
+                (self.DIG_OUT, "2e45105d56a0afff69172c03d7f40ae244da023d55fcee4cfbf750c6854736de"),
         ):
             alert = next(a for a in self.alerts if a["id"] == line)
             words = [sorted(group) for key in ("all", "all_en") for group in alert[key]]
@@ -1782,9 +1815,31 @@ class NoResponseTriggers(unittest.TestCase):
             self.assertEqual(self.shown(q), want, q)
         for q in ("雪崩に巻き込まれた友人を掘り出した、呼吸がない", "雪崩に巻き込まれた人が息をしていない"):
             self.assertEqual(self.shown(q)[:2], [self.DIG_OUT, self.NO_RESPONSE], q)
-        # Days later "leave the coast" must not stand above 119.
-        for q in ("津波のあと避難所で父が息をしていない", "the tsunami was yesterday and my dad is not breathing"):
+        # During a warning, first away from the coast.
+        for q in ("津波警報が出た　友達が意識がない", "tsunami warning, my friend is unconscious"):
+            self.assertEqual(self.shown(q)[:2], [self.TSUNAMI, self.NO_RESPONSE], q)
+        # Days later "leave the coast" must not stand above 119, nor for
+        # someone who nearly drowned.
+        for q in (
+                "津波のあと避難所で父が息をしていない",
+                "the tsunami was yesterday and my dad is not breathing",
+                "津波で避難して三日目、父が息をしていません",
+                "we have been at the shelter for a week away from the tsunami, my dad is not breathing",
+                "津波が来た家を掃除中に父が倒れて意識がない",
+                "the ocean pulled him under and he's not breathing",
+        ):
             self.assertEqual(self.shown(q)[0], self.NO_RESPONSE, q)
+        for q in ("Our house was damaged in a tsunami, my husband collapsed while cleaning",
+                  "津波のとき流された家を片付けていて夫が熱中症で倒れた", "the sea pulled him out and now he's shivering",
+                  "海の水がすごく冷たい中に落ちた人を引き上げたら震えが止まらない"):
+            self.assertNotIn(self.TSUNAMI, self.shown(q), q)
+        # Exhaust gas and landslides are not an avalanche.
+        for q in ("my car is under snow with the engine running and my wife is passing out",
+                  "the exhaust pipe is under snow and my friend is unconscious in the car",
+                  "屋根の雪で埋まった車の中で頭が痛い", "landslide debris field, my neighbor is unconscious"):
+            self.assertNotIn(self.DIG_OUT, self.shown(q), q)
+        # Known: words cannot tell that a warning is long over.
+        self.assertEqual(self.shown("tsunami warning lifted two days ago, dad not breathing")[0], self.TSUNAMI)
 
     def test_ordinary_questions(self):
         for q in (
