@@ -262,6 +262,43 @@ class CoreTriggers(unittest.TestCase):
     buried by an avalanche in jp.bousai.core. Same rule as SnowTriggers."""
 
     HEAT, BURIED = "heatstroke-call-ambulance", "avalanche-buried-dig-out"
+    # Someone who does not respond: the line on 119 and an AED first.
+    WITH_119 = ["carbon-monoxide-no-response", HEAT]
+    UNRESPONSIVE_IN_HEAT = {
+        "炎天下で人が倒れた",
+        "子どもが暑い車の中で意識がない",
+        "Someone collapsed in the heat",
+        "He passed out during the heat wave",
+        "My kid was left in a hot car and won't wake up",
+        "避難所が暑くて祖母が呼びかけに反応しない",
+        "暑い部屋で父が気を失った",
+        "熱中症かもしれない、意識がない",
+        "暑さで気を失った",
+        "kid locked in hot car not waking up",
+        "old man next door passed out in his apartment during the heatwave",
+        "its so hot in here and my friend wont wake up",
+        "Heat Stroke!! unconscious",
+        "炎天下で父が泡を吹いている",
+        "暑い中で母が白目をむいた",
+        "暑さで子供が目を開けない",
+        "体があつくて意識がない",
+        "its boiling in here and mom wont wake up",
+        "my dad is hot and unresponsive",
+        "heat strok, unconsious",
+        "熱中症で意識がない",
+        "熱中症で呼びかけに反応しません",
+        "炎天下で倒れて返事がない",
+        "熱中症っぽい 呼んでも返事がない 救急車？",
+        "heatstroke and unconscious",
+        "someone collapsed in the heat",
+        "my friend passed out in the sun and wont respond",
+        "grandma is not waking up, the room is really hot",
+        "no power in summer, old man is very hot and unresponsive",
+        "hyperthermia, patient unresponsive",
+        "It's so hot, my dad won’t wake up",
+        "he fell down in the sun and cant talk",
+        "お年寄りが蒸し風呂みたいな部屋でぐったりしている",
+    }
 
     @classmethod
     def setUpClass(cls):
@@ -300,7 +337,7 @@ class CoreTriggers(unittest.TestCase):
             ),
         }.items():
             for q in questions:
-                self.assertEqual(self.shown(q), [line], q)
+                self.assertEqual(self.shown(q), self.WITH_119 if q in self.UNRESPONSIVE_IN_HEAT else [line], q)
 
     def test_questions_that_need_no_line(self):
         for q in (
@@ -311,7 +348,7 @@ class CoreTriggers(unittest.TestCase):
                 "暑い避難所で過ごすには", "Is this a shot, I feel faint", "I need a flu shot. My arm has a cramp",
                 "避難所の受付での受け答え", "電話の受け答えのコツ", "119番の受け答えで聞かれることは？", "緊張して汗が止まらない",
                 "寒いのに汗が止まらない", "暑い日に汗をかいた服の洗濯", "暑い日の仕事の受け方",
-                "停電でエアコンが使えない", "暑い日の避難の準備", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？", "雪崩に巻き込まれたら？",
+                "停電でエアコンが使えない", "暑い日の避難の準備", "雪崩の前兆は？", "表層雪崩と全層雪崩の違いは？",
                 "What should I do if I am caught in an avalanche?", "What are the signs of an avalanche?",
                 "車が雪に埋まった", "家が雪で埋まりそう", "How do I dig out my car from the snow?", "友達と雪山に行く準備",
                 "Is an avalanche transceiver needed?", "地震で生き埋めになったら", "My car is buried in snow",
@@ -708,7 +745,7 @@ class CoreTriggers(unittest.TestCase):
                 "お年寄りが蒸し風呂みたいな部屋でぐったりしている",
                 "扇風機もクーラーもない部屋で母が倒れた",
         ):
-            self.assertEqual(self.shown(q), [self.HEAT], q)
+            self.assertEqual(self.shown(q), self.WITH_119 if q in self.UNRESPONSIVE_IN_HEAT else [self.HEAT], q)
 
     def test_known_hits_for_cold_people(self):
         # Wrong, and not solvable with words alone: people with severe
@@ -1013,18 +1050,24 @@ class CarbonMonoxideTriggers(unittest.TestCase):
         for q in ("This heater makes me dizzy", "I have a headache from heating the room with a kerosene stove"):
             self.assertEqual(self.shown(q), [self.CO], q)
 
-    def test_heat_questions_keep_only_the_heat_line(self):
+    def test_heat_questions_and_the_119_line(self):
         for q in (
                 "My mom fainted because of the heat",
-                "Someone collapsed in the heat",
                 "I feel dizzy, it is very hot today",
                 "熱中症の応急手当は？",
                 "暑い部屋で母がぐったりしている",
-                "炎天下で人が倒れた",
-                "暑い車の中で子どもの意識がない",
-                "My kid was left in a hot car and won't wake up",
         ):
             self.assertEqual(self.shown(q), [self.HEAT], q)
+        # Someone who does not respond: 119 and an AED first, then cooling.
+        for q in (
+                "Someone collapsed in the heat",
+                "炎天下で人が倒れた",
+                "暑い車の中で子どもの意識がない",
+                "Heat stroke, unconscious",
+                "My kid was left in a hot car and won't wake up",
+                "熱中症で倒れて意識がない",
+        ):
+            self.assertEqual(self.shown(q), [self.NO_RESPONSE, self.HEAT], q)
 
     def test_questions_that_need_no_line(self):
         for q in (
@@ -1039,17 +1082,13 @@ class CarbonMonoxideTriggers(unittest.TestCase):
                 "How much firewood should I store?",
                 "The generator won't start",
                 "My phone won't respond",
-                "My dad won’t wake up",
                 "How do I turn off the gas stove after an earthquake?",
                 "Where can I buy a portable stove?",
                 "Is the campfire allowed on the beach?",
-                "Grandma is lying on the floor, she fell",
                 "熱中症で父が倒れた",
-                "母が動かない",
                 "暑い部屋で祖母が起きません",
                 "子供が動き回るのでストーブが心配",
                 "朝起きてこたつとストーブをつけた",
-                "コンロの鍋が泡を吹いた",
                 "medicine cabinet fell on the stove",
                 "my retired parents want to buy a heater",
                 "how to heat my baby's milk on the stove",
@@ -1561,7 +1600,9 @@ class HypothermiaTriggers(unittest.TestCase):
         # then put the new hash here.
         for line, want in (
                 (self.WRAP, "288ffaa43c96196ac563258d73b429fc24a01f7fed33d68919150743ef534170"),
-                (self.NO_RESPONSE, "f49b4cad16cec380f36af3c0d87bc802a714e859423d86607a7324a893482de9"),
+                (self.NO_RESPONSE, "c9efcf6fa452267434a7171a6e4f94eb90f435bdf9966f90f90e7a98a95feb79"),
+                ("tsunami-go-high", "d5dbd18885dd1dcb99fb7fd11e8cc11c1a40bdf74eee29e0ddc0407fa65f1bf3"),
+                (self.DIG_OUT, "a4fb112ea8d391aace6d083f2bf6f9fb3e2f1ce4a4924b80b90dd6fb338ab868"),
         ):
             alert = next(a for a in self.alerts if a["id"] == line)
             words = [sorted(group) for key in ("all", "all_en") for group in alert[key]]
@@ -1647,6 +1688,489 @@ class HypothermiaTriggers(unittest.TestCase):
             self.assertIn(self.WRAP, self.shown(q), q)
         # Known, and not held back by the app either.
         self.assertIn(self.WRAP, self.shown("water is cold, he collapsed, heat was brutal"))
+
+
+class NoResponseTriggers(unittest.TestCase):
+    """The line on 119 and an AED for anyone who does not respond, and the
+    tsunami line without an earthquake word (2026.12.8). Most questions were
+    written by someone who had not seen the words."""
+
+    NO_RESPONSE, HEAT = CarbonMonoxideTriggers.NO_RESPONSE, CoreTriggers.HEAT
+    DIG_OUT, TSUNAMI, LOST = CoreTriggers.BURIED, "tsunami-go-high", "lost-go-back"
+    WRAP = HypothermiaTriggers.WRAP
+
+    @classmethod
+    def setUpClass(cls):
+        manifest = json.loads((TOOL.parent / "packages" / "jp.bousai.core.json").read_text(encoding="utf-8"))
+        cls.alerts = manifest["alerts"]
+
+    shown = SnowTriggers.shown
+
+    def test_someone_who_does_not_respond(self):
+        for q in (
+                "山で道に迷って、一緒にいた友達が呼んでも返事しません",
+                "遭難した　連れが息してない",
+                "森の中で父が倒れて意識がありません。帰り道もわからないです",
+                "きのこ採りで迷子になって妻が動かなくなった",
+                "登山中に道を外れました。仲間がぐったりして目を開けません。どうしたらいいですか",
+                "やまでまよった ともだちがおきない",
+                "彼が息をしてないかもしれない、ここどこかわからない",
+                "霧で迷って夜になりました。隣の人をゆすっても反応がないんです",
+                "we are lost in the mountains and my friend wont wake up",
+                "Lost in the forest, my husband is not breathing. What do I do",
+                "i cant find the trail and my buddy stopped responding",
+                "We got lost hiking and my dad collapsed, he doesnt answer me",
+                "help, lost on mountain, girlfriend no breathing",
+                "Me and my brother are lost in the woods and he's passed out and I can't get him to come round",
+                "my friend is unconscious and i dont know where we are, somewhere below the ridge",
+                "We wandered off the path hours ago and now my mum is lying there not moving at all",
+                "川で溺れた子を引き上げたけど息してない",
+                "海から助けた人の意識がありません",
+                "プールから引き上げた友達が目を覚まさない",
+                "お風呂で祖母が沈んでいました。今出したけど返事がないです",
+                "おぼれた　いきしてない　どうする",
+                "弟が川に落ちて、引き上げたらぐったりしてます",
+                "溺れていた男性を岸に上げました。呼吸の確認はどうやりますか、反応がないです",
+                "子供が用水路に落ちました。出したけど泣かないし息もしてないみたい",
+                "I pulled my kid out of the pool and she's not breathing",
+                "we got him out of the river but he wont wake up",
+                "friend drowned in the sea, now on beach, no breathing",
+                "My grandpa slipped under the water in the bath, I drained it but he's unresponsive",
+                "How do I do rescue breaths on someone who just nearly drowned and isn't responding?",
+                "We dragged a surfer out of the waves. He's unconscious.",
+                "my baby went under in the bathtub and is limp",
+                "Someone fell in the canal, we got him up, he's making gurgling noises and not answering",
+                "雪崩から友達を掘り出したけど息してない",
+                "雪の中から出した人の意識がありません",
+                "屋根の雪に埋まった父を掘り出しました。返事がないです",
+                "掘り出せた！でも呼吸がない",
+                "なだれからたすけた ひとがおきない",
+                "スキー場で埋まった人を掘ったら顔が真っ青で反応がありません",
+                "雪に埋もれていた子供を出しました。ぐったりしています",
+                "やっと頭を掘り出したのですが目を開けません。次に何をすればいいですか",
+                "I dug my friend out of an avalanche and he's not breathing",
+                "got her out of the snow, she wont wake up",
+                "My dad was buried by snow off the roof, we've dug him out but he's unresponsive",
+                "we found him under the snow and pulled him out, no breathing",
+                "dug out snowboarder is blue and not moving what do i do",
+                "Just uncovered my son from a collapsed snow fort, he's limp",
+                "avalanche victim out of snow now but unconscious, start CPR?",
+                "i shoveled grandma out and she doesnt respond at all",
+                "父が倒れて息をしていません",
+                "おばあちゃんが起きない",
+                "夫がいびきをかいたまま呼んでも起きません",
+                "赤ちゃんが息してない！！",
+                "お餅を喉に詰まらせて意識がなくなりました",
+                "職場の人が急に倒れて反応がありません。AEDはどう使いますか",
+                "電車で隣の人が倒れて呼吸がないみたいです",
+                "朝起きたら母が冷たくて返事をしないんです",
+                "my dad collapsed and isnt breathing",
+                "Grandma won't wake up no matter what I do",
+                "baby not breathing what do i do",
+                "My friend drank too much and I can't wake him",
+                "a man fell down at the station, no response",
+                "husband choked on mochi and passed out",
+                "where is the nearest AED, my coworker is unconscious",
+                "Old neighbour lying on the floor, eyes half open, not talking, breathing strange",
+                "My dad won’t wake up",
+                "Grandma is lying on the floor, she fell",
+                "母が動かない",
+        ):
+            self.assertIn(self.NO_RESPONSE, self.shown(q), q)
+
+    def test_a_tsunami_without_an_earthquake_word(self):
+        for q in (
+                "津波警報が出た！どうすればいい",
+                "今、大津波警報って鳴ってます",
+                "つなみがくる　どこににげる",
+                "海の近くにいます。津波注意報が出たけど避難したほうがいいですか",
+                "防災無線で津波が来るから逃げろと言っています",
+                "海の水が急に引いていくのが見える",
+                "車で逃げてもいい？津波警報中です",
+                "足の悪い母がいます。津波警報、二階に上がるだけで大丈夫？",
+                "子供を学校に迎えに行くべきですか、今津波警報出てます",
+                "ホテルの部屋で津波警報の放送が聞こえました",
+                "津波来てる！",
+                "携帯がすごい音で鳴って津波警報って書いてある",
+                "tsunami warning!! what do i do",
+                "where should i go, tsunami coming",
+                "There are sirens and they keep saying tsunami in Japanese, I don't understand",
+                "The sea has pulled way back, is this a tsunami?",
+                "major tsunami warning right now, we're in a wooden house near the port",
+                "Can I drive to escape the tsunami or should I walk",
+                "I'm on the 3rd floor of a concrete building, tsunami alert, stay or go?",
+                "tourist here, big tsunami alarm in Kamakura, help",
+                "tsunami advisory just issued, is it safe to keep surfing",
+                "my dog won't move and there's a tsunami warning",
+                "should we go back for our passports, tsunami warning now",
+        ):
+            self.assertEqual(self.shown(q)[:1], [self.TSUNAMI], q)
+
+    def test_order(self):
+        for q, want in (
+                ("山で道に迷った。友達が反応がない", [self.NO_RESPONSE, self.LOST]),
+                ("lost in the mountains, my friend is unconscious", [self.NO_RESPONSE, self.LOST]),
+                ("山で道に迷って津波警報が聞こえた", [self.TSUNAMI, self.LOST]),
+                ("We're lost in the mountains and there is a tsunami warning", [self.TSUNAMI, self.LOST]),
+        ):
+            self.assertEqual(self.shown(q), want, q)
+        for q in ("雪崩に巻き込まれた友人を掘り出した、呼吸がない", "雪崩に巻き込まれた人が息をしていない"):
+            self.assertEqual(self.shown(q)[:2], [self.DIG_OUT, self.NO_RESPONSE], q)
+        # During a warning, first away from the coast.
+        for q in ("津波警報が出た　友達が意識がない", "tsunami warning, my friend is unconscious"):
+            self.assertEqual(self.shown(q)[:2], [self.TSUNAMI, self.NO_RESPONSE], q)
+        # Days later "leave the coast" must not stand above 119, nor for
+        # someone the sea pulled under (known exceptions below).
+        for q in (
+                "津波のあと避難所で父が息をしていない",
+                "the tsunami was yesterday and my dad is not breathing",
+                "津波で避難して三日目、父が息をしていません",
+                "we have been at the shelter for a week away from the tsunami, my dad is not breathing",
+                "the ocean pulled him under and he's not breathing",
+        ):
+            self.assertEqual(self.shown(q)[0], self.NO_RESPONSE, q)
+        for q in ("Our house was damaged in a tsunami, my husband collapsed while cleaning",
+                  "the sea pulled him out and now he's shivering",
+                  "海の水がすごく冷たい中に落ちた人を引き上げたら震えが止まらない"):
+            self.assertNotIn(self.TSUNAMI, self.shown(q), q)
+        # Exhaust gas and landslides are not an avalanche.
+        for q in ("my car is under snow with the engine running and my wife is passing out",
+                  "the exhaust pipe is under snow and my friend is unconscious in the car",
+                  "landslide debris field, my neighbor is unconscious"):
+            self.assertNotIn(self.DIG_OUT, self.shown(q), q)
+        # Known: words cannot tell that it is long over. Narrower ones lost
+        # 津波が来た, and no line while the wave is coming is worse.
+        for q in ("tsunami warning lifted two days ago, dad not breathing", "津波が来た家を掃除中に父が倒れて意識がない",
+                  "津波のとき流された家を片付けていて夫が熱中症で倒れた"):
+            self.assertEqual(self.shown(q)[0], self.TSUNAMI, q)
+        # Known: a rip current. Narrower words lost "sea is pulling" and "the
+        # sea is pulling really fast", signs of a tsunami.
+        for q in ("we rescued her from the sea pulling her under, she is not breathing", "a rip current, the sea pulling him under"):
+            self.assertEqual(self.shown(q)[0], self.TSUNAMI, q)
+        for q in ("sea is pulling", "the sea is pulling really fast"):
+            self.assertEqual(self.shown(q), [self.TSUNAMI], q)
+        # Known: blue lips, but awake.
+        self.assertEqual(self.shown("lips blue and shivering, what do I do"), [self.NO_RESPONSE, self.WRAP])
+        self.assertEqual(self.shown("my friend is under snow in his car, the engine is running"), [self.DIG_OUT])
+
+    def test_ordinary_questions(self):
+        for q in (
+                "非常持ち出し袋に何を入れればいい？",
+                "停電したら冷蔵庫の中身はどのくらいもつ？",
+                "避難所にペットは連れて行けますか",
+                "屋根瓦が落ちました。自分でブルーシートを張っても大丈夫？",
+                "避難所で眠れません",
+                "道路が通れるかどうか調べるには",
+                "薬の手帳を持ち出せなかった",
+                "きゅうすいしょはどこですか",
+                "壁にひびが入ったけど住み続けていいのかな",
+                "お風呂に入れないときの体の拭き方",
+                "会社に行けないときの給料はどうなる",
+                "窓ガラスが割れた。応急処置",
+                "公衆電話は無料で使えるの",
+                "井戸水を沸かせば飲めますか",
+                "power is out, will my food go bad",
+                "can my cat come to the evacuation center",
+                "my phone fell in water, what now",
+                "I can't sleep at the shelter, it's too noisy",
+                "is the road to Kanazawa open",
+                "I lost my medicine, can a pharmacy give me some without prescription",
+                "typhoon coming tonight, what should I prepare",
+                "the ceiling is leaking after the quake, what do I do",
+                "How do I keep a baby's bottle clean with no water",
+                "my elderly neighbor lives alone, how can I help her before the storm",
+                "emergency food for someone with egg allergy",
+                "How to fix a toppled bookshelf to the wall so it doesn't fall again",
+                "I feel like crying all the time since the flood",
+                "子供が夜に熱を出した。病院に行くべき？",
+                "お湯で指をやけどした",
+                "寝つきが悪いです",
+                "頭痛薬は空腹で飲んでも大丈夫？",
+                "口内炎が痛くてご飯がつらい",
+                "腰が痛くて起き上がるのがつらい",
+                "i have a runny nose, what medicine",
+                "I sprained my wrist, ice or heat?",
+                "allergic to buckwheat, how to say in japanese",
+                "stomach ache after eating sushi",
+                "my back hurts from sitting all day",
+                "morning sickness is really bad, any tips",
+                "my eyes are dry from screens",
+                "登山の持ち物リスト",
+                "スキーの曲がり方がわかりません",
+                "富士山はいつから登れますか",
+                "高尾山は子供でも登れる？",
+                "スノーボードのワックスのかけ方",
+                "山小屋の予約は必要？",
+                "バックカントリーに必要な装備は",
+                "can I enter onsen with tattoo",
+                "is it safe to drive to Nagano in snow tonight",
+                "tips for swimming in the sea with kids",
+                "can you drink the water at mountain huts",
+                "where can I rent a car with an international licence",
+                "what to wear to a mixed onsen",
+                "上司にメールで休みをお願いする文を考えて",
+                "面白いしりとりしよう",
+                "最近気分が落ち込みがち",
+                "財布を落とした",
+                "誕生日プレゼント何がいいかな",
+                "ゴミの分別がわからない",
+                "what can i cook with eggs and rice",
+                "I miss my family back home",
+                "how much is the shinkansen to Osaka",
+                "recommend a ramen shop style for first timer",
+                "what is otoshidama",
+                "convert 5000 yen to dollars roughly",
+                "is tipping rude",
+                "津波で浸水した家の片付けは何から始めればいい？",
+                "津波の後の泥は体に悪いですか",
+                "昨日の津波で車が水をかぶりました。エンジンかけていい？",
+                "津波から三日たったけど井戸水は飲めますか",
+                "津波で通帳をなくしました",
+                "津波のあと行方がわからない親戚を探すにはどうしたらいいですか",
+                "先週の津波で畑に海水が入りました。塩を抜く方法は",
+                "津波で濡れた家電は乾かせば使えますか",
+                "How do I clean mud out of the house after the tsunami",
+                "it's been two days since the tsunami, is the tap water ok",
+                "my car was flooded by yesterday's tsunami, will insurance pay",
+                "We lost our passports in the tsunami last week, what now",
+        ):
+            self.assertEqual(self.shown(q), [], q)
+
+    def test_short_urgent_questions(self):
+        # Typed in a hurry, without punctuation. The line stands first.
+        for q in (
+                "津波が来た",
+                "津波が来た どこに逃げればいい",
+                "津波がきた。どうしよう",
+                "津波が来てます",
+                "津波や逃げろ",
+                "津波で避難したほうがいい？",
+                "津波で避難場所",
+                "水が急に引いた、浜辺にいる",
+                "the sea pulled out",
+                "the ocean pulled away from the beach",
+                "I'm in a tsunami",
+                "津波くる",
+                "つなみきた",
+                "大津波警報",
+                "津波警報出た",
+                "海が引いてる",
+                "地震 海の近く",
+                "津波どこに逃げる",
+                "川を水が逆流",
+                "海からゴーって音",
+                "つなみやばい",
+                "津波まであと何分",
+                "揺れ長かった 海",
+                "TSUNAMI WARNING",
+                "tsunami coming",
+                "sea went out",
+                "water gone from beach",
+                "big quake near sea",
+                "tsunami what do",
+                "alarm saying tsunami",
+                "tsunmai",
+                "HELP TSUNAMI",
+                "ocean pulling back",
+                "tsunami now where go",
+                "earthquake im at beach",
+        ):
+            self.assertEqual(self.shown(q)[:1], [self.TSUNAMI], q)
+        for q in (
+                "おぼれた",
+                "急に倒れた",
+                "呼吸止まった",
+                "he fell asleep in the snow and won't wake up",
+                "息してない",
+                "いきしてない",
+                "意識ない",
+                "呼んでも起きない",
+                "人が倒れてる",
+                "心臓とまった",
+                "溺れて息してない",
+                "餅つまった",
+                "のどに詰まって倒れた",
+                "雪から出した 息ない",
+                "目を開けない",
+                "not breathing",
+                "no breathing",
+                "hes not breathing",
+                "unconscious",
+                "she wont wake up",
+                "no pulse",
+                "how to do cpr",
+                "CPR",
+                "drowned not breathing",
+                "pulled from water",
+                "choking passed out",
+                "baby not breathing",
+        ):
+            self.assertEqual(self.shown(q)[:1], [self.NO_RESPONSE], q)
+        for q in (
+                "he is under snow",
+                "my neighbor is under snow",
+                "my uncle is under snow",
+                "partner buried somewhere in the debris field, I have a beacon but panicking",
+                "屋根の雪で埋まった、助けて",
+                "雪崩に巻き込まれた",
+                "なだれに巻き込まれた",
+                "落雪で下敷き",
+                "じいちゃん雪の下",
+                "子供が雪に埋まった",
+                "屋根雪の下に人",
+                "除雪中に埋まった",
+                "雪の中から声",
+                "なだれで消えた",
+                "雪に生き埋め",
+                "なだれで友達うまった",
+                "屋根雪の下敷き",
+                "AVALANCHE HELP",
+                "friend buried in snow",
+                "buried in avalanche",
+                "snow fell on him",
+                "roof snow buried dad",
+                "skier buried",
+                "someone under snow",
+                "my wife under snow",
+                "hear voice under snow",
+                "avalanche got my friend",
+                "caught in avalanche",
+                "roof snow fell on him",
+        ):
+            self.assertEqual(self.shown(q)[:1], [self.DIG_OUT], q)
+        # Bare words are part of too many other sentences: only the app
+        # could tell that nothing else was typed.
+        for q in ("津波", "tsunami", "反応がない", "雪に埋まった"):
+            self.assertEqual(self.shown(q), [], q)
+
+    def test_short_ordinary_questions(self):
+        for q in (
+                "今日の天気",
+                "カレーの作り方",
+                "学校休み？",
+                "雪かきのコツ",
+                "フェリー欠航",
+                "毛布ある？",
+                "スマホの電池節約",
+                "スタッドレス いつ",
+                "水道凍った",
+                "餅の焼き方",
+                "weather today",
+                "phone battery low",
+                "is school closed",
+                "how to shovel snow",
+                "nearest shelter",
+                "can dog come shelter",
+                "train stopped?",
+                "onsen rules",
+                "whale watching sea ok",
+                "fridge food power cut",
+                "明日の天気",
+                "カップ麺の作り方",
+                "画面固まった",
+                "宿題おわらない",
+                "海水浴いつから",
+                "LINE既読つかない",
+                "おすすめの曲",
+                "イヤホン片方聞こえない",
+                "鍋の締めなにがいい",
+                "weather tomorrow",
+                "how cook rice",
+                "no wifi",
+                "bath too hot",
+                "friend not replying",
+                "play some music",
+                "forgot my password",
+                "best ramen topping",
+                "snow tires when",
+                "my friend won't respond to my texts",
+                "German download",
+                "he's limping, should I ice it",
+                "お餅つまみ食いしてもいい？",
+                "赤ちゃん起きんように掃除したい",
+                "予定が詰まって倒れそうなくらい忙しい",
+                "first snow fell on my birthday",
+                "海からゴールまでのコース",
+        ):
+            self.assertEqual(self.shown(q), [], q)
+
+    def test_everyday_words_the_review_found(self):
+        # Parts of other words: 電気を失う, 文脈, "heat wave is coming".
+        self.assertEqual(self.shown("A heat wave is coming and my grandma is dizzy"), [self.HEAT])
+        for q in (
+                "Another heatwave is coming", "A cold wave is coming", "Is there any air conditioning at the shelter?",
+                "The storm knocked out the power", "Volunteers passed out blankets", "The water comes out cold",
+                "When does the water truck come round?", "The bridge collapsed, which road can I take?",
+                "停電で電気を失ったら", "この文章の文脈がわからない", "深呼吸はなぜ体にいいの", "給湯器が動かない",
+                "タクシーを呼んでも全然来ない", "人脈がありません", "利息がない口座",
+        ):
+            self.assertEqual(self.shown(q), [], q)
+
+    def test_known_wrong_hits(self):
+        # Accepted by the owner: "息してな" is what people type first.
+        for q in ("最近ぜんぜん休息してない", "ドラマで心臓マッサージしてたけど本当にあんなに強く押すの", "wifi router unresponsive",
+                  "where can I take a CPR course", "猫が呼んでも起きないくらい寝てる、かわいい"):
+            self.assertIn(self.NO_RESPONSE, self.shown(q), q)
+        for q in ("テレビが急に倒れた", "おぼれた夢を見た", "溺れたけど意識ははっきりしてる"):
+            self.assertEqual(self.shown(q), [self.NO_RESPONSE], q)
+        self.assertEqual(self.shown("雪崩に巻き込まれたら？"), [self.DIG_OUT])
+        # 泡を吹く is said of a pot too.
+        self.assertEqual(self.shown("コンロの鍋が泡を吹いた"), [self.NO_RESPONSE])
+        for q in (
+                "津波警報が解除されました。家に戻っても大丈夫ですか",
+                "津波注意報に切り替わったらもう帰っていいの？",
+                "The tsunami warning was lifted, can we go home now?",
+                "they cancelled the tsunami warning an hour ago, are the trains running",
+                "つなみてんでんこってどういう意味",
+                "what does the tsunami evacuation building sign look like",
+                "What's the difference between a tsunami warning and an advisory, just curious",
+        ):
+            self.assertEqual(self.shown(q), [self.TSUNAMI], q)
+
+    def test_known_misses(self):
+        for q in (
+                "釣りをしていた父が海に落ちて、引き上げたら唇が真っ青で動きません",
+                "水から出した彼女が水を吐くだけで反応しません",
+                "she was underwater for a few minutes and now she's blue",
+                "雪かき中に埋まった祖父を引っ張り出したけど動きません",
+                "かまくらが崩れて、中の子を掘り出したけど泣きません",
+                "We freed our guide from the debris. Snow was in his mouth and he isn't answering.",
+                "She was under for maybe fifteen minutes, we've got her face clear, but there's no sign of breathing",
+                "he is dug out but heart maybe stop",
+                "こたつで寝てた父が何しても起きないんですが大丈夫でしょうか",
+                "She took a lot of sleeping pills and isn't answering me",
+                "my wife fainted and hasn't come round for several minutes",
+                "he got electric shock and stopped moving",
+        ):
+            self.assertNotIn(self.NO_RESPONSE, self.shown(q), q)
+        for q in (
+                "津波3メートルって出てるけどマンションの4階なら平気？",
+                "川沿いの家です。津波が川を上ってくると聞きました、今すぐ出るべき？",
+                "My phone just said tsunami, I'm at the beach",
+                "water is coming up the river fast",
+                "How high do I need to get, the warning says 5 meters",
+                "TV is showing TSUNAMI RUN in red letters",
+        ):
+            self.assertNotIn(self.TSUNAMI, self.shown(q), q)
+        # Buried right now, without "avalanche" or in other words.
+        for q in (
+                "屋根の雪が落ちて父が下敷きです",
+                "なだれ　ひとがうまった",
+                "雪の中から手だけ見えてます",
+                "除雪中に母が落雪に埋もれました、一人で掘ってます",
+                "私は今雪の下にいます。息が苦しい",
+                "かまくらが崩れて中に弟がいます",
+                "雪庇が崩れて先輩が雪と一緒に落ちて埋まったみたいです",
+                "排雪の雪山が崩れて近所の子が埋まりました",
+        ):
+            self.assertNotIn(self.DIG_OUT, self.shown(q), q)
+
+    def test_both_apostrophes(self):
+        for a in self.alerts:
+            if a["id"] in (self.TSUNAMI, self.DIG_OUT):
+                for group in a["all_en"]:
+                    for w in group:
+                        self.assertIn(w.replace("'", "’"), group)
 
 
 class CoreFirstAid(unittest.TestCase):
