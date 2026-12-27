@@ -106,13 +106,14 @@ build/route-venv/bin/python -I tool/build_inundation_tiles.py maps/kushimoto.jso
 
 # sign the records and write the catalog (key from 1Password, never on disk),
 # from an up-to-date main: a stale clone leaves out a newer record or a
-# withdrawal merged meanwhile
+# withdrawal merged meanwhile; with more than one 1Password account, set
+# OP_ACCOUNT to the one with the vault Lychnion
 git pull
 dart pub get
-op read op://Private/lychnion-package-signing-key/credential \
+op read op://Lychnion/lychnion-package-signing-key/credential \
   | dart run tool/records.dart sign --key - --items items.json --records records jp.bousai.core
 # the catalog, with Lychnion's signed status
-op read op://Private/lychnion-package-signing-key/credential \
+op read op://Lychnion/lychnion-package-signing-key/credential \
   | dart run tool/records.dart catalog --key - --items items.json --records records \
   --base https://github.com/lychnion/lychnion-data/releases/download/<release>/ \
   --out build/catalog.json
@@ -149,10 +150,10 @@ heredoc, and never paste issue text into a command.
 ```
 
 ```sh
-op read op://Private/lychnion-package-signing-key/credential \
+op read op://Lychnion/lychnion-package-signing-key/credential \
   | dart run tool/records.dart attest --key - --from build/sendai.json
 # take it back (a newer file naming the newest attestation's key)
-op read op://Private/lychnion-package-signing-key/credential \
+op read op://Lychnion/lychnion-package-signing-key/credential \
   | dart run tool/records.dart attest --key - --withdraw --publisher jp.city.sendai
 ```
 
@@ -219,7 +220,7 @@ ever on the other one's computer:
 
 ```sh
 # 1. with the new everyday key (on the everyday computer): a request
-op read op://Private/lychnion-everyday-key/credential \
+op read op://Lychnion/lychnion-everyday-key/credential \
   | dart run tool/records.dart grant-request --key - \
       --scope data,models,safety-lines,attestations
 # → build/grant-request.json, and it prints the new key: note it
@@ -273,7 +274,7 @@ key (until then, `sign` and `catalog` still use it):
 ```sh
 # once: the backup, from the key in 1Password (the passphrase is asked
 # twice at the terminal, never shown)
-op read op://Private/lychnion-package-signing-key/credential \
+op read op://Lychnion/lychnion-package-signing-key/credential \
   | dart run tool/records.dart backup --key - \
       --out /Volumes/<stick>/lychnion-root.lychnion-key
 # check that it opens (prints the root's public key)
@@ -326,7 +327,7 @@ dart run tool/records.dart keygen \
 dart run tool/records.dart replace-request \
     --key /Volumes/<new stick>/lychnion-root.lychnion-key
 # in the everyday account: a grant request to the new root
-op read op://Private/lychnion-everyday-key/credential \
+op read op://Lychnion/lychnion-everyday-key/credential \
   | dart run tool/records.dart grant-request --key - \
       --scope data,models,safety-lines,attestations --root <the new key>
 # 2. with the current root: check the request, sign it, add it to

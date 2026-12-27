@@ -9,15 +9,15 @@
 //
 //   # once: make the key pair and store it in 1Password
 //   dart run tool/records.dart keygen --1password \
-//     | op item create --vault Private -
+//     | op item create --vault Lychnion -
 //
 //   # print the public key (goes into lychnion/lychnion:
 //   # packages/lychnion_format/lib/src/publishers.dart)
-//   op read op://Private/lychnion-package-signing-key/credential \
+//   op read op://Lychnion/lychnion-package-signing-key/credential \
 //     | dart run tool/records.dart public --key -
 //
 //   # sign records for built packages (versions only go up)
-//   op read op://Private/lychnion-package-signing-key/credential \
+//   op read op://Lychnion/lychnion-package-signing-key/credential \
 //     | dart run tool/records.dart sign --key - \
 //         --items items.json --records records \
 //         jp.bousai.core jp.map.kushimoto
@@ -26,7 +26,7 @@
 //   # status (lychnion/lychnion#117: the newest version of each item, its
 //   # key statements and withdrawn attestations), so phones can tell when
 //   # a carrier held something back
-//   op read op://Private/lychnion-package-signing-key/credential \
+//   op read op://Lychnion/lychnion-package-signing-key/credential \
 //     | dart run tool/records.dart catalog --key - --items items.json \
 //     --records records \
 //     --base https://github.com/lychnion/lychnion-data/releases/download/2026.11.2/ \
@@ -64,7 +64,7 @@
 //   #   {"publisher": "jp.city.sendai", "key": "<from the publisher link>",
 //   #    "title": {"ja": "仙台市", "en": "Sendai City"},
 //   #    "url": "https://www.city.sendai.jp/…"}
-//   op read op://Private/lychnion-package-signing-key/credential \
+//   op read op://Lychnion/lychnion-package-signing-key/credential \
 //     | dart run tool/records.dart attest --key - --from build/sendai.json
 //         [--checked 2026-11-23]
 //   (take it back: --withdraw --publisher NAME; it names the key of the
@@ -75,7 +75,7 @@
 //
 //   # grant the everyday key scopes (lychnion/lychnion#125; README "The
 //   # root and the everyday key"). Step 1, with the new key: a request
-//   op read op://Private/lychnion-everyday-key/credential \
+//   op read op://Lychnion/lychnion-everyday-key/credential \
 //     | dart run tool/records.dart grant-request --key - \
 //         --scope data,models,safety-lines,attestations
 //         [--root KEY] [--out build/grant-request.json]
@@ -111,7 +111,7 @@
 //   # the offline root (lychnion/lychnion#118, docs/key-custody.md there):
 //   # an encrypted backup on a USB stick, without a ready-made revocation;
 //   # the passphrase is asked twice at the terminal
-//   op read op://Private/lychnion-package-signing-key/credential \
+//   op read op://Lychnion/lychnion-package-signing-key/credential \
 //     | dart run tool/records.dart backup --key - \
 //         --out /Volumes/<stick>/lychnion-root.lychnion-key
 //   # any command then takes the root as --key FILE.lychnion-key and asks
@@ -120,7 +120,7 @@
 //     --from build/grant-request.json --expect-key KEY
 //   # a new key as its own 1Password item (the everyday key)
 //   dart run tool/records.dart keygen --1password \
-//       --title lychnion-everyday-key | op item create --vault Private -
+//       --title lychnion-everyday-key | op item create --vault Lychnion -
 //
 // Every command reads keys/lychnion.json (Lychnion's grants and
 // revocations) by itself, next to the --keys files.
